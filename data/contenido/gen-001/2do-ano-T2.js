@@ -49,10 +49,10 @@ const tema1 = {
     ]
   },
   videos: [
-    { titulo: "Windows Server vs Linux: ¿Cuál Elegir?", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v1", duracion: "14:30" },
-    { titulo: "Introducción a Windows Server 2022", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v2", duracion: "18:45" },
-    { titulo: "Primeros Pasos con Ubuntu Server", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v3", duracion: "16:20" },
-    { titulo: "Comparativa Real en Producción", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v4", duracion: "12:10" }
+    { titulo: "Windows Server vs Linux: ¿Cuál Elegir?", url: "https://www.youtube.com/watch?v=XJ0OmGHiy3M", duracion: "12:02" },
+    { titulo: "Introducción a Windows Server 2022", url: "https://www.youtube.com/watch?v=oieK6LYroPQ&list=PLnB2gEd2oMZaqYiNmioryiYDINhs9aZc-", duracion: "--:--" },
+    { titulo: "Primeros Pasos con Ubuntu Server", url: "https://www.youtube.com/watch?v=SgM3kF27fBQ&list=PL1mVnioxC6puzLvXRhomGxBSzpu6YcXlG", duracion: "--:--" },
+    { titulo: "sistemas operativos en la Producción comparativa ", url: "https://www.youtube.com/watch?v=aEar7jCGgOw", duracion: "16:34" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-2-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -102,10 +102,10 @@ const tema2 = {
     ]
   },
   videos: [
-    { titulo: "Instalación de Ubuntu Server 22.04 LTS", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v5", duracion: "20:30" },
-    { titulo: "Configuración Post-Instalación de Ubuntu", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v6", duracion: "15:45" },
-    { titulo: "Comandos Básicos de Linux para Servidores", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v7", duracion: "18:20" },
-    { titulo: "Configurar SSH de Forma Segura", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v8", duracion: "12:10" }
+    { titulo: "Instalación de Ubuntu Server 22.04 LTS", url: "https://www.youtube.com/watch?v=lKCh0S8Bhlg", duracion: "23:50" },
+    { titulo: "Configuración Post-Instalación de Ubuntu", url: "https://www.youtube.com/watch?v=EY3mGLEl7NY", duracion: "16:29" },
+    { titulo: "Comandos Básicos de Linux para Servidores", url: "https://www.youtube.com/watch?v=0BA4k3jweaE", duracion: "18:47" },
+    { titulo: "Configurar SSH de Forma Segura", url: "https://www.youtube.com/watch?v=RMS5zBYQIqA", duracion: "06:40" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-2-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -156,10 +156,10 @@ const tema3 = {
     ]
   },
   videos: [
-    { titulo: "Usuarios y Grupos en Linux", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v9", duracion: "16:30" },
-    { titulo: "Permisos chmod y chown Explicados", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v10", duracion: "14:45" },
-    { titulo: "sudo y sudoers: Gestión de Privilegios", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v11", duracion: "12:20" },
-    { titulo: "Mejores Prácticas de Seguridad en Linux", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v12", duracion: "18:10" }
+    { titulo: "Usuarios y Grupos en Linux", url: "https://www.youtube.com/watch?v=pPoMcdJjBdw", duracion: "08:13" },
+    { titulo: "Permisos chmod y chown Explicados", url: "https://www.youtube.com/watch?v=ReqXpbr-aMM", duracion: "08:14" },
+    { titulo: "sudo y sudoers: Gestión de Privilegios", url: "https://www.youtube.com/watch?v=2YFf8v-oVhU", duracion: "23:54" },
+    { titulo: "Mejores Prácticas de Seguridad en Linux", url: "https://www.youtube.com/watch?v=G46BXc4JbJA", duracion: "09:38" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-2-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -210,10 +210,10 @@ const tema4 = {
     ]
   },
   videos: [
-    { titulo: "Configurar SSH de Forma Segura", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v13", duracion: "15:30" },
-    { titulo: "Instalar y Configurar Apache en Ubuntu", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v14", duracion: "18:45" },
-    { titulo: "Nginx vs Apache: ¿Cuál Usar?", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v15", duracion: "14:20" },
-    { titulo: "Configurar SFTP Seguro", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v16", duracion: "12:10" }
+    { titulo: "Configurar SSH de Forma Segura", url: "https://www.youtube.com/watch?v=g6Su5_6F1TE", duracion: "16:57" },
+    { titulo: "Instalar y Configurar Apache en Ubuntu", url: "https://www.youtube.com/watch?v=VA-8hQt5hSo", duracion: "14:39" },
+    { titulo: "Nginx vs Apache: ¿Cuál Usar?", url: "https://www.youtube.com/watch?v=PCB83ol-mbs", duracion: "12:41" },
+    { titulo: "Configurar SFTP Seguro", url: "https://www.youtube.com/watch?v=NwjYXH1-Zqw", duracion: "07:17" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-2-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -263,10 +263,10 @@ const tema5 = {
     ]
   },
   videos: [
-    { titulo: "Active Directory desde Cero", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v17", duracion: "22:30" },
-    { titulo: "Instalar y Configurar un Controlador de Dominio", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v18", duracion: "25:45" },
-    { titulo: "GPO: Políticas de Grupo Explicadas", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v19", duracion: "18:20" },
-    { titulo: "Unir Equipos Windows al Dominio", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v20", duracion: "14:10" }
+    { titulo: "Active Directory desde Cero", url: "https://www.youtube.com/watch?v=daYt6R4PJrI", duracion: "40:16" },
+    { titulo: "Instalar y Configurar un Controlador de Dominio", url: "https://www.youtube.com/watch?v=Nl5mN6K3ZrY", duracion: "10:08" },
+    { titulo: "GPO: Políticas de Grupo Explicadas", url: "https://www.youtube.com/watch?v=VMnKyLFdZkQ", duracion: "15:59" },
+    { titulo: "Unir Equipos Windows al Dominio", url: "https://www.youtube.com/watch?v=6hYOqK5DG10", duracion: "04:39" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-2-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -316,10 +316,11 @@ const tema6 = {
     ]
   },
   videos: [
-    { titulo: "Virtualización Explicada desde Cero", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v21", duracion: "16:30" },
-    { titulo: "Instalar Ubuntu en VirtualBox", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v22", duracion: "18:45" },
-    { titulo: "VMware Workstation: Guía Completa", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v23", duracion: "22:20" },
-    { titulo: "Snapshots y Clonación de VMs", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v24", duracion: "14:10" }
+    { titulo: "Virtualización Explicada desde Cero", url: "https://www.youtube.com/watch?v=CLdHQPyHeN0", duracion: "1:50:41" },
+    { titulo: "Instalar Ubuntu en VirtualBox", url: "https://www.youtube.com/watch?v=58UgwGzUeq8", duracion: "05:07" },
+    { titulo: "VMware Workstation: Guía Completa", url: "https://www.youtube.com/watch?v=099ixgBcwK0", duracion: "13:44" },
+    { titulo: "Snapshots", url: "https://www.youtube.com/watch?v=FT3TCdw3_P0", duracion: "04:43" },
+    { titulo: "Clonación de VMs", url: "https://www.youtube.com/watch?v=53jABF1sv9s&t=110s", duracion: "07:39" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-2-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -369,10 +370,10 @@ const tema7 = {
     ]
   },
   videos: [
-    { titulo: "Docker Explicado en 10 Minutos", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v25", duracion: "10:30" },
-    { titulo: "Instalar Docker en Ubuntu Server", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v26", duracion: "12:45" },
-    { titulo: "Tus Primeros Contenedores con Docker", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v27", duracion: "18:20" },
-    { titulo: "Docker Hub: Imágenes Listas para Usar", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v28", duracion: "14:10" }
+    { titulo: "Docker Explicado en 10 Minutos", url: "https://www.youtube.com/watch?v=d2pYQmY90tI", duracion: "11:48" },
+    { titulo: "Instalar Docker en Ubuntu Server", url: "https://www.youtube.com/watch?v=6aeNGkXgVb4", duracion: "08:24" },
+    { titulo: "Tus Primeros Contenedores con Docker", url: "https://www.youtube.com/watch?v=AquOM-ISsnA&list=PLQhxXeq1oc2n7YnjRhq7qVMzZWtDY7Zz0", duracion: "--:--" },
+    { titulo: "Docker Hub: Imágenes Listas para Usar", url: "https://www.youtube.com/watch?v=5CNQMeYUBPs&t=319s", duracion: "08:26" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-2-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -421,10 +422,10 @@ const tema8 = {
     ]
   },
   videos: [
-    { titulo: "Estrategias de Backup Explicadas", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v29", duracion: "14:30" },
-    { titulo: "La Regla 3-2-1 de Backups", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v30", duracion: "10:45" },
-    { titulo: "Recuperación ante Desastres (DRP)", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v31", duracion: "16:20" },
-    { titulo: "Backups contra Ransomware", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v32", duracion: "12:10" }
+    { titulo: "Estrategias de Backup Explicadas", url: "https://www.youtube.com/watch?v=eEviOw5tgs4", duracion: "05:51" },
+    { titulo: "La Regla 3-2-1 de Backups", url: "https://www.youtube.com/watch?v=PM_M4Iz6I4o", duracion: "03:13" },
+    { titulo: "Recuperación ante Desastres (DRP)", url: "https://www.youtube.com/watch?v=FtHRKwmZewE", duracion: "09:36" },
+    { titulo: "Backups contra Ransomware", url: "https://www.youtube.com/watch?v=Sx6gklWbK7Q", duracion: "34:00" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-2-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -473,10 +474,10 @@ const tema9 = {
     ]
   },
   videos: [
-    { titulo: "Monitoreo de Redes con Zabbix", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v33", duracion: "20:30" },
-    { titulo: "PRTG para Principiantes", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v34", duracion: "15:45" },
-    { titulo: "Prometheus + Grafana: Stack Moderno", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v35", duracion: "18:20" },
-    { titulo: "Alertas y Notificaciones en Monitoreo", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v36", duracion: "12:10" }
+    { titulo: "Monitoreo de Redes con Zabbix", url: "https://www.youtube.com/watch?v=O4NXD5FURwA", duracion: "14:47" },
+    { titulo: "PRTG para Principiantes", url: "https://www.youtube.com/watch?v=cUT9yPM0x3U&list=PLKaCLrIfR81BC3tZUd_g-UovfwsJw_NOk", duracion: "--:--" },
+    { titulo: "Prometheus + Grafana: Stack Moderno", url: "https://www.youtube.com/watch?v=oHRus443wAU", duracion: "24:56" },
+    { titulo: "Alertas y Notificaciones en Monitoreo", url: "https://www.youtube.com/watch?v=FdOLMR-t-Io", duracion: "04:56" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-2-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -526,10 +527,11 @@ const tema10 = {
     ]
   },
   videos: [
-    { titulo: "Bash Scripting para Principiantes", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v37", duracion: "22:30" },
-    { titulo: "PowerShell desde Cero", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v38", duracion: "25:45" },
-    { titulo: "Automatizar Backups con Scripts", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v39", duracion: "16:20" },
-    { titulo: "Cron Jobs y Task Scheduler", url: "https://www.youtube.com/watch?v=ejemplo_2do_t2_v40", duracion: "14:10" }
+    { titulo: "Bash Scripting para Principiantes", url: "https://www.youtube.com/watch?v=tNeRFm2jY7c&t=136s", duracion: "34:06" },
+    { titulo: "PowerShell desde Cero", url: "https://www.youtube.com/watch?v=lJSju4xwFAM", duracion: "1:45:20" },
+    { titulo: "Automatizar Backups con Scripts", url: "https://www.youtube.com/watch?v=somdkAjMdH8", duracion: "37:40" },
+    { titulo: "Cron Jobs", url: "https://www.youtube.com/watch?v=KtNZ1twkc7o", duracion: "02:12" },
+    { titulo: "Task Scheduler", url: "https://www.youtube.com/watch?v=HjlI_2ApPBA", duracion: "14:44" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-2-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
