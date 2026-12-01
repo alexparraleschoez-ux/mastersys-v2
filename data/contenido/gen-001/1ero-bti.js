@@ -83,10 +83,10 @@ const tema1 = {
     ]
   },
   videos: [
-    { titulo: "Historia de las Computadoras", url: "https://www.youtube.com/watch?v=7eOKcLnm0Xo", duracion: "26:40" },
-    { titulo: "Las 5 Generaciones de Computadoras", url: "https://www.youtube.com/watch?v=TXfABaao5VE&t=113s", duracion: "05:24" },
-    { titulo: "Impacto de las TIC en la Sociedad", url: "https://www.youtube.com/watch?v=rAKX100nXbU", duracion: "02:29" },
-    { titulo: "Evolución del Hardware: De ENIAC a la IA", url: "https://www.youtube.com/watch?v=uKps0ZS61CM", duracion: "23:02" }
+    { titulo: "Historia de las Computadoras", url: "https://www.youtube.com/watch?v=7eOKcLnm0Xo&t=5s", duracion: "45:22" },
+    { titulo: "Las 5 Generaciones de Computadoras", url: "https://www.youtube.com/watch?v=xqwwyh6nOZ8&t=7s", duracion: "31:58" },
+    { titulo: "Impacto de las TIC en la Sociedad", url: "https://www.youtube.com/watch?v=rAKX10OnXbU", duracion: "02:29" },
+    { titulo: "Evolución del Hardware: De ENIAC a la IA", url: "https://www.youtube.com/watch?v=xVfEfA7KMYA", duracion: "01:53" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-1-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -170,10 +170,10 @@ const tema2 = {
     ]
   },
   videos: [
-    { titulo: "Hardware y Software Explicado", url: "https://www.youtube.com/watch?v=ejemplo1", duracion: "08:15" },
-    { titulo: "Componentes de una Computadora", url: "https://www.youtube.com/watch?v=ejemplo2", duracion: "12:30" },
-    { titulo: "Tipos de Software", url: "https://www.youtube.com/watch?v=ejemplo3", duracion: "06:45" },
-    { titulo: "Cómo Funciona una Computadora", url: "https://www.youtube.com/watch?v=ejemplo4", duracion: "15:20" }
+    { titulo: "Hardware y Software Explicado", url: "https://www.youtube.com/watch?v=6DcGWI7Z3XE", duracion: "04:17" },
+    { titulo: "Componentes de una Computadora", url: "https://www.youtube.com/watch?v=sUtBxWy5-eY", duracion: "06:44" },
+    { titulo: "Tipos de Software", url: "https://www.youtube.com/watch?v=cM4lsQ2250g", duracion: "03:32" },
+    { titulo: "Cómo Funciona una Computadora", url: "https://www.youtube.com/watch?v=SQRw3GwktxA&t=59s", duracion: "35:22" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-1-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -258,10 +258,10 @@ const tema3 = {
     ]
   },
   videos: [
-    { titulo: "Componentes Internos de una PC", url: "https://www.youtube.com/watch?v=ejemplo5", duracion: "10:30" },
-    { titulo: "Cómo Elegir una CPU", url: "https://www.youtube.com/watch?v=ejemplo6", duracion: "08:45" },
-    { titulo: "HDD vs SSD: Diferencias", url: "https://www.youtube.com/watch?v=ejemplo7", duracion: "06:20" },
-    { titulo: "Armando una PC desde Cero", url: "https://www.youtube.com/watch?v=ejemplo8", duracion: "25:15" }
+    { titulo: "Componentes Internos de una PC", url: "https://www.youtube.com/watch?v=-1clqsilLQ0", duracion: "05:42" },
+    { titulo: "Cómo Elegir una CPU", url: "https://www.youtube.com/watch?v=_FLQBlCwaLU", duracion: "07:12" },
+    { titulo: "HDD vs SSD: Diferencias", url: "https://www.youtube.com/watch?v=brb8zlxt_ng", duracion: "04:24" },
+    { titulo: "Armando una PC desde Cero", url: "https://www.youtube.com/watch?v=26rLHJ24E_M", duracion: "58:01" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-1-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -352,10 +352,10 @@ const tema4 = {
     ]
   },
   videos: [
-    { titulo: "Tipos de Periféricos", url: "https://www.youtube.com/watch?v=ejemplo9", duracion: "07:30" },
-    { titulo: "Cómo Elegir un Monitor", url: "https://www.youtube.com/watch?v=ejemplo10", duracion: "11:20" },
-    { titulo: "Impresoras: Inyección vs Láser", url: "https://www.youtube.com/watch?v=ejemplo11", duracion: "09:15" },
-    { titulo: "Configurando Periféricos en Windows", url: "https://www.youtube.com/watch?v=ejemplo12", duracion: "14:40" }
+    { titulo: "Tipos de Periféricos", url: "https://www.youtube.com/watch?v=unyZ8yNpBV8", duracion: "06:17" },
+    { titulo: "Cómo Elegir un Monitor", url: "https://www.youtube.com/watch?v=qMc6QXuF7kw", duracion: "07:56" },
+    { titulo: "Impresoras: Inyección vs Láser", url: "https://www.youtube.com/watch?v=JDuCpRkeUNQ", duracion: "06:55" },
+    { titulo: "Configurando Periféricos en Windows", url: "https://www.youtube.com/watch?v=gfCusXMo2rU", duracion: "13:17" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-1-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -447,10 +447,10 @@ const tema5 = {
     ]
   },
   videos: [
-    { titulo: "Qué es un Sistema Operativo", url: "https://www.youtube.com/watch?v=ejemplo13", duracion: "09:45" },
-    { titulo: "Windows vs macOS vs Linux", url: "https://www.youtube.com/watch?v=ejemplo14", duracion: "12:30" },
-    { titulo: "Instalando Windows 11", url: "https://www.youtube.com/watch?v=ejemplo15", duracion: "18:20" },
-    { titulo: "Introducción a Linux", url: "https://www.youtube.com/watch?v=ejemplo16", duracion: "15:10" }
+    { titulo: "Qué es un Sistema Operativo", url: "https://www.youtube.com/watch?v=fsuroRYmagw&t=65s", duracion: "08:37" },
+    { titulo: "Windows vs macOS vs Linux", url: "https://www.youtube.com/watch?v=4fvxluVqmMw&t=93s", duracion: "20:37" },
+    { titulo: "Instalando Windows 11", url: "https://www.youtube.com/watch?v=GlneC5eA-ZA", duracion: "06:01" },
+    { titulo: "Introducción a Linux", url: "https://www.youtube.com/watch?v=eVxFqq_3IQg", duracion: "09:42" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-1-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -541,10 +541,10 @@ const tema6 = {
     ]
   },
   videos: [
-    { titulo: "Curso Básico de Word", url: "https://www.youtube.com/watch?v=ejemplo17", duracion: "45:00" },
-    { titulo: "Excel para Principiantes", url: "https://www.youtube.com/watch?v=ejemplo18", duracion: "1:20:00" },
-    { titulo: "PowerPoint: Presentaciones Profesionales", url: "https://www.youtube.com/watch?v=ejemplo19", duracion: "35:20" },
-    { titulo: "Google Docs: Trabajo Colaborativo", url: "https://www.youtube.com/watch?v=ejemplo20", duracion: "18:45" }
+    { titulo: "Curso Básico de Word", url: "https://www.youtube.com/watch?v=hz0usjbdmHQ", duracion: "12:00" },
+    { titulo: "Excel para Principiantes", url: "https://www.youtube.com/watch?v=TsNFpPIrg-Q&t=8s", duracion: "10:09" },
+    { titulo: "PowerPoint: Presentaciones Profesionales", url: "https://www.youtube.com/watch?v=ZM4lygsNpxI", duracion: "29:45" },
+    { titulo: "Google Docs: Trabajo Colaborativo", url: "https://www.youtube.com/watch?v=YJKEPs6L9io", duracion: "11:54" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-1-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -635,10 +635,10 @@ const tema7 = {
     ]
   },
   videos: [
-    { titulo: "Cómo Funciona Internet", url: "https://www.youtube.com/watch?v=ejemplo21", duracion: "11:30" },
-    { titulo: "Navegadores Web: Guía Completa", url: "https://www.youtube.com/watch?v=ejemplo22", duracion: "14:20" },
-    { titulo: "Búsquedas Efectivas en Google", url: "https://www.youtube.com/watch?v=ejemplo23", duracion: "08:45" },
-    { titulo: "Seguridad en Internet", url: "https://www.youtube.com/watch?v=ejemplo24", duracion: "16:10" }
+    { titulo: "Cómo Funciona Internet", url: "https://www.youtube.com/watch?v=rw41W8crZ_Y", duracion: "10:18" },
+    { titulo: "Navegadores Web: Guía Completa", url: "https://www.youtube.com/watch?v=AZ_9jgox3BQ", duracion: "09:27" },
+    { titulo: "Búsquedas Efectivas en Google", url: "https://www.youtube.com/watch?v=9oWM50RDsLQ&list=PLVlJEb-ZJEHGO3k3BaDszqIKGKX3Ry8AY", duracion: "--:--" },
+    { titulo: "Seguridad en Internet", url: "https://www.youtube.com/watch?v=JN87KvqPLOI", duracion: "17:05" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-1-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -732,10 +732,10 @@ const tema8 = {
     ]
   },
   videos: [
-    { titulo: "Seguridad Informática para Principiantes", url: "https://www.youtube.com/watch?v=ejemplo25", duracion: "12:40" },
-    { titulo: "Cómo Crear Contraseñas Seguras", url: "https://www.youtube.com/watch?v=ejemplo26", duracion: "07:15" },
-    { titulo: "Phishing: Cómo Detectarlo", url: "https://www.youtube.com/watch?v=ejemplo27", duracion: "09:30" },
-    { titulo: "Protegiendo tu PC de Virus", url: "https://www.youtube.com/watch?v=ejemplo28", duracion: "14:50" }
+    { titulo: "Seguridad Informática para Principiantes", url: "https://www.youtube.com/watch?v=fdwihua_8Vg", duracion: "05:27" },
+    { titulo: "Cómo Crear Contraseñas Seguras", url: "https://www.youtube.com/watch?v=GaZxT9P2tX0", duracion: "04:02" },
+    { titulo: "Phishing: Cómo Detectarlo", url: "https://www.youtube.com/watch?v=kyLkmPsEAbU", duracion: "15:48" },
+    { titulo: "Protegiendo tu PC de Virus", url: "https://www.youtube.com/watch?v=mLgZFx3WPNw&t=90s", duracion: "15:23" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-1-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -830,10 +830,10 @@ const tema9 = {
     ]
   },
   videos: [
-    { titulo: "Limpieza de PC Paso a Paso", url: "https://www.youtube.com/watch?v=ejemplo29", duracion: "18:30" },
-    { titulo: "Mantenimiento de Software en Windows", url: "https://www.youtube.com/watch?v=ejemplo30", duracion: "12:45" },
-    { titulo: "Cómo Hacer Backups Correctamente", url: "https://www.youtube.com/watch?v=ejemplo31", duracion: "09:20" },
-    { titulo: "Cambiando Pasta Térmica del CPU", url: "https://www.youtube.com/watch?v=ejemplo32", duracion: "15:10" }
+    { titulo: "Limpieza de PC Paso a Paso", url: "https://www.youtube.com/watch?v=BCnQGgctQ_Y&t=24s", duracion: "05:59" },
+    { titulo: "Mantenimiento de Software en Windows", url: "https://www.youtube.com/watch?v=_jxg8TLCjbs", duracion: "22:57" },
+    { titulo: "Cómo Hacer Backups Correctamente", url: "https://www.youtube.com/watch?v=07HKVG5zAAg", duracion: "03:43" },
+    { titulo: "Cambiando Pasta Térmica del CPU", url: "https://www.youtube.com/watch?v=wJn8QvhiqTc", duracion: "15:07" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-1-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -937,10 +937,10 @@ const tema10 = {
     ]
   },
   videos: [
-    { titulo: "Ética en la Era Digital", url: "https://www.youtube.com/watch?v=ejemplo33", duracion: "14:20" },
-    { titulo: "Leyes de Tecnología en Ecuador", url: "https://www.youtube.com/watch?v=ejemplo34", duracion: "18:45" },
-    { titulo: "Delitos Informáticos Explicados", url: "https://www.youtube.com/watch?v=ejemplo35", duracion: "11:30" },
-    { titulo: "Privacidad en Internet", url: "https://www.youtube.com/watch?v=ejemplo36", duracion: "09:50" }
+    { titulo: "Ética en la Era Digital", url: "https://www.youtube.com/watch?v=hrH1BmTV-nk", duracion: "05:41" },
+    { titulo: "Leyes de Tecnología en Ecuador", url: "https://www.youtube.com/watch?v=w99a6RcY_48", duracion: "22:24" },
+    { titulo: "Delitos Informáticos Explicados", url: "https://www.youtube.com/watch?v=9B-o85_W7jw", duracion: "10:54" },
+    { titulo: "Privacidad en Internet", url: "https://www.youtube.com/watch?v=0nEoqVr3ZEw", duracion: "12:06" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-1-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };

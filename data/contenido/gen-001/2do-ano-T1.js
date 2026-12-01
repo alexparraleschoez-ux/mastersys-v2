@@ -48,10 +48,11 @@ const tema1 = {
     ]
   },
   videos: [
-    { titulo: "Modelo OSI Explicado Fácil", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v1", duracion: "12:30" },
-    { titulo: "TCP/IP vs OSI: Diferencias Clave", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v2", duracion: "10:15" },
-    { titulo: "Encapsulamiento de Datos", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v3", duracion: "08:45" },
-    { titulo: "Capa de Red y Transporte a Fondo", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v4", duracion: "15:20" }
+    { titulo: "Modelo OSI Explicado Fácil", url: "https://www.youtube.com/watch?v=-QTNJws7PRg", duracion: "08:03" },
+    { titulo: "TCP/IP vs OSI: Diferencias Clave", url: "https://www.youtube.com/watch?v=MqpIJLmMny8&t=80s", duracion: "09:01" },
+    { titulo: "Encapsulamiento de Datos", url: "https://www.youtube.com/watch?v=e2ZuDct7-K8", duracion: "08:10" },
+    { titulo: "Capa de Red a Fondo", url: "https://www.youtube.com/watch?v=ssWFVnILX3k", duracion: "12:13" },
+    { titulo: "Capa de Transporte a Fondo", url: "https://www.youtube.com/watch?v=hZwwOunLxNE&t=13s", duracion: "13:23" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-1-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -100,10 +101,10 @@ const tema2 = {
     ]
   },
   videos: [
-    { titulo: "Diferencias entre Switch y Router", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v5", duracion: "09:30" },
-    { titulo: "Cómo Funciona un Firewall", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v6", duracion: "11:45" },
-    { titulo: "Configuración Básica de Switch Gestionable", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v7", duracion: "14:20" },
-    { titulo: "Enrutamiento Estático vs Dinámico", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v8", duracion: "13:10" }
+    { titulo: "Diferencias entre Switch y Router", url: "https://www.youtube.com/watch?v=411yRBi-Hyk", duracion: "07:01" },
+    { titulo: "Cómo Funciona un Firewall", url: "https://www.youtube.com/watch?v=kH6oP6JUnHI", duracion: "10:39" },
+    { titulo: "Configuración Básica de Switch Gestionable", url: "https://www.youtube.com/watch?v=R_l2GiF59xk", duracion: "10:15" },
+    { titulo: "Enrutamiento Estático vs Dinámico", url: "https://www.youtube.com/watch?v=xzU8lDpVoG8", duracion: "06:50" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-1-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -154,10 +155,10 @@ const tema3 = {
     ]
   },
   videos: [
-    { titulo: "Subnetting desde Cero (Paso a Paso)", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v9", duracion: "22:30" },
-    { titulo: "IPv4 vs IPv6: Todo lo que Necesitas Saber", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v10", duracion: "14:15" },
-    { titulo: "Cómo Calcular Subredes Rápido", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v11", duracion: "11:40" },
-    { titulo: "Direcciones IP Públicas y Privadas (NAT)", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v12", duracion: "09:50" }
+    { titulo: "Subnetting desde Cero (Paso a Paso)", url: "https://www.youtube.com/watch?v=kceWXMaJsew&list=PLINy58Bvq5_L2WfuQeZ4t77EEhj-sG675", duracion: "--:--" },
+    { titulo: "IPv4 vs IPv6: Todo lo que Necesitas Saber", url: "https://www.youtube.com/watch?v=BgVfhIbMheI", duracion: "05:01" },
+    { titulo: "Cómo Calcular Subredes Rápido", url: "https://www.youtube.com/watch?v=sLWYpqjT0_Y", duracion: "23:53" },
+    { titulo: "Direcciones IP Públicas y Privadas (NAT)", url: "https://www.youtube.com/watch?v=42j3i3N2_4U", duracion: "04:41" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-1-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -206,10 +207,11 @@ const tema4 = {
     ]
   },
   videos: [
-    { titulo: "WiFi 6 y 6E Explicados a Fondo", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v13", duracion: "15:30" },
-    { titulo: "WiFi 7: La Nueva Era", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v14", duracion: "12:45" },
-    { titulo: "Seguridad WPA3 y 802.1X", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v15", duracion: "14:20" },
-    { titulo: "Diseño de Redes WiFi Empresariales", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v16", duracion: "18:10" }
+    { titulo: "WiFi 6 y 6E Explicados a Fondo", url: "https://www.youtube.com/watch?v=Mj1Ukp8iYxw", duracion: "05:26" },
+    { titulo: "WiFi 7: La Nueva Era", url: "https://www.youtube.com/watch?v=5ZjG5qV20v0", duracion: "04:20" },
+    { titulo: "Seguridad WPA3", url: "https://www.youtube.com/watch?v=SFT_6wpOUJQ", duracion: "07:37" },
+    { titulo: "802.1X", url: "https://www.youtube.com/watch?v=Wv16F1LXcxc", duracion: "06:36" },
+    { titulo: "Diseño de Redes WiFi Empresariales", url: "https://www.youtube.com/watch?v=fNjyLQW7cDw", duracion: "1:57:53" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-1-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -259,10 +261,11 @@ const tema5 = {
     ]
   },
   videos: [
-    { titulo: "VLANs Explicadas y Configuradas", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v17", duracion: "16:30" },
-    { titulo: "¿Cómo Funciona una VPN?", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v18", duracion: "11:45" },
-    { titulo: "VPN Site-to-Site vs Remote Access", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v19", duracion: "13:20" },
-    { titulo: "Trunking 802.1Q y Router on a Stick", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v20", duracion: "15:10" }
+    { titulo: "VLANs Explicadas y Configuradas", url: "https://www.youtube.com/watch?v=n8j9UcDsV2g", duracion: "07:20" },
+    { titulo: "¿Cómo Funciona una VPN?", url: "https://www.youtube.com/watch?v=8EQKaVCuGaY", duracion: "03:19" },
+    { titulo: "VPN Site-to-Site vs Remote Access", url: "https://www.youtube.com/watch?v=CWy3x3Wux6o", duracion: "09:07" },
+    { titulo: "Trunking 802.1Q", url: "https://www.youtube.com/watch?v=rsaAiaAKCsc", duracion: "12:13" },
+    { titulo: "Router on a Stick", url: "https://www.youtube.com/watch?v=pXphSVkUSxM", duracion: "10:02" },
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-1-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -311,10 +314,10 @@ const tema6 = {
     ]
   },
   videos: [
-    { titulo: "IaaS, PaaS, SaaS Explicados con Ejemplos", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v21", duracion: "13:30" },
-    { titulo: "Nube Pública vs. Privada vs. Híbrida", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v22", duracion: "10:45" },
-    { titulo: "Modelo de Responsabilidad Compartida", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v23", duracion: "12:20" },
-    { titulo: "Ventajas y Desventajas de la Nube", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v24", duracion: "14:10" }
+    { titulo: "IaaS, PaaS, SaaS Explicados con Ejemplos", url: "https://www.youtube.com/watch?v=VR8aXePkQ5M&t=46s", duracion: "06:36" },
+    { titulo: "Nube Pública vs. Privada vs. Híbrida", url: "https://www.youtube.com/watch?v=tW2Ut433Mrw", duracion: "04:00" },
+    { titulo: "Modelo de Responsabilidad Compartida", url: "https://www.youtube.com/watch?v=pDaZZqVGUyw", duracion: "04:04" },
+    { titulo: "Ventajas y Desventajas de la Nube", url: "https://www.youtube.com/watch?v=oZunMoDEozE", duracion: "06:57" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-1-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -365,10 +368,11 @@ const tema7 = {
     ]
   },
   videos: [
-    { titulo: "AWS vs Azure vs Google Cloud: ¿Cuál Elegir?", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v25", duracion: "18:30" },
-    { titulo: "Servicios Esenciales de AWS", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v26", duracion: "22:15" },
-    { titulo: "Introducción a Azure para Principiantes", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v27", duracion: "19:40" },
-    { titulo: "Google Cloud: BigQuery y Machine Learning", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v28", duracion: "16:10" }
+    { titulo: "AWS vs Azure vs Google Cloud: ¿Cuál Elegir?", url: "https://www.youtube.com/watch?v=oK1bdIHMCQo", duracion: "16:14" },
+    { titulo: "Servicios Esenciales de AWS", url: "https://www.youtube.com/watch?v=QIMNep-nFZc", duracion: "10:35" },
+    { titulo: "Introducción a Azure para Principiantes", url: "https://www.youtube.com/watch?v=dQFIvM2x-nE", duracion: "18:56" },
+    { titulo: "Google Cloud: BigQuery", url: "https://www.youtube.com/watch?v=t2ajLvICKyg", duracion: "10:23" },
+    { titulo: "Google Cloud: Machine Learning", url: "https://www.youtube.com/watch?v=f-Ly6qMETDY", duracion: "07:07" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-1-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -418,10 +422,11 @@ const tema8 = {
     ]
   },
   videos: [
-    { titulo: "IoT Explicado: Arquitectura y Casos de Uso", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v29", duracion: "14:30" },
-    { titulo: "Domótica para Principiantes", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v30", duracion: "16:45" },
-    { titulo: "Zigbee vs WiFi vs Bluetooth para IoT", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v31", duracion: "11:20" },
-    { titulo: "Seguridad en IoT: Los Peligros", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v32", duracion: "13:10" }
+    { titulo: "IoT Explicado: Arquitectura y Casos de Uso", url: "https://www.youtube.com/watch?v=_jm5JFC3NfI", duracion: "02:42" },
+    { titulo: "Domótica para Principiantes", url: "https://www.youtube.com/watch?v=HAFmpPphjqE", duracion: "14:49" },
+    { titulo: "Zigbee vs WiFi", url: "https://www.youtube.com/watch?v=RjXJRwJpgnM&t=221s", duracion: "13:17" },
+    { titulo: "Bluetooth para IoT", url: "https://www.youtube.com/watch?v=LqZ_dXDRr5I", duracion: "15:30" },
+    { titulo: "Seguridad en IoT: Los Peligros", url: "https://www.youtube.com/watch?v=bc35Y6GuOTQ", duracion: "04:10" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-1-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -470,10 +475,10 @@ const tema9 = {
     ]
   },
   videos: [
-    { titulo: "IDS vs IPS: Diferencias y Configuración", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v33", duracion: "15:30" },
-    { titulo: "¿Qué es EDR y por qué lo necesitas?", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v34", duracion: "12:45" },
-    { titulo: "Antivirus Tradicional vs. NGAV", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v35", duracion: "10:20" },
-    { titulo: "Introducción a SIEM para Principiantes", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v36", duracion: "14:10" }
+    { titulo: "IDS vs IPS: Diferencias y Configuración", url: "https://www.youtube.com/watch?v=6-asM2Bh2yE", duracion: "10:15" },
+    { titulo: "¿Qué es EDR y por qué lo necesitas?", url: "https://www.youtube.com/watch?v=m6Nn2_s5Vek", duracion: "07:54" },
+    { titulo: "Antivirus Tradicional vs. NGAV", url: "https://www.youtube.com/watch?v=npGez0oj0mw", duracion: "14:26" },
+    { titulo: "Introducción a SIEM para Principiantes", url: "https://www.youtube.com/watch?v=xgxJUUaD3lg", duracion: "08:46" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-1-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -521,10 +526,10 @@ const tema10 = {
     ]
   },
   videos: [
-    { titulo: "¿Qué es el Pentesting y Cómo Empezar?", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v37", duracion: "16:30" },
-    { titulo: "Nmap para Principiantes: Escaneo de Redes", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v38", duracion: "18:45" },
-    { titulo: "Metasploit: Tu Primer Exploit", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v39", duracion: "22:20" },
-    { titulo: "Kali Linux: La Navaja Suiza del Hacker Ético", url: "https://www.youtube.com/watch?v=ejemplo_2do_t1_v40", duracion: "14:10" }
+    { titulo: "¿Qué es el Pentesting y Cómo Empezar?", url: "https://www.youtube.com/watch?v=XZ9fy_4Eplw", duracion: "05:18" },
+    { titulo: "Nmap para Principiantes: Escaneo de Redes", url: "https://www.youtube.com/watch?v=U5A3szBzne0", duracion: "18:28" },
+    { titulo: "Metasploit: Tu Primer Exploit", url: "https://www.youtube.com/watch?v=KCtoBRi7HGg", duracion: "18:35" },
+    { titulo: "Kali Linux: La Navaja Suiza del Hacker Ético", url: "https://www.youtube.com/watch?v=P7jvr_dnD8U", duracion: "4:13:16" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-1-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
