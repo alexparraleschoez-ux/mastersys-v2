@@ -83,7 +83,7 @@ const tema1 = {
     ]
   },
   videos: [
-    { titulo: "Historia de las Computadoras", url: "https://www.youtube.com/watch?v=7eOKcLnm0Xo&t=5s", duracion: "45:22" },
+    { titulo: "Historia de las Computadoras", url: "https://www.youtube.com/watch?v=wD8yJnIG7gI", duracion: "06:54" },
     { titulo: "Las 5 Generaciones de Computadoras", url: "https://www.youtube.com/watch?v=xqwwyh6nOZ8&t=7s", duracion: "31:58" },
     { titulo: "Impacto de las TIC en la Sociedad", url: "https://www.youtube.com/watch?v=rAKX10OnXbU", duracion: "02:29" },
     { titulo: "Evolución del Hardware: De ENIAC a la IA", url: "https://www.youtube.com/watch?v=xVfEfA7KMYA", duracion: "01:53" }
