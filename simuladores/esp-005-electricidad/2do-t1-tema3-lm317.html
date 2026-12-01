@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador: Fuente Variable con LM317</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #27ae60 0%, #229954 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #229954; text-align: center; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 25px; }
+        .circuit-diagram { background: #ecf0f1; padding: 30px; border-radius: 10px; margin: 20px 0; text-align: center; }
+        .controls { background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        .control-group { margin: 15px 0; }
+        .control-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #2c3e50; }
+        .control-group input[type="range"] { width: 100%; }
+        .value-display { display: inline-block; background: #27ae60; color: white; padding: 5px 15px; border-radius: 15px; margin-left: 10px; font-weight: bold; }
+        .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 20px 0; }
+        .result-card { background: #2c3e50; color: white; padding: 20px; border-radius: 10px; text-align: center; }
+        .result-value { font-size: 36px; font-weight: bold; color: #2ecc71; margin: 10px 0; }
+        .result-label { color: #bdc3c7; font-size: 14px; }
+        .warning { background: #e74c3c; color: white; padding: 15px; border-radius: 8px; margin: 15px 0; display: none; text-align: center; font-weight: bold; }
+        .warning.show { display: block; }
+        .formula { background: #f8f9fa; padding: 15px; border-radius: 8px; text-align: center; font-family: 'Courier New', monospace; font-size: 18px; margin: 15px 0; border: 2px dashed #27ae60; }
+        .info { background: #e8f8f5; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #27ae60; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ Simulador: Fuente Variable con LM317</h1>
+        <p class="subtitle">Ajusta R1 y R2 para obtener el voltaje de salida deseado</p>
+
+        <div class="formula">Vout = 1.25V × (1 + R2/R1) + Iadj × R2</div>
+
+        <div class="circuit-diagram">
+            <svg width="600" height="200" viewBox="0 0 600 200">
+                <rect x="250" y="50" width="100" height="100" fill="#34495e" rx="5"/>
+                <text x="300" y="105" fill="white" font-size="16" text-anchor="middle">LM317</text>
+                <text x="260" y="80" fill="white" font-size="10">IN</text>
+                <text x="340" y="80" fill="white" font-size="10">OUT</text>
+                <text x="300" y="140" fill="white" font-size="10" text-anchor="middle">ADJ</text>
+                
+                <line x1="100" y1="100" x2="260" y2="100" stroke="#e74c3c" stroke-width="3"/>
+                <line x1="340" y1="100" x2="500" y2="100" stroke="#e74c3c" stroke-width="3"/>
+                <line x1="300" y1="150" x2="300" y2="180" stroke="#3498db" stroke-width="3"/>
+                <line x1="300" y1="180" x2="450" y2="180" stroke="#3498db" stroke-width="3"/>
+                
+                <text x="150" y="90" fill="#e74c3c" font-size="14" font-weight="bold">Vin</text>
+                <text x="450" y="90" fill="#e74c3c" font-size="14" font-weight="bold">Vout</text>
+                
+                <rect x="350" y="170" width="100" height="20" fill="#f39c12" rx="3"/>
+                <text x="400" y="184" fill="white" font-size="10" text-anchor="middle">R2 (ajustable)</text>
+                
+                <rect x="200" y="170" width="100" height="20" fill="#f39c12" rx="3"/>
+                <text x="250" y="184" fill="white" font-size="10" text-anchor="middle">R1 (240Ω)</text>
+            </svg>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>Voltaje de entrada (Vin): <span class="value-display" id="vinDisplay">12V</span></label>
+                <input type="range" id="vinSlider" min="5" max="30" step="0.5" value="12" oninput="calculate()">
+            </div>
+            <div class="control-group">
+                <label>Resistencia R1: <span class="value-display" id="r1Display">240Ω</span></label>
+                <input type="range" id="r1Slider" min="120" max="1000" step="10" value="240" oninput="calculate()">
+            </div>
+            <div class="control-group">
+                <label>Resistencia R2 (potenciómetro): <span class="value-display" id="r2Display">1000Ω</span></label>
+                <input type="range" id="r2Slider" min="0" max="5000" step="10" value="1000" oninput="calculate()">
+            </div>
+            <div class="control-group">
+                <label>Corriente de carga: <span class="value-display" id="loadDisplay">100 mA</span></label>
+                <input type="range" id="loadSlider" min="0" max="1500" step="10" value="100" oninput="calculate()">
+            </div>
+        </div>
+
+        <div class="warning" id="warning">⚠️ ¡ALERTA! El regulador se sobrecalienta. Necesitas un disipador de calor.</div>
+
+        <div class="results">
+            <div class="result-card">
+                <div class="result-label">Voltaje de Salida</div>
+                <div class="result-value" id="voutResult">6.46V</div>
+            </div>
+            <div class="result-card">
+                <div class="result-label">Potencia Disipada</div>
+                <div class="result-value" id="powerResult">0.55W</div>
+            </div>
+            <div class="result-card">
+                <div class="result-label">Temperatura Estimada</div>
+                <div class="result-value" id="tempResult">45°C</div>
+            </div>
+        </div>
+
+        <div class="info">
+            <strong>📋 Instrucciones:</strong><br>
+            • Ajusta R2 para cambiar el voltaje de salida<br>
+            • Si Vin - Vout es muy grande con alta corriente, el regulador se calentará<br>
+            • El LM317 necesita al menos 2-3V de diferencia entre entrada y salida (dropout)<br>
+            • Corriente máxima recomendada: 1.5A con disipador adecuado
+        </div>
+    </div>
+
+    <script>
+        function calculate() {
+            const vin = parseFloat(document.getElementById('vinSlider').value);
+            const r1 = parseInt(document.getElementById('r1Slider').value);
+            const r2 = parseInt(document.getElementById('r2Slider').value);
+            const load = parseInt(document.getElementById('loadSlider').value) / 1000;
+
+            document.getElementById('vinDisplay').textContent = vin.toFixed(1) + 'V';
+            document.getElementById('r1Display').textContent = r1 + 'Ω';
+            document.getElementById('r2Display').textContent = r2 + 'Ω';
+            document.getElementById('loadDisplay').textContent = (load * 1000).toFixed(0) + ' mA';
+
+            // Fórmula LM317
+            const vout = 1.25 * (1 + r2/r1) + 0.0001 * r2;
+            const dropout = 2.5;
+            
+            let actualVout = vout;
+            if (vin < vout + dropout) {
+                actualVout = vin - dropout;
+            }
+
+            const powerDissipated = (vin - actualVout) * load;
+            const tempRise = powerDissipated * 50; // Aproximación simplificada
+            const ambientTemp = 25;
+            const totalTemp = ambientTemp + tempRise;
+
+            document.getElementById('voutResult').textContent = actualVout.toFixed(2) + 'V';
+            document.getElementById('powerResult').textContent = powerDissipated.toFixed(2) + 'W';
+            document.getElementById('tempResult').textContent = totalTemp.toFixed(0) + '°C';
+
+            const warning = document.getElementById('warning');
+            if (powerDissipated > 2 || totalTemp > 100) {
+                warning.classList.add('show');
+                warning.textContent = '⚠️ ¡ALERTA! Potencia disipada: ' + powerDissipated.toFixed(2) + 'W. Necesitas disipador de calor grande.';
+            } else if (vin < vout + dropout) {
+                warning.classList.add('show');
+                warning.textContent = '⚠️ Voltaje de entrada insuficiente. Se necesita al menos ' + (vout + dropout).toFixed(1) + 'V';
+            } else {
+                warning.classList.remove('show');
+            }
+        }
+
+        calculate();
+    </script>
+</body>
+</html>

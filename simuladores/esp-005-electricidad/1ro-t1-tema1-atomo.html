@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador: El Átomo y el Flujo de Electrones</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 25px; }
+        .material-selector { display: flex; justify-content: center; gap: 10px; margin: 20px 0; flex-wrap: wrap; }
+        .material-btn { padding: 12px 20px; border: 2px solid #3498db; background: white; color: #3498db; border-radius: 25px; cursor: pointer; transition: all 0.3s; font-weight: bold; }
+        .material-btn:hover { background: #3498db; color: white; transform: translateY(-2px); }
+        .material-btn.active { background: #3498db; color: white; }
+        canvas { border: 3px solid #34495e; border-radius: 10px; display: block; margin: 20px auto; background: #ecf0f1; max-width: 100%; }
+        .info { background: #e8f4f8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #3498db; }
+        .legend { display: flex; justify-content: center; gap: 25px; margin: 20px 0; flex-wrap: wrap; }
+        .legend-item { display: flex; align-items: center; gap: 8px; }
+        .legend-color { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #333; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin: 20px 0; }
+        .stat-box { background: #f8f9fa; padding: 15px; border-radius: 8px; text-align: center; border-top: 4px solid #3498db; }
+        .stat-value { font-size: 24px; font-weight: bold; color: #2c3e50; }
+        .stat-label { color: #7f8c8d; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚛️ Simulador: El Átomo y el Flujo de Electrones</h1>
+        <p class="subtitle">Observa cómo se comportan los electrones en diferentes materiales</p>
+        
+        <div class="material-selector">
+            <button class="material-btn active" onclick="selectMaterial('copper', event)">🔵 Cobre (Conductor)</button>
+            <button class="material-btn" onclick="selectMaterial('plastic', event)">🟡 Plástico (Aislante)</button>
+            <button class="material-btn" onclick="selectMaterial('silicon', event)">🟢 Silicio (Semiconductor)</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-value" id="electronCount">0</div>
+                <div class="stat-label">Electrones libres</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="atomCount">0</div>
+                <div class="stat-label">Átomos</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="materialType">-</div>
+                <div class="stat-label">Tipo de material</div>
+            </div>
+        </div>
+
+        <canvas id="simCanvas" width="800" height="400"></canvas>
+
+        <div class="legend">
+            <div class="legend-item"><div class="legend-color" style="background: #e74c3c;"></div> Protón (+)</div>
+            <div class="legend-item"><div class="legend-color" style="background: #3498db;"></div> Electrón (-)</div>
+            <div class="legend-item"><div class="legend-color" style="background: #95a5a6;"></div> Neutrón</div>
+            <div class="legend-item"><div class="legend-color" style="background: #f39c12;"></div> Electrón libre</div>
+        </div>
+
+        <div class="info" id="infoBox">
+            <strong>🔵 Material seleccionado: Cobre (Conductor)</strong><br>
+            Los electrones libres se mueven fácilmente de un átomo a otro, permitiendo el flujo de corriente eléctrica. Por eso el cobre se usa en cables eléctricos.
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('simCanvas');
+        const ctx = canvas.getContext('2d');
+        let currentMaterial = 'copper';
+        let electrons = [];
+        let atoms = [];
+        let animationId;
+
+        function init() {
+            atoms = [];
+            electrons = [];
+            
+            for (let i = 0; i < 5; i++) {
+                for (let j = 0; j < 3; j++) {
+                    atoms.push({
+                        x: 120 + i * 140,
+                        y: 100 + j * 120,
+                        radius: 25
+                    });
+                }
+            }
+
+            const electronCounts = { copper: 20, plastic: 0, silicon: 6 };
+            const speeds = { copper: 2.5, plastic: 0, silicon: 0.8 };
+            
+            for (let i = 0; i < electronCounts[currentMaterial]; i++) {
+                electrons.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * speeds[currentMaterial],
+                    vy: (Math.random() - 0.5) * speeds[currentMaterial]
+                });
+            }
+
+            document.getElementById('electronCount').textContent = electrons.length;
+            document.getElementById('atomCount').textContent = atoms.length;
+            document.getElementById('materialType').textContent = currentMaterial === 'copper' ? 'Conductor' : currentMaterial === 'plastic' ? 'Aislante' : 'Semiconductor';
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Dibujar átomos
+            atoms.forEach(atom => {
+                // Órbita
+                ctx.beginPath();
+                ctx.arc(atom.x, atom.y, atom.radius + 15, 0, Math.PI * 2);
+                ctx.strokeStyle = '#bdc3c7';
+                ctx.lineWidth = 1;
+                ctx.setLineDash([5, 5]);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Núcleo
+                ctx.beginPath();
+                ctx.arc(atom.x, atom.y, atom.radius, 0, Math.PI * 2);
+                const gradient = ctx.createRadialGradient(atom.x - 5, atom.y - 5, 0, atom.x, atom.y, atom.radius);
+                gradient.addColorStop(0, '#ff6b6b');
+                gradient.addColorStop(1, '#c0392b');
+                ctx.fillStyle = gradient;
+                ctx.fill();
+                ctx.strokeStyle = '#922b21';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Protón (+)
+                ctx.fillStyle = 'white';
+                ctx.font = 'bold 16px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('+', atom.x - 8, atom.y);
+
+                // Neutrón
+                ctx.beginPath();
+                ctx.arc(atom.x + 10, atom.y + 5, 6, 0, Math.PI * 2);
+                ctx.fillStyle = '#95a5a6';
+                ctx.fill();
+            });
+
+            // Dibujar electrones
+            electrons.forEach(electron => {
+                // Estela
+                ctx.beginPath();
+                ctx.arc(electron.x, electron.y, 10, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(243, 156, 18, 0.3)';
+                ctx.fill();
+
+                // Electrón
+                ctx.beginPath();
+                ctx.arc(electron.x, electron.y, 6, 0, Math.PI * 2);
+                const gradient = ctx.createRadialGradient(electron.x - 2, electron.y - 2, 0, electron.x, electron.y, 6);
+                gradient.addColorStop(0, '#f1c40f');
+                gradient.addColorStop(1, '#f39c12');
+                ctx.fillStyle = gradient;
+                ctx.fill();
+                ctx.strokeStyle = '#d68910';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                // Mover
+                electron.x += electron.vx;
+                electron.y += electron.vy;
+
+                // Rebotar
+                if (electron.x < 0 || electron.x > canvas.width) electron.vx *= -1;
+                if (electron.y < 0 || electron.y > canvas.height) electron.vy *= -1;
+            });
+
+            // Texto explicativo
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'bold 14px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('Material: ' + currentMaterial.toUpperCase(), 10, 25);
+
+            animationId = requestAnimationFrame(draw);
+        }
+
+        function selectMaterial(material, event) {
+            currentMaterial = material;
+            document.querySelectorAll('.material-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const infoBox = document.getElementById('infoBox');
+            const descriptions = {
+                copper: '<strong>🔵 Material seleccionado: Cobre (Conductor)</strong><br>Los electrones libres se mueven fácilmente de un átomo a otro, permitiendo el flujo de corriente eléctrica. Por eso el cobre se usa en cables eléctricos.',
+                plastic: '<strong>🟡 Material seleccionado: Plástico (Aislante)</strong><br>Los electrones están fuertemente unidos al núcleo. No hay electrones libres, por lo que no fluye corriente. Por eso el plástico se usa para recubrir cables.',
+                silicon: '<strong>🟢 Material seleccionado: Silicio (Semiconductor)</strong><br>Los electrones pueden liberarse bajo ciertas condiciones (calor, luz, voltaje), permitiendo controlar el flujo de corriente. Es la base de los transistores y chips.'
+            };
+            infoBox.innerHTML = descriptions[material];
+
+            init();
+        }
+
+        init();
+        draw();
+    </script>
+</body>
+</html>

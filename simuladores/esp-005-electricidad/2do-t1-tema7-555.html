@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador: Temporizador 555 (Astable/Monoestable)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #d35400; text-align: center; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 25px; }
+        .mode-selector { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
+        .mode-btn { padding: 10px 20px; border: 2px solid #f39c12; background: white; color: #f39c12; border-radius: 20px; cursor: pointer; font-weight: bold; }
+        .mode-btn.active { background: #f39c12; color: white; }
+        .workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+        .circuit-view { background: #ecf0f1; padding: 20px; border-radius: 10px; text-align: center; }
+        .led-indicator { width: 80px; height: 80px; border-radius: 50%; background: #555; margin: 20px auto; transition: all 0.1s; box-shadow: 0 0 10px rgba(0,0,0,0.5); }
+        .led-indicator.on { background: #ffeb3b; box-shadow: 0 0 30px #ffeb3b, 0 0 50px #ffeb3b; }
+        .controls { background: #f8f9fa; padding: 20px; border-radius: 10px; }
+        .control-group { margin: 15px 0; }
+        .control-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #2c3e50; }
+        .control-group input[type="range"] { width: 100%; }
+        .value-display { display: inline-block; background: #f39c12; color: white; padding: 5px 15px; border-radius: 15px; margin-left: 10px; font-weight: bold; }
+        .results { background: #2c3e50; color: white; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        .result-row { display: flex; justify-content: space-between; margin: 10px 0; border-bottom: 1px solid #34495e; padding-bottom: 5px; }
+        .result-label { color: #bdc3c7; }
+        .result-value { font-weight: bold; color: #f1c40f; font-family: 'Courier New', monospace; }
+        .formula { background: #fff3cd; padding: 15px; border-radius: 8px; text-align: center; font-family: 'Courier New', monospace; font-size: 16px; margin: 15px 0; border: 2px dashed #f39c12; color: #856404; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⏲️ Simulador: Temporizador 555</h1>
+        <p class="subtitle">Configura el modo Astable (oscilador) o Monoestable (temporizador)</p>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" onclick="setMode('astable', this)">🌊 Astable (Onda Cuadrada)</button>
+            <button class="mode-btn" onclick="setMode('monostable', this)">⏱️ Monoestable (Un Pulso)</button>
+        </div>
+
+        <div class="formula" id="formulaDisplay">f = 1.44 / ((R1 + 2×R2) × C)</div>
+
+        <div class="workspace">
+            <div class="circuit-view">
+                <h3>Salida (Pin 3)</h3>
+                <div class="led-indicator" id="ledOutput"></div>
+                <p id="statusText">Frecuencia: 0 Hz</p>
+            </div>
+            <div class="controls">
+                <h3 style="margin-bottom: 15px;">⚙️ Componentes</h3>
+                <div class="control-group" id="r1Group">
+                    <label>Resistencia R1: <span class="value-display" id="r1Display">1kΩ</span></label>
+                    <input type="range" id="r1Slider" min="1" max="100" value="10" oninput="calculate()">
+                </div>
+                <div class="control-group">
+                    <label>Resistencia R2: <span class="value-display" id="r2Display">10kΩ</span></label>
+                    <input type="range" id="r2Slider" min="1" max="100" value="10" oninput="calculate()">
+                </div>
+                <div class="control-group">
+                    <label>Capacitor C: <span class="value-display" id="cDisplay">10μF</span></label>
+                    <input type="range" id="cSlider" min="1" max="1000" value="10" oninput="calculate()">
+                </div>
+                <div class="control-group" id="triggerGroup" style="display:none;">
+                    <label>Botón de Disparo (Trigger)</label>
+                    <button class="mode-btn" style="width:100%; margin-top:10px;" onclick="triggerPulse()">🔘 DISPARAR PULSO</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="results">
+            <div class="result-row">
+                <span class="result-label">Frecuencia (f):</span>
+                <span class="result-value" id="resFreq">-</span>
+            </div>
+            <div class="result-row">
+                <span class="result-label">Periodo (T):</span>
+                <span class="result-value" id="resPeriod">-</span>
+            </div>
+            <div class="result-row">
+                <span class="result-label">Tiempo Alto (t1):</span>
+                <span class="result-value" id="resHigh">-</span>
+            </div>
+            <div class="result-row">
+                <span class="result-label">Tiempo Bajo (t2):</span>
+                <span class="result-value" id="resLow">-</span>
+            </div>
+            <div class="result-row">
+                <span class="result-label">Ciclo de Trabajo (Duty Cycle):</span>
+                <span class="result-value" id="resDuty">-</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentMode = 'astable';
+        let ledState = false;
+        let pulseTimeout;
+
+        function setMode(mode, btn) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            document.getElementById('r1Group').style.display = mode === 'astable' ? 'block' : 'none';
+            document.getElementById('triggerGroup').style.display = mode === 'monostable' ? 'block' : 'none';
+            document.getElementById('formulaDisplay').textContent = mode === 'astable' 
+                ? 'f = 1.44 / ((R1 + 2×R2) × C)' 
+                : 'T = 1.1 × R × C';
+            
+            calculate();
+        }
+
+        function calculate() {
+            const r1 = parseInt(document.getElementById('r1Slider').value) * 1000;
+            const r2 = parseInt(document.getElementById('r2Slider').value) * 1000;
+            const c = parseInt(document.getElementById('cSlider').value) / 1000000; // Farads
+
+            document.getElementById('r1Display').textContent = (r1/1000).toFixed(0) + 'kΩ';
+            document.getElementById('r2Display').textContent = (r2/1000).toFixed(0) + 'kΩ';
+            document.getElementById('cDisplay').textContent = (c*1000000).toFixed(0) + 'μF';
+
+            if (currentMode === 'astable') {
+                const t1 = 0.693 * (r1 + r2) * c;
+                const t2 = 0.693 * r2 * c;
+                const T = t1 + t2;
+                const f = 1 / T;
+                const duty = (t1 / T) * 100;
+
+                document.getElementById('resFreq').textContent = f.toFixed(2) + ' Hz';
+                document.getElementById('resPeriod').textContent = (T*1000).toFixed(2) + ' ms';
+                document.getElementById('resHigh').textContent = (t1*1000).toFixed(2) + ' ms';
+                document.getElementById('resLow').textContent = (t2*1000).toFixed(2) + ' ms';
+                document.getElementById('resDuty').textContent = duty.toFixed(1) + ' %';
+                document.getElementById('statusText').textContent = `Oscilando a ${f.toFixed(2)} Hz`;
+
+                // Simulate LED blinking
+                clearInterval(window.blinkInterval);
+                window.blinkInterval = setInterval(() => {
+                    ledState = !ledState;
+                    document.getElementById('ledOutput').className = 'led-indicator ' + (ledState ? 'on' : '');
+                }, T * 1000 / 2); // Toggle every half period
+
+            } else {
+                const T = 1.1 * r2 * c; // In monostable, R2 acts as the timing resistor
+                document.getElementById('resFreq').textContent = 'N/A (Un disparo)';
+                document.getElementById('resPeriod').textContent = (T*1000).toFixed(2) + ' ms';
+                document.getElementById('resHigh').textContent = (T*1000).toFixed(2) + ' ms';
+                document.getElementById('resLow').textContent = '0 ms';
+                document.getElementById('resDuty').textContent = 'N/A';
+                document.getElementById('statusText').textContent = 'Esperando disparo...';
+                
+                clearInterval(window.blinkInterval);
+                document.getElementById('ledOutput').className = 'led-indicator';
+            }
+        }
+
+        function triggerPulse() {
+            if (currentMode !== 'monostable') return;
+            
+            const r2 = parseInt(document.getElementById('r2Slider').value) * 1000;
+            const c = parseInt(document.getElementById('cSlider').value) / 1000000;
+            const T = 1.1 * r2 * c;
+
+            document.getElementById('ledOutput').className = 'led-indicator on';
+            document.getElementById('statusText').textContent = `PULSO ACTIVO (${(T*1000).toFixed(0)} ms)`;
+            
+            clearTimeout(pulseTimeout);
+            pulseTimeout = setTimeout(() => {
+                document.getElementById('ledOutput').className = 'led-indicator';
+                document.getElementById('statusText').textContent = 'Esperando disparo...';
+            }, T * 1000);
+        }
+
+        calculate();
+    </script>
+</body>
+</html>

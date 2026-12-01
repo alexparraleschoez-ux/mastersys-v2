@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador: Amplificador de Emisor Común</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1100px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 25px; }
+        .workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+        .scope-display { background: #1a1a2e; padding: 20px; border-radius: 10px; }
+        .scope-display h3 { color: #00ff00; margin-bottom: 15px; text-align: center; }
+        canvas { width: 100%; background: #000; border-radius: 5px; }
+        .controls { background: #f8f9fa; padding: 20px; border-radius: 10px; }
+        .control-group { margin: 15px 0; }
+        .control-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #2c3e50; }
+        .control-group input[type="range"] { width: 100%; }
+        .value-display { display: inline-block; background: #3498db; color: white; padding: 5px 15px; border-radius: 15px; margin-left: 10px; font-weight: bold; }
+        .measurements { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0; }
+        .measurement-card { background: #ecf0f1; padding: 15px; border-radius: 8px; text-align: center; }
+        .measurement-value { font-size: 24px; font-weight: bold; color: #2c3e50; }
+        .measurement-label { color: #7f8c8d; font-size: 12px; }
+        .info { background: #fff3cd; padding: 15px; border-radius: 8px; margin-top: 20px; border-left: 5px solid #f39c12; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📈 Simulador: Amplificador de Emisor Común</h1>
+        <p class="subtitle">Observa la amplificación y la distorsión por recorte</p>
+
+        <div class="workspace">
+            <div class="scope-display">
+                <h3>🔬 Osciloscopio Virtual</h3>
+                <canvas id="scopeCanvas" width="500" height="300"></canvas>
+                <div style="display: flex; justify-content: space-around; margin-top: 10px;">
+                    <span style="color: #00ff00;">● Entrada (Vin)</span>
+                    <span style="color: #ff0000;">● Salida (Vout)</span>
+                </div>
+            </div>
+            <div class="controls">
+                <h3 style="margin-bottom: 15px;">⚙️ Controles</h3>
+                <div class="control-group">
+                    <label>Amplitud de entrada: <span class="value-display" id="ampDisplay">10 mV</span></label>
+                    <input type="range" id="ampSlider" min="1" max="100" value="10" oninput="updateScope()">
+                </div>
+                <div class="control-group">
+                    <label>Frecuencia: <span class="value-display" id="freqDisplay">1 kHz</span></label>
+                    <input type="range" id="freqSlider" min="100" max="10000" step="100" value="1000" oninput="updateScope()">
+                </div>
+                <div class="control-group">
+                    <label>Ganancia (Av): <span class="value-display" id="gainDisplay">-100</span></label>
+                    <input type="range" id="gainSlider" min="-200" max="-10" value="-100" oninput="updateScope()">
+                </div>
+                <div class="control-group">
+                    <label>Offset DC (Punto Q): <span class="value-display" id="offsetDisplay">0 mV</span></label>
+                    <input type="range" id="offsetSlider" min="-50" max="50" value="0" oninput="updateScope()">
+                </div>
+            </div>
+        </div>
+
+        <div class="measurements">
+            <div class="measurement-card">
+                <div class="measurement-label">Ganancia de Voltaje</div>
+                <div class="measurement-value" id="avValue">-100</div>
+            </div>
+            <div class="measurement-card">
+                <div class="measurement-label">Vout (pico)</div>
+                <div class="measurement-value" id="voutValue">1.0 V</div>
+            </div>
+            <div class="measurement-card">
+                <div class="measurement-label">Distorsión</div>
+                <div class="measurement-value" id="distValue">0%</div>
+            </div>
+            <div class="measurement-card">
+                <div class="measurement-label">Estado</div>
+                <div class="measurement-value" id="stateValue" style="color: green;">Normal</div>
+            </div>
+        </div>
+
+        <div class="info">
+            <strong>📋 Instrucciones:</strong><br>
+            • Aumenta la amplitud de entrada para ver cómo la salida se amplifica<br>
+            • Cuando la salida excede los límites de alimentación, observarás <strong>distorsión por recorte</strong><br>
+            • La ganancia negativa indica inversión de fase (180°)<br>
+            • Ajusta el offset para simular un Punto Q mal polarizado
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('scopeCanvas');
+        const ctx = canvas.getContext('2d');
+        let time = 0;
+
+        function updateScope() {
+            const amp = parseInt(document.getElementById('ampSlider').value);
+            const freq = parseInt(document.getElementById('freqSlider').value);
+            const gain = parseInt(document.getElementById('gainSlider').value);
+            const offset = parseInt(document.getElementById('offsetSlider').value);
+
+            document.getElementById('ampDisplay').textContent = amp + ' mV';
+            document.getElementById('freqDisplay').textContent = (freq/1000).toFixed(1) + ' kHz';
+            document.getElementById('gainDisplay').textContent = gain;
+            document.getElementById('offsetDisplay').textContent = offset + ' mV';
+
+            const voutPeak = Math.abs(gain) * amp / 1000;
+            document.getElementById('avValue').textContent = gain;
+            document.getElementById('voutValue').textContent = voutPeak.toFixed(2) + ' V';
+
+            // Detectar distorsión (suponiendo límites de ±5V)
+            const limit = 5;
+            let distortion = 0;
+            if (voutPeak > limit) {
+                distortion = ((voutPeak - limit) / voutPeak * 100).toFixed(1);
+                document.getElementById('stateValue').textContent = 'Recortado';
+                document.getElementById('stateValue').style.color = 'red';
+            } else if (Math.abs(offset) > 20) {
+                distortion = '5.0';
+                document.getElementById('stateValue').textContent = 'Desplazado';
+                document.getElementById('stateValue').style.color = 'orange';
+            } else {
+                document.getElementById('stateValue').textContent = 'Normal';
+                document.getElementById('stateValue').style.color = 'green';
+            }
+            document.getElementById('distValue').textContent = distortion + '%';
+
+            drawScope(amp, freq, gain, offset, voutPeak, limit);
+        }
+
+        function drawScope(amp, freq, gain, offset, voutPeak, limit) {
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Cuadrícula
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 1;
+            for (let i = 0; i < canvas.width; i += 50) {
+                ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height); ctx.stroke();
+            }
+            for (let i = 0; i < canvas.height; i += 30) {
+                ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(canvas.width, i); ctx.stroke();
+            }
+
+            // Línea central
+            ctx.strokeStyle = '#555';
+            ctx.beginPath();
+            ctx.moveTo(0, canvas.height/2);
+            ctx.lineTo(canvas.width, canvas.height/2);
+            ctx.stroke();
+
+            // Límites de recorte
+            const yScale = canvas.height / 12;
+            ctx.strokeStyle = '#ff000044';
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(0, canvas.height/2 - limit * yScale);
+            ctx.lineTo(canvas.width, canvas.height/2 - limit * yScale);
+            ctx.moveTo(0, canvas.height/2 + limit * yScale);
+            ctx.lineTo(canvas.width, canvas.height/2 + limit * yScale);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Señal de entrada (verde)
+            ctx.strokeStyle = '#00ff00';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (let x = 0; x < canvas.width; x++) {
+                const t = (x / canvas.width) * Math.PI * 4 + time;
+                const y = Math.sin(t) * (amp / 100) * yScale * 2;
+                if (x === 0) ctx.moveTo(x, canvas.height/2 - y);
+                else ctx.lineTo(x, canvas.height/2 - y);
+            }
+            ctx.stroke();
+
+            // Señal de salida (roja) - amplificada e invertida
+            ctx.strokeStyle = '#ff0000';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (let x = 0; x < canvas.width; x++) {
+                const t = (x / canvas.width) * Math.PI * 4 + time;
+                let y = Math.sin(t) * (voutPeak / 10) * yScale * 2;
+                y = -y; // Inversión de fase
+                y += (offset / 100) * yScale * 2; // Offset
+
+                // Recorte
+                if (y > limit * yScale) y = limit * yScale;
+                if (y < -limit * yScale) y = -limit * yScale;
+
+                if (x === 0) ctx.moveTo(x, canvas.height/2 - y);
+                else ctx.lineTo(x, canvas.height/2 - y);
+            }
+            ctx.stroke();
+
+            time += 0.1;
+            requestAnimationFrame(() => drawScope(amp, freq, gain, offset, voutPeak, limit));
+        }
+
+        updateScope();
+    </script>
+</body>
+</html>

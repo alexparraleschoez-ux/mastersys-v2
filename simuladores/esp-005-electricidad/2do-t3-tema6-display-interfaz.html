@@ -1,0 +1,443 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Displays e Interfaces - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .display-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) { .display-grid { grid-template-columns: 1fr; } }
+        .seven-segment {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+        }
+        .seven-segment h3 { color: #fbbf24; margin-bottom: 1.5rem; }
+        .segment-display {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .digit {
+            width: 80px;
+            height: 140px;
+            position: relative;
+        }
+        .segment {
+            position: absolute;
+            background: #334155;
+            transition: all 0.3s;
+        }
+        .segment.on {
+            background: #ef4444;
+            box-shadow: 0 0 15px #ef4444;
+        }
+        .segment-a { top: 0; left: 15px; width: 50px; height: 10px; }
+        .segment-b { top: 10px; right: 0; width: 10px; height: 55px; }
+        .segment-c { bottom: 75px; right: 0; width: 10px; height: 55px; }
+        .segment-d { bottom: 0; left: 15px; width: 50px; height: 10px; }
+        .segment-e { bottom: 75px; left: 0; width: 10px; height: 55px; }
+        .segment-f { top: 10px; left: 0; width: 10px; height: 55px; }
+        .segment-g { top: 65px; left: 15px; width: 50px; height: 10px; }
+        
+        .lcd-display {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 2rem;
+        }
+        .lcd-display h3 { color: #10b981; margin-bottom: 1.5rem; text-align: center; }
+        .lcd-screen {
+            background: #4a7c59;
+            border: 4px solid #2d5016;
+            border-radius: 4px;
+            padding: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 1.5rem;
+            color: #1a3d2e;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
+        }
+        .lcd-line {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .controls-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .control-group input[type="number"],
+        .control-group input[type="text"],
+        .control-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+        }
+        .control-group input:focus,
+        .control-group select:focus { border-color: #1e40af; }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-right: 0.5rem;
+        }
+        .btn-primary { background: #1e40af; color: white; }
+        .btn-primary:hover { background: #1e3a8a; }
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; }
+        .btn-warning { background: #f59e0b; color: white; }
+        .btn-warning:hover { background: #d97706; }
+        .bcd-decoder {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .bcd-decoder h3 { color: #1e40af; margin-bottom: 1rem; }
+        .bcd-input {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .bcd-bit {
+            width: 60px;
+            height: 60px;
+            background: #e2e8f0;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .bcd-bit:hover { border-color: #1e40af; }
+        .bcd-bit.active {
+            background: #1e40af;
+            color: white;
+            border-color: #1e40af;
+        }
+        .bcd-label {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+        .decoder-result {
+            background: #1e293b;
+            color: #10b981;
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-top: 1rem;
+        }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📟 Displays e Interfaces</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 6
+        </div>
+
+        <div class="display-grid">
+            <div class="seven-segment">
+                <h3>🔢 Display de 7 Segmentos</h3>
+                
+                <div class="segment-display" id="segmentDisplay">
+                    <div class="digit" id="digit1">
+                        <div class="segment segment-a"></div>
+                        <div class="segment segment-b"></div>
+                        <div class="segment segment-c"></div>
+                        <div class="segment segment-d"></div>
+                        <div class="segment segment-e"></div>
+                        <div class="segment segment-f"></div>
+                        <div class="segment segment-g"></div>
+                    </div>
+                    <div class="digit" id="digit2">
+                        <div class="segment segment-a"></div>
+                        <div class="segment segment-b"></div>
+                        <div class="segment segment-c"></div>
+                        <div class="segment segment-d"></div>
+                        <div class="segment segment-e"></div>
+                        <div class="segment segment-f"></div>
+                        <div class="segment segment-g"></div>
+                    </div>
+                </div>
+
+                <div class="controls-box" style="background: #1e293b; color: white;">
+                    <h3 style="color: #fbbf24;">🎛️ Control</h3>
+                    <div class="control-group">
+                        <label style="color: white;">Número a mostrar (00-99):</label>
+                        <input type="number" id="segmentNumber" min="0" max="99" value="42" style="background: #0f172a; color: white; border-color: #475569;">
+                    </div>
+                    <button class="btn btn-success" onclick="updateSevenSegment()">Actualizar Display</button>
+                    <button class="btn btn-warning" onclick="countUp()">Contar ↑</button>
+                </div>
+            </div>
+
+            <div class="lcd-display">
+                <h3>📺 LCD 16x2</h3>
+                
+                <div class="lcd-screen">
+                    <div class="lcd-line" id="lcdLine1">MasterSys v2.0</div>
+                    <div class="lcd-line" id="lcdLine2">Tema 6: Displays</div>
+                </div>
+
+                <div class="controls-box" style="margin-top: 1.5rem;">
+                    <h3>🎛️ Control LCD</h3>
+                    <div class="control-group">
+                        <label>Línea 1 (máx 16 caracteres):</label>
+                        <input type="text" id="lcdText1" maxlength="16" value="MasterSys v2.0">
+                    </div>
+                    <div class="control-group">
+                        <label>Línea 2 (máx 16 caracteres):</label>
+                        <input type="text" id="lcdText2" maxlength="16" value="Tema 6: Displays">
+                    </div>
+                    <button class="btn btn-primary" onclick="updateLCD()">Actualizar LCD</button>
+                    <button class="btn btn-success" onclick="scrollLCD()">Desplazar →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bcd-decoder">
+            <h3>🔀 Decoder BCD a 7 Segmentos</h3>
+            <p style="color: #64748b; margin-bottom: 1rem;">Haz clic en los bits para cambiar el valor BCD (Binary Coded Decimal):</p>
+            
+            <div class="bcd-input">
+                <div>
+                    <div class="bcd-bit" id="bcd3" onclick="toggleBCD(3)">0</div>
+                    <div class="bcd-label">Bit 3 (8)</div>
+                </div>
+                <div>
+                    <div class="bcd-bit" id="bcd2" onclick="toggleBCD(2)">0</div>
+                    <div class="bcd-label">Bit 2 (4)</div>
+                </div>
+                <div>
+                    <div class="bcd-bit" id="bcd1" onclick="toggleBCD(1)">0</div>
+                    <div class="bcd-label">Bit 1 (2)</div>
+                </div>
+                <div>
+                    <div class="bcd-bit" id="bcd0" onclick="toggleBCD(0)">0</div>
+                    <div class="bcd-label">Bit 0 (1)</div>
+                </div>
+            </div>
+
+            <div class="decoder-result">
+                <div>BCD: <span id="bcdValue">0000</span> = Decimal: <span id="decimalValue">0</span></div>
+                <div style="margin-top: 0.5rem; font-size: 0.9rem;">Segmentos activos: <span id="activeSegments">-</span></div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Tipos de Displays e Interfaces</h3>
+            <ul>
+                <li><strong>Display de 7 Segmentos:</strong> Formado por 7 LEDs (a-g) que pueden representar dígitos 0-9 y algunas letras. Muy usado en relojes, contadores, instrumentos.</li>
+                <li><strong>LCD (Liquid Crystal Display):</strong> Pantalla de cristal líquido. El LCD 16x2 muestra 2 líneas de 16 caracteres cada una. Usado en menús, mensajes, datos.</li>
+                <li><strong>Decoder BCD:</strong> Circuito que convierte código binario (4 bits) en señales para activar los segmentos correctos del display.</li>
+                <li><strong>OLED:</strong> Display orgánico de alta resolución, bajo consumo, usado en smartphones y wearables.</li>
+                <li><strong>TFT LCD:</strong> Pantalla a color con interfaz SPI o paralela, usada en interfaces gráficas complejas.</li>
+            </ul>
+            <div class="formula">Display 7 seg: a,b,c,d,e,f,g (7 LEDs + punto decimal)</div>
+            <div class="formula">BCD: 4 bits representan dígitos 0-9 (0000 a 1001)</div>
+            <div class="formula">LCD 16x2: Controlador HD44780, interfaz 4 u 8 bits</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        // Tabla de segmentos para dígitos 0-9
+        const segmentMap = {
+            0: ['a', 'b', 'c', 'd', 'e', 'f'],
+            1: ['b', 'c'],
+            2: ['a', 'b', 'd', 'e', 'g'],
+            3: ['a', 'b', 'c', 'd', 'g'],
+            4: ['b', 'c', 'f', 'g'],
+            5: ['a', 'c', 'd', 'f', 'g'],
+            6: ['a', 'c', 'd', 'e', 'f', 'g'],
+            7: ['a', 'b', 'c'],
+            8: ['a', 'b', 'c', 'd', 'e', 'f', 'g'],
+            9: ['a', 'b', 'c', 'd', 'f', 'g']
+        };
+
+        let bcdBits = [0, 0, 0, 0];
+        let countInterval = null;
+
+        function updateSevenSegment() {
+            const number = parseInt(document.getElementById('segmentNumber').value);
+            if (isNaN(number) || number < 0 || number > 99) {
+                alert('Ingresa un número entre 00 y 99');
+                return;
+            }
+
+            const tens = Math.floor(number / 10);
+            const units = number % 10;
+
+            updateDigit('digit1', tens);
+            updateDigit('digit2', units);
+        }
+
+        function updateDigit(digitId, value) {
+            const segments = segmentMap[value] || [];
+            const digit = document.getElementById(digitId);
+            const allSegments = digit.querySelectorAll('.segment');
+            
+            allSegments.forEach(seg => {
+                seg.classList.remove('on');
+            });
+
+            segments.forEach(seg => {
+                const element = digit.querySelector('.segment-' + seg);
+                if (element) element.classList.add('on');
+            });
+        }
+
+        function countUp() {
+            if (countInterval) {
+                clearInterval(countInterval);
+                countInterval = null;
+                return;
+            }
+
+            let current = parseInt(document.getElementById('segmentNumber').value) || 0;
+            countInterval = setInterval(() => {
+                current = (current + 1) % 100;
+                document.getElementById('segmentNumber').value = current;
+                updateSevenSegment();
+            }, 500);
+        }
+
+        function updateLCD() {
+            const text1 = document.getElementById('lcdText1').value.padEnd(16, ' ');
+            const text2 = document.getElementById('lcdText2').value.padEnd(16, ' ');
+            
+            document.getElementById('lcdLine1').textContent = text1.substring(0, 16);
+            document.getElementById('lcdLine2').textContent = text2.substring(0, 16);
+        }
+
+        function scrollLCD() {
+            const line1 = document.getElementById('lcdLine1');
+            const line2 = document.getElementById('lcdLine2');
+            
+            const text1 = line1.textContent;
+            const text2 = line2.textContent;
+            
+            line1.textContent = text1.substring(1) + text1[0];
+            line2.textContent = text2.substring(1) + text2[0];
+        }
+
+        function toggleBCD(bit) {
+            bcdBits[3 - bit] = bcdBits[3 - bit] ? 0 : 1;
+            
+            // Actualizar visualización
+            for (let i = 0; i < 4; i++) {
+                const element = document.getElementById('bcd' + i);
+                element.textContent = bcdBits[3 - i];
+                element.classList.toggle('active', bcdBits[3 - i] === 1);
+            }
+
+            // Calcular valor decimal
+            const decimal = bcdBits[0] * 8 + bcdBits[1] * 4 + bcdBits[2] * 2 + bcdBits[3] * 1;
+            document.getElementById('bcdValue').textContent = bcdBits.join('');
+            document.getElementById('decimalValue').textContent = decimal;
+
+            // Mostrar segmentos activos
+            if (decimal <= 9) {
+                const segments = segmentMap[decimal];
+                document.getElementById('activeSegments').textContent = segments.join(', ').toUpperCase();
+            } else {
+                document.getElementById('activeSegments').textContent = 'No válido (BCD solo 0-9)';
+            }
+        }
+
+        // Inicializar
+        updateSevenSegment();
+        updateLCD();
+    </script>
+</body>
+</html>

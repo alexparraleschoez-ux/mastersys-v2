@@ -1,0 +1,352 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas UPS - Respaldo de Energía - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); min-height: 100vh; padding: 2rem; color: white; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.5); color: #1e293b; }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #e2e8f0; }
+        
+        .ups-selector { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .ups-btn { flex: 1; min-width: 150px; padding: 1rem; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; cursor: pointer; font-weight: 700; transition: all 0.2s; text-align: center; }
+        .ups-btn:hover { border-color: #1e40af; }
+        .ups-btn.active { background: #1e40af; color: white; border-color: #1e40af; }
+        .ups-btn .type-name { display: block; font-size: 1.1rem; margin-bottom: 0.25rem; }
+        .ups-btn .type-desc { display: block; font-size: 0.75rem; opacity: 0.8; }
+
+        .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        @media (max-width: 900px) { .sim-grid { grid-template-columns: 1fr; } }
+
+        .flow-diagram { background: #0f172a; border-radius: 12px; padding: 2rem; position: relative; min-height: 350px; border: 4px solid #334155; }
+        .flow-diagram h3 { color: #fbbf24; margin-bottom: 1rem; text-align: center; }
+        
+        .block { position: absolute; background: #1e293b; border: 2px solid #475569; border-radius: 8px; padding: 0.75rem; color: white; text-align: center; font-size: 0.85rem; font-weight: 600; width: 120px; transition: all 0.3s; z-index: 2; }
+        .block.active-path { border-color: #10b981; box-shadow: 0 0 15px rgba(16, 185, 129, 0.5); }
+        .block.battery { background: #7c2d12; border-color: #ea580c; }
+        .block.battery.active-path { background: #ea580c; box-shadow: 0 0 15px #ea580c; }
+        
+        .block-grid { top: 50px; left: 50px; }
+        .block-rect { top: 150px; left: 50px; }
+        .block-batt { top: 150px; left: 220px; }
+        .block-inv { top: 150px; right: 50px; }
+        .block-load { top: 50px; right: 50px; }
+        .block-switch { top: 250px; left: 220px; width: 120px; }
+
+        .connection-line { position: absolute; background: #475569; z-index: 1; transition: background 0.3s; }
+        .connection-line.active { background: #10b981; box-shadow: 0 0 10px #10b981; }
+        .connection-line.battery-path { background: #ea580c; }
+        .connection-line.battery-path.active { background: #ea580c; box-shadow: 0 0 10px #ea580c; }
+
+        .controls-panel { background: #f8fafc; border-radius: 12px; padding: 1.5rem; border: 2px solid #e2e8f0; }
+        .controls-panel h3 { color: #1e40af; margin-bottom: 1rem; }
+        
+        .status-display { background: #1e293b; color: #10b981; padding: 1rem; border-radius: 8px; font-family: 'Courier New', monospace; margin-bottom: 1rem; text-align: center; }
+        .status-mode { font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .status-time { font-size: 0.9rem; color: #94a3b8; }
+
+        .btn-emergency { width: 100%; padding: 1.5rem; background: #ef4444; color: white; border: none; border-radius: 8px; font-size: 1.2rem; font-weight: 800; cursor: pointer; transition: all 0.2s; margin-bottom: 1rem; text-transform: uppercase; }
+        .btn-emergency:hover { background: #dc2626; transform: scale(1.02); }
+        .btn-emergency:active { transform: scale(0.98); }
+        .btn-emergency.outage { background: #7f1d1d; animation: pulse-red 1s infinite; }
+        @keyframes pulse-red { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+
+        .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .metric { background: white; padding: 1rem; border-radius: 6px; border: 1px solid #e2e8f0; }
+        .metric-label { font-size: 0.8rem; color: #64748b; }
+        .metric-value { font-size: 1.2rem; font-weight: 800; color: #1e40af; }
+
+        .waveform-box { background: #0f172a; border-radius: 8px; padding: 1rem; margin-top: 1rem; }
+        .waveform-box h4 { color: #fbbf24; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        canvas { width: 100%; height: 120px; display: block; background: #020617; border-radius: 4px; }
+
+        .theory { background: #f8fafc; border-left: 4px solid #1e40af; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.5rem; background: #1e40af; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔋 Sistemas UPS (Uninterruptible Power Supply)</h1>
+        <div class="meta"><strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 5</div>
+
+        <div class="ups-selector">
+            <button class="ups-btn active" onclick="selectUPS('offline')">
+                <span class="type-name">Offline / Standby</span>
+                <span class="type-desc">Básico, económico</span>
+            </button>
+            <button class="ups-btn" onclick="selectUPS('line')">
+                <span class="type-name">Line-Interactive</span>
+                <span class="type-desc">Regulación AVR</span>
+            </button>
+            <button class="ups-btn" onclick="selectUPS('online')">
+                <span class="type-name">Online Doble Conversión</span>
+                <span class="type-desc">Aislamiento total, 0ms</span>
+            </button>
+        </div>
+
+        <div class="sim-grid">
+            <div class="flow-diagram" id="flowDiagram">
+                <h3>📐 Diagrama de Flujo de Energía - <span id="upsName">Offline</span></h3>
+                
+                <!-- Bloques -->
+                <div class="block block-grid" id="blockGrid">Red Eléctrica<br>(AC)</div>
+                <div class="block block-rect" id="blockRect">Rectificador<br>(AC->DC)</div>
+                <div class="block block-batt" id="blockBatt">Baterías<br>(DC)</div>
+                <div class="block block-inv" id="blockInv">Inversor<br>(DC->AC)</div>
+                <div class="block block-load" id="blockLoad">Carga<br>(Equipos)</div>
+                <div class="block block-switch" id="blockSwitch">Switch<br>Estático</div>
+
+                <!-- Líneas de conexión (simuladas con divs) -->
+                <div class="connection-line" id="line1" style="top: 110px; left: 110px; width: 4px; height: 40px;"></div> <!-- Grid to Rect -->
+                <div class="connection-line" id="line2" style="top: 110px; right: 110px; width: 4px; height: 40px;"></div> <!-- Inv to Load -->
+                <div class="connection-line" id="line3" style="top: 190px; left: 170px; width: 50px; height: 4px;"></div> <!-- Rect to Batt -->
+                <div class="connection-line" id="line4" style="top: 190px; right: 170px; width: 50px; height: 4px;"></div> <!-- Batt to Inv -->
+                <div class="connection-line" id="line5" style="top: 290px; left: 170px; width: 160px; height: 4px;"></div> <!-- Switch bypass -->
+                <div class="connection-line" id="line6" style="top: 110px; left: 110px; width: 4px; height: 140px;"></div> <!-- Grid down -->
+                <div class="connection-line" id="line7" style="top: 290px; right: 110px; width: 4px; height: 140px;"></div> <!-- Switch up -->
+            </div>
+
+            <div class="controls-panel">
+                <h3>🎛️ Panel de Control y Estado</h3>
+                
+                <div class="status-display">
+                    <div class="status-mode" id="statusMode">MODO: RED ELÉCTRICA</div>
+                    <div class="status-time" id="statusTime">Transferencia: 0 ms | Batería: 100%</div>
+                </div>
+
+                <button class="btn-emergency" id="btnOutage" onclick="toggleOutage()">⚡ SIMULAR CORTE DE ENERGÍA</button>
+
+                <div class="metrics">
+                    <div class="metric">
+                        <div class="metric-label">Voltaje Entrada</div>
+                        <div class="metric-value" id="metVin">120 V</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Voltaje Salida</div>
+                        <div class="metric-value" id="metVout">120 V</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Frecuencia</div>
+                        <div class="metric-value" id="metFreq">60 Hz</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Nivel Batería</div>
+                        <div class="metric-value" id="metBatt">100%</div>
+                    </div>
+                </div>
+
+                <div class="waveform-box">
+                    <h4>📉 Forma de Onda de Salida</h4>
+                    <canvas id="waveCanvas"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Topologías de UPS</h3>
+            <ul>
+                <li><strong>Offline (Standby):</strong> La carga se alimenta directamente de la red. Al fallar la red, un switch transfiere la carga al inversor/batería. Tiempo de transferencia: 5-10 ms.</li>
+                <li><strong>Line-Interactive:</strong> Incluye un regulador de voltaje (AVR) que corrige sobretensiones y subtensiones sin usar la batería. Tiempo de transferencia: 2-4 ms.</li>
+                <li><strong>Online (Doble Conversión):</strong> La energía siempre pasa por Rectificador -> Batería -> Inversor. Aislamiento total de la red. Tiempo de transferencia: 0 ms. Usado en servidores y equipos críticos.</li>
+            </ul>
+        </div>
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('waveCanvas');
+        const ctx = canvas.getContext('2d');
+        let currentUPS = 'offline';
+        let isOutage = false;
+        let batteryLevel = 100;
+        let time = 0;
+        let transferTimer = 0;
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function selectUPS(type) {
+            currentUPS = type;
+            document.querySelectorAll('.ups-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.closest('.ups-btn').classList.add('active');
+            
+            const names = { 'offline': 'Offline / Standby', 'line': 'Line-Interactive', 'online': 'Online Doble Conversión' };
+            document.getElementById('upsName').textContent = names[type];
+            
+            if(isOutage) toggleOutage(); // Reset outage on change
+            updateFlowDiagram();
+        }
+
+        function toggleOutage() {
+            isOutage = !isOutage;
+            const btn = document.getElementById('btnOutage');
+            btn.classList.toggle('outage', isOutage);
+            btn.textContent = isOutage ? '🔌 RESTAURAR ENERGÍA DE RED' : '⚡ SIMULAR CORTE DE ENERGÍA';
+            
+            if (isOutage) {
+                transferTimer = 0;
+                document.getElementById('metVin').textContent = '0 V';
+                document.getElementById('metFreq').textContent = '0 Hz';
+            } else {
+                document.getElementById('metVin').textContent = '120 V';
+                document.getElementById('metFreq').textContent = '60 Hz';
+                batteryLevel = 100;
+            }
+            updateFlowDiagram();
+        }
+
+        function updateFlowDiagram() {
+            // Reset all
+            document.querySelectorAll('.block, .connection-line').forEach(el => el.classList.remove('active-path', 'battery-path'));
+            
+            const blockGrid = document.getElementById('blockGrid');
+            const blockRect = document.getElementById('blockRect');
+            const blockBatt = document.getElementById('blockBatt');
+            const blockInv = document.getElementById('blockInv');
+            const blockLoad = document.getElementById('blockLoad');
+            const blockSwitch = document.getElementById('blockSwitch');
+
+            const lines = {
+                1: document.getElementById('line1'), 2: document.getElementById('line2'),
+                3: document.getElementById('line3'), 4: document.getElementById('line4'),
+                5: document.getElementById('line5'), 6: document.getElementById('line6'),
+                7: document.getElementById('line7')
+            };
+
+            if (!isOutage) {
+                // Normal operation
+                blockGrid.classList.add('active-path');
+                blockLoad.classList.add('active-path');
+                lines[1].classList.add('active'); // Grid to Rect (if online)
+                lines[2].classList.add('active'); // Inv to Load (if online)
+
+                if (currentUPS === 'online') {
+                    blockRect.classList.add('active-path');
+                    blockBatt.classList.add('active-path');
+                    blockInv.classList.add('active-path');
+                    lines[3].classList.add('active');
+                    lines[4].classList.add('active');
+                    document.getElementById('statusMode').textContent = 'MODO: DOBLE CONVERSIÓN';
+                    document.getElementById('statusTime').textContent = 'Aislamiento total | Batería: 100%';
+                } else if (currentUPS === 'line') {
+                    lines[5].classList.add('active'); // Bypass through switch/AVR
+                    blockSwitch.classList.add('active-path');
+                    document.getElementById('statusMode').textContent = 'MODO: RED CON AVR';
+                    document.getElementById('statusTime').textContent = 'Regulación activa | Batería: 100%';
+                } else {
+                    lines[5].classList.add('active');
+                    blockSwitch.classList.add('active-path');
+                    document.getElementById('statusMode').textContent = 'MODO: BYPASS (RED DIRECTA)';
+                    document.getElementById('statusTime').textContent = 'Esperando falla | Batería: 100%';
+                }
+            } else {
+                // Outage operation
+                blockBatt.classList.add('active-path', 'battery-path');
+                blockInv.classList.add('active-path');
+                blockLoad.classList.add('active-path');
+                lines[4].classList.add('active', 'battery-path');
+                lines[2].classList.add('active');
+
+                let transferTime = 0;
+                if (currentUPS === 'online') transferTime = 0;
+                else if (currentUPS === 'line') transferTime = 4;
+                else transferTime = 10;
+
+                document.getElementById('statusMode').textContent = '⚠️ MODO: BATERÍA (CORTE DETECTADO)';
+                document.getElementById('statusTime').textContent = `Transferencia: ${transferTime} ms | Batería: ${batteryLevel.toFixed(0)}%`;
+                
+                // Drain battery
+                if (batteryLevel > 0) batteryLevel -= 0.1;
+                document.getElementById('metBatt').textContent = batteryLevel.toFixed(0) + '%';
+                document.getElementById('metVout').textContent = '120 V (Inversor)';
+            }
+        }
+
+        function drawWaveform() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            ctx.fillStyle = '#020617';
+            ctx.fillRect(0, 0, w, h);
+
+            // Grid
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(0, h/2); ctx.lineTo(w, h/2); ctx.stroke();
+
+            let color = '#10b981';
+            let amplitude = 40;
+            let frequency = 2;
+
+            if (isOutage) {
+                if (currentUPS === 'offline' || currentUPS === 'line') {
+                    // Show a small gap/transfer time
+                    const gap = (currentUPS === 'offline') ? 20 : 8;
+                    if (time % 100 < gap) {
+                        color = '#ef4444';
+                        amplitude = 0; // Gap in waveform
+                    }
+                }
+                // Online has no gap
+                if (batteryLevel <= 0) {
+                    color = '#ef4444';
+                    amplitude = 0; // Battery dead
+                }
+            }
+
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 3;
+            ctx.shadowColor = color;
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            
+            for (let x = 0; x < w; x++) {
+                const t = (x / w) * Math.PI * 4 * frequency + time * 0.1;
+                let y = (h / 2) - amplitude * Math.sin(t);
+                
+                // Simular gap en offline/line
+                if (isOutage && (currentUPS !== 'online')) {
+                    const period = 100;
+                    const posInPeriod = (x + Math.floor(time*2)) % period;
+                    const gapSize = (currentUPS === 'offline') ? 15 : 5;
+                    if (posInPeriod < gapSize && Math.floor((x + Math.floor(time*2))/period) % 2 === 0) {
+                        y = h/2; // Flatline during transfer
+                    }
+                }
+
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+
+            // Labels
+            ctx.fillStyle = color;
+            ctx.font = 'bold 12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText(isOutage ? 'SALIDA (BATERÍA)' : 'SALIDA (RED)', 10, 20);
+            
+            time++;
+        }
+
+        function loop() {
+            updateFlowDiagram();
+            drawWaveform();
+            requestAnimationFrame(loop);
+        }
+
+        loop();
+    </script>
+</body>
+</html>

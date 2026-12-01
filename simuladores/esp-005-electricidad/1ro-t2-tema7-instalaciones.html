@@ -1,0 +1,371 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instalaciones Eléctricas Domiciliarias - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .house-layout {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 200px);
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+        @media (max-width: 768px) {
+            .house-layout {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+        }
+        .room {
+            background: white;
+            border: 3px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 1rem;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .room:hover {
+            border-color: #1e40af;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .room.active {
+            border-color: #10b981;
+            background: #d1fae5;
+        }
+        .room-name {
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        .room-icon {
+            font-size: 2.5rem;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        .room-devices {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 0.5rem;
+        }
+        .room-power {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .circuit-panel {
+            background: #1e293b;
+            color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .circuit-panel h3 {
+            color: #fbbf24;
+            margin-bottom: 1rem;
+        }
+        .breaker-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        .breaker {
+            background: #334155;
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid #10b981;
+        }
+        .breaker.off {
+            border-left-color: #ef4444;
+            opacity: 0.6;
+        }
+        .breaker-name {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .breaker-amps {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+        .breaker-toggle {
+            margin-top: 0.75rem;
+            padding: 0.5rem 1rem;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .breaker-toggle:hover { background: #059669; }
+        .breaker.off .breaker-toggle { background: #ef4444; }
+        .breaker.off .breaker-toggle:hover { background: #dc2626; }
+        .wiring-diagram {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .wiring-diagram h3 {
+            color: #1e40af;
+            margin-bottom: 1rem;
+        }
+        .wire-path {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: white;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            border: 2px solid #e2e8f0;
+        }
+        .wire-path.active {
+            border-color: #10b981;
+            background: #d1fae5;
+        }
+        .wire-label {
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .wire-gauge {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏠 Instalaciones Eléctricas Domiciliarias</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 7
+        </div>
+
+        <div class="house-layout" id="houseLayout">
+            <div class="room" data-room="sala" onclick="toggleRoom(this)">
+                <div class="room-power">800W</div>
+                <div class="room-name">Sala</div>
+                <div class="room-icon">🛋️</div>
+                <div class="room-devices">TV, lámparas, ventilador</div>
+            </div>
+            <div class="room" data-room="cocina" onclick="toggleRoom(this)">
+                <div class="room-power">2500W</div>
+                <div class="room-name">Cocina</div>
+                <div class="room-icon">🍳</div>
+                <div class="room-devices">Refrigerador, microondas, licuadora</div>
+            </div>
+            <div class="room" data-room="dormitorio1" onclick="toggleRoom(this)">
+                <div class="room-power">600W</div>
+                <div class="room-name">Dormitorio 1</div>
+                <div class="room-icon">🛏️</div>
+                <div class="room-devices">Lámpara, cargador, TV</div>
+            </div>
+            <div class="room" data-room="dormitorio2" onclick="toggleRoom(this)">
+                <div class="room-power">500W</div>
+                <div class="room-name">Dormitorio 2</div>
+                <div class="room-icon">🛏️</div>
+                <div class="room-devices">Lámpara, computadora</div>
+            </div>
+            <div class="room" data-room="bano" onclick="toggleRoom(this)">
+                <div class="room-power">1500W</div>
+                <div class="room-name">Baño</div>
+                <div class="room-icon">🚿</div>
+                <div class="room-devices">Calefón, secador, luz</div>
+            </div>
+            <div class="room" data-room="lavadero" onclick="toggleRoom(this)">
+                <div class="room-power">2000W</div>
+                <div class="room-name">Lavadero</div>
+                <div class="room-icon">👕</div>
+                <div class="room-devices">Lavadora, plancha</div>
+            </div>
+        </div>
+
+        <div class="circuit-panel">
+            <h3>⚡ Panel de Breakers (haz clic para activar/desactivar)</h3>
+            <div class="breaker-list">
+                <div class="breaker" id="breaker-sala">
+                    <div class="breaker-name">Circuito 1 - Sala</div>
+                    <div class="breaker-amps">15A - 120V</div>
+                    <button class="breaker-toggle" onclick="toggleBreaker('sala')">ON</button>
+                </div>
+                <div class="breaker" id="breaker-cocina">
+                    <div class="breaker-name">Circuito 2 - Cocina</div>
+                    <div class="breaker-amps">20A - 120V</div>
+                    <button class="breaker-toggle" onclick="toggleBreaker('cocina')">ON</button>
+                </div>
+                <div class="breaker" id="breaker-dormitorios">
+                    <div class="breaker-name">Circuito 3 - Dormitorios</div>
+                    <div class="breaker-amps">15A - 120V</div>
+                    <button class="breaker-toggle" onclick="toggleBreaker('dormitorios')">ON</button>
+                </div>
+                <div class="breaker" id="breaker-bano">
+                    <div class="breaker-name">Circuito 4 - Baño</div>
+                    <div class="breaker-amps">20A - 120V</div>
+                    <button class="breaker-toggle" onclick="toggleBreaker('bano')">ON</button>
+                </div>
+                <div class="breaker" id="breaker-lavadero">
+                    <div class="breaker-name">Circuito 5 - Lavadero</div>
+                    <div class="breaker-amps">20A - 120V</div>
+                    <button class="breaker-toggle" onclick="toggleBreaker('lavadero')">ON</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="wiring-diagram">
+            <h3>🔌 Calibre de Cables Recomendado</h3>
+            <div class="wire-path" id="wire-sala">
+                <span class="wire-label">Sala (800W)</span>
+                <span class="wire-gauge">Cable #14 AWG (15A)</span>
+            </div>
+            <div class="wire-path" id="wire-cocina">
+                <span class="wire-label">Cocina (2500W)</span>
+                <span class="wire-gauge">Cable #12 AWG (20A)</span>
+            </div>
+            <div class="wire-path" id="wire-dormitorios">
+                <span class="wire-label">Dormitorios (1100W)</span>
+                <span class="wire-gauge">Cable #14 AWG (15A)</span>
+            </div>
+            <div class="wire-path" id="wire-bano">
+                <span class="wire-label">Baño (1500W)</span>
+                <span class="wire-gauge">Cable #12 AWG (20A)</span>
+            </div>
+            <div class="wire-path" id="wire-lavadero">
+                <span class="wire-label">Lavadero (2000W)</span>
+                <span class="wire-gauge">Cable #12 AWG (20A)</span>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Normas de Instalación</h3>
+            <ul>
+                <li><strong>Circuitos independientes:</strong> Cada área debe tener su propio breaker.</li>
+                <li><strong>Calibre de cable:</strong> Depende de la corriente máxima (I = P/V).</li>
+                <li><strong>Breakers:</strong> Protegen contra sobrecargas y cortocircuitos.</li>
+                <li><strong>Puesta a tierra:</strong> Obligatoria en baños, cocina y lavadero.</li>
+                <li><strong>Altura de tomacorrientes:</strong> 30cm del piso (general), 1.20m (cocina).</li>
+            </ul>
+            <div class="formula">I = P / V [Amperios]</div>
+            <div class="formula">Cable #14 AWG → máximo 15A</div>
+            <div class="formula">Cable #12 AWG → máximo 20A</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const breakers = {
+            sala: true,
+            cocina: true,
+            dormitorios: true,
+            bano: true,
+            lavadero: true
+        };
+
+        function toggleRoom(element) {
+            element.classList.toggle('active');
+        }
+
+        function toggleBreaker(circuit) {
+            breakers[circuit] = !breakers[circuit];
+            const breakerElement = document.getElementById('breaker-' + circuit);
+            const toggleButton = breakerElement.querySelector('.breaker-toggle');
+            const wireElement = document.getElementById('wire-' + circuit);
+
+            if (breakers[circuit]) {
+                breakerElement.classList.remove('off');
+                toggleButton.textContent = 'ON';
+                wireElement.classList.add('active');
+            } else {
+                breakerElement.classList.add('off');
+                toggleButton.textContent = 'OFF';
+                wireElement.classList.remove('active');
+            }
+
+            // Desactivar las habitaciones asociadas
+            const rooms = document.querySelectorAll('.room');
+            rooms.forEach(room => {
+                const roomCircuit = room.dataset.room;
+                if (roomCircuit === circuit || 
+                    (circuit === 'dormitorios' && (roomCircuit === 'dormitorio1' || roomCircuit === 'dormitorio2'))) {
+                    if (!breakers[circuit]) {
+                        room.classList.remove('active');
+                    }
+                }
+            });
+        }
+
+        // Inicializar todos los circuitos como activos
+        Object.keys(breakers).forEach(circuit => {
+            const wireElement = document.getElementById('wire-' + circuit);
+            if (wireElement) wireElement.classList.add('active');
+        });
+    </script>
+</body>
+</html>

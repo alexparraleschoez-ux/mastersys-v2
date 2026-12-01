@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ética, Legislación y Ciudadanía Digital | MasterSys</title>
+    <link rel="icon" type="image/x-icon" href="MasterSys.ico">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a;
+            color: white;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .header {
+            max-width: 1400px;
+            margin: 0 auto 2rem auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .header h1 {
+            color: #3b82f6;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-back {
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+
+        .module-info {
+            max-width: 1400px;
+            margin: 0 auto 2rem auto;
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .module-icon { font-size: 3rem; }
+        .module-details h2 { color: white; font-size: 1.4rem; margin-bottom: 0.5rem; }
+        .module-details p { color: #dbeafe; font-size: 0.95rem; }
+        .module-badge {
+            margin-left: auto;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .simulators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .sim-card {
+            background: #1e293b;
+            border: 2px solid #334155;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        .sim-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+        }
+        .sim-card:hover {
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+        }
+        .sim-card.featured {
+            border-color: #3b82f6;
+            background: linear-gradient(135deg, #1e293b 0%, #1e3a8a 100%);
+        }
+        .sim-card.featured::before {
+            background: linear-gradient(90deg, #fbbf24, #3b82f6);
+            height: 5px;
+        }
+
+        .sim-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        .sim-icon { font-size: 2rem; }
+        .sim-title { font-size: 1.2rem; font-weight: 700; color: #3b82f6; }
+        .sim-card.featured .sim-title { color: #fbbf24; }
+
+        .sim-badges {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .badge {
+            padding: 0.25rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+        .badge-module { background: #1e40af; color: white; }
+        .badge-topic { background: #06b6d4; color: white; }
+        .badge-web { background: #3b82f6; color: white; }
+        .badge-featured { background: #fbbf24; color: #0f172a; }
+        .badge-game { background: #10b981; color: white; }
+
+        .sim-description {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .sim-skills {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+        .sim-skills h4 {
+            color: #10b981;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .sim-skills ul { list-style: none; padding: 0; }
+        .sim-skills li {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            padding: 0.2rem 0;
+            padding-left: 1rem;
+            position: relative;
+        }
+        .sim-skills li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+        }
+
+        .sim-requirements {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 3px solid #3b82f6;
+            border-radius: 0 8px 8px 0;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.25rem;
+            font-size: 0.85rem;
+            color: #93c5fd;
+            line-height: 1.5;
+        }
+        .sim-requirements strong { color: #60a5fa; }
+
+        .btn-open {
+            width: 100%;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: white;
+        }
+        .btn-open:hover { transform: scale(1.02); }
+        .btn-open.web { background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%); }
+        .btn-open.web:hover { box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4); }
+        .btn-open.featured { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: #0f172a; }
+        .btn-open.featured:hover { box-shadow: 0 5px 15px rgba(251, 191, 36, 0.4); }
+        .btn-open.game { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .btn-open.game:hover { box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4); }
+
+        /* ============================================================ */
+        /* 🎨 MODALES */
+        /* ============================================================ */
+        .ms-modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(4px);
+            display: none; align-items: center; justify-content: center;
+            z-index: 99999; padding: 1rem;
+            opacity: 0; transition: opacity 0.25s ease;
+        }
+        .ms-modal-overlay.open { display: flex; opacity: 1; }
+        .ms-modal {
+            background: #1e293b; border: 2px solid #334155;
+            border-radius: 16px; max-width: 520px; width: 100%;
+            padding: 2rem; box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+            transform: scale(0.9); transition: transform 0.25s ease;
+            max-height: 90vh; overflow-y: auto;
+        }
+        .ms-modal-overlay.open .ms-modal { transform: scale(1); }
+        .ms-modal-icon {
+            width: 64px; height: 64px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; margin: 0 auto 1rem auto;
+        }
+        .ms-modal-icon.warning { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+        .ms-modal-icon.info { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
+        .ms-modal-icon.success { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+        .ms-modal h3 { color: white; font-size: 1.3rem; text-align: center; margin-bottom: 0.75rem; }
+        .ms-modal p { color: #cbd5e1; text-align: center; line-height: 1.6; font-size: 0.95rem; margin-bottom: 1.25rem; }
+        .ms-modal p strong { color: #fbbf24; }
+        .ms-modal-steps {
+            background: #0f172a;
+            border-left: 3px solid #3b82f6;
+            border-radius: 0 8px 8px 0;
+            padding: 0.85rem 1.1rem;
+            margin-bottom: 1.25rem;
+            text-align: left;
+        }
+        .ms-modal-steps h4 { color: #3b82f6; font-size: 0.85rem; margin-bottom: 0.5rem; }
+        .ms-modal-steps ol { margin: 0; padding-left: 1.25rem; color: #cbd5e1; font-size: 0.85rem; line-height: 1.7; }
+        .ms-modal-steps ol li strong { color: #fbbf24; }
+        .ms-modal-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+        .ms-btn {
+            padding: 0.75rem 1.5rem; border: none; border-radius: 8px;
+            font-weight: 700; font-size: 0.95rem; cursor: pointer;
+            transition: all 0.2s; min-width: 130px;
+        }
+        .ms-btn:hover { transform: translateY(-2px); }
+        .ms-btn-primary { background: #3b82f6; color: white; }
+        .ms-btn-primary:hover { background: #1e40af; }
+        .ms-btn-secondary { background: #334155; color: #e2e8f0; }
+        .ms-btn-secondary:hover { background: #475569; }
+
+        .theory {
+            background: #1e293b;
+            border-left: 4px solid #3b82f6;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 3rem auto 0 auto;
+            max-width: 1400px;
+        }
+        .theory h3 { color: #3b82f6; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #cbd5e1; }
+        .theory li { margin-bottom: 0.5rem; }
+        .theory li strong { color: #fbbf24; }
+
+        /* ============================================================ */
+        /* 🎯 BADGES DE COMPETENCIAS CURRICULARES (RA/CE) */
+        /* ============================================================ */
+        .competencias-badges {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .badge-ra {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .badge-ce {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .badge-uc {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🛡️ Ética, Legislación y Ciudadanía Digital</h1>
+        <a href="estudiante.html" class="btn-back">← Volver a MasterSys</a>
+    </div>
+
+    <div class="module-info">
+        <div class="module-icon">🛡️</div>
+        <div class="module-details">
+            <h2>Módulo: Ética, Legislación y Ciudadanía Digital</h2>
+            <p>Aprende a navegar internet de forma segura, responsable y ética. Protege tu identidad digital y respeta los derechos de los demás en el mundo digital.</p>
+        </div>
+        <div class="module-badge">2 Simuladores</div>
+    </div>
+
+    <div class="simulators-grid">
+        <!-- 1. INTERLAND (JUEGO - FEATURED) -->
+        <div class="sim-card featured">
+            <div class="sim-header">
+                <span class="sim-icon">🎮</span>
+                <span class="sim-title">Interland</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Ética y Ciudadanía Digital</span>
+                <span class="badge badge-topic">Juego Educativo</span>
+                <span class="badge badge-featured">⭐ GOOGLE</span>
+                <span class="badge badge-game">🎮 JUEGO</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC3</span>
+                <span class="badge-ra">📚 RA4</span>
+                <span class="badge-ce">✓ CE4.1</span>
+                <span class="badge-ce">✓ CE4.2</span>
+                <span class="badge-ce">✓ CE4.3</span>
+                <span class="badge-ce">✓ CE4.4</span>
+            </div>
+            
+            <p class="sim-description">Juego interactivo de Google donde los estudiantes aprenden seguridad digital mientras exploran un mundo virtual. Combate hackers, protege contraseñas y detecta phishing de forma divertida. Parte del programa <strong>Be Internet Awesome</strong>.</p>
+            <div class="sim-requirements">
+                ℹ️ <strong>Ventaja:</strong> Es un <strong>juego gratuito</strong> de Google. <strong>No requiere cuenta</strong> ni instalación. Funciona directamente en el navegador.
+            </div>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Crear contraseñas seguras</li>
+                    <li>Detectar intentos de phishing</li>
+                    <li>Compartir información responsablemente</li>
+                    <li>Ser amable en línea (anti-cyberbullying)</li>
+                    <li>Identificar noticias falsas</li>
+                </ul>
+            </div>
+            <button class="btn-open featured" onclick="openExternalSimulator('https://beinternetawesome.withgoogle.com/es-419_all/interland', 'Interland')">🎮 Jugar Interland</button>
+        </div>
+
+        <!-- 2. COMMON SENSE EDUCATION -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">📚</span>
+                <span class="sim-title">Common Sense Education</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Ética y Ciudadanía Digital</span>
+                <span class="badge badge-topic">Educación Digital</span>
+                <span class="badge badge-web">WEB</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC3</span>
+                <span class="badge-ra">📚 RA1</span>
+                <span class="badge-ce">✓ CE1.1</span>
+                <span class="badge-ce">✓ CE1.2</span>
+                <span class="badge-ce">✓ CE1.3</span>
+                <span class="badge-ce">✓ CE1.4</span>
+            </div>
+            
+            <p class="sim-description">Plataforma educativa líder en ciudadanía digital. Ofrece lecciones, videos y actividades sobre privacidad, cyberbullying, huella digital y uso responsable de la tecnología.</p>
+            <div class="sim-requirements">
+                ℹ️ <strong>Ventaja:</strong> Recursos gratuitos para estudiantes y docentes. Material en español disponible.
+            </div>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Comprensión de la huella digital</li>
+                    <li>Prevención del cyberbullying</li>
+                    <li>Privacidad y protección de datos</li>
+                    <li>Pensamiento crítico ante medios digitales</li>
+                </ul>
+            </div>
+            <button class="btn-open web" onclick="openExternalSimulator('https://www.commonsense.org/education/digital-citizenship', 'Common Sense Education')">📚 Explorar Recursos</button>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 🎨 MODAL DE CONFIRMACIÓN -->
+    <!-- ============================================================ -->
+    <div class="ms-modal-overlay" id="confirmModal">
+        <div class="ms-modal">
+            <div class="ms-modal-icon warning" id="confirmIcon">⚠️</div>
+            <h3 id="confirmTitle">¿Confirmar acción?</h3>
+            <p id="confirmMessage">Mensaje</p>
+            <div class="ms-modal-steps" id="confirmSteps" style="display:none;">
+                <h4>📋 Qué encontrarás</h4>
+                <ol id="confirmStepsList"></ol>
+            </div>
+            <div class="ms-modal-actions">
+                <button class="ms-btn ms-btn-secondary" onclick="closeConfirmModal()">Cancelar</button>
+                <button class="ms-btn ms-btn-primary" id="confirmAcceptBtn">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 🎨 MODAL INFORMATIVO -->
+    <!-- ============================================================ -->
+    <div class="ms-modal-overlay" id="infoModal">
+        <div class="ms-modal">
+            <div class="ms-modal-icon info" id="infoIcon">ℹ️</div>
+            <h3 id="infoTitle">Información</h3>
+            <p id="infoMessage">Mensaje</p>
+            <div class="ms-modal-steps" id="infoSteps" style="display:none;">
+                <h4>📋 Pasos</h4>
+                <ol id="infoStepsList"></ol>
+            </div>
+            <div class="ms-modal-actions">
+                <button class="ms-btn ms-btn-primary" onclick="closeInfoModal()">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="theory">
+        <h3>📚 ¿Por qué es importante la ciudadanía digital?</h3>
+        <ul>
+            <li><strong>Huella digital:</strong> Todo lo que publicas en internet deja un rastro permanente. Aprende a gestionar tu reputación en línea.</li>
+            <li><strong>Privacidad:</strong> Proteger tus datos personales es fundamental en una era donde la información es el activo más valioso.</li>
+            <li><strong>Cyberbullying:</strong> El acoso en línea afecta a millones de jóvenes. Saber identificarlo y prevenirlo es esencial.</li>
+            <li><strong>Noticias falsas (Fake News):</strong> Desarrollar pensamiento crítico para identificar información falsa es una habilidad clave del siglo XXI.</li>
+            <li><strong>Legislación:</strong> Conocer las leyes de protección de datos (como la LOPD en tu país) te ayuda a defender tus derechos digitales.</li>
+            <li><strong>Ética digital:</strong> Respetar la propiedad intelectual, no plagiar, y citar fuentes son prácticas éticas fundamentales.</li>
+            <li><strong>Estos simuladores</strong> te preparan para ser un ciudadano digital responsable, seguro y ético. 🛡️</li>
+        </ul>
+    </div>
+
+    <script>
+        // ============================================================
+        // 🌐 SIMULADORES WEB (abrir en pestaña nueva)
+        // ============================================================
+        function openExternalSimulator(url, name) {
+            let message = '';
+            let steps = [];
+
+            if (name === 'Interland') {
+                message = 'Se abrirá <strong>Interland</strong>, el juego educativo de Google, en una nueva pestaña.<br><br>Es un juego gratuito donde aprenderás seguridad digital de forma divertida. Es parte del programa <strong>Be Internet Awesome</strong>.';
+                steps = [
+                    'Se abrirá el juego Interland.',
+                    'Elige tu avatar y comienza la aventura.',
+                    'Completa los 4 mundos: <strong>Contraseñas, Phishing, Compartir y Bondad</strong>.',
+                    'Gana puntos y aprende mientras te diviertes.',
+                    '🎮 <strong>¡Es 100% gratuito y no requiere cuenta!</strong>'
+                ];
+            } else if (name === 'Common Sense Education') {
+                message = 'Se abrirá <strong>Common Sense Education</strong> en una nueva pestaña.<br><br>Es una plataforma educativa con lecciones gratuitas sobre ciudadanía digital.';
+                steps = [
+                    'Se abrirá la página oficial de Common Sense.',
+                    'Explora las lecciones por tema: <strong>privacidad, cyberbullying, huella digital</strong>.',
+                    'Muchos recursos están disponibles en <strong>español</strong>.',
+                    '💡 <strong>Tip:</strong> Los docentes pueden crear una cuenta gratuita para acceder a planes de clase completos.'
+                ];
+            }
+
+            showConfirm({
+                icon: '🌐',
+                type: 'info',
+                title: 'Abrir ' + name,
+                message: message,
+                steps: steps,
+                acceptText: '🚀 Abrir ahora',
+                acceptClass: 'ms-btn-primary',
+                onAccept: () => {
+                    const win = window.open(url, '_blank', 'noopener,noreferrer');
+                    if (!win) {
+                        showInfo({
+                            icon: '🚫',
+                            type: 'warning',
+                            title: 'Bloqueado por el navegador',
+                            message: 'Tu navegador bloqueó la apertura de la nueva pestaña.<br><br>Permite las ventanas emergentes para este sitio y vuelve a intentarlo.<br><br>O copia manualmente este enlace:<br><strong>' + url + '</strong>'
+                        });
+                    } else {
+                        showInfo({
+                            icon: '✅',
+                            type: 'success',
+                            title: '¡Abierto exitosamente!',
+                            message: 'Se abrió <strong>' + name + '</strong> en una nueva pestaña.<br><br>Disfruta aprendiendo sobre ciudadanía digital. 🛡️'
+                        });
+                    }
+                }
+            });
+        }
+
+        // ============================================================
+        // 🎨 MODAL DE CONFIRMACIÓN
+        // ============================================================
+        function showConfirm(options) {
+            const modal = document.getElementById('confirmModal');
+            document.getElementById('confirmIcon').textContent = options.icon || '⚠️';
+            document.getElementById('confirmIcon').className = 'ms-modal-icon ' + (options.type || 'warning');
+            document.getElementById('confirmTitle').textContent = options.title || '¿Confirmar?';
+            document.getElementById('confirmMessage').innerHTML = options.message || '';
+
+            const stepsBox = document.getElementById('confirmSteps');
+            const stepsList = document.getElementById('confirmStepsList');
+            if (options.steps && options.steps.length > 0) {
+                stepsBox.style.display = 'block';
+                stepsList.innerHTML = options.steps.map(s => '<li>' + s + '</li>').join('');
+            } else {
+                stepsBox.style.display = 'none';
+            }
+
+            const acceptBtn = document.getElementById('confirmAcceptBtn');
+            acceptBtn.textContent = options.acceptText || 'Aceptar';
+            acceptBtn.className = 'ms-btn ' + (options.acceptClass || 'ms-btn-primary');
+
+            const newBtn = acceptBtn.cloneNode(true);
+            acceptBtn.parentNode.replaceChild(newBtn, acceptBtn);
+            newBtn.addEventListener('click', () => {
+                closeConfirmModal();
+                if (options.onAccept) options.onAccept();
+            });
+
+            modal.classList.add('open');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.remove('open');
+        }
+
+        // ============================================================
+        // 🎨 MODAL INFORMATIVO
+        // ============================================================
+        function showInfo(options) {
+            const modal = document.getElementById('infoModal');
+            document.getElementById('infoIcon').textContent = options.icon || 'ℹ️';
+            document.getElementById('infoIcon').className = 'ms-modal-icon ' + (options.type || 'info');
+            document.getElementById('infoTitle').textContent = options.title || 'Información';
+            document.getElementById('infoMessage').innerHTML = options.message || '';
+
+            const stepsBox = document.getElementById('infoSteps');
+            const stepsList = document.getElementById('infoStepsList');
+            if (options.steps && options.steps.length > 0) {
+                stepsBox.style.display = 'block';
+                stepsList.innerHTML = options.steps.map(s => '<li>' + s + '</li>').join('');
+            } else {
+                stepsBox.style.display = 'none';
+            }
+
+            modal.classList.add('open');
+        }
+
+        function closeInfoModal() {
+            document.getElementById('infoModal').classList.remove('open');
+        }
+
+        // ============================================================
+        // ⌨️ ATAJOS DE TECLADO
+        // ============================================================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeConfirmModal();
+                closeInfoModal();
+            }
+        });
+        document.getElementById('confirmModal').addEventListener('click', (e) => {
+            if (e.target.id === 'confirmModal') closeConfirmModal();
+        });
+        document.getElementById('infoModal').addEventListener('click', (e) => {
+            if (e.target.id === 'infoModal') closeInfoModal();
+        });
+    </script>
+
+    <!-- ============================================================ -->
+    <!-- 🎯 REGRESO INTELIGENTE v2: usa history.back() para evitar     -->
+    <!--    que docente.js dispare su validación de sesión.            -->
+    <!-- ============================================================ -->
+    <script>
+    (function regresoInteligente() {
+        const btn = document.querySelector('.btn-back');
+        if (!btn) return;
+
+        // Remover el href fijo para evitar navegación directa
+        btn.removeAttribute('href');
+        btn.style.cursor = 'pointer';
+
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            // ✅ PRIORIDAD 1: Retroceder en el historial
+            // Esto NO dispara la validación de docente.js
+            // y mantiene la sesión intacta.
+            if (window.history.length > 1) {
+                window.history.back();
+                return;
+            }
+
+            // ⚠️ PRIORIDAD 2 (respaldo): Si no hay historial
+            // (ej: el simulador se abrió en pestaña nueva),
+            // usar el origen guardado en localStorage.
+            try {
+                const origen = localStorage.getItem('mastersys_origen');
+                const destino = (origen === 'docente') ? 'docente.html' : 'estudiante.html';
+                // Usamos replace para no acumular historial
+                window.location.replace(destino);
+            } catch(err) {
+                // Último recurso: ir a estudiante.html
+                window.location.replace('estudiante.html');
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

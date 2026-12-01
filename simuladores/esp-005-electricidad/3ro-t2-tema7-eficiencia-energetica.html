@@ -1,0 +1,285 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eficiencia Energética - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); min-height: 100vh; padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #e2e8f0; }
+        
+        .calculator-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        @media (max-width: 900px) { .calculator-grid { grid-template-columns: 1fr; } }
+        
+        .input-panel { background: #f8fafc; border-radius: 12px; padding: 1.5rem; border: 2px solid #e2e8f0; }
+        .input-panel h3 { color: #1e40af; margin-bottom: 1rem; }
+        .input-group { margin-bottom: 1.25rem; }
+        .input-group label { display: block; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .input-group input[type="number"], .input-group select { width: 100%; padding: 0.75rem; border: 2px solid #cbd5e1; border-radius: 6px; font-size: 1rem; outline: none; }
+        .input-group input:focus, .input-group select:focus { border-color: #1e40af; }
+        .input-group input[type="range"] { width: 100%; height: 6px; border-radius: 3px; background: #cbd5e1; outline: none; -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+        .input-group input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; -moz-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #1e40af; cursor: pointer; }
+        .control-value { display: inline-block; background: #1e40af; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-weight: 700; font-size: 0.85rem; margin-left: 0.5rem; }
+        
+        .results-panel { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-radius: 12px; padding: 1.5rem; }
+        .results-panel h3 { color: #92400e; margin-bottom: 1rem; }
+        .result-card { background: white; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; border-left: 4px solid #f59e0b; }
+        .result-label { font-size: 0.85rem; color: #64748b; margin-bottom: 0.25rem; }
+        .result-value { font-size: 1.5rem; font-weight: 800; color: #92400e; }
+        .result-unit { font-size: 0.9rem; color: #64748b; }
+        
+        .comparison-table { background: #f8fafc; border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; }
+        .comparison-table h3 { color: #1e40af; margin-bottom: 1rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 0.75rem; text-align: center; border: 1px solid #e2e8f0; }
+        th { background: #1e40af; color: white; font-weight: 700; }
+        tr:nth-child(even) { background: #f1f5f9; }
+        .highlight { background: #d1fae5 !important; font-weight: 700; }
+        
+        .savings-chart { background: #1e293b; border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; color: white; }
+        .savings-chart h3 { color: #10b981; margin-bottom: 1rem; text-align: center; }
+        .bar-container { display: flex; align-items: center; margin-bottom: 1rem; }
+        .bar-label { width: 120px; font-size: 0.9rem; color: #94a3b8; }
+        .bar { flex: 1; height: 30px; background: #334155; border-radius: 6px; overflow: hidden; position: relative; }
+        .bar-fill { height: 100%; transition: width 0.5s; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-weight: 700; font-size: 0.85rem; }
+        .bar-incandescent .bar-fill { background: #ef4444; }
+        .bar-fluorescent .bar-fill { background: #f59e0b; }
+        .bar-led .bar-fill { background: #10b981; }
+        
+        .theory { background: #f8fafc; border-left: 4px solid #1e40af; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula { background: #1e293b; color: #e2e8f0; padding: 0.75rem 1rem; border-radius: 6px; font-family: 'Courier New', monospace; margin: 0.5rem 0; font-size: 0.95rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.5rem; background: #1e40af; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ Eficiencia Energética</h1>
+        <div class="meta"><strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 7</div>
+
+        <div class="calculator-grid">
+            <div class="input-panel">
+                <h3>🧮 Calculadora de Consumo</h3>
+                
+                <div class="input-group">
+                    <label>Tipo de Iluminación</label>
+                    <select id="lampType" onchange="calculate()">
+                        <option value="incandescent">Incandescente (60W)</option>
+                        <option value="fluorescent">Fluorescente (15W)</option>
+                        <option value="led" selected>LED (9W)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Cantidad de Lámparas
+                        <span class="control-value" id="qtyVal">10</span>
+                    </label>
+                    <input type="range" id="quantity" min="1" max="100" value="10" oninput="calculate()">
+                </div>
+
+                <div class="input-group">
+                    <label>Horas de Uso Diario
+                        <span class="control-value" id="hoursVal">8 h</span>
+                    </label>
+                    <input type="range" id="hours" min="1" max="24" value="8" oninput="calculate()">
+                </div>
+
+                <div class="input-group">
+                    <label>Días de Uso al Mes
+                        <span class="control-value" id="daysVal">30</span>
+                    </label>
+                    <input type="range" id="days" min="1" max="31" value="30" oninput="calculate()">
+                </div>
+
+                <div class="input-group">
+                    <label>Costo de Energía ($/kWh)
+                        <span class="control-value" id="costVal">$0.15</span>
+                    </label>
+                    <input type="number" id="energyCost" min="0.01" max="1" step="0.01" value="0.15" oninput="calculate()">
+                </div>
+            </div>
+
+            <div class="results-panel">
+                <h3>📊 Resultados</h3>
+                
+                <div class="result-card">
+                    <div class="result-label">Consumo Mensual</div>
+                    <div class="result-value" id="monthlyConsumption">21.6</div>
+                    <div class="result-unit">kWh/mes</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-label">Costo Mensual</div>
+                    <div class="result-value" id="monthlyCost">$3.24</div>
+                    <div class="result-unit">USD/mes</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-label">Costo Anual</div>
+                    <div class="result-value" id="yearlyCost">$38.88</div>
+                    <div class="result-unit">USD/año</div>
+                </div>
+
+                <div class="result-card" style="border-left-color: #10b981;">
+                    <div class="result-label">💰 Ahorro vs Incandescente</div>
+                    <div class="result-value" id="savings">$103.68</div>
+                    <div class="result-unit">USD/año</div>
+                </div>
+
+                <div class="result-card" style="border-left-color: #3b82f6;">
+                    <div class="result-label">🌱 Reducción CO₂</div>
+                    <div class="result-value" id="co2Reduction">86.4</div>
+                    <div class="result-unit">kg CO₂/año</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="savings-chart">
+            <h3>📈 Comparación de Consumo Anual (kWh)</h3>
+            <div class="bar-container bar-incandescent">
+                <div class="bar-label">Incandescente</div>
+                <div class="bar"><div class="bar-fill" id="barInc" style="width: 100%;">525.6 kWh</div></div>
+            </div>
+            <div class="bar-container bar-fluorescent">
+                <div class="bar-label">Fluorescente</div>
+                <div class="bar"><div class="bar-fill" id="barFlu" style="width: 25%;">131.4 kWh</div></div>
+            </div>
+            <div class="bar-container bar-led">
+                <div class="bar-label">LED</div>
+                <div class="bar"><div class="bar-fill" id="barLed" style="width: 15%;">78.8 kWh</div></div>
+            </div>
+        </div>
+
+        <div class="comparison-table">
+            <h3>📋 Comparativa de Tecnologías</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Característica</th>
+                        <th>Incandescente</th>
+                        <th>Fluorescente</th>
+                        <th class="highlight">LED</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Potencia (equivalente 60W)</strong></td>
+                        <td>60W</td>
+                        <td>15W</td>
+                        <td class="highlight">9W</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Vida Útil</strong></td>
+                        <td>1,000 h</td>
+                        <td>8,000 h</td>
+                        <td class="highlight">25,000 h</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Eficiencia (lm/W)</strong></td>
+                        <td>15</td>
+                        <td>60</td>
+                        <td class="highlight">100</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Calor Generado</strong></td>
+                        <td>Alto (90%)</td>
+                        <td>Medio (30%)</td>
+                        <td class="highlight">Bajo (10%)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Contiene Mercurio</strong></td>
+                        <td>No</td>
+                        <td>Sí ⚠️</td>
+                        <td class="highlight">No ✅</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Costo Anual (10 lámparas, 8h/día)</strong></td>
+                        <td>$142.29</td>
+                        <td>$35.57</td>
+                        <td class="highlight">$21.34</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Eficiencia Energética en Iluminación</h3>
+            <ul>
+                <li><strong>Eficiencia Luminosa:</strong> Relación entre luz producida (lúmenes) y energía consumida (watts). LED es 6-7 veces más eficiente que incandescente.</li>
+                <li><strong>Vida Útil:</strong> LED dura 25 veces más que incandescente, reduciendo costos de mantenimiento y reemplazo.</li>
+                <li><strong>Factor de Potencia:</strong> LED y fluorescentes electrónicos tienen FP > 0.9, mejorando la eficiencia del sistema eléctrico.</li>
+                <li><strong>Retorno de Inversión:</strong> Aunque LED es más caro inicialmente, se recupera en 6-12 meses por ahorro energético.</li>
+                <li><strong>Impacto Ambiental:</strong> Menor consumo = menos emisiones de CO₂ de centrales eléctricas.</li>
+            </ul>
+            <div class="formula">Consumo (kWh) = Potencia (W) × Horas × Días / 1000</div>
+            <div class="formula">Costo = Consumo (kWh) × Tarifa ($/kWh)</div>
+            <div class="formula">Ahorro = Costo_antiguo - Costo_nuevo</div>
+            <div class="formula">CO₂ evitado = Consumo_ahorrado × 0.5 kg CO₂/kWh</div>
+        </div>
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const lampData = {
+            incandescent: { power: 60, lifespan: 1000, efficiency: 15, cost: 2 },
+            fluorescent: { power: 15, lifespan: 8000, efficiency: 60, cost: 8 },
+            led: { power: 9, lifespan: 25000, efficiency: 100, cost: 15 }
+        };
+
+        function calculate() {
+            const type = document.getElementById('lampType').value;
+            const qty = parseInt(document.getElementById('quantity').value);
+            const hours = parseInt(document.getElementById('hours').value);
+            const days = parseInt(document.getElementById('days').value);
+            const costPerKwh = parseFloat(document.getElementById('energyCost').value);
+
+            document.getElementById('qtyVal').textContent = qty;
+            document.getElementById('hoursVal').textContent = hours + ' h';
+            document.getElementById('daysVal').textContent = days;
+            document.getElementById('costVal').textContent = '$' + costPerKwh.toFixed(2);
+
+            const lamp = lampData[type];
+            const monthlyConsumption = (lamp.power * qty * hours * days) / 1000;
+            const monthlyCost = monthlyConsumption * costPerKwh;
+            const yearlyCost = monthlyCost * 12;
+
+            // Comparación con incandescente
+            const incandescent = lampData.incandescent;
+            const incYearlyCost = (incandescent.power * qty * hours * days * 12 * costPerKwh) / 1000;
+            const savings = incYearlyCost - yearlyCost;
+
+            // CO₂ (factor promedio 0.5 kg CO₂ por kWh)
+            const incYearlyConsumption = (incandescent.power * qty * hours * days * 12) / 1000;
+            const co2Reduction = (incYearlyConsumption - monthlyConsumption * 12) * 0.5;
+
+            document.getElementById('monthlyConsumption').textContent = monthlyConsumption.toFixed(1);
+            document.getElementById('monthlyCost').textContent = '$' + monthlyCost.toFixed(2);
+            document.getElementById('yearlyCost').textContent = '$' + yearlyCost.toFixed(2);
+            document.getElementById('savings').textContent = '$' + savings.toFixed(2);
+            document.getElementById('co2Reduction').textContent = co2Reduction.toFixed(1);
+
+            // Actualizar gráfico de barras
+            const maxConsumption = incYearlyConsumption;
+            const ledConsumption = monthlyConsumption * 12;
+            const fluConsumption = (lampData.fluorescent.power * qty * hours * days * 12) / 1000;
+
+            document.getElementById('barInc').style.width = '100%';
+            document.getElementById('barInc').textContent = maxConsumption.toFixed(1) + ' kWh';
+            
+            document.getElementById('barFlu').style.width = (fluConsumption / maxConsumption * 100) + '%';
+            document.getElementById('barFlu').textContent = fluConsumption.toFixed(1) + ' kWh';
+            
+            document.getElementById('barLed').style.width = (ledConsumption / maxConsumption * 100) + '%';
+            document.getElementById('barLed').textContent = ledConsumption.toFixed(1) + ' kWh';
+        }
+
+        // Inicializar
+        calculate();
+    </script>
+</body>
+</html>

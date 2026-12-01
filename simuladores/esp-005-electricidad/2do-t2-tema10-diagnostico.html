@@ -1,0 +1,437 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico de Circuitos - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            color: white;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            color: #1e293b;
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .workbench {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) { .workbench { grid-template-columns: 1fr; } }
+        
+        /* Área del Circuito */
+        .circuit-area {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: relative;
+            min-height: 450px;
+        }
+        .circuit-area h3 { color: #fbbf24; margin-bottom: 1rem; text-align: center; }
+        .circuit-svg { width: 100%; height: 380px; }
+        
+        .test-point {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .test-point:hover circle {
+            fill: #fbbf24;
+            r: 12;
+        }
+        .test-point text {
+            fill: white;
+            font-size: 12px;
+            font-weight: bold;
+            pointer-events: none;
+        }
+        
+        /* Multímetro */
+        .multimeter {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 4px solid #475569;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+        }
+        .multimeter h3 { color: #10b981; margin-bottom: 1rem; text-align: center; font-family: 'Courier New', monospace; }
+        .meter-display {
+            background: #94a3b8;
+            color: #0f172a;
+            font-family: 'Courier New', monospace;
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: right;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            border: 2px solid #64748b;
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.2);
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+        .meter-unit { font-size: 1.5rem; margin-left: 0.5rem; }
+        .meter-mode {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .mode-btn {
+            padding: 0.5rem 1rem;
+            background: #334155;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .mode-btn.active { background: #10b981; color: #0f172a; }
+        
+        .probe-info {
+            background: #0f172a;
+            padding: 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            min-height: 80px;
+            border-left: 4px solid #3b82f6;
+        }
+        .probe-info strong { color: white; }
+
+        /* Panel de Diagnóstico */
+        .diagnosis-panel {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 2px solid #e2e8f0;
+        }
+        .diagnosis-panel h3 { color: #1e40af; margin-bottom: 1rem; }
+        .fault-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.75rem;
+        }
+        .fault-btn {
+            padding: 1rem;
+            background: white;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .fault-btn:hover { border-color: #1e40af; background: #eff6ff; }
+        .fault-btn.correct { background: #d1fae5; border-color: #10b981; color: #065f46; }
+        .fault-btn.incorrect { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary { background: #1e40af; color: white; }
+        .btn-primary:hover { background: #1e3a8a; }
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; }
+        .btn-warning { background: #f59e0b; color: white; }
+        .btn-warning:hover { background: #d97706; }
+
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .status-active { background: #d1fae5; color: #065f46; }
+        .status-fault { background: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Diagnóstico de Circuitos (Troubleshooting)</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 10
+        </div>
+
+        <div style="text-align: center;">
+            <span class="status-badge status-active" id="circuitStatus">🟢 Circuito Operando Normal</span>
+            <span class="status-badge status-fault" id="faultStatus" style="display:none;">🔴 Falla Detectada: <span id="faultName">-</span></span>
+        </div>
+
+        <div class="workbench">
+            <div class="circuit-area">
+                <h3>📐 Circuito Amplificador Emisor Común</h3>
+                <svg class="circuit-svg" viewBox="0 0 500 380" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Líneas de conexión -->
+                    <line x1="100" y1="50" x2="400" y2="50" stroke="#94a3b8" stroke-width="3"/>
+                    <line x1="150" y1="50" x2="150" y2="120" stroke="#94a3b8" stroke-width="3"/>
+                    <line x1="250" y1="50" x2="250" y2="120" stroke="#94a3b8" stroke-width="3"/>
+                    <line x1="350" y1="50" x2="350" y2="120" stroke="#94a3b8" stroke-width="3"/>
+                    
+                    <!-- R1 -->
+                    <rect x="130" y="120" width="40" height="60" fill="none" stroke="#fbbf24" stroke-width="3"/>
+                    <text x="150" y="155" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="bold">R1</text>
+                    
+                    <!-- R2 -->
+                    <rect x="230" y="120" width="40" height="60" fill="none" stroke="#fbbf24" stroke-width="3"/>
+                    <text x="250" y="155" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="bold">R2</text>
+                    
+                    <!-- R3 (Carga) -->
+                    <rect x="330" y="120" width="40" height="60" fill="none" stroke="#fbbf24" stroke-width="3"/>
+                    <text x="350" y="155" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="bold">R3</text>
+
+                    <!-- Transistor Q1 -->
+                    <circle cx="250" cy="250" r="40" fill="#1e293b" stroke="#3b82f6" stroke-width="3"/>
+                    <text x="250" y="255" text-anchor="middle" fill="#3b82f6" font-size="16" font-weight="bold">Q1</text>
+                    <line x1="250" y1="180" x2="250" y2="210" stroke="#3b82f6" stroke-width="3"/>
+                    <line x1="250" y1="290" x2="250" y2="330" stroke="#3b82f6" stroke-width="3"/>
+
+                    <!-- Líneas inferiores -->
+                    <line x1="150" y1="180" x2="150" y2="330" stroke="#94a3b8" stroke-width="3"/>
+                    <line x1="350" y1="180" x2="350" y2="210" stroke="#94a3b8" stroke-width="3"/>
+                    <line x1="100" y1="330" x2="400" y2="330" stroke="#94a3b8" stroke-width="3"/>
+
+                    <!-- Tierra -->
+                    <line x1="230" y1="330" x2="270" y2="330" stroke="#94a3b8" stroke-width="4"/>
+                    <line x1="240" y1="340" x2="260" y2="340" stroke="#94a3b8" stroke-width="4"/>
+                    <line x1="245" y1="350" x2="255" y2="350" stroke="#94a3b8" stroke-width="4"/>
+
+                    <!-- VCC y GND labels -->
+                    <text x="50" y="55" fill="#10b981" font-size="16" font-weight="bold">Vcc (9V)</text>
+                    <text x="50" y="335" fill="#ef4444" font-size="16" font-weight="bold">GND</text>
+
+                    <!-- Puntos de Prueba (Test Points) -->
+                    <g class="test-point" onclick="measure('tp1')">
+                        <circle cx="150" cy="210" r="8" fill="#ef4444" stroke="white" stroke-width="2"/>
+                        <text x="170" y="215">TP1 (Base)</text>
+                    </g>
+                    <g class="test-point" onclick="measure('tp2')">
+                        <circle cx="350" cy="210" r="8" fill="#ef4444" stroke="white" stroke-width="2"/>
+                        <text x="370" y="215">TP2 (Colector)</text>
+                    </g>
+                    <g class="test-point" onclick="measure('tp3')">
+                        <circle cx="250" cy="290" r="8" fill="#ef4444" stroke="white" stroke-width="2"/>
+                        <text x="270" y="295">TP3 (Emisor)</text>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="multimeter">
+                <h3>🔬 Multímetro Digital</h3>
+                <div class="meter-display">
+                    <span id="meterValue">0.00</span>
+                    <span class="meter-unit" id="meterUnit">V DC</span>
+                </div>
+                <div class="meter-mode">
+                    <button class="mode-btn active" onclick="setMode('voltage')">⎓ Voltaje</button>
+                    <button class="mode-btn" onclick="setMode('resistance')">Ω Resistencia</button>
+                </div>
+                <div class="probe-info">
+                    <strong>📟 Consola:</strong><br>
+                    <span id="consoleLog">Selecciona un punto de prueba (TP1, TP2, TP3) en el circuito para medir.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="diagnosis-panel">
+            <h3>🩺 Panel de Diagnóstico</h3>
+            <p style="margin-bottom: 1rem; color: #475569;">Basado en tus mediciones, ¿qué componente está fallando?</p>
+            <div class="fault-buttons">
+                <button class="fault-btn" onclick="diagnose('r1')">R1 (Bias Base) Abierto</button>
+                <button class="fault-btn" onclick="diagnose('r2')">R2 (Bias GND) Corto</button>
+                <button class="fault-btn" onclick="diagnose('q1')">Q1 (Transistor) C-E Corto</button>
+                <button class="fault-btn" onclick="diagnose('r3')">R3 (Carga) Abierto</button>
+                <button class="fault-btn" onclick="diagnose('none')">✅ Circuito Normal</button>
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-warning" onclick="injectRandomFault()">⚡ Inyectar Falla Aleatoria</button>
+                <button class="btn btn-success" onclick="resetCircuit()">🔄 Resetear Circuito</button>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Metodología de Diagnóstico</h3>
+            <ul>
+                <li><strong>Análisis de Voltaje:</strong> Comparar los voltajes medidos en los puntos de prueba con los valores teóricos esperados.</li>
+                <li><strong>R1 Abierto:</strong> No hay corriente de base. Vb = 0V, Vc = Vcc (9V), Ve = 0V. El transistor está en corte.</li>
+                <li><strong>R2 en Corto:</strong> La base se conecta a tierra. Vb = 0V, transistor en corte.</li>
+                <li><strong>Q1 Corto (C-E):</strong> El colector y emisor se unen. Vc ≈ Ve. La corriente es máxima.</li>
+                <li><strong>R3 Abierto:</strong> No hay corriente de colector. Vc = Vcc (9V), pero Vb y Ve son normales.</li>
+            </ul>
+            <div class="formula">Valores Normales: Vb ≈ 2.1V | Vc ≈ 5.4V | Ve ≈ 1.4V</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        let currentMode = 'voltage';
+        let currentFault = 'none';
+        
+        // Valores normales del circuito (Divisor de voltaje + Emisor común)
+        const normalValues = {
+            voltage: { tp1: 2.1, tp2: 5.4, tp3: 1.4 },
+            resistance: { tp1: 4500, tp2: 1200, tp3: 800 } // Ohmios aproximados vistos desde el punto
+        };
+
+        // Valores con fallas
+        const faultValues = {
+            'r1': { // R1 Abierto
+                voltage: { tp1: 0.0, tp2: 9.0, tp3: 0.0 },
+                desc: 'R1 abierto. No hay polarización de base.'
+            },
+            'r2': { // R2 Corto
+                voltage: { tp1: 0.0, tp2: 9.0, tp3: 0.0 },
+                desc: 'R2 en corto. Base conectada a tierra.'
+            },
+            'q1': { // Q1 Corto C-E
+                voltage: { tp1: 2.1, tp2: 0.2, tp3: 0.2 },
+                desc: 'Q1 en corto Colector-Emisor.'
+            },
+            'r3': { // R3 Abierto
+                voltage: { tp1: 2.1, tp2: 9.0, tp3: 1.4 },
+                desc: 'R3 (carga) abierto. No fluye corriente de colector.'
+            }
+        };
+
+        function setMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('meterUnit').textContent = mode === 'voltage' ? 'V DC' : 'kΩ';
+            document.getElementById('meterValue').textContent = '0.00';
+            document.getElementById('consoleLog').textContent = 'Modo cambiado a ' + (mode === 'voltage' ? 'Voltaje DC' : 'Resistencia') + '. Selecciona un punto de prueba.';
+        }
+
+        function measure(tp) {
+            let value = 0;
+            let unit = currentMode === 'voltage' ? 'V' : 'kΩ';
+            
+            if (currentMode === 'voltage') {
+                if (currentFault === 'none') {
+                    value = normalValues.voltage[tp];
+                } else {
+                    value = faultValues[currentFault].voltage[tp];
+                }
+            } else {
+                // Simulación simple de resistencia (solo para demo)
+                value = normalValues.resistance[tp] / 1000;
+                if (currentFault !== 'none') value = value * 1.5; // Alteración
+            }
+
+            // Animación del multímetro
+            document.getElementById('meterValue').textContent = value.toFixed(2);
+            
+            let logMsg = `Medición en ${tp.toUpperCase()}: ${value.toFixed(2)} ${unit}. `;
+            if (currentMode === 'voltage' && currentFault !== 'none') {
+                logMsg += '⚠️ Valor fuera de rango normal.';
+            } else if (currentMode === 'voltage') {
+                logMsg += '✅ Valor dentro de especificaciones.';
+            }
+            document.getElementById('consoleLog').textContent = logMsg;
+        }
+
+        function diagnose(component) {
+            const buttons = document.querySelectorAll('.fault-btn');
+            buttons.forEach(btn => btn.classList.remove('correct', 'incorrect'));
+            
+            const selectedBtn = event.target;
+            
+            if (component === currentFault) {
+                selectedBtn.classList.add('correct');
+                document.getElementById('consoleLog').innerHTML = `<strong style="color:#10b981;">🎉 ¡CORRECTO! Has identificado la falla: ${faultValues[component].desc}</strong>`;
+            } else {
+                selectedBtn.classList.add('incorrect');
+                let hint = '';
+                if (currentMode === 'voltage') {
+                    hint = 'Revisa las mediciones de voltaje en TP1, TP2 y TP3. Compara con los valores normales.';
+                } else {
+                    hint = 'Cambia el multímetro a modo Voltaje para un mejor diagnóstico.';
+                }
+                document.getElementById('consoleLog').innerHTML = `<strong style="color:#ef4444;">❌ Incorrecto. ${hint}</strong>`;
+            }
+        }
+
+        function injectRandomFault() {
+            const faults = ['r1', 'r2', 'q1', 'r3'];
+            currentFault = faults[Math.floor(Math.random() * faults.length)];
+            
+            document.getElementById('circuitStatus').style.display = 'none';
+            document.getElementById('faultStatus').style.display = 'inline-block';
+            document.getElementById('faultName').textContent = '??? (Desconocida)';
+            
+            document.getElementById('consoleLog').innerHTML = `<strong style="color:#f59e0b;">⚡ FALLA INYECTADA. El circuito presenta un problema. Usa el multímetro para diagnosticarlo.</strong>`;
+            document.getElementById('meterValue').textContent = '---';
+            
+            // Resetear botones
+            document.querySelectorAll('.fault-btn').forEach(btn => btn.classList.remove('correct', 'incorrect'));
+        }
+
+        function resetCircuit() {
+            currentFault = 'none';
+            document.getElementById('circuitStatus').style.display = 'inline-block';
+            document.getElementById('faultStatus').style.display = 'none';
+            document.getElementById('meterValue').textContent = '0.00';
+            document.getElementById('consoleLog').textContent = 'Circuito reseteado a estado normal. Selecciona un punto de prueba.';
+            document.querySelectorAll('.fault-btn').forEach(btn => btn.classList.remove('correct', 'incorrect'));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador: Circuito LED Interactivo</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #c0392b 0%, #922b21 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #c0392b; text-align: center; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 25px; }
+        .circuit-workspace { background: #2c3e50; padding: 30px; border-radius: 10px; margin: 20px 0; position: relative; min-height: 400px; }
+        .circuit-svg { width: 100%; height: 300px; }
+        .controls { background: #ecf0f1; padding: 25px; border-radius: 10px; margin: 20px 0; }
+        .control-group { margin: 15px 0; }
+        .control-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #2c3e50; }
+        .control-group input[type="range"] { width: 100%; }
+        .control-group select { width: 100%; padding: 10px; border: 2px solid #bdc3c7; border-radius: 8px; }
+        .value-display { display: inline-block; background: #3498db; color: white; padding: 5px 15px; border-radius: 15px; margin-left: 10px; font-weight: bold; }
+        .measurements { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0; }
+        .measurement-card { background: white; padding: 20px; border-radius: 10px; text-align: center; border-top: 4px solid #c0392b; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .measurement-value { font-size: 32px; font-weight: bold; color: #c0392b; margin: 10px 0; }
+        .measurement-label { color: #7f8c8d; font-size: 14px; }
+        .led-visual { text-align: center; margin: 20px 0; }
+        .led-bulb { width: 80px; height: 80px; border-radius: 50%; background: #555; margin: 0 auto; transition: all 0.3s; box-shadow: 0 0 20px rgba(0,0,0,0.3); }
+        .led-bulb.on { background: #ffeb3b; box-shadow: 0 0 40px #ffeb3b, 0 0 60px #ffeb3b; }
+        .info-panel { background: #fff3cd; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #f39c12; }
+        .info-panel h3 { color: #856404; margin-bottom: 10px; }
+        .formula { background: #2c3e50; color: #2ecc71; padding: 15px; border-radius: 8px; text-align: center; font-family: 'Courier New', monospace; font-size: 18px; margin: 15px 0; }
+        .toggle-btn { padding: 15px 30px; background: #c0392b; color: white; border: none; border-radius: 25px; cursor: pointer; font-size: 18px; font-weight: bold; margin: 10px; transition: all 0.3s; }
+        .toggle-btn:hover { background: #922b21; transform: translateY(-2px); }
+        .toggle-btn.on { background: #27ae60; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💡 Simulador: Circuito LED Interactivo</h1>
+        <p class="subtitle">Arma y prueba tu primer circuito con LED</p>
+
+        <div class="circuit-workspace">
+            <svg class="circuit-svg" viewBox="0 0 800 300">
+                <!-- Batería -->
+                <rect x="50" y="100" width="60" height="100" fill="#3498db" rx="5"/>
+                <text x="80" y="155" fill="white" font-size="14" text-anchor="middle">9V</text>
+                <text x="80" y="220" fill="white" font-size="12" text-anchor="middle">Batería</text>
+                
+                <!-- Cables -->
+                <line x1="110" y1="120" x2="250" y2="120" stroke="#f39c12" stroke-width="4"/>
+                <line x1="250" y1="120" x2="250" y2="180" stroke="#f39c12" stroke-width="4"/>
+                <line x1="250" y1="220" x2="400" y2="220" stroke="#f39c12" stroke-width="4"/>
+                <line x1="400" y1="180" x2="400" y2="220" stroke="#f39c12" stroke-width="4"/>
+                <line x1="400" y1="120" x2="550" y2="120" stroke="#f39c12" stroke-width="4"/>
+                <line x1="550" y1="120" x2="550" y2="180" stroke="#f39c12" stroke-width="4"/>
+                <line x1="550" y1="220" x2="700" y2="220" stroke="#f39c12" stroke-width="4"/>
+                <line x1="700" y1="120" x2="700" y2="220" stroke="#f39c12" stroke-width="4"/>
+                <line x1="700" y1="170" x2="110" y2="170" stroke="#f39c12" stroke-width="4"/>
+                
+                <!-- Resistencia -->
+                <rect x="220" y="150" width="60" height="40" fill="#e74c3c" rx="5"/>
+                <text x="250" y="175" fill="white" font-size="12" text-anchor="middle" id="resistorValue">330Ω</text>
+                <text x="250" y="250" fill="white" font-size="12" text-anchor="middle">Resistencia</text>
+                
+                <!-- LED -->
+                <circle cx="400" cy="150" r="30" fill="#555" id="ledBulb"/>
+                <text x="400" y="250" fill="white" font-size="12" text-anchor="middle">LED</text>
+                
+                <!-- Interruptor -->
+                <rect x="520" y="140" width="60" height="40" fill="#95a5a6" rx="5" id="switchBox"/>
+                <text x="550" y="165" fill="white" font-size="12" text-anchor="middle" id="switchText">OFF</text>
+                <text x="550" y="250" fill="white" font-size="12" text-anchor="middle">Interruptor</text>
+                
+                <!-- Corriente (animada cuando está encendido) -->
+                <circle cx="0" cy="0" r="5" fill="#f1c40f" id="currentDot" style="display: none;"/>
+            </svg>
+        </div>
+
+        <div style="text-align: center; margin: 20px 0;">
+            <button class="toggle-btn" id="toggleBtn" onclick="toggleCircuit()">🔘 Encender Circuito</button>
+        </div>
+
+        <div class="led-visual">
+            <div class="led-bulb" id="ledVisual"></div>
+            <p style="margin-top: 10px; font-weight: bold; color: #2c3e50;" id="ledStatus">LED Apagado</p>
+        </div>
+
+        <div class="controls">
+            <h3 style="margin-bottom: 15px; color: #2c3e50;">⚙️ Controles del Circuito</h3>
+            
+            <div class="control-group">
+                <label>Voltaje de la Batería: <span class="value-display" id="voltageDisplay">9V</span></label>
+                <input type="range" id="voltageSlider" min="1" max="12" value="9" step="0.5" oninput="updateCircuit()">
+            </div>
+
+            <div class="control-group">
+                <label>Valor de la Resistencia: <span class="value-display" id="resistanceDisplay">330Ω</span></label>
+                <select id="resistanceSelect" onchange="updateCircuit()">
+                    <option value="100">100Ω</option>
+                    <option value="220">220Ω</option>
+                    <option value="330" selected>330Ω</option>
+                    <option value="470">470Ω</option>
+                    <option value="1000">1kΩ</option>
+                    <option value="2200">2.2kΩ</option>
+                    <option value="4700">4.7kΩ</option>
+                    <option value="10000">10kΩ</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="measurements">
+            <div class="measurement-card">
+                <div class="measurement-label">Voltaje en LED</div>
+                <div class="measurement-value" id="vLed">2.0V</div>
+            </div>
+            <div class="measurement-card">
+                <div class="measurement-label">Voltaje en Resistencia</div>
+                <div class="measurement-value" id="vRes">7.0V</div>
+            </div>
+            <div class="measurement-card">
+                <div class="measurement-label">Corriente del Circuito</div>
+                <div class="measurement-value" id="current">21.2mA</div>
+            </div>
+            <div class="measurement-card">
+                <div class="measurement-label">Brillo del LED</div>
+                <div class="measurement-value" id="brightness">0%</div>
+            </div>
+        </div>
+
+        <div class="formula">
+            R = (V_fuente - V_LED) ÷ I_LED<br>
+            <span id="formulaCalc">R = (9V - 2V) ÷ 0.02A = 350Ω → 330Ω</span>
+        </div>
+
+        <div class="info-panel">
+            <h3>📋 Información del Circuito</h3>
+            <p id="circuitInfo">Un LED típico necesita ~2V y ~20mA. La resistencia limita la corriente para proteger el LED. Sin resistencia, el LED se quemaría.</p>
+        </div>
+    </div>
+
+    <script>
+        let circuitOn = false;
+        const V_LED = 2.0; // Voltaje típico de LED rojo
+
+        function toggleCircuit() {
+            circuitOn = !circuitOn;
+            const btn = document.getElementById('toggleBtn');
+            const ledBulb = document.getElementById('ledBulb');
+            const ledVisual = document.getElementById('ledVisual');
+            const ledStatus = document.getElementById('ledStatus');
+            const switchText = document.getElementById('switchText');
+            const switchBox = document.getElementById('switchBox');
+
+            if (circuitOn) {
+                btn.textContent = '🔘 Apagar Circuito';
+                btn.classList.add('on');
+                ledBulb.setAttribute('fill', '#ffeb3b');
+                ledBulb.setAttribute('filter', 'drop-shadow(0 0 10px #ffeb3b)');
+                ledVisual.classList.add('on');
+                ledStatus.textContent = 'LED Encendido ✨';
+                ledStatus.style.color = '#27ae60';
+                switchText.textContent = 'ON';
+                switchBox.setAttribute('fill', '#27ae60');
+            } else {
+                btn.textContent = '🔘 Encender Circuito';
+                btn.classList.remove('on');
+                ledBulb.setAttribute('fill', '#555');
+                ledBulb.removeAttribute('filter');
+                ledVisual.classList.remove('on');
+                ledStatus.textContent = 'LED Apagado';
+                ledStatus.style.color = '#c0392b';
+                switchText.textContent = 'OFF';
+                switchBox.setAttribute('fill', '#95a5a6');
+            }
+
+            updateCircuit();
+        }
+
+        function updateCircuit() {
+            const voltage = parseFloat(document.getElementById('voltageSlider').value);
+            const resistance = parseInt(document.getElementById('resistanceSelect').value);
+
+            document.getElementById('voltageDisplay').textContent = voltage + 'V';
+            document.getElementById('resistanceDisplay').textContent = resistance >= 1000 ? (resistance/1000) + 'kΩ' : resistance + 'Ω';
+            document.getElementById('resistorValue').textContent = resistance >= 1000 ? (resistance/1000) + 'kΩ' : resistance + 'Ω';
+
+            const vRes = circuitOn ? Math.max(0, voltage - V_LED) : 0;
+            const current = circuitOn ? (vRes / resistance) * 1000 : 0; // en mA
+            const brightness = circuitOn ? Math.min(100, (current / 20) * 100) : 0;
+
+            document.getElementById('vLed').textContent = circuitOn ? V_LED.toFixed(1) + 'V' : '0V';
+            document.getElementById('vRes').textContent = vRes.toFixed(1) + 'V';
+            document.getElementById('current').textContent = current.toFixed(1) + 'mA';
+            document.getElementById('brightness').textContent = brightness.toFixed(0) + '%';
+
+            document.getElementById('formulaCalc').textContent = 
+                `R = (${voltage}V - ${V_LED}V) ÷ 0.02A = ${((voltage - V_LED) / 0.02).toFixed(0)}Ω → ${resistance}Ω`;
+
+            const info = document.getElementById('circuitInfo');
+            if (current > 30) {
+                info.innerHTML = '<strong style="color: #e74c3c;">⚠️ ¡CUIDADO!</strong> La corriente es muy alta (' + current.toFixed(1) + 'mA). El LED podría quemarse. Usa una resistencia mayor.';
+            } else if (current < 5 && circuitOn) {
+                info.innerHTML = '<strong style="color: #f39c12;">💡 Nota:</strong> La corriente es muy baja (' + current.toFixed(1) + 'mA). El LED brillará tenuemente. Usa una resistencia menor para más brillo.';
+            } else if (circuitOn) {
+                info.innerHTML = '<strong style="color: #27ae60;">✅ Perfecto:</strong> La corriente es ideal (' + current.toFixed(1) + 'mA). El LED brilla correctamente sin riesgo de daño.';
+            } else {
+                info.innerHTML = 'El circuito está apagado. Enciende el interruptor para ver el LED en acción.';
+            }
+        }
+
+        updateCircuit();
+    </script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Motores Industriales - VFD - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); min-height: 100vh; padding: 2rem; color: white; }
+        .container { max-width: 1200px; margin: 0 auto; background: #ffffff; border-radius: 12px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.5); color: #1e293b; }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #e2e8f0; }
+        .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        @media (max-width: 900px) { .sim-grid { grid-template-columns: 1fr; } }
+        
+        .motor-view { background: #0f172a; border-radius: 12px; padding: 1.5rem; text-align: center; border: 4px solid #334155; }
+        .motor-view h3 { color: #fbbf24; margin-bottom: 1rem; }
+        canvas { width: 100%; height: 300px; display: block; background: #020617; border-radius: 6px; }
+        
+        .vfd-panel { background: #f8fafc; border-radius: 12px; padding: 1.5rem; border: 2px solid #e2e8f0; }
+        .vfd-panel h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.5rem; }
+        .control-group label { display: block; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .control-group input[type="range"] { width: 100%; height: 8px; border-radius: 4px; background: #cbd5e1; outline: none; -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+        .control-group input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #1e40af; cursor: pointer; }
+        .control-value { display: inline-block; background: #1e40af; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-weight: 700; font-size: 0.85rem; margin-left: 0.5rem; }
+        
+        .metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem; }
+        .metric-card { background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; text-align: center; }
+        .metric-label { font-size: 0.8rem; color: #64748b; margin-bottom: 0.5rem; }
+        .metric-value { font-size: 1.5rem; font-weight: 800; color: #1e40af; font-family: 'Courier New', monospace; }
+        .metric-unit { font-size: 0.9rem; color: #64748b; }
+
+        .theory { background: #f8fafc; border-left: 4px solid #1e40af; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula { background: #1e293b; color: #e2e8f0; padding: 0.75rem 1rem; border-radius: 6px; font-family: 'Courier New', monospace; margin: 0.5rem 0; font-size: 0.95rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.5rem; background: #1e40af; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚙️ Control de Motores Industriales (VFD)</h1>
+        <div class="meta"><strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 4</div>
+
+        <div class="sim-grid">
+            <div class="motor-view">
+                <h3>🔌 Motor de Inducción AC (4 Polos)</h3>
+                <canvas id="motorCanvas"></canvas>
+                <div style="margin-top: 1rem; color: #94a3b8; font-size: 0.9rem;">
+                    Estado: <span id="motorStatus" style="color: #10b981; font-weight: bold;">DETENIDO</span>
+                </div>
+            </div>
+
+            <div class="vfd-panel">
+                <h3>🎛️ Variador de Frecuencia (VFD)</h3>
+                
+                <div class="control-group">
+                    <label>Frecuencia de Salida (Hz)
+                        <span class="control-value" id="freqVal">0 Hz</span>
+                    </label>
+                    <input type="range" id="freqSlider" min="0" max="60" value="0" step="1">
+                </div>
+
+                <div class="control-group">
+                    <label>Voltaje de Salida (V)
+                        <span class="control-value" id="voltVal">0 V</span>
+                    </label>
+                    <input type="range" id="voltSlider" min="0" max="480" value="0" step="10">
+                </div>
+
+                <div class="control-group">
+                    <label>Carga Mecánica (Torque)
+                        <span class="control-value" id="loadVal">0%</span>
+                    </label>
+                    <input type="range" id="loadSlider" min="0" max="100" value="0" step="5">
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Velocidad Síncrona</div>
+                        <div class="metric-value" id="nsVal">0</div>
+                        <div class="metric-unit">RPM</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Velocidad Real (Rotor)</div>
+                        <div class="metric-value" id="nrVal">0</div>
+                        <div class="metric-unit">RPM</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Deslizamiento (s)</div>
+                        <div class="metric-value" id="slipVal">0</div>
+                        <div class="metric-unit">%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Potencia Mecánica</div>
+                        <div class="metric-value" id="powerVal">0</div>
+                        <div class="metric-unit">HP</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Control de Velocidad en Motores AC</h3>
+            <ul>
+                <li><strong>VFD (Variable Frequency Drive):</strong> Varía la frecuencia y el voltaje de alimentación para controlar la velocidad del motor manteniendo el flujo magnético constante (relación V/f constante).</li>
+                <li><strong>Velocidad Síncrona (Ns):</strong> Velocidad del campo magnético rotativo. Depende de la frecuencia y el número de polos.</li>
+                <li><strong>Deslizamiento (s):</strong> Diferencia entre la velocidad síncrona y la velocidad real del rotor. Es necesario para producir torque.</li>
+                <li><strong>Control V/f:</strong> Para mantener el torque constante a bajas velocidades, el voltaje debe reducirse proporcionalmente a la frecuencia.</li>
+            </ul>
+            <div class="formula">Ns = (120 × f) / P [RPM] (donde P = nº de polos)</div>
+            <div class="formula">s = [(Ns - Nr) / Ns] × 100 [%]</div>
+            <div class="formula">P_mec = (T × Nr) / 7127 [HP] (T en lb-ft)</div>
+        </div>
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('motorCanvas');
+        const ctx = canvas.getContext('2d');
+        let rotationAngle = 0;
+        let fieldAngle = 0;
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const freqSlider = document.getElementById('freqSlider');
+        const voltSlider = document.getElementById('voltSlider');
+        const loadSlider = document.getElementById('loadSlider');
+
+        function updateMetrics() {
+            const f = parseInt(freqSlider.value);
+            const v = parseInt(voltSlider.value);
+            const load = parseInt(loadSlider.value);
+            const P = 4; // 4 polos
+
+            document.getElementById('freqVal').textContent = f + ' Hz';
+            document.getElementById('voltVal').textContent = v + ' V';
+            document.getElementById('loadVal').textContent = load + '%';
+
+            const Ns = (120 * f) / P;
+            document.getElementById('nsVal').textContent = Math.round(Ns);
+
+            // Simulación de deslizamiento: aumenta con la carga
+            const maxSlip = 5; // 5% a plena carga
+            const slip = (load / 100) * maxSlip;
+            const Nr = Ns * (1 - slip / 100);
+            
+            document.getElementById('nrVal').textContent = Math.round(Nr);
+            document.getElementById('slipVal').textContent = slip.toFixed(2);
+
+            // Potencia simulada
+            const torque = (load / 100) * 50; // lb-ft max
+            const powerHP = (torque * Nr) / 7127;
+            document.getElementById('powerVal').textContent = powerHP.toFixed(2);
+
+            const statusEl = document.getElementById('motorStatus');
+            if (f === 0) { statusEl.textContent = 'DETENIDO'; statusEl.style.color = '#ef4444'; }
+            else if (Nr < 100) { statusEl.textContent = 'BAJA VELOCIDAD'; statusEl.style.color = '#f59e0b'; }
+            else { statusEl.textContent = 'OPERANDO'; statusEl.style.color = '#10b981'; }
+        }
+
+        function drawMotor() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const f = parseInt(freqSlider.value);
+            const load = parseInt(loadSlider.value);
+            const P = 4;
+            const Ns = (120 * f) / P;
+            const slip = (load / 100) * 5;
+            const Nr = Ns * (1 - slip / 100);
+
+            const cx = w / 2;
+            const cy = h / 2;
+            const radius = 80;
+
+            // Estator (carcasa)
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 12;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius + 10, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Bobinas del estator
+            for (let i = 0; i < P; i++) {
+                const angle = (i / P) * Math.PI * 2;
+                const x = cx + Math.cos(angle) * radius;
+                const y = cy + Math.sin(angle) * radius;
+                ctx.fillStyle = i % 2 === 0 ? '#ef4444' : '#3b82f6';
+                ctx.beginPath();
+                ctx.arc(x, y, 15, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Rotor (gira a velocidad Nr)
+            // Ajustar velocidad de animación para visualización
+            const animSpeed = (Nr / 60) * 0.05; 
+            rotationAngle += animSpeed;
+
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(rotationAngle);
+
+            // Eje
+            ctx.fillStyle = '#94a3b8';
+            ctx.beginPath();
+            ctx.arc(0, 0, 20, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Barras del rotor (jaula de ardilla)
+            const numBars = 16;
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 6;
+            for (let i = 0; i < numBars; i++) {
+                const barAngle = (i / numBars) * Math.PI * 2;
+                const x1 = Math.cos(barAngle) * 30;
+                const y1 = Math.sin(barAngle) * 30;
+                const x2 = Math.cos(barAngle) * 70;
+                const y2 = Math.sin(barAngle) * 70;
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.stroke();
+            }
+            // Anillos del rotor
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.arc(0, 0, 30, 0, Math.PI*2); ctx.stroke();
+            ctx.beginPath(); ctx.arc(0, 0, 70, 0, Math.PI*2); ctx.stroke();
+
+            ctx.restore();
+
+            // Campo magnético rotativo (gira a Ns)
+            if (f > 0) {
+                const fieldSpeed = (Ns / 60) * 0.05;
+                fieldAngle += fieldSpeed;
+                
+                ctx.strokeStyle = 'rgba(16, 185, 129, 0.3)';
+                ctx.lineWidth = 2;
+                for(let i=0; i<8; i++) {
+                    const a = fieldAngle + (i/8)*Math.PI*2;
+                    ctx.beginPath();
+                    ctx.moveTo(cx + Math.cos(a)*95, cy + Math.sin(a)*95);
+                    ctx.lineTo(cx + Math.cos(a)*115, cy + Math.sin(a)*115);
+                    ctx.stroke();
+                }
+            }
+        }
+
+        function animate() {
+            drawMotor();
+            requestAnimationFrame(animate);
+        }
+
+        freqSlider.addEventListener('input', updateMetrics);
+        voltSlider.addEventListener('input', updateMetrics);
+        loadSlider.addEventListener('input', updateMetrics);
+
+        updateMetrics();
+        animate();
+    </script>
+</body>
+</html>

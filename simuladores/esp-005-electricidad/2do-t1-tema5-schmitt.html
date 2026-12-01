@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador: Disparador de Schmitt</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1100px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #e67e22; text-align: center; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 25px; }
+        .workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+        .scope-display { background: #1a1a2e; padding: 20px; border-radius: 10px; }
+        .scope-display h3 { color: #00ff00; margin-bottom: 15px; text-align: center; }
+        canvas { width: 100%; background: #000; border-radius: 5px; }
+        .controls { background: #f8f9fa; padding: 20px; border-radius: 10px; }
+        .control-group { margin: 15px 0; }
+        .control-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #2c3e50; }
+        .control-group input[type="range"] { width: 100%; }
+        .value-display { display: inline-block; background: #f39c12; color: white; padding: 5px 15px; border-radius: 15px; margin-left: 10px; font-weight: bold; }
+        .hysteresis-diagram { background: #ecf0f1; padding: 20px; border-radius: 10px; text-align: center; margin: 20px 0; }
+        .measurements { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0; }
+        .measurement-card { background: #ecf0f1; padding: 15px; border-radius: 8px; text-align: center; }
+        .measurement-value { font-size: 24px; font-weight: bold; color: #e67e22; }
+        .measurement-label { color: #7f8c8d; font-size: 12px; }
+        .info { background: #fef5e7; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #f39c12; }
+        .toggle-btn { padding: 10px 20px; background: #e67e22; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; margin: 5px; }
+        .toggle-btn:hover { background: #d35400; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ Simulador: Disparador de Schmitt (Comparador con Histéresis)</h1>
+        <p class="subtitle">Observa cómo la histéresis elimina los rebotes causados por el ruido</p>
+
+        <div class="workspace">
+            <div class="scope-display">
+                <h3>📊 Entrada con Ruido vs Salida Limpia</h3>
+                <canvas id="scopeCanvas" width="500" height="300"></canvas>
+                <div style="display: flex; justify-content: space-around; margin-top: 10px;">
+                    <span style="color: #00ff00;">● Entrada (con ruido)</span>
+                    <span style="color: #ff0000;">● Salida (limpia)</span>
+                </div>
+            </div>
+            <div class="controls">
+                <h3 style="margin-bottom: 15px;">⚙️ Controles</h3>
+                <div class="control-group">
+                    <label>Nivel de ruido: <span class="value-display" id="noiseDisplay">0%</span></label>
+                    <input type="range" id="noiseSlider" min="0" max="100" value="0" oninput="updateCircuit()">
+                </div>
+                <div class="control-group">
+                    <label>Histéresis (Vh): <span class="value-display" id="hystDisplay">1.0V</span></label>
+                    <input type="range" id="hystSlider" min="0" max="5" step="0.1" value="1" oninput="updateCircuit()">
+                </div>
+                <div class="control-group">
+                    <label>Frecuencia de señal: <span class="value-display" id="freqDisplay">1 Hz</span></label>
+                    <input type="range" id="freqSlider" min="0.5" max="5" step="0.1" value="1" oninput="updateCircuit()">
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="toggle-btn" onclick="toggleNoise()">🔊 Activar/Desactivar Ruido</button>
+                    <button class="toggle-btn" onclick="toggleHysteresis()">🔄 Con/Sin Histéresis</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hysteresis-diagram">
+            <h3 style="margin-bottom: 15px;">📐 Diagrama de Histéresis</h3>
+            <canvas id="hystCanvas" width="500" height="200"></canvas>
+        </div>
+
+        <div class="measurements">
+            <div class="measurement-card">
+                <div class="measurement-label">Umbral Superior (Vth+)</div>
+                <div class="measurement-value" id="vthPlus">1.5V</div>
+            </div>
+            <div class="measurement-card">
+                <div class="measurement-label">Umbral Inferior (Vth-)</div>
+                <div class="measurement-value" id="vthMinus">-1.5V</div>
+            </div>
+            <div class="measurement-card">
+                <div class="measurement-label">Ancho de Histéresis</div>
+                <div class="measurement-value" id="hystWidth">3.0V</div>
+            </div>
+            <div class="measurement-card">
+                <div class="measurement-label">Estado de Salida</div>
+                <div class="measurement-value" id="outputState">ALTO</div>
+            </div>
+        </div>
+
+        <div class="info">
+            <strong>📋 ¿Qué es la histéresis?</strong><br>
+            La histéresis crea <strong>dos umbrales de conmutación</strong> diferentes: uno para subir y otro para bajar. Esto evita que el comparador oscile cuando la señal de entrada tiene ruido cerca del umbral. Es esencial en interfaces digitales y eliminadores de rebotes.
+        </div>
+    </div>
+
+    <script>
+        let noiseEnabled = true;
+        let hysteresisEnabled = true;
+        let time = 0;
+        let outputState = 1;
+
+        function toggleNoise() {
+            noiseEnabled = !noiseEnabled;
+            updateCircuit();
+        }
+
+        function toggleHysteresis() {
+            hysteresisEnabled = !hysteresisEnabled;
+            updateCircuit();
+        }
+
+        function updateCircuit() {
+            const noise = parseInt(document.getElementById('noiseSlider').value);
+            const hyst = parseFloat(document.getElementById('hystSlider').value);
+            const freq = parseFloat(document.getElementById('freqSlider').value);
+
+            document.getElementById('noiseDisplay').textContent = noise + '%';
+            document.getElementById('hystDisplay').textContent = hyst.toFixed(1) + 'V';
+            document.getElementById('freqDisplay').textContent = freq.toFixed(1) + ' Hz';
+
+            const vthPlus = hyst / 2;
+            const vthMinus = -hyst / 2;
+
+            document.getElementById('vthPlus').textContent = vthPlus.toFixed(2) + 'V';
+            document.getElementById('vthMinus').textContent = vthMinus.toFixed(2) + 'V';
+            document.getElementById('hystWidth').textContent = hyst.toFixed(2) + 'V';
+
+            drawScope(noise, hyst, freq, vthPlus, vthMinus);
+            drawHysteresisDiagram(vthPlus, vthMinus);
+        }
+
+        function drawScope(noise, hyst, freq, vthPlus, vthMinus) {
+            const canvas = document.getElementById('scopeCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Grid
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 1;
+            for (let i = 0; i < canvas.width; i += 50) {
+                ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height); ctx.stroke();
+            }
+            for (let i = 0; i < canvas.height; i += 30) {
+                ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(canvas.width, i); ctx.stroke();
+            }
+
+            const yScale = canvas.height / 10;
+            const centerX = canvas.height / 2;
+
+            // Threshold lines
+            ctx.strokeStyle = '#ffff00';
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(0, centerX - vthPlus * yScale);
+            ctx.lineTo(canvas.width, centerX - vthPlus * yScale);
+            ctx.moveTo(0, centerX - vthMinus * yScale);
+            ctx.lineTo(canvas.width, centerX - vthMinus * yScale);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = '#ffff00';
+            ctx.font = '12px Arial';
+            ctx.fillText('Vth+', 10, centerX - vthPlus * yScale - 5);
+            ctx.fillText('Vth-', 10, centerX - vthMinus * yScale - 5);
+
+            // Input signal with noise
+            ctx.strokeStyle = '#00ff00';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            let prevInput = 0;
+            for (let x = 0; x < canvas.width; x++) {
+                const t = (x / canvas.width) * Math.PI * 2 * freq + time;
+                let input = Math.sin(t) * 2;
+                
+                if (noiseEnabled) {
+                    input += (Math.random() - 0.5) * (noise / 100) * 3;
+                }
+
+                if (x === 0) ctx.moveTo(x, centerX - input * yScale);
+                else ctx.lineTo(x, centerX - input * yScale);
+                
+                prevInput = input;
+            }
+            ctx.stroke();
+
+            // Output signal (with or without hysteresis)
+            ctx.strokeStyle = '#ff0000';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            let currentOutput = outputState * 3;
+            
+            for (let x = 0; x < canvas.width; x++) {
+                const t = (x / canvas.width) * Math.PI * 2 * freq + time;
+                let input = Math.sin(t) * 2;
+                
+                if (noiseEnabled) {
+                    input += (Math.random() - 0.5) * (noise / 100) * 3;
+                }
+
+                if (hysteresisEnabled) {
+                    if (input > vthPlus) currentOutput = 3;
+                    else if (input < vthMinus) currentOutput = -3;
+                } else {
+                    if (input > 0) currentOutput = 3;
+                    else currentOutput = -3;
+                }
+
+                if (x === 0) ctx.moveTo(x, centerX - currentOutput * yScale);
+                else ctx.lineTo(x, centerX - currentOutput * yScale);
+            }
+            ctx.stroke();
+
+            outputState = currentOutput > 0 ? 1 : -1;
+            document.getElementById('outputState').textContent = outputState > 0 ? 'ALTO (+V)' : 'BAJO (-V)';
+            document.getElementById('outputState').style.color = outputState > 0 ? '#27ae60' : '#e74c3c';
+
+            time += 0.05;
+            requestAnimationFrame(() => drawScope(noise, hyst, freq, vthPlus, vthMinus));
+        }
+
+        function drawHysteresisDiagram(vthPlus, vthMinus) {
+            const canvas = document.getElementById('hystCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.fillStyle = '#ecf0f1';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Axes
+            ctx.strokeStyle = '#2c3e50';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(50, 20);
+            ctx.lineTo(50, 180);
+            ctx.lineTo(480, 180);
+            ctx.stroke();
+
+            // Labels
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'bold 14px Arial';
+            ctx.fillText('Vin', 230, 195);
+            ctx.save();
+            ctx.translate(15, 100);
+            ctx.rotate(-Math.PI/2);
+            ctx.fillText('Vout', 0, 0);
+            ctx.restore();
+
+            // Hysteresis loop
+            ctx.strokeStyle = '#e67e22';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            const xScale = (canvas.width - 100) / 10;
+            const yScale = (canvas.height - 40) / 8;
+            const centerX = 50 + 5 * xScale;
+            const centerY = 100;
+
+            // Going up
+            ctx.moveTo(50, centerY + 3 * yScale);
+            ctx.lineTo(centerX + vthPlus * xScale, centerY + 3 * yScale);
+            ctx.lineTo(centerX + vthPlus * xScale, centerY - 3 * yScale);
+            ctx.lineTo(480, centerY - 3 * yScale);
+            
+            // Going down
+            ctx.moveTo(480, centerY - 3 * yScale);
+            ctx.lineTo(centerX + vthMinus * xScale, centerY - 3 * yScale);
+            ctx.lineTo(centerX + vthMinus * xScale, centerY + 3 * yScale);
+            ctx.lineTo(50, centerY + 3 * yScale);
+            
+            ctx.stroke();
+
+            // Threshold markers
+            ctx.fillStyle = '#e74c3c';
+            ctx.font = 'bold 12px Arial';
+            ctx.fillText('Vth-', centerX + vthMinus * xScale - 15, 175);
+            ctx.fillText('Vth+', centerX + vthPlus * xScale - 15, 175);
+
+            // Arrows
+            ctx.fillStyle = '#27ae60';
+            ctx.fillText('↑ Sube aquí', centerX + vthPlus * xScale + 10, centerY - 3 * yScale - 10);
+            ctx.fillText('↓ Baja aquí', centerX + vthMinus * xScale + 10, centerY + 3 * yScale + 20);
+        }
+
+        updateCircuit();
+    </script>
+</body>
+</html>

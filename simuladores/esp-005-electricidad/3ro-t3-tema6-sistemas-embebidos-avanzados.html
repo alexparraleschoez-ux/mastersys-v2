@@ -1,0 +1,255 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas Embebidos Avanzados - RTOS - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); min-height: 100vh; padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #e2e8f0; }
+        
+        .rtos-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; margin-bottom: 2rem; }
+        @media (max-width: 900px) { .rtos-grid { grid-template-columns: 1fr; } }
+        
+        .task-panel { background: #f8fafc; border-radius: 12px; padding: 1.5rem; }
+        .task-panel h3 { color: #1e40af; margin-bottom: 1rem; }
+        .task-form { display: grid; gap: 1rem; margin-bottom: 1.5rem; }
+        .task-form input, .task-form select { padding: 0.75rem; border: 2px solid #cbd5e1; border-radius: 6px; font-size: 1rem; }
+        .btn { padding: 0.75rem 1.5rem; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+        .btn-primary { background: #1e40af; color: white; width: 100%; }
+        .btn-primary:hover { background: #1e3a8a; }
+        .btn-danger { background: #ef4444; color: white; }
+        .btn-danger:hover { background: #dc2626; }
+        .btn-success { background: #10b981; color: white; }
+        
+        .task-list { max-height: 300px; overflow-y: auto; }
+        .task-item { background: white; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.75rem; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .task-info { flex: 1; }
+        .task-name { font-weight: 700; color: #1e293b; }
+        .task-meta { font-size: 0.8rem; color: #64748b; }
+        .task-priority { padding: 0.25rem 0.5rem; border-radius: 12px; font-size: 0.75rem; font-weight: 700; color: white; margin-right: 0.5rem; }
+        .p-high { background: #ef4444; }
+        .p-med { background: #f59e0b; }
+        .p-low { background: #10b981; }
+        
+        .scheduler-view { background: #0f172a; border-radius: 12px; padding: 1.5rem; color: white; }
+        .scheduler-view h3 { color: #fbbf24; margin-bottom: 1rem; text-align: center; }
+        
+        .cpu-status { background: #1e293b; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; text-align: center; }
+        .cpu-label { font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.5rem; }
+        .cpu-value { font-size: 1.5rem; font-weight: 800; font-family: 'Courier New', monospace; }
+        .cpu-running { color: #10b981; }
+        .cpu-idle { color: #64748b; }
+        
+        .gantt-container { background: #020617; border-radius: 8px; padding: 1rem; overflow-x: auto; }
+        .gantt-row { display: flex; align-items: center; margin-bottom: 0.5rem; height: 30px; }
+        .gantt-label { width: 100px; font-size: 0.85rem; color: #94a3b8; flex-shrink: 0; }
+        .gantt-timeline { flex: 1; display: flex; height: 100%; background: #1e293b; border-radius: 4px; overflow: hidden; position: relative; }
+        .gantt-block { height: 100%; transition: width 0.1s linear; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; color: white; }
+        
+        .controls-bar { display: flex; gap: 0.5rem; margin-top: 1rem; }
+        
+        .theory { background: #f8fafc; border-left: 4px solid #1e40af; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.5rem; background: #1e40af; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⏱️ Sistemas Embebidos Avanzados (RTOS)</h1>
+        <div class="meta"><strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 6</div>
+
+        <div class="rtos-grid">
+            <div class="task-panel">
+                <h3>📋 Gestión de Tareas</h3>
+                <div class="task-form">
+                    <input type="text" id="taskName" placeholder="Nombre de la tarea (ej: Leer Sensor)">
+                    <select id="taskPriority">
+                        <option value="high">🔴 Alta Prioridad</option>
+                        <option value="med" selected>🟡 Media Prioridad</option>
+                        <option value="low">🟢 Baja Prioridad</option>
+                    </select>
+                    <input type="number" id="taskTime" placeholder="Tiempo ejecución (ms)" value="100" min="10" max="1000">
+                    <button class="btn btn-primary" onclick="addTask()">➕ Agregar Tarea</button>
+                </div>
+
+                <div class="task-list" id="taskList">
+                    <!-- Tareas se agregan aquí -->
+                </div>
+
+                <div class="controls-bar">
+                    <button class="btn btn-success" onclick="toggleScheduler()" id="btnScheduler">▶️ Iniciar RTOS</button>
+                    <button class="btn btn-danger" onclick="resetSystem()">🔄 Reset</button>
+                </div>
+            </div>
+
+            <div class="scheduler-view">
+                <h3>🧠 Planificador (Scheduler) en Tiempo Real</h3>
+                
+                <div class="cpu-status">
+                    <div class="cpu-label">Estado de la CPU</div>
+                    <div class="cpu-value cpu-idle" id="cpuState">IDLE</div>
+                </div>
+
+                <div class="gantt-container" id="ganttContainer">
+                    <div class="gantt-row">
+                        <div class="gantt-label">CPU Timeline</div>
+                        <div class="gantt-timeline" id="cpuTimeline"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 RTOS y Planificación de Tareas</h3>
+            <ul>
+                <li><strong>RTOS (Real-Time Operating System):</strong> Sistema operativo diseñado para garantizar tiempos de respuesta deterministas. Usado en sistemas críticos (frenos ABS, marcapasos, drones).</li>
+                <li><strong>Planificador (Scheduler):</strong> Algoritmo que decide qué tarea se ejecuta en cada momento. El más común es <strong>Priority Preemptive</strong> (la tarea de mayor prioridad siempre gana).</li>
+                <li><strong>Estados de Tarea:</strong> Ready (lista para ejecutar), Running (usando CPU), Blocked (esperando evento), Suspended.</li>
+                <li><strong>Diagrama de Gantt:</strong> Representación visual de la asignación de la CPU a lo largo del tiempo.</li>
+            </ul>
+        </div>
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        let tasks = [];
+        let isRunning = false;
+        let schedulerInterval = null;
+        let currentTime = 0;
+        let currentTask = null;
+        let taskRemainingTime = 0;
+
+        const colors = { high: '#ef4444', med: '#f59e0b', low: '#10b981' };
+        const priorityVal = { high: 3, med: 2, low: 1 };
+
+        function addTask() {
+            const name = document.getElementById('taskName').value.trim();
+            const priority = document.getElementById('taskPriority').value;
+            const time = parseInt(document.getElementById('taskTime').value);
+
+            if (!name || isNaN(time)) {
+                alert('Por favor completa todos los campos correctamente.');
+                return;
+            }
+
+            tasks.push({ id: Date.now(), name, priority, time, remaining: time });
+            renderTasks();
+            document.getElementById('taskName').value = '';
+        }
+
+        function removeTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            renderTasks();
+        }
+
+        function renderTasks() {
+            const list = document.getElementById('taskList');
+            list.innerHTML = tasks.map(t => `
+                <div class="task-item">
+                    <div class="task-info">
+                        <span class="task-priority p-${t.priority}">${t.priority.toUpperCase()}</span>
+                        <span class="task-name">${t.name}</span>
+                        <div class="task-meta">${t.time}ms c/ ciclo</div>
+                    </div>
+                    <button class="btn btn-danger" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onclick="removeTask(${t.id})">🗑️</button>
+                </div>
+            `).join('');
+        }
+
+        function toggleScheduler() {
+            isRunning = !isRunning;
+            const btn = document.getElementById('btnScheduler');
+            if (isRunning) {
+                btn.textContent = '⏸️ Pausar RTOS';
+                btn.style.background = '#f59e0b';
+                schedulerInterval = setInterval(schedulerTick, 50); // 50ms por tick visual
+            } else {
+                btn.textContent = '▶️ Iniciar RTOS';
+                btn.style.background = '#10b981';
+                clearInterval(schedulerInterval);
+            }
+        }
+
+        function schedulerTick() {
+            currentTime += 50;
+            
+            // Ordenar por prioridad (mayor primero)
+            const readyTasks = tasks.filter(t => t.remaining > 0).sort((a, b) => priorityVal[b.priority] - priorityVal[a.priority]);
+            
+            const cpuStateEl = document.getElementById('cpuState');
+            const timeline = document.getElementById('cpuTimeline');
+
+            if (readyTasks.length > 0) {
+                const task = readyTasks[0];
+                
+                if (currentTask !== task) {
+                    currentTask = task;
+                    taskRemainingTime = Math.min(task.time, 200); // Bloque visual de 200ms
+                }
+                
+                taskRemainingTime -= 50;
+                task.remaining -= 50;
+                
+                cpuStateEl.textContent = `EJECUTANDO: ${task.name}`;
+                cpuStateEl.className = 'cpu-value cpu-running';
+
+                // Dibujar bloque en Gantt
+                const block = document.createElement('div');
+                block.className = 'gantt-block';
+                block.style.width = '20px'; // 50ms = 20px visual
+                block.style.background = colors[task.priority];
+                block.textContent = task.name.substring(0, 3);
+                timeline.appendChild(block);
+
+                // Limitar longitud del timeline visual
+                if (timeline.children.length > 50) {
+                    timeline.removeChild(timeline.firstChild);
+                }
+
+                // Si la tarea terminó su burst, resetear (simulación cíclica)
+                if (task.remaining <= 0) {
+                    task.remaining = task.time;
+                    currentTask = null;
+                }
+            } else {
+                cpuStateEl.textContent = 'IDLE (Sin tareas)';
+                cpuStateEl.className = 'cpu-value cpu-idle';
+                currentTask = null;
+                
+                const block = document.createElement('div');
+                block.className = 'gantt-block';
+                block.style.width = '20px';
+                block.style.background = '#475569';
+                timeline.appendChild(block);
+                if (timeline.children.length > 50) timeline.removeChild(timeline.firstChild);
+            }
+        }
+
+        function resetSystem() {
+            isRunning = false;
+            clearInterval(schedulerInterval);
+            currentTime = 0;
+            currentTask = null;
+            document.getElementById('cpuTimeline').innerHTML = '';
+            document.getElementById('cpuState').textContent = 'IDLE';
+            document.getElementById('btnScheduler').textContent = '▶️ Iniciar RTOS';
+            document.getElementById('btnScheduler').style.background = '#10b981';
+            tasks.forEach(t => t.remaining = t.time);
+        }
+
+        // Tareas de ejemplo iniciales
+        tasks = [
+            { id: 1, name: 'Leer Sensor', priority: 'high', time: 100, remaining: 100 },
+            { id: 2, name: 'Actualizar LCD', priority: 'med', time: 200, remaining: 200 },
+            { id: 3, name: 'Log Datos', priority: 'low', time: 300, remaining: 300 }
+        ];
+        renderTasks();
+    </script>
+</body>
+</html>

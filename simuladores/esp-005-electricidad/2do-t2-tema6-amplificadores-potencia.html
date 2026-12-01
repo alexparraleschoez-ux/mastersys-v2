@@ -1,0 +1,527 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amplificadores de Potencia - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .class-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .class-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 0.75rem;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .class-btn:hover { border-color: #1e40af; }
+        .class-btn.active {
+            background: #1e40af;
+            color: white;
+            border-color: #1e40af;
+        }
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) { .simulator-grid { grid-template-columns: 1fr; } }
+        .waveform-display {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .waveform-display h3 { color: #fbbf24; margin-bottom: 1rem; text-align: center; }
+        canvas { width: 100%; height: 300px; display: block; border-radius: 6px; }
+        .controls-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .control-group input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #cbd5e1;
+            outline: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+        }
+        .control-group input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+            border: none;
+        }
+        .control-value {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+        .results-box {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .results-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .result-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .result-label { font-size: 0.9rem; color: #64748b; font-weight: 600; }
+        .result-value { font-size: 1.3rem; font-weight: 800; color: #1e40af; }
+        .comparison-table {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .comparison-table h3 { color: #1e40af; margin-bottom: 1rem; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 0.75rem;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        th {
+            background: #1e40af;
+            color: white;
+            font-weight: 700;
+        }
+        tr:nth-child(even) { background: #f1f5f9; }
+        .highlight { background: #fef3c7 !important; font-weight: 700; }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔊 Amplificadores de Potencia</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 6
+        </div>
+
+        <div class="class-selector">
+            <button class="class-btn active" onclick="selectClass('A')">Clase A</button>
+            <button class="class-btn" onclick="selectClass('B')">Clase B</button>
+            <button class="class-btn" onclick="selectClass('AB')">Clase AB</button>
+            <button class="class-btn" onclick="selectClass('D')">Clase D</button>
+        </div>
+
+        <div class="simulator-grid">
+            <div class="waveform-display">
+                <h3>📊 Señal de Entrada vs Salida (Clase <span id="className">A</span>)</h3>
+                <canvas id="waveformCanvas"></canvas>
+            </div>
+
+            <div class="controls-box">
+                <h3>🎛️ Parámetros</h3>
+
+                <div class="control-group">
+                    <label>Voltaje de Entrada (Vp)
+                        <span class="control-value" id="vinValue">1 V</span>
+                    </label>
+                    <input type="range" id="vin" min="0.1" max="5" value="1" step="0.1">
+                </div>
+
+                <div class="control-group">
+                    <label>Ganancia de Voltaje (Av)
+                        <span class="control-value" id="gainValue">10</span>
+                    </label>
+                    <input type="range" id="gain" min="1" max="100" value="10" step="1">
+                </div>
+
+                <div class="control-group">
+                    <label>Frecuencia (Hz)
+                        <span class="control-value" id="freqValue">1000 Hz</span>
+                    </label>
+                    <input type="range" id="frequency" min="20" max="20000" value="1000" step="100">
+                </div>
+
+                <div class="control-group">
+                    <label>Impedancia de Carga (Ω)
+                        <span class="control-value" id="loadValue">8 Ω</span>
+                    </label>
+                    <input type="range" id="load" min="4" max="16" value="8" step="1">
+                </div>
+            </div>
+        </div>
+
+        <div class="results-box">
+            <h3>📊 Características del Amplificador</h3>
+            <div class="result-item">
+                <span class="result-label">Clase de Operación</span>
+                <span class="result-value" id="classResult">A</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Eficiencia Máxima Teórica</span>
+                <span class="result-value" id="efficiencyResult">25%</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Distorsión de Crossover</span>
+                <span class="result-value" id="distortionResult">Baja</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Potencia de Salida</span>
+                <span class="result-value" id="powerResult">6.25 W</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Ángulo de Conducción</span>
+                <span class="result-value" id="conductionResult">360°</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Aplicación Típica</span>
+                <span class="result-value" id="applicationResult" style="font-size: 0.9rem;">Audio Hi-Fi</span>
+            </div>
+        </div>
+
+        <div class="comparison-table">
+            <h3>📋 Comparación de Clases</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Clase</th>
+                        <th>Eficiencia</th>
+                        <th>Distorsión</th>
+                        <th>Conducción</th>
+                        <th>Uso Típico</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr id="rowA">
+                        <td><strong>A</strong></td>
+                        <td>25-30%</td>
+                        <td>Muy Baja</td>
+                        <td>360°</td>
+                        <td>Audio Hi-Fi</td>
+                    </tr>
+                    <tr id="rowB">
+                        <td><strong>B</strong></td>
+                        <td>78.5%</td>
+                        <td>Alta (crossover)</td>
+                        <td>180°</td>
+                        <td>Audio económico</td>
+                    </tr>
+                    <tr id="rowAB">
+                        <td><strong>AB</strong></td>
+                        <td>50-70%</td>
+                        <td>Baja</td>
+                        <td>180-360°</td>
+                        <td>Audio general</td>
+                    </tr>
+                    <tr id="rowD">
+                        <td><strong>D</strong></td>
+                        <td>90-95%</td>
+                        <td>Muy Baja (con filtro)</td>
+                        <td>PWM</td>
+                        <td>Subwoofers, portátiles</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Clases de Amplificadores de Potencia</h3>
+            <ul>
+                <li><strong>Clase A:</strong> El transistor conduce durante todo el ciclo (360°). Máxima linealidad, mínima eficiencia.</li>
+                <li><strong>Clase B:</strong> Dos transistores, cada uno conduce 180°. Mayor eficiencia, pero distorsión de crossover.</li>
+                <li><strong>Clase AB:</strong> Compromiso entre A y B. Conduce ligeramente más de 180°. Reduce distorsión de crossover.</li>
+                <li><strong>Clase D:</strong> Usa PWM (modulación por ancho de pulso). Eficiencia muy alta, requiere filtro de salida.</li>
+            </ul>
+            <div class="formula">Eficiencia Clase A: η = 25% (máximo teórico)</div>
+            <div class="formula">Eficiencia Clase B: η = π/4 ≈ 78.5%</div>
+            <div class="formula">Potencia de Salida: P = V²rms / R_load</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('waveformCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let currentClass = 'A';
+        let time = 0;
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function selectClass(cls) {
+            currentClass = cls;
+            document.querySelectorAll('.class-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('className').textContent = cls;
+
+            // Highlight row
+            document.querySelectorAll('tbody tr').forEach(row => row.classList.remove('highlight'));
+            document.getElementById('row' + cls).classList.add('highlight');
+
+            calculate();
+        }
+
+        function calculate() {
+            const vin = parseFloat(document.getElementById('vin').value);
+            const gain = parseInt(document.getElementById('gain').value);
+            const freq = parseInt(document.getElementById('frequency').value);
+            const load = parseInt(document.getElementById('load').value);
+
+            document.getElementById('vinValue').textContent = vin + ' V';
+            document.getElementById('gainValue').textContent = gain;
+            document.getElementById('freqValue').textContent = freq + ' Hz';
+            document.getElementById('loadValue').textContent = load + ' Ω';
+
+            const vout = vin * gain;
+            const power = (vout * vout) / (2 * load);
+
+            let efficiency, distortion, conduction, application;
+
+            switch(currentClass) {
+                case 'A':
+                    efficiency = '25%';
+                    distortion = 'Muy Baja';
+                    conduction = '360°';
+                    application = 'Audio Hi-Fi';
+                    break;
+                case 'B':
+                    efficiency = '78.5%';
+                    distortion = 'Alta (crossover)';
+                    conduction = '180°';
+                    application = 'Audio económico';
+                    break;
+                case 'AB':
+                    efficiency = '50-70%';
+                    distortion = 'Baja';
+                    conduction = '180-360°';
+                    application = 'Audio general';
+                    break;
+                case 'D':
+                    efficiency = '90-95%';
+                    distortion = 'Muy Baja (con filtro)';
+                    conduction = 'PWM';
+                    application = 'Subwoofers, portátiles';
+                    break;
+            }
+
+            document.getElementById('classResult').textContent = currentClass;
+            document.getElementById('efficiencyResult').textContent = efficiency;
+            document.getElementById('distortionResult').textContent = distortion;
+            document.getElementById('powerResult').textContent = power.toFixed(2) + ' W';
+            document.getElementById('conductionResult').textContent = conduction;
+            document.getElementById('applicationResult').textContent = application;
+        }
+
+        function drawWaveform() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const vin = parseFloat(document.getElementById('vin').value);
+            const gain = parseInt(document.getElementById('gain').value);
+            const freq = parseInt(document.getElementById('frequency').value);
+
+            // Fondo
+            ctx.fillStyle = '#020617';
+            ctx.fillRect(0, 0, w, h);
+
+            // Cuadrícula
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 10; i++) {
+                const x = (i / 10) * w;
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, h);
+                ctx.stroke();
+            }
+            for (let i = 0; i <= 6; i++) {
+                const y = (i / 6) * h;
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+                ctx.stroke();
+            }
+
+            // Eje central
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, h/2);
+            ctx.lineTo(w, h/2);
+            ctx.stroke();
+
+            const vout = vin * gain;
+            const maxVoltage = Math.max(vin, vout);
+            const scaleY = (h / 2 - 20) / maxVoltage;
+
+            // Onda de entrada (azul)
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (let x = 0; x < w; x++) {
+                const t = (x / w) * 4 * Math.PI + time;
+                let voltage = vin * Math.sin(t);
+                const y = (h / 2) - (voltage * scaleY);
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            // Onda de salida (verde/rojo según clase)
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+
+            for (let x = 0; x < w; x++) {
+                const t = (x / w) * 4 * Math.PI + time;
+                let voltage = vout * Math.sin(t);
+
+                // Aplicar distorsión según clase
+                if (currentClass === 'B') {
+                    // Distorsión de crossover
+                    if (Math.abs(voltage) < 0.3) voltage = 0;
+                } else if (currentClass === 'AB') {
+                    // Pequeña distorsión
+                    if (Math.abs(voltage) < 0.1) voltage = 0;
+                } else if (currentClass === 'D') {
+                    // PWM simplificado
+                    voltage = voltage > 0 ? vout : -vout;
+                }
+
+                const y = (h / 2) - (voltage * scaleY);
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            // Leyenda
+            ctx.fillStyle = '#3b82f6';
+            ctx.font = 'bold 12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('─ Entrada (' + vin + 'V)', 10, 20);
+            ctx.fillStyle = '#10b981';
+            ctx.fillText('─ Salida (' + vout.toFixed(1) + 'V)', 10, 40);
+
+            // Etiqueta de clase
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 16px Arial';
+            ctx.textAlign = 'right';
+            ctx.fillText('CLASE ' + currentClass, w - 10, 30);
+
+            time += 0.05;
+        }
+
+        function animate() {
+            drawWaveform();
+            requestAnimationFrame(animate);
+        }
+
+        // Event listeners
+        ['vin', 'gain', 'frequency', 'load'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calculate);
+        });
+
+        calculate();
+        animate();
+    </script>
+</body>
+</html>

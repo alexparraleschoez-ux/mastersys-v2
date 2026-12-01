@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador: Multímetro Virtual</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 20px; }
+        .multimeter { background: #2c3e50; padding: 30px; border-radius: 15px; color: white; margin: 20px 0; }
+        .display { background: #7f8c8d; padding: 20px; border-radius: 10px; font-family: 'Courier New', monospace; font-size: 48px; text-align: center; margin-bottom: 20px; color: #2c3e50; min-height: 100px; display: flex; align-items: center; justify-content: center; }
+        .mode-selector { display: flex; justify-content: center; gap: 10px; margin: 20px 0; flex-wrap: wrap; }
+        .mode-btn { padding: 12px 24px; border: 2px solid #3498db; background: white; color: #3498db; border-radius: 25px; cursor: pointer; transition: all 0.3s; font-weight: bold; }
+        .mode-btn:hover { background: #3498db; color: white; }
+        .mode-btn.active { background: #3498db; color: white; }
+        .component-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 20px 0; }
+        .component-btn { padding: 15px; border: 2px solid #95a5a6; background: white; color: #2c3e50; border-radius: 10px; cursor: pointer; transition: all 0.3s; text-align: center; }
+        .component-btn:hover { border-color: #3498db; transform: translateY(-2px); }
+        .component-btn.selected { border-color: #3498db; background: #e8f4f8; }
+        .info { background: #e8f4f8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #3498db; }
+        .result { background: #2ecc71; color: white; padding: 15px; border-radius: 10px; text-align: center; font-size: 18px; margin: 15px 0; display: none; }
+        .result.show { display: block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔌 Simulador: Multímetro Virtual</h1>
+        
+        <div class="multimeter">
+            <div class="display" id="display">0.00</div>
+            <div class="mode-selector">
+                <button class="mode-btn active" onclick="setMode('voltage', event)">⚡ Voltaje (V)</button>
+                <button class="mode-btn" onclick="setMode('current', event)">🔌 Corriente (A)</button>
+                <button class="mode-btn" onclick="setMode('resistance', event)">Ω Resistencia (Ω)</button>
+                <button class="mode-btn" onclick="setMode('continuity', event)">🔔 Continuidad</button>
+            </div>
+        </div>
+
+        <h3 style="margin: 20px 0 10px;">Selecciona un componente para medir:</h3>
+        <div class="component-selector">
+            <div class="component-btn" onclick="selectComponent('bateria9v', event)">🔋 Batería 9V</div>
+            <div class="component-btn" onclick="selectComponent('bateria12v', event)">🚗 Batería 12V</div>
+            <div class="component-btn" onclick="selectComponent('resistencia1k', event)">Ω Resistencia 1kΩ</div>
+            <div class="component-btn" onclick="selectComponent('resistencia10k', event)">Ω Resistencia 10kΩ</div>
+            <div class="component-btn" onclick="selectComponent('cable_bueno', event)">🔗 Cable bueno</div>
+            <div class="component-btn" onclick="selectComponent('cable_roto', event)">✂️ Cable roto</div>
+        </div>
+
+        <div class="result" id="result"></div>
+
+        <div class="info">
+            <strong>📋 Instrucciones:</strong><br>
+            1. Selecciona el modo de medición (Voltaje, Corriente, Resistencia o Continuidad)<br>
+            2. Selecciona el componente que quieres medir<br>
+            3. Observa el resultado en la pantalla del multímetro<br>
+            4. ¡Aprende qué valores esperar en cada caso!
+        </div>
+    </div>
+
+    <script>
+        let currentMode = 'voltage';
+        let currentComponent = null;
+
+        const components = {
+            bateria9v: { voltage: 9.0, current: 0, resistance: 0, continuity: false, name: 'Batería 9V' },
+            bateria12v: { voltage: 12.0, current: 0, resistance: 0, continuity: false, name: 'Batería 12V' },
+            resistencia1k: { voltage: 0, current: 0, resistance: 1000, continuity: false, name: 'Resistencia 1kΩ' },
+            resistencia10k: { voltage: 0, current: 0, resistance: 10000, continuity: false, name: 'Resistencia 10kΩ' },
+            cable_bueno: { voltage: 0, current: 0, resistance: 0.1, continuity: true, name: 'Cable bueno' },
+            cable_roto: { voltage: 0, current: 0, resistance: Infinity, continuity: false, name: 'Cable roto' }
+        };
+
+        function setMode(mode, event) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            updateDisplay();
+        }
+
+        function selectComponent(component, event) {
+            currentComponent = component;
+            document.querySelectorAll('.component-btn').forEach(btn => btn.classList.remove('selected'));
+            event.target.classList.add('selected');
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            const display = document.getElementById('display');
+            const result = document.getElementById('result');
+            
+            if (!currentComponent) {
+                display.textContent = '0.00';
+                result.classList.remove('show');
+                return;
+            }
+
+            const comp = components[currentComponent];
+            let value = 0;
+            let unit = '';
+
+            switch(currentMode) {
+                case 'voltage':
+                    value = comp.voltage;
+                    unit = 'V';
+                    break;
+                case 'current':
+                    value = comp.current;
+                    unit = 'A';
+                    break;
+                case 'resistance':
+                    if (comp.resistance === Infinity) {
+                        value = 'OL';
+                        unit = '';
+                    } else {
+                        value = comp.resistance;
+                        unit = 'Ω';
+                    }
+                    break;
+                case 'continuity':
+                    if (comp.continuity) {
+                        value = '🔔';
+                        unit = ' Continuidad OK';
+                    } else {
+                        value = '—';
+                        unit = ' Sin continuidad';
+                    }
+                    break;
+            }
+
+            display.textContent = value + unit;
+
+            // Mostrar explicación
+            let explanation = '';
+            if (currentMode === 'voltage' && comp.voltage > 0) {
+                explanation = `✅ El voltaje de ${comp.name} es ${comp.voltage}V. Se mide en PARALELO con el componente.`;
+            } else if (currentMode === 'resistance' && comp.resistance > 0 && comp.resistance !== Infinity) {
+                explanation = `✅ La resistencia de ${comp.name} es ${comp.resistance}Ω. Se mide con el componente DESCONECTADO del circuito.`;
+            } else if (currentMode === 'continuity' && comp.continuity) {
+                explanation = `✅ ${comp.name} tiene continuidad (el circuito está cerrado). El multímetro emite un sonido.`;
+            } else if (currentMode === 'continuity' && !comp.continuity) {
+                explanation = `❌ ${comp.name} NO tiene continuidad (circuito abierto). El cable está roto o el componente no conduce.`;
+            } else if (value === 0) {
+                explanation = `⚠️ ${comp.name} no tiene ${currentMode === 'voltage' ? 'voltaje' : currentMode === 'current' ? 'corriente' : 'resistencia'} medible en este modo.`;
+            } else {
+                explanation = `📊 Medición de ${comp.name} en modo ${currentMode}: ${value}${unit}`;
+            }
+
+            result.textContent = explanation;
+            result.classList.add('show');
+        }
+    </script>
+</body>
+</html>

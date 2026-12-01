@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador: Editor de PCB</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; }
+        canvas { border: 2px solid #333; background: #006400; cursor: crosshair; }
+        .controls { margin: 20px 0; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; background: #2c3e50; color: white; border: none; border-radius: 5px; }
+        button:hover { background: #34495e; }
+        .info { background: #ecf0f1; padding: 10px; border-radius: 5px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Editor de PCB Virtual</h1>
+        <canvas id="pcbCanvas" width="760" height="500"></canvas>
+        <div class="controls">
+            <button onclick="setTool('trace')">🛤️ Trazar Pista</button>
+            <button onclick="setTool('via')">⭕ Colocar Vía</button>
+            <button onclick="setTool('pad')">🔲 Colocar Pad</button>
+            <button onclick="clearPCB()">🗑️ Limpiar</button>
+            <button onclick="runDRC()">✅ Ejecutar DRC</button>
+        </div>
+        <div class="info">
+            <strong>Herramienta:</strong> <span id="tool">Ninguna</span> | 
+            <strong>Elementos:</strong> <span id="count">0</span> |
+            <strong>DRC:</strong> <span id="drc">No ejecutado</span>
+        </div>
+    </div>
+    <script>
+        const canvas = document.getElementById('pcbCanvas');
+        const ctx = canvas.getContext('2d');
+        let currentTool = null;
+        let elements = [];
+        let isDrawing = false;
+        let lastX = 0, lastY = 0;
+
+        function setTool(tool) {
+            currentTool = tool;
+            document.getElementById('tool').textContent = tool;
+        }
+
+        function clearPCB() {
+            elements = [];
+            document.getElementById('count').textContent = 0;
+            document.getElementById('drc').textContent = 'No ejecutado';
+            draw();
+        }
+
+        function runDRC() {
+            let errors = 0;
+            // Simple DRC: check if traces are too close (simulated)
+            for (let i = 0; i < elements.length; i++) {
+                for (let j = i + 1; j < elements.length; j++) {
+                    if (elements[i].type === 'trace' && elements[j].type === 'trace') {
+                        const dist = Math.hypot(elements[i].x - elements[j].x, elements[i].y - elements[j].y);
+                        if (dist < 10 && dist > 0) errors++;
+                    }
+                }
+            }
+            document.getElementById('drc').textContent = errors === 0 ? '✅ Sin errores' : `⚠️ ${errors} errores encontrados`;
+        }
+
+        canvas.addEventListener('mousedown', (e) => {
+            if (!currentTool) return;
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            if (currentTool === 'trace') {
+                isDrawing = true;
+                lastX = x;
+                lastY = y;
+            } else if (currentTool === 'via') {
+                elements.push({ type: 'via', x, y });
+            } else if (currentTool === 'pad') {
+                elements.push({ type: 'pad', x, y });
+            }
+            document.getElementById('count').textContent = elements.length;
+            draw();
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (isDrawing && currentTool === 'trace') {
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                elements.push({ type: 'trace', x1: lastX, y1: lastY, x2: x, y2: y });
+                lastX = x;
+                lastY = y;
+                draw();
+            }
+        });
+
+        canvas.addEventListener('mouseup', () => { isDrawing = false; });
+
+        function draw() {
+            ctx.fillStyle = '#006400'; // PCB Green
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Grid
+            ctx.strokeStyle = '#004d00';
+            for (let i = 0; i < canvas.width; i += 20) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height); ctx.stroke(); }
+            for (let i = 0; i < canvas.height; i += 20) { ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(canvas.width, i); ctx.stroke(); }
+
+            // Draw elements
+            elements.forEach(el => {
+                if (el.type === 'trace') {
+                    ctx.strokeStyle = '#c0c0c0'; // Copper/Silver
+                    ctx.lineWidth = 4;
+                    ctx.beginPath();
+                    ctx.moveTo(el.x1, el.y1);
+                    ctx.lineTo(el.x2, el.y2);
+                    ctx.stroke();
+                } else if (el.type === 'via') {
+                    ctx.fillStyle = '#gold';
+                    ctx.beginPath();
+                    ctx.arc(el.x, el.y, 6, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#silver';
+                    ctx.stroke();
+                } else if (el.type === 'pad') {
+                    ctx.fillStyle = '#c0c0c0';
+                    ctx.fillRect(el.x - 10, el.y - 10, 20, 20);
+                }
+            });
+        }
+
+        draw();
+    </script>
+</body>
+</html>

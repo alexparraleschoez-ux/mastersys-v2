@@ -1,0 +1,406 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generadores Eléctricos - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) { .simulator-grid { grid-template-columns: 1fr; } }
+        .canvas-container {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        canvas { width: 100%; height: 400px; display: block; border-radius: 6px; }
+        .controls {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .controls h3 { color: #1e40af; margin-bottom: 1rem; font-size: 1.1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .control-group input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #cbd5e1;
+            outline: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+        }
+        .control-group input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+            border: none;
+        }
+        .control-value {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+        .results-box {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .results-box h3 { color: #065f46; margin-bottom: 1rem; }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+        .result-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .result-label { font-size: 0.8rem; color: #64748b; margin-bottom: 0.5rem; }
+        .result-value { font-size: 1.5rem; font-weight: 800; color: #065f46; }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ Generadores Eléctricos</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 5
+        </div>
+
+        <div class="simulator-grid">
+            <div class="canvas-container">
+                <canvas id="generatorCanvas"></canvas>
+            </div>
+
+            <div class="controls">
+                <h3>🎛️ Controles</h3>
+
+                <div class="control-group">
+                    <label>Velocidad de Rotación
+                        <span class="control-value" id="speedValue">1500 RPM</span>
+                    </label>
+                    <input type="range" id="speed" min="100" max="3000" value="1500" step="100">
+                </div>
+
+                <div class="control-group">
+                    <label>Campo Magnético (B)
+                        <span class="control-value" id="fieldValue">0.5 T</span>
+                    </label>
+                    <input type="range" id="field" min="0.1" max="2" value="0.5" step="0.1">
+                </div>
+
+                <div class="control-group">
+                    <label>Área de la Espira
+                        <span class="control-value" id="areaValue">0.01 m²</span>
+                    </label>
+                    <input type="range" id="area" min="0.005" max="0.05" value="0.01" step="0.005">
+                </div>
+
+                <div class="control-group">
+                    <label>Número de Espiras
+                        <span class="control-value" id="turnsValue">100</span>
+                    </label>
+                    <input type="range" id="turns" min="10" max="500" value="100" step="10">
+                </div>
+            </div>
+        </div>
+
+        <div class="results-box">
+            <h3>📊 Generación de Energía</h3>
+            <div class="results-grid">
+                <div class="result-item">
+                    <div class="result-label">FEM Máxima (ε)</div>
+                    <div class="result-value" id="emfResult">47.1 V</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">Frecuencia</div>
+                    <div class="result-value" id="freqResult">25 Hz</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">Voltaje RMS</div>
+                    <div class="result-value" id="rmsResult">33.3 V</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">Potencia</div>
+                    <div class="result-value" id="powerResult">111 W</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Principio de Funcionamiento</h3>
+            <ul>
+                <li><strong>Ley de Faraday:</strong> Una espira girando en un campo magnético genera una FEM alterna.</li>
+                <li><strong>FEM inducida:</strong> ε = N × B × A × ω × sen(ωt)</li>
+                <li><strong>Frecuencia:</strong> Depende de la velocidad de rotación y número de polos.</li>
+                <li><strong>Corriente alterna:</strong> La FEM varía senoidalmente con el tiempo.</li>
+            </ul>
+            <div class="formula">ε = N × B × A × ω × sen(ωt)</div>
+            <div class="formula">ω = 2π × f [rad/s]</div>
+            <div class="formula">Vrms = Vpico / √2</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('generatorCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        let speed = 1500, field = 0.5, area = 0.01, turns = 100;
+        let rotationAngle = 0;
+        let wavePoints = [];
+
+        document.getElementById('speed').addEventListener('input', (e) => {
+            speed = parseFloat(e.target.value);
+            document.getElementById('speedValue').textContent = speed + ' RPM';
+            updateCalculations();
+        });
+
+        document.getElementById('field').addEventListener('input', (e) => {
+            field = parseFloat(e.target.value);
+            document.getElementById('fieldValue').textContent = field + ' T';
+            updateCalculations();
+        });
+
+        document.getElementById('area').addEventListener('input', (e) => {
+            area = parseFloat(e.target.value);
+            document.getElementById('areaValue').textContent = area + ' m²';
+            updateCalculations();
+        });
+
+        document.getElementById('turns').addEventListener('input', (e) => {
+            turns = parseFloat(e.target.value);
+            document.getElementById('turnsValue').textContent = turns;
+            updateCalculations();
+        });
+
+        function updateCalculations() {
+            const frequency = speed / 60;
+            const omega = 2 * Math.PI * frequency;
+            const emfPeak = turns * field * area * omega;
+            const emfRms = emfPeak / Math.sqrt(2);
+            const power = (emfRms * emfRms) / 10; // Resistencia de carga 10Ω
+
+            document.getElementById('emfResult').textContent = emfPeak.toFixed(1) + ' V';
+            document.getElementById('freqResult').textContent = frequency.toFixed(1) + ' Hz';
+            document.getElementById('rmsResult').textContent = emfRms.toFixed(1) + ' V';
+            document.getElementById('powerResult').textContent = power.toFixed(0) + ' W';
+        }
+
+        function drawGenerator(cx, cy, radius, angle) {
+            // Imán permanente (campo magnético)
+            ctx.fillStyle = '#ef4444';
+            ctx.fillRect(cx - radius - 30, cy - 40, 30, 80);
+            ctx.fillStyle = '#3b82f6';
+            ctx.fillRect(cx + radius, cy - 40, 30, 80);
+
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 20px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('N', cx - radius - 15, cy + 7);
+            ctx.fillText('S', cx + radius + 15, cy + 7);
+
+            // Espira giratoria
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(angle);
+
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.rect(-radius * 0.6, -radius * 0.4, radius * 1.2, radius * 0.8);
+            ctx.stroke();
+
+            ctx.fillStyle = '#f59e0b';
+            ctx.font = 'bold 12px Arial';
+            ctx.fillText('ESPIRA', 0, 0);
+
+            ctx.restore();
+
+            // Eje de rotación
+            ctx.fillStyle = '#64748b';
+            ctx.beginPath();
+            ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function drawWaveform(x, y, width, height, amplitude, frequency, time) {
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+
+            const numPoints = 200;
+            wavePoints = [];
+
+            for (let i = 0; i < numPoints; i++) {
+                const t = (i / numPoints) * 4 * Math.PI;
+                const value = amplitude * Math.sin(frequency * t + time);
+                const px = x + (i / numPoints) * width;
+                const py = y - value * (height / 2);
+
+                if (i === 0) {
+                    ctx.moveTo(px, py);
+                } else {
+                    ctx.lineTo(px, py);
+                }
+
+                wavePoints.push({ x: px, y: py });
+            }
+
+            ctx.stroke();
+
+            // Eje central
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + width, y);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Etiquetas
+            ctx.fillStyle = '#64748b';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('+V', x + 5, y - amplitude * (height / 2) + 15);
+            ctx.fillText('-V', x + 5, y + amplitude * (height / 2) - 5);
+            ctx.fillText('t →', x + width - 30, y + 20);
+        }
+
+        function drawScene() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const cx = canvas.width / 4;
+            const cy = canvas.height / 2;
+            const radius = 80;
+
+            // Frecuencia angular
+            const frequency = speed / 60;
+            const omega = 2 * Math.PI * frequency;
+            const angularVelocity = omega * 0.01;
+
+            rotationAngle += angularVelocity;
+
+            // Dibujar generador
+            drawGenerator(cx, cy, radius, rotationAngle);
+
+            // Dibujar forma de onda
+            const emfPeak = turns * field * area * omega;
+            const waveAmplitude = Math.min(emfPeak / 100, 0.8);
+            drawWaveform(canvas.width / 2, canvas.height / 2, canvas.width / 2 - 20, 150, waveAmplitude, 1, time);
+
+            // Título de la onda
+            ctx.fillStyle = '#10b981';
+            ctx.font = 'bold 14px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('FEM Generada (V)', canvas.width * 3 / 4, 30);
+
+            time += 0.05;
+        }
+
+        let time = 0;
+
+        function animate() {
+            drawScene();
+            requestAnimationFrame(animate);
+        }
+
+        updateCalculations();
+        animate();
+    </script>
+</body>
+</html>

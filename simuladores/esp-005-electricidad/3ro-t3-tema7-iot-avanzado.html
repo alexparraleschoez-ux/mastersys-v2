@@ -1,0 +1,271 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Avanzado - Dashboard MQTT - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; padding: 2rem; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        h1 { color: #38bdf8; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { color: #94a3b8; font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid #334155; }
+        
+        .dashboard-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+        @media (max-width: 1000px) { .dashboard-grid { grid-template-columns: 1fr; } }
+        
+        .card { background: #1e293b; border-radius: 12px; padding: 1.5rem; border: 1px solid #334155; }
+        .card h3 { color: #fbbf24; margin-bottom: 1rem; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem; }
+        
+        .status-bar { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .status-item { background: #0f172a; padding: 0.75rem 1.5rem; border-radius: 8px; flex: 1; min-width: 150px; border-left: 4px solid #38bdf8; }
+        .status-label { font-size: 0.8rem; color: #94a3b8; }
+        .status-value { font-size: 1.5rem; font-weight: 800; color: #f8fafc; }
+        .status-value.online { color: #10b981; }
+        
+        .chart-container { height: 250px; position: relative; margin-top: 1rem; }
+        canvas { width: 100%; height: 100%; display: block; }
+        
+        .device-list { max-height: 300px; overflow-y: auto; }
+        .device-item { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #0f172a; border-radius: 6px; margin-bottom: 0.5rem; border: 1px solid #334155; }
+        .device-info { display: flex; align-items: center; gap: 0.75rem; }
+        .device-icon { font-size: 1.5rem; }
+        .device-name { font-weight: 600; font-size: 0.9rem; }
+        .device-topic { font-size: 0.75rem; color: #94a3b8; font-family: monospace; }
+        .device-status { padding: 0.25rem 0.5rem; border-radius: 12px; font-size: 0.75rem; font-weight: 700; }
+        .status-connected { background: #064e3b; color: #10b981; }
+        .status-disconnected { background: #7f1d1d; color: #ef4444; }
+        
+        .mqtt-log { background: #020617; border-radius: 6px; padding: 1rem; font-family: 'Courier New', monospace; font-size: 0.8rem; height: 200px; overflow-y: auto; margin-top: 1rem; border: 1px solid #334155; }
+        .log-entry { margin-bottom: 0.25rem; color: #94a3b8; }
+        .log-time { color: #64748b; }
+        .log-topic { color: #38bdf8; }
+        .log-payload { color: #10b981; }
+
+        .control-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+        .control-btn { padding: 1rem; background: #334155; border: 2px solid #475569; border-radius: 8px; color: white; cursor: pointer; font-weight: 700; transition: all 0.2s; text-align: center; }
+        .control-btn:hover { border-color: #38bdf8; background: #1e293b; }
+        .control-btn.active { background: #064e3b; border-color: #10b981; color: #10b981; }
+        
+        .theory { background: #1e293b; border-left: 4px solid #38bdf8; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
+        .theory h3 { color: #38bdf8; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #cbd5e1; }
+        .theory li { margin-bottom: 0.5rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.5rem; background: #38bdf8; color: #0f172a; text-decoration: none; border-radius: 6px; font-weight: 600; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌐 IoT Avanzado - Dashboard MQTT</h1>
+        <div class="meta"><strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 7</div>
+
+        <div class="status-bar">
+            <div class="status-item">
+                <div class="status-label">Broker MQTT</div>
+                <div class="status-value online">● Conectado</div>
+            </div>
+            <div class="status-item">
+                <div class="status-label">Dispositivos Activos</div>
+                <div class="status-value" id="activeDevices">3/4</div>
+            </div>
+            <div class="status-item">
+                <div class="status-label">Mensajes/seg</div>
+                <div class="status-value" id="msgRate">12</div>
+            </div>
+            <div class="status-item">
+                <div class="status-label">QoS Promedio</div>
+                <div class="status-value">QoS 1</div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>📈 Telemetría en Tiempo Real (Temp. & Humedad)</h3>
+                <div class="chart-container">
+                    <canvas id="telemetryChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📡 Dispositivos Edge</h3>
+                <div class="device-list">
+                    <div class="device-item">
+                        <div class="device-info">
+                            <div class="device-icon">🌡️</div>
+                            <div>
+                                <div class="device-name">Sensor Clima 01</div>
+                                <div class="device-topic">farm/sensors/temp</div>
+                            </div>
+                        </div>
+                        <div class="device-status status-connected">Online</div>
+                    </div>
+                    <div class="device-item">
+                        <div class="device-info">
+                            <div class="device-icon">💧</div>
+                            <div>
+                                <div class="device-name">Sensor Humedad</div>
+                                <div class="device-topic">farm/sensors/hum</div>
+                            </div>
+                        </div>
+                        <div class="device-status status-connected">Online</div>
+                    </div>
+                    <div class="device-item">
+                        <div class="device-info">
+                            <div class="device-icon">💡</div>
+                            <div>
+                                <div class="device-name">Control Riego</div>
+                                <div class="device-topic">farm/actuators/valve</div>
+                            </div>
+                        </div>
+                        <div class="device-status status-connected">Online</div>
+                    </div>
+                    <div class="device-item">
+                        <div class="device-info">
+                            <div class="device-icon">📷</div>
+                            <div>
+                                <div class="device-name">Cámara Seguridad</div>
+                                <div class="device-topic">farm/cam/main</div>
+                            </div>
+                        </div>
+                        <div class="device-status status-disconnected">Offline</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🎛️ Control de Actuadores (Publicar en MQTT)</h3>
+            <div class="control-panel">
+                <div class="control-btn" id="btnValve" onclick="toggleActuator('valve')">💧 Válvula de Riego: OFF</div>
+                <div class="control-btn" id="btnLight" onclick="toggleActuator('light')">💡 Luces Invernadero: OFF</div>
+                <div class="control-btn" id="btnFan" onclick="toggleActuator('fan')">💨 Ventiladores: OFF</div>
+                <div class="control-btn" id="btnAlarm" onclick="toggleActuator('alarm')">🚨 Alarma: OFF</div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+            <h3>📜 Log de Mensajes MQTT</h3>
+            <div class="mqtt-log" id="mqttLog"></div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Protocolo MQTT e IoT</h3>
+            <ul>
+                <li><strong>MQTT (Message Queuing Telemetry Transport):</strong> Protocolo ligero de mensajería basado en publish/subscribe, ideal para IoT con ancho de banda limitado.</li>
+                <li><strong>Broker:</strong> Servidor central que recibe mensajes de los publicadores (dispositivos) y los envía a los suscriptores (dashboards).</li>
+                <li><strong>Topics:</strong> Canales temáticos jerárquicos (ej: `casa/sala/temperatura`).</li>
+                <li><strong>QoS (Quality of Service):</strong> Niveles de garantía de entrega. QoS 0 (a lo sumo una vez), QoS 1 (al menos una vez), QoS 2 (exactamente una vez).</li>
+                <li><strong>Edge Computing:</strong> Procesar datos cerca de la fuente (en el dispositivo) antes de enviarlos a la nube para reducir latencia y ancho de banda.</li>
+            </ul>
+        </div>
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('telemetryChart');
+        const ctx = canvas.getContext('2d');
+        const logContainer = document.getElementById('mqttLog');
+        
+        let tempData = Array(50).fill(25);
+        let humData = Array(50).fill(60);
+        let actuators = { valve: false, light: false, fan: false, alarm: false };
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function addLog(topic, payload, type = 'recv') {
+            const now = new Date();
+            const time = `[${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}]`;
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            entry.innerHTML = `<span class="log-time">${time}</span> <span style="color:${type==='send'?'#fbbf24':'#94a3b8'}">${type==='send'?'PUB':'SUB'}</span> <span class="log-topic">${topic}</span>: <span class="log-payload">${payload}</span>`;
+            logContainer.insertBefore(entry, logContainer.firstChild);
+            if (logContainer.children.length > 50) logContainer.removeChild(logContainer.lastChild);
+        }
+
+        function toggleActuator(id) {
+            actuators[id] = !actuators[id];
+            const btn = document.getElementById('btn' + id.charAt(0).toUpperCase() + id.slice(1));
+            const state = actuators[id] ? 'ON' : 'OFF';
+            const topic = `farm/actuators/${id}`;
+            btn.textContent = btn.textContent.split(':')[0] + ': ' + state;
+            btn.classList.toggle('active', actuators[id]);
+            addLog(topic, state, 'send');
+        }
+
+        function drawChart() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            // Grid
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 1;
+            for(let i=0; i<=4; i++) {
+                let y = (i/4)*h;
+                ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke();
+            }
+
+            // Draw Temp (Red)
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            for(let i=0; i<tempData.length; i++) {
+                let x = (i/(tempData.length-1))*w;
+                let y = h - ((tempData[i] - 10) / 30) * h;
+                if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+            }
+            ctx.stroke();
+
+            // Draw Hum (Blue)
+            ctx.strokeStyle = '#3b82f6';
+            ctx.beginPath();
+            for(let i=0; i<humData.length; i++) {
+                let x = (i/(humData.length-1))*w;
+                let y = h - (humData[i] / 100) * h;
+                if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+            }
+            ctx.stroke();
+
+            // Legend
+            ctx.fillStyle = '#ef4444'; ctx.fillText('Temp (°C)', 10, 20);
+            ctx.fillStyle = '#3b82f6'; ctx.fillText('Humedad (%)', 10, 40);
+        }
+
+        function simulateMQTT() {
+            // Update data
+            let lastTemp = tempData[tempData.length-1];
+            let lastHum = humData[humData.length-1];
+            
+            let newTemp = lastTemp + (Math.random() - 0.5) * 2;
+            let newHum = lastHum + (Math.random() - 0.5) * 5;
+            
+            newTemp = Math.max(15, Math.min(35, newTemp));
+            newHum = Math.max(30, Math.min(90, newHum));
+
+            tempData.push(newTemp); tempData.shift();
+            humData.push(newHum); humData.shift();
+
+            // Random logs
+            if(Math.random() > 0.7) {
+                addLog('farm/sensors/temp', newTemp.toFixed(1) + ' °C');
+            }
+            if(Math.random() > 0.8) {
+                addLog('farm/sensors/hum', Math.round(newHum) + ' %');
+            }
+
+            document.getElementById('msgRate').textContent = Math.floor(Math.random() * 15) + 5;
+            drawChart();
+        }
+
+        // Init
+        addLog('sys/broker', 'Connected to MQTT Broker v3.1.1', 'recv');
+        setInterval(simulateMQTT, 1000);
+        drawChart();
+    </script>
+</body>
+</html>

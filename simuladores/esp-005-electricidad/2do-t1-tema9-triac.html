@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador: Dimmer con TRIAC (Control de Fase)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #c0392b; text-align: center; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 25px; }
+        .workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+        .scope-display { background: #1a1a2e; padding: 20px; border-radius: 10px; }
+        .scope-display h3 { color: #00ff00; margin-bottom: 15px; text-align: center; }
+        canvas { width: 100%; background: #000; border-radius: 5px; }
+        .load-view { background: #f8f9fa; padding: 20px; border-radius: 10px; text-align: center; }
+        .light-bulb { width: 150px; height: 150px; border-radius: 50%; background: #555; margin: 20px auto; transition: all 0.1s; border: 5px solid #333; position: relative; }
+        .light-bulb::after { content: ''; position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); width: 60px; height: 30px; background: #7f8c8d; border-radius: 5px; }
+        .controls { background: #ecf0f1; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        .control-group { margin: 15px 0; }
+        .control-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #2c3e50; }
+        .control-group input[type="range"] { width: 100%; }
+        .value-display { display: inline-block; background: #c0392b; color: white; padding: 5px 15px; border-radius: 15px; margin-left: 10px; font-weight: bold; }
+        .measurements { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0; }
+        .measurement-card { background: #ecf0f1; padding: 15px; border-radius: 8px; text-align: center; }
+        .measurement-value { font-size: 24px; font-weight: bold; color: #c0392b; }
+        .measurement-label { color: #7f8c8d; font-size: 12px; }
+        .info { background: #fdedec; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #c0392b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💡 Simulador: Dimmer con TRIAC (Control de Fase)</h1>
+        <p class="subtitle">Ajusta el ángulo de disparo para controlar la potencia entregada a la carga</p>
+
+        <div class="workspace">
+            <div class="scope-display">
+                <h3>📊 Forma de Onda AC</h3>
+                <canvas id="scopeCanvas" width="500" height="300"></canvas>
+                <div style="display: flex; justify-content: space-around; margin-top: 10px;">
+                    <span style="color: #00ff00;">● AC de Red (220V)</span>
+                    <span style="color: #ff0000;">● Salida al TRIAC</span>
+                </div>
+            </div>
+            <div class="load-view">
+                <h3>Carga (Lámpara)</h3>
+                <div class="light-bulb" id="lightBulb"></div>
+                <h2 id="powerDisplay">0 W</h2>
+                <p style="color: #7f8c8d;">Potencia Disipada</p>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>Ángulo de Disparo (α): <span class="value-display" id="angleDisplay">90°</span></label>
+                <input type="range" id="angleSlider" min="0" max="180" value="90" oninput="updateDimmer()">
+            </div>
+            <div class="control-group">
+                <label>Voltaje de Red (RMS): <span class="value-display" id="vRmsDisplay">220V</span></label>
+                <input type="range" id="vRmsSlider" min="110" max="240" value="220" oninput="updateDimmer()">
+            </div>
+            <div class="control-group">
+                <label>Resistencia de Carga: <span class="value-display" id="loadDisplay">100Ω</span></label>
+                <input type="range" id="loadSlider" min="10" max="500" value="100" oninput="updateDimmer()">
+            </div>
+        </div>
+
+        <div class="measurements">
+            <div class="measurement-card">
+                <div class="measurement-label">Voltaje RMS Salida</div>
+                <div class="measurement-value" id="vOutRms">0 V</div>
+            </div>
+            <div class="measurement-card">
+                <div class="measurement-label">Corriente RMS</div>
+                <div class="measurement-value" id="iRms">0.0 A</div>
+            </div>
+            <div class="measurement-card">
+                <div class="measurement-label">Potencia Real</div>
+                <div class="measurement-value" id="pReal">0 W</div>
+            </div>
+        </div>
+
+        <div class="info">
+            <strong>📋 Principio de funcionamiento:</strong><br>
+            El TRIAC se dispara en un ángulo α de cada semiciclo de la onda AC. Al retrasar el disparo, se "recorta" la onda, reduciendo el voltaje RMS efectivo y por tanto la potencia entregada a la lámpara.
+        </div>
+    </div>
+
+    <script>
+        let time = 0;
+
+        function updateDimmer() {
+            const angle = parseInt(document.getElementById('angleSlider').value);
+            const vRms = parseInt(document.getElementById('vRmsSlider').value);
+            const load = parseInt(document.getElementById('loadSlider').value);
+
+            document.getElementById('angleDisplay').textContent = angle + '°';
+            document.getElementById('vRmsDisplay').textContent = vRms + 'V';
+            document.getElementById('loadDisplay').textContent = load + 'Ω';
+
+            // Calculate RMS output voltage based on firing angle
+            // Vout_rms = Vin_rms * sqrt(1/π * (π - α + sin(2α)/2)) where α is in radians
+            const alphaRad = angle * Math.PI / 180;
+            const factor = Math.sqrt((1/Math.PI) * (Math.PI - alphaRad + Math.sin(2*alphaRad)/2));
+            const vOutRms = vRms * factor;
+            const iRms = vOutRms / load;
+            const pReal = vOutRms * iRms;
+
+            document.getElementById('vOutRms').textContent = vOutRms.toFixed(1) + ' V';
+            document.getElementById('iRms').textContent = iRms.toFixed(2) + ' A';
+            document.getElementById('pReal').textContent = pReal.toFixed(1) + ' W';
+            document.getElementById('powerDisplay').textContent = pReal.toFixed(0) + ' W';
+
+            // Update light bulb brightness
+            const brightness = (vOutRms / vRms);
+            const bulb = document.getElementById('lightBulb');
+            bulb.style.background = `rgba(255, 235, 59, ${brightness})`;
+            bulb.style.boxShadow = `0 0 ${50*brightness}px rgba(255, 235, 59, ${brightness})`;
+
+            drawScope(angle, vRms);
+        }
+
+        function drawScope(angle, vRms) {
+            const canvas = document.getElementById('scopeCanvas');
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            const centerY = height / 2;
+            const amplitude = height / 2 - 20;
+
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, width, height);
+
+            // Grid
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 1;
+            for (let i = 0; i < width; i += 50) {
+                ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, height); ctx.stroke();
+            }
+
+            // Draw AC input (green)
+            ctx.strokeStyle = '#00ff00';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (let x = 0; x < width; x++) {
+                const phase = (x / width) * Math.PI * 4 + time;
+                const y = Math.sin(phase) * amplitude;
+                if (x === 0) ctx.moveTo(x, centerY - y);
+                else ctx.lineTo(x, centerY - y);
+            }
+            ctx.stroke();
+
+            // Draw TRIAC output (red) - chopped wave
+            ctx.strokeStyle = '#ff0000';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            const angleRad = angle * Math.PI / 180;
+            const periodPixels = width / 2; // Half cycle width
+            
+            for (let x = 0; x < width; x++) {
+                const phase = (x / width) * Math.PI * 4 + time;
+                const normalizedPhase = phase % Math.PI; // 0 to PI for each half cycle
+                
+                let y = 0;
+                // If phase is beyond firing angle, conduct
+                if (normalizedPhase > angleRad || normalizedPhase < 0) {
+                    // Handle negative half cycle logic simply by checking sin sign
+                    const sinVal = Math.sin(phase);
+                    if (Math.abs(normalizedPhase) > angleRad || (sinVal < 0 && (Math.PI - normalizedPhase) > angleRad)) {
+                         y = sinVal * amplitude;
+                    }
+                }
+                
+                // Simplified logic for visual: conduct if |sin(phase)| part is after angle
+                const absPhase = Math.abs(phase % Math.PI);
+                if (absPhase > angleRad) {
+                    y = Math.sin(phase) * amplitude;
+                }
+
+                if (x === 0) ctx.moveTo(x, centerY - y);
+                else ctx.lineTo(x, centerY - y);
+            }
+            ctx.stroke();
+
+            // Draw firing angle marker
+            const xAngle = (angleRad / Math.PI) * periodPixels;
+            ctx.strokeStyle = '#ffff00';
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(xAngle, 0);
+            ctx.lineTo(xAngle, height);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = '#ffff00';
+            ctx.fillText('α=' + angle + '°', xAngle + 5, 20);
+
+            time += 0.1;
+            requestAnimationFrame(() => drawScope(angle, vRms));
+        }
+
+        updateDimmer();
+    </script>
+</body>
+</html>

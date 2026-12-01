@@ -1,0 +1,358 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circuitos Combinacionales - Sumador de 4 bits - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .adder-container {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+        .adder-title {
+            text-align: center;
+            color: #fbbf24;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+        .bit-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .bit-label {
+            width: 60px;
+            text-align: right;
+            font-weight: 700;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        .bit-input {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            border: 3px solid #475569;
+            background: #1e293b;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .bit-input:hover { border-color: #fbbf24; }
+        .bit-input.active {
+            background: #10b981;
+            border-color: #059669;
+            box-shadow: 0 0 15px #10b981;
+        }
+        .bit-input.inactive {
+            background: #ef4444;
+            border-color: #dc2626;
+        }
+        .operator {
+            font-size: 2rem;
+            color: #fbbf24;
+            font-weight: 700;
+            margin: 0 1rem;
+        }
+        .result-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 2px solid #475569;
+        }
+        .result-bit {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            background: #10b981;
+            border: 3px solid #059669;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px #10b981;
+        }
+        .carry-bit {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            background: #f59e0b;
+            border: 3px solid #d97706;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px #f59e0b;
+        }
+        .decimal-display {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem;
+            background: #1e293b;
+            border-radius: 8px;
+        }
+        .decimal-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fbbf24;
+            font-family: 'Courier New', monospace;
+        }
+        .controls-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .btn-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary { background: #1e40af; color: white; }
+        .btn-primary:hover { background: #1e3a8a; }
+        .btn-secondary { background: #64748b; color: white; }
+        .btn-secondary:hover { background: #475569; }
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔢 Circuitos Combinacionales - Sumador de 4 bits</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 4
+        </div>
+
+        <div class="adder-container">
+            <div class="adder-title">⚡ Sumador Binario de 4 bits</div>
+
+            <div class="bit-row">
+                <div class="bit-label">Número A:</div>
+                <input type="button" class="bit-input inactive" id="a3" value="0" onclick="toggleBit('a3')">
+                <input type="button" class="bit-input inactive" id="a2" value="0" onclick="toggleBit('a2')">
+                <input type="button" class="bit-input inactive" id="a1" value="0" onclick="toggleBit('a1')">
+                <input type="button" class="bit-input inactive" id="a0" value="0" onclick="toggleBit('a0')">
+            </div>
+
+            <div class="bit-row">
+                <div class="operator">+</div>
+            </div>
+
+            <div class="bit-row">
+                <div class="bit-label">Número B:</div>
+                <input type="button" class="bit-input inactive" id="b3" value="0" onclick="toggleBit('b3')">
+                <input type="button" class="bit-input inactive" id="b2" value="0" onclick="toggleBit('b2')">
+                <input type="button" class="bit-input inactive" id="b1" value="0" onclick="toggleBit('b1')">
+                <input type="button" class="bit-input inactive" id="b0" value="0" onclick="toggleBit('b0')">
+            </div>
+
+            <div class="result-row">
+                <div class="bit-label">Resultado:</div>
+                <div class="carry-bit" id="carry">0</div>
+                <div class="result-bit" id="s3">0</div>
+                <div class="result-bit" id="s2">0</div>
+                <div class="result-bit" id="s1">0</div>
+                <div class="result-bit" id="s0">0</div>
+            </div>
+
+            <div class="decimal-display">
+                <div style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 0.5rem;">Valores en Decimal:</div>
+                <div class="decimal-value">
+                    <span id="decimalA">0</span> + <span id="decimalB">0</span> = <span id="decimalSum">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls-box">
+            <h3>🎛️ Controles</h3>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="randomAddition()">🎲 Suma Aleatoria</button>
+                <button class="btn btn-secondary" onclick="clearAll()">🗑️ Limpiar</button>
+                <button class="btn btn-success" onclick="showExample(5, 3)">📚 Ejemplo: 5 + 3</button>
+                <button class="btn btn-success" onclick="showExample(10, 5)">📚 Ejemplo: 10 + 5</button>
+                <button class="btn btn-success" onclick="showExample(15, 1)">📚 Ejemplo: 15 + 1</button>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Circuitos Combinacionales</h3>
+            <ul>
+                <li><strong>Definición:</strong> Circuitos cuya salida depende únicamente de las entradas actuales (sin memoria).</li>
+                <li><strong>Sumador de 4 bits:</strong> Puede sumar números del 0 al 15 (binario 0000 a 1111).</li>
+                <li><strong>Full Adder:</strong> Circuito básico que suma 3 bits (A, B y Carry-in).</li>
+                <li><strong>Carry-out:</strong> Bit de acarreo cuando la suma excede 15 (overflow).</li>
+            </ul>
+            <div class="formula">Suma: S = A ⊕ B ⊕ Cin</div>
+            <div class="formula">Carry: Cout = (A · B) + (Cin · (A ⊕ B))</div>
+            <div class="formula">Rango: 0 a 15 + 0 a 15 = 0 a 30 (necesita 5 bits)</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        function toggleBit(bitId) {
+            const bit = document.getElementById(bitId);
+            const currentValue = parseInt(bit.value);
+            const newValue = currentValue ? 0 : 1;
+            bit.value = newValue;
+            bit.className = 'bit-input ' + (newValue ? 'active' : 'inactive');
+            calculateSum();
+        }
+
+        function getBinaryValue(prefix) {
+            let binary = '';
+            for (let i = 3; i >= 0; i--) {
+                binary += document.getElementById(prefix + i).value;
+            }
+            return parseInt(binary, 2);
+        }
+
+        function calculateSum() {
+            const a = getBinaryValue('a');
+            const b = getBinaryValue('b');
+            const sum = a + b;
+
+            document.getElementById('decimalA').textContent = a;
+            document.getElementById('decimalB').textContent = b;
+            document.getElementById('decimalSum').textContent = sum;
+
+            // Convertir suma a binario de 5 bits (4 bits + carry)
+            const binarySum = sum.toString(2).padStart(5, '0');
+            const carry = parseInt(binarySum[0]);
+            const s3 = parseInt(binarySum[1]);
+            const s2 = parseInt(binarySum[2]);
+            const s1 = parseInt(binarySum[3]);
+            const s0 = parseInt(binarySum[4]);
+
+            document.getElementById('carry').textContent = carry;
+            document.getElementById('s3').textContent = s3;
+            document.getElementById('s2').textContent = s2;
+            document.getElementById('s1').textContent = s1;
+            document.getElementById('s0').textContent = s0;
+
+            // Animación de resultado
+            if (sum > 15) {
+                document.getElementById('carry').style.animation = 'pulse 0.5s 3';
+            }
+        }
+
+        function randomAddition() {
+            const a = Math.floor(Math.random() * 16);
+            const b = Math.floor(Math.random() * 16);
+            showExample(a, b);
+        }
+
+        function showExample(a, b) {
+            // Convertir a binario y establecer bits
+            const aBinary = a.toString(2).padStart(4, '0');
+            const bBinary = b.toString(2).padStart(4, '0');
+
+            for (let i = 0; i < 4; i++) {
+                const bitA = parseInt(aBinary[3 - i]);
+                const bitB = parseInt(bBinary[3 - i]);
+
+                document.getElementById('a' + i).value = bitA;
+                document.getElementById('a' + i).className = 'bit-input ' + (bitA ? 'active' : 'inactive');
+
+                document.getElementById('b' + i).value = bitB;
+                document.getElementById('b' + i).className = 'bit-input ' + (bitB ? 'active' : 'inactive');
+            }
+
+            calculateSum();
+        }
+
+        function clearAll() {
+            for (let i = 0; i < 4; i++) {
+                document.getElementById('a' + i).value = 0;
+                document.getElementById('a' + i).className = 'bit-input inactive';
+                document.getElementById('b' + i).value = 0;
+                document.getElementById('b' + i).className = 'bit-input inactive';
+            }
+            calculateSum();
+        }
+
+        // Inicializar
+        calculateSum();
+    </script>
+</body>
+</html>

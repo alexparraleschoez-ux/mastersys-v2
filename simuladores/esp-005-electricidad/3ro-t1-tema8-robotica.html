@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador: Robot Diferencial</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; text-align: center; }
+        canvas { border: 1px solid #ccc; background: #fafafa; }
+        .controls { margin: 20px 0; }
+        label { margin: 0 10px; font-weight: bold; }
+        input[type="range"] { width: 200px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Simulador: Cinemática Robot Diferencial</h1>
+        <canvas id="robotCanvas" width="760" height="500"></canvas>
+        <div class="controls">
+            <label>Velocidad Izq (Vl): <span id="vlVal">0</span></label>
+            <input type="range" id="vl" min="-100" max="100" value="0">
+            <label>Velocidad Der (Vr): <span id="vrVal">0</span></label>
+            <input type="range" id="vr" min="-100" max="100" value="0">
+        </div>
+        <p>Posición: X: <span id="xVal">0</span>, Y: <span id="yVal">0</span>, Ángulo: <span id="angVal">0</span>°</p>
+    </div>
+    <script>
+        const canvas = document.getElementById('robotCanvas');
+        const ctx = canvas.getContext('2d');
+        let x = canvas.width / 2;
+        let y = canvas.height / 2;
+        let angle = 0; // radians
+        const L = 50; // Distance between wheels
+
+        function update() {
+            const vl = parseInt(document.getElementById('vl').value) / 100;
+            const vr = parseInt(document.getElementById('vr').value) / 100;
+            
+            document.getElementById('vlVal').textContent = vl.toFixed(2);
+            document.getElementById('vrVal').textContent = vr.toFixed(2);
+
+            // Differential kinematics
+            const v = (vr + vl) / 2;
+            const w = (vr - vl) / L;
+            
+            x += v * Math.cos(angle) * 2;
+            y += v * Math.sin(angle) * 2;
+            angle += w * 0.1;
+
+            // Wrap around
+            if (x < 0) x = canvas.width;
+            if (x > canvas.width) x = 0;
+            if (y < 0) y = canvas.height;
+            if (y > canvas.height) y = 0;
+
+            document.getElementById('xVal').textContent = Math.round(x);
+            document.getElementById('yVal').textContent = Math.round(y);
+            document.getElementById('angVal').textContent = Math.round((angle * 180 / Math.PI) % 360);
+
+            draw();
+            requestAnimationFrame(update);
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw robot
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angle);
+            
+            // Body
+            ctx.fillStyle = '#3498db';
+            ctx.fillRect(-20, -15, 40, 30);
+            
+            // Wheels
+            ctx.fillStyle = '#2c3e50';
+            ctx.fillRect(-20, -20, 10, 5); // Left
+            ctx.fillRect(-20, 15, 10, 5);
+            ctx.fillRect(10, -20, 10, 5); // Right
+            ctx.fillRect(10, 15, 10, 5);
+            
+            // Direction indicator
+            ctx.fillStyle = 'red';
+            ctx.beginPath();
+            ctx.moveTo(20, 0);
+            ctx.lineTo(10, -5);
+            ctx.lineTo(10, 5);
+            ctx.fill();
+            
+            ctx.restore();
+        }
+
+        update();
+    </script>
+</body>
+</html>

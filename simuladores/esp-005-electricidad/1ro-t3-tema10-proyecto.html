@@ -1,0 +1,394 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Integrador - Sistema de Alarma - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            color: white;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            color: #1e293b;
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) { .project-grid { grid-template-columns: 1fr; } }
+        
+        /* Visualizador de la Casa */
+        .house-visual {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 2rem;
+            position: relative;
+            min-height: 400px;
+            overflow: hidden;
+        }
+        .house-visual h3 { color: #fbbf24; margin-bottom: 1rem; text-align: center; }
+        
+        .house-svg {
+            width: 100%;
+            height: 300px;
+        }
+        
+        /* Animaciones de alarma */
+        @keyframes flashRed {
+            0%, 100% { fill: #1e293b; }
+            50% { fill: #ef4444; }
+        }
+        @keyframes flashYellow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        .alarm-active .house-bg { animation: flashRed 0.5s infinite; }
+        .sensor-triggered .motion-wave { animation: flashYellow 0.3s infinite; }
+
+        /* Panel de Control */
+        .control-panel {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .control-panel h3 { color: #1e40af; margin-bottom: 1rem; }
+        
+        .status-box {
+            background: #1e293b;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .status-label { font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.5rem; }
+        .status-value { font-size: 1.5rem; font-weight: 800; }
+        .status-armed { color: #10b981; }
+        .status-disarmed { color: #f59e0b; }
+        .status-alarm { color: #ef4444; animation: flashRed 0.5s infinite; }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .btn {
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: white;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .btn:active { transform: translateY(0); }
+        .btn-arm { background: #10b981; }
+        .btn-disarm { background: #f59e0b; }
+        .btn-trigger { background: #ef4444; grid-column: span 2; }
+        .btn-reset { background: #64748b; grid-column: span 2; }
+
+        /* Monitor de Sistema */
+        .system-monitor {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            height: 150px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #10b981;
+            border: 2px solid #334155;
+        }
+        .log-entry { margin-bottom: 0.25rem; }
+        .log-time { color: #94a3b8; }
+        .log-warn { color: #f59e0b; }
+        .log-error { color: #ef4444; font-weight: bold; }
+
+        /* Diagrama de Bloques */
+        .block-diagram {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .block-diagram h3 { color: #1e40af; margin-bottom: 1rem; text-align: center; }
+        .blocks-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .block {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            width: 180px;
+            transition: all 0.3s;
+        }
+        .block.active {
+            border-color: #10b981;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+        }
+        .block-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .block-title { font-weight: 700; color: #1e293b; font-size: 0.9rem; }
+        .block-desc { font-size: 0.8rem; color: #64748b; margin-top: 0.25rem; }
+        .arrow { font-size: 2rem; color: #94a3b8; }
+
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏆 Proyecto Integrador: Sistema de Alarma Inteligente</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 10
+        </div>
+
+        <div class="project-grid">
+            <div class="house-visual" id="houseVisual">
+                <h3>🏠 Visualización del Sistema</h3>
+                <svg class="house-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Casa -->
+                    <rect class="house-bg" x="50" y="100" width="300" height="150" fill="#1e293b" stroke="#475569" stroke-width="3" rx="5"/>
+                    <polygon points="50,100 200,20 350,100" fill="#334155" stroke="#475569" stroke-width="3"/>
+                    
+                    <!-- Puerta -->
+                    <rect x="160" y="170" width="80" height="80" fill="#475569" stroke="#64748b" stroke-width="2"/>
+                    <circle cx="225" cy="210" r="4" fill="#fbbf24"/>
+
+                    <!-- Ventana -->
+                    <rect x="80" y="130" width="60" height="50" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+                    <line x1="110" y1="130" x2="110" y2="180" stroke="#64748b" stroke-width="2"/>
+                    <line x1="80" y1="155" x2="140" y2="155" stroke="#64748b" stroke-width="2"/>
+
+                    <!-- Sensor de Movimiento (PIR) -->
+                    <circle cx="300" cy="140" r="15" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/>
+                    <text x="300" y="145" text-anchor="middle" fill="white" font-size="12" font-weight="bold">PIR</text>
+                    
+                    <!-- Ondas del sensor -->
+                    <path class="motion-wave" d="M 320 140 Q 340 120 340 140 Q 340 160 320 140" fill="none" stroke="#3b82f6" stroke-width="2" opacity="0.3"/>
+                    <path class="motion-wave" d="M 330 140 Q 360 110 360 140 Q 360 170 330 140" fill="none" stroke="#3b82f6" stroke-width="2" opacity="0.2"/>
+
+                    <!-- Sirena / Alarma -->
+                    <rect x="260" y="60" width="40" height="30" fill="#ef4444" stroke="#991b1b" stroke-width="2" rx="3"/>
+                    <text x="280" y="80" text-anchor="middle" fill="white" font-size="10" font-weight="bold">SIRENA</text>
+
+                    <!-- LED de Estado -->
+                    <circle id="statusLed" cx="100" cy="60" r="12" fill="#10b981" stroke="#065f46" stroke-width="2"/>
+                    <text x="100" y="90" text-anchor="middle" fill="#94a3b8" font-size="10">STATUS</text>
+
+                    <!-- Intruso (oculto por defecto) -->
+                    <g id="intruder" style="display: none;">
+                        <circle cx="190" cy="200" r="15" fill="#ef4444"/>
+                        <text x="190" y="205" text-anchor="middle" fill="white" font-size="12" font-weight="bold">!</text>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="control-panel">
+                <h3>🎛️ Panel de Control</h3>
+                
+                <div class="status-box">
+                    <div class="status-label">Estado del Sistema</div>
+                    <div class="status-value status-disarmed" id="systemStatus">DESARMADO</div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-arm" onclick="armSystem()">🔒 Armar</button>
+                    <button class="btn btn-disarm" onclick="disarmSystem()">🔓 Desarmar</button>
+                    <button class="btn btn-trigger" onclick="triggerIntruder()">🏃 Simular Intruso</button>
+                    <button class="btn btn-reset" onclick="resetSystem()">🔄 Resetear Sistema</button>
+                </div>
+
+                <div class="system-monitor" id="systemMonitor">
+                    <div class="log-entry"><span class="log-time">[00:00:00]</span> Sistema inicializado.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="block-diagram">
+            <h3>📐 Diagrama de Bloques del Proyecto</h3>
+            <div class="blocks-container">
+                <div class="block" id="blockSensor">
+                    <div class="block-icon">📡</div>
+                    <div class="block-title">Sensor PIR</div>
+                    <div class="block-desc">Detecta movimiento</div>
+                </div>
+                <div class="arrow">→</div>
+                <div class="block" id="blockLogic">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Microcontrolador</div>
+                    <div class="block-desc">Procesa lógica (AND)</div>
+                </div>
+                <div class="arrow">→</div>
+                <div class="block" id="blockActuator">
+                    <div class="block-icon">🚨</div>
+                    <div class="block-title">Actuadores</div>
+                    <div class="block-desc">Sirena + LED + Notificación</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Integración de Conocimientos</h3>
+            <ul>
+                <li><strong>Sensores:</strong> El sensor PIR (Infrarrojo Pasivo) detecta cambios de calor (movimiento humano).</li>
+                <li><strong>Lógica de Control:</strong> El microcontrolador evalúa: <em>¿Sistema Armado? AND ¿Movimiento Detectado?</em></li>
+                <li><strong>Actuadores:</strong> Si la lógica es verdadera, se activan la sirena (salida digital) y el LED de alerta.</li>
+                <li><strong>Interfaz Humano-Máquina:</strong> Botones para armar/desarmar y monitor para ver el estado en tiempo real.</li>
+                <li><strong>Aplicación Real:</strong> Este mismo principio se usa en alarmas domésticas, industriales y de automóviles.</li>
+            </ul>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        let isArmed = false;
+        let isAlarming = false;
+        let logCounter = 0;
+
+        function getTimestamp() {
+            const now = new Date();
+            return `[${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}]`;
+        }
+
+        function addLog(message, type = 'normal') {
+            const monitor = document.getElementById('systemMonitor');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            
+            let colorClass = '';
+            if (type === 'warn') colorClass = 'log-warn';
+            if (type === 'error') colorClass = 'log-error';
+            
+            entry.innerHTML = `<span class="log-time">${getTimestamp()}</span> <span class="${colorClass}">${message}</span>`;
+            monitor.appendChild(entry);
+            monitor.scrollTop = monitor.scrollHeight;
+        }
+
+        function updateVisuals() {
+            const statusEl = document.getElementById('systemStatus');
+            const houseVisual = document.getElementById('houseVisual');
+            const statusLed = document.getElementById('statusLed');
+            const intruder = document.getElementById('intruder');
+            
+            // Bloques
+            document.getElementById('blockSensor').classList.toggle('active', isAlarming);
+            document.getElementById('blockLogic').classList.toggle('active', isArmed);
+            document.getElementById('blockActuator').classList.toggle('active', isAlarming);
+
+            if (isAlarming) {
+                statusEl.textContent = '🚨 ALARMA ACTIVADA';
+                statusEl.className = 'status-value status-alarm';
+                houseVisual.classList.add('alarm-active');
+                statusLed.setAttribute('fill', '#ef4444');
+                intruder.style.display = 'block';
+            } else if (isArmed) {
+                statusEl.textContent = '🔒 ARMADO';
+                statusEl.className = 'status-value status-armed';
+                houseVisual.classList.remove('alarm-active');
+                statusLed.setAttribute('fill', '#10b981');
+                intruder.style.display = 'none';
+            } else {
+                statusEl.textContent = '🔓 DESARMADO';
+                statusEl.className = 'status-value status-disarmed';
+                houseVisual.classList.remove('alarm-active');
+                statusLed.setAttribute('fill', '#f59e0b');
+                intruder.style.display = 'none';
+            }
+        }
+
+        function armSystem() {
+            if (isAlarming) return;
+            isArmed = true;
+            addLog('Sistema ARMADO. Sensores activos.', 'warn');
+            updateVisuals();
+        }
+
+        function disarmSystem() {
+            isArmed = false;
+            isAlarming = false;
+            document.getElementById('houseVisual').classList.remove('sensor-triggered');
+            addLog('Sistema DESARMADO por el usuario.');
+            updateVisuals();
+        }
+
+        function triggerIntruder() {
+            document.getElementById('houseVisual').classList.add('sensor-triggered');
+            addLog('⚠️ Sensor PIR: Movimiento detectado.', 'warn');
+            
+            setTimeout(() => {
+                if (isArmed && !isAlarming) {
+                    isAlarming = true;
+                    addLog('🚨 LÓGICA: Armado AND Movimiento = VERDADERO', 'error');
+                    addLog('🚨 ACTUADORES: Sirena y LED activados.', 'error');
+                    updateVisuals();
+                } else if (!isArmed) {
+                    addLog('ℹ️ Sistema desarmado. Intruso ignorado.', 'normal');
+                }
+            }, 800);
+        }
+
+        function resetSystem() {
+            isArmed = false;
+            isAlarming = false;
+            document.getElementById('houseVisual').classList.remove('alarm-active', 'sensor-triggered');
+            document.getElementById('systemMonitor').innerHTML = '<div class="log-entry"><span class="log-time">' + getTimestamp() + '</span> Sistema reiniciado.</div>';
+            addLog('Sistema inicializado.');
+            updateVisuals();
+        }
+
+        // Inicializar
+        updateVisuals();
+    </script>
+</body>
+</html>

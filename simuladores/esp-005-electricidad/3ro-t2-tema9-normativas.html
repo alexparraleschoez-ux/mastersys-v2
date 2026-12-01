@@ -1,0 +1,432 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Normativas y Seguridad Eléctrica - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); min-height: 100vh; padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #e2e8f0; }
+        
+        .standard-selector { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .standard-btn { flex: 1; min-width: 150px; padding: 1rem; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; cursor: pointer; font-weight: 700; transition: all 0.2s; text-align: center; }
+        .standard-btn:hover { border-color: #1e40af; }
+        .standard-btn.active { background: #1e40af; color: white; border-color: #1e40af; }
+        .standard-btn .std-name { display: block; font-size: 1.1rem; margin-bottom: 0.25rem; }
+        .standard-btn .std-desc { display: block; font-size: 0.75rem; opacity: 0.8; }
+
+        .checklist-container { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        @media (max-width: 900px) { .checklist-container { grid-template-columns: 1fr; } }
+        
+        .checklist-panel { background: #f8fafc; border-radius: 12px; padding: 1.5rem; }
+        .checklist-panel h3 { color: #1e40af; margin-bottom: 1rem; }
+        .checklist-category { margin-bottom: 1.5rem; }
+        .category-title { font-weight: 700; color: #1e293b; margin-bottom: 0.75rem; font-size: 1.1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+        .checklist-item { display: flex; align-items: center; gap: 1rem; padding: 0.75rem; background: white; border-radius: 6px; margin-bottom: 0.5rem; border: 2px solid #e2e8f0; transition: all 0.2s; }
+        .checklist-item:hover { border-color: #1e40af; }
+        .checklist-item.checked { border-color: #10b981; background: #d1fae5; }
+        .checklist-item input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; accent-color: #10b981; }
+        .checklist-item label { flex: 1; cursor: pointer; font-size: 0.9rem; color: #1e293b; }
+        .checklist-item .item-code { font-size: 0.75rem; color: #64748b; font-family: 'Courier New', monospace; }
+
+        .score-panel { background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); border-radius: 12px; padding: 1.5rem; position: sticky; top: 2rem; }
+        .score-panel h3 { color: #991b1b; margin-bottom: 1rem; }
+        .score-display { background: white; border-radius: 8px; padding: 1.5rem; text-align: center; margin-bottom: 1rem; }
+        .score-value { font-size: 3rem; font-weight: 800; color: #1e40af; }
+        .score-label { font-size: 0.9rem; color: #64748b; margin-top: 0.5rem; }
+        .score-bar { height: 20px; background: #e2e8f0; border-radius: 10px; overflow: hidden; margin: 1rem 0; }
+        .score-fill { height: 100%; background: linear-gradient(90deg, #ef4444 0%, #f59e0b 50%, #10b981 100%); transition: width 0.5s; }
+        .score-status { font-weight: 700; font-size: 1.1rem; padding: 0.75rem; border-radius: 6px; text-align: center; margin-bottom: 1rem; }
+        .status-excellent { background: #d1fae5; color: #065f46; }
+        .status-good { background: #fef3c7; color: #92400e; }
+        .status-poor { background: #fee2e2; color: #991b1b; }
+
+        .recommendations { background: white; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+        .recommendations h4 { color: #1e40af; margin-bottom: 0.75rem; font-size: 0.95rem; }
+        .rec-item { padding: 0.5rem; background: #fef3c7; border-left: 3px solid #f59e0b; border-radius: 4px; margin-bottom: 0.5rem; font-size: 0.85rem; color: #92400e; }
+
+        .btn-group { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .btn { flex: 1; padding: 0.75rem; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; transition: all 0.2s; font-size: 0.9rem; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: #1e40af; color: white; }
+        .btn-primary:hover { background: #1e3a8a; }
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; }
+        .btn-warning { background: #f59e0b; color: white; }
+        .btn-warning:hover { background: #d97706; }
+
+        .report-modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center; padding: 2rem; }
+        .report-modal.active { display: flex; }
+        .report-content { background: white; border-radius: 12px; padding: 2rem; max-width: 800px; width: 100%; max-height: 90vh; overflow-y: auto; }
+        .report-content h2 { color: #1e40af; margin-bottom: 1rem; }
+        .report-section { margin-bottom: 1.5rem; }
+        .report-section h3 { color: #475569; margin-bottom: 0.75rem; font-size: 1.1rem; }
+        .report-item { padding: 0.75rem; background: #f8fafc; border-radius: 6px; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .report-item.pass { border-left: 4px solid #10b981; }
+        .report-item.fail { border-left: 4px solid #ef4444; }
+        .close-btn { position: absolute; top: 1rem; right: 1rem; background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-weight: 700; }
+
+        .theory { background: #f8fafc; border-left: 4px solid #1e40af; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.5rem; background: #1e40af; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ Normativas y Seguridad Eléctrica</h1>
+        <div class="meta"><strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 9</div>
+
+        <div class="standard-selector">
+            <button class="standard-btn active" onclick="selectStandard('nec')">
+                <span class="std-name">NEC (NFPA 70)</span>
+                <span class="std-desc">Código Eléctrico Nacional (USA)</span>
+            </button>
+            <button class="standard-btn" onclick="selectStandard('iec')">
+                <span class="std-name">IEC 60364</span>
+                <span class="std-desc">Comisión Electrotécnica Internacional</span>
+            </button>
+            <button class="standard-btn" onclick="selectStandard('local')">
+                <span class="std-name">Norma Local</span>
+                <span class="std-desc">Reglamento específico del país</span>
+            </button>
+        </div>
+
+        <div class="checklist-container">
+            <div class="checklist-panel">
+                <h3>📋 Lista de Verificación - <span id="standardName">NEC</span></h3>
+                <div id="checklistContent"></div>
+            </div>
+
+            <div class="score-panel">
+                <h3>📊 Puntuación de Cumplimiento</h3>
+                
+                <div class="score-display">
+                    <div class="score-value" id="scoreValue">0%</div>
+                    <div class="score-label">Cumplimiento Normativo</div>
+                </div>
+
+                <div class="score-bar">
+                    <div class="score-fill" id="scoreFill" style="width: 0%;"></div>
+                </div>
+
+                <div class="score-status status-poor" id="scoreStatus">
+                    ⚠️ Instalación No Conforme
+                </div>
+
+                <div class="recommendations">
+                    <h4>💡 Recomendaciones</h4>
+                    <div id="recommendationsList">
+                        <div class="rec-item">Complete la lista de verificación para recibir recomendaciones</div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="generateReport()">📄 Generar Reporte</button>
+                    <button class="btn btn-warning" onclick="resetChecklist()">🔄 Reiniciar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Normativas de Seguridad Eléctrica</h3>
+            <ul>
+                <li><strong>NEC (National Electrical Code):</strong> Estándar de EE.UU. para instalaciones eléctricas seguras. Actualizado cada 3 años. Cubre diseño, instalación y mantenimiento.</li>
+                <li><strong>IEC 60364:</strong> Estándar internacional para instalaciones eléctricas de baja tensión. Adoptado por la mayoría de países como base de sus normas locales.</li>
+                <li><strong>Puesta a Tierra:</strong> Obligatoria en todas las instalaciones. Resistencia < 25 Ω (NEC) o < 10 Ω (IEC para sistemas críticos).</li>
+                <li><strong>Protecciones:</strong> Breakers termomagnéticos, diferenciales (GFCI/RCD), y supresores de sobretensión son requeridos según la aplicación.</li>
+                <li><strong>Inspecciones:</strong> Las instalaciones deben ser inspeccionadas por entidades certificadas antes de la puesta en servicio.</li>
+            </ul>
+        </div>
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <div class="report-modal" id="reportModal">
+        <div class="report-content" style="position: relative;">
+            <button class="close-btn" onclick="closeReport()">✕ Cerrar</button>
+            <h2>📄 Reporte de Cumplimiento Normativo</h2>
+            <div id="reportContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const checklists = {
+            nec: {
+                name: 'NEC (NFPA 70)',
+                categories: [
+                    {
+                        title: '🔌 Acometida y Servicio',
+                        items: [
+                            { code: 'NEC 230.1', text: 'Acometida protegida contra daños físicos' },
+                            { code: 'NEC 230.42', text: 'Conductores dimensionados para carga calculada' },
+                            { code: 'NEC 230.70', text: 'Dispositivo de desconexión accesible y marcado' },
+                            { code: 'NEC 230.95', text: 'Protección contra fallas a tierra (GFCI) en servicio' }
+                        ]
+                    },
+                    {
+                        title: '⚡ Protecciones',
+                        items: [
+                            { code: 'NEC 240.4', text: 'Breakers dimensionados según calibre de conductor' },
+                            { code: 'NEC 240.21', text: 'Protección de conductores de alimentador' },
+                            { code: 'NEC 210.8', text: 'GFCI en áreas húmedas (baños, cocina, exterior)' },
+                            { code: 'NEC 210.12', text: 'AFCI (protección contra arco) en dormitorios' }
+                        ]
+                    },
+                    {
+                        title: '🔧 Puesta a Tierra',
+                        items: [
+                            { code: 'NEC 250.4', text: 'Sistema de puesta a tierra efectivo' },
+                            { code: 'NEC 250.50', text: 'Electrodo de tierra con resistencia < 25 Ω' },
+                            { code: 'NEC 250.122', text: 'Conductor de tierra dimensionado según breaker' },
+                            { code: 'NEC 250.146', text: 'Tomacorrientes con conexión a tierra' }
+                        ]
+                    },
+                    {
+                        title: '💡 Iluminación y Tomacorrientes',
+                        items: [
+                            { code: 'NEC 210.52', text: 'Tomacorrientes cada 3.6m en paredes' },
+                            { code: 'NEC 210.70', text: 'Iluminación adecuada en todos los espacios' },
+                            { code: 'NEC 410.10', text: 'Luminarias marcadas para ubicación (húmeda/seca)' },
+                            { code: 'NEC 410.16', text: 'Distancias mínimas a materiales combustibles' }
+                        ]
+                    }
+                ]
+            },
+            iec: {
+                name: 'IEC 60364',
+                categories: [
+                    {
+                        title: '🔌 Alimentación y Distribución',
+                        items: [
+                            { code: 'IEC 60364-1', text: 'Sistema de distribución conforme a esquema TT/TN/IT' },
+                            { code: 'IEC 60364-4-41', text: 'Protección contra contactos directos e indirectos' },
+                            { code: 'IEC 60364-4-42', text: 'Protección contra efectos térmicos' },
+                            { code: 'IEC 60364-4-43', text: 'Protección contra sobrecorrientes' }
+                        ]
+                    },
+                    {
+                        title: '⚡ Dispositivos de Protección',
+                        items: [
+                            { code: 'IEC 60364-4-41', text: 'RCD (diferencial) con sensibilidad ≤ 30mA para protección personal' },
+                            { code: 'IEC 60364-4-43', text: 'Breakers con capacidad de ruptura adecuada' },
+                            { code: 'IEC 60364-5-52', text: 'Selectividad de protecciones coordinada' },
+                            { code: 'IEC 60364-4-44', text: 'Protección contra sobretensiones (SPD)' }
+                        ]
+                    },
+                    {
+                        title: '🔧 Tierra y Equipotencialidad',
+                        items: [
+                            { code: 'IEC 60364-5-54', text: 'Electrodo de tierra con resistencia < 10 Ω' },
+                            { code: 'IEC 60364-4-41', text: 'Conexión equipotencial principal y suplementaria' },
+                            { code: 'IEC 60364-5-54', text: 'Conductor de protección (PE) identificado verde/amarillo' },
+                            { code: 'IEC 60364-4-41', text: 'Verificación de continuidad de tierra' }
+                        ]
+                    },
+                    {
+                        title: '💡 Circuitos y Cargas',
+                        items: [
+                            { code: 'IEC 60364-5-52', text: 'Conductores dimensionados para corriente y caída de tensión' },
+                            { code: 'IEC 60364-4-43', text: 'Circuitos independientes para cargas críticas' },
+                            { code: 'IEC 60364-7-701', text: 'Requisitos especiales para baños (zonas 0, 1, 2)' },
+                            { code: 'IEC 60364-7-702', text: 'Protección IP adecuada para exteriores' }
+                        ]
+                    }
+                ]
+            },
+            local: {
+                name: 'Norma Local',
+                categories: [
+                    {
+                        title: '🔌 Requisitos Generales',
+                        items: [
+                            { code: 'LOC-001', text: 'Permiso de instalación eléctrica vigente' },
+                            { code: 'LOC-002', text: 'Diseño firmado por ingeniero electricista certificado' },
+                            { code: 'LOC-003', text: 'Materiales con certificación de calidad' },
+                            { code: 'LOC-004', text: 'Instalación realizada por electricista licenciado' }
+                        ]
+                    },
+                    {
+                        title: '⚡ Seguridad',
+                        items: [
+                            { code: 'LOC-010', text: 'Protección diferencial en todos los circuitos' },
+                            { code: 'LOC-011', text: 'Puesta a tierra verificada y certificada' },
+                            { code: 'LOC-012', text: 'Señalización de riesgos eléctricos visible' },
+                            { code: 'LOC-013', text: 'Equipos de protección personal disponibles' }
+                        ]
+                    },
+                    {
+                        title: '🔧 Mantenimiento',
+                        items: [
+                            { code: 'LOC-020', text: 'Plan de mantenimiento preventivo documentado' },
+                            { code: 'LOC-021', text: 'Inspecciones periódicas programadas' },
+                            { code: 'LOC-022', text: 'Registro de mediciones de tierra actualizado' },
+                            { code: 'LOC-023', text: 'Capacitación del personal en seguridad eléctrica' }
+                        ]
+                    },
+                    {
+                        title: '💡 Documentación',
+                        items: [
+                            { code: 'LOC-030', text: 'Diagramas unifilares actualizados' },
+                            { code: 'LOC-031', text: 'Manual de operación y mantenimiento' },
+                            { code: 'LOC-032', text: 'Certificado de inspección vigente' },
+                            { code: 'LOC-033', text: 'Registro de modificaciones y ampliaciones' }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        let currentStandard = 'nec';
+        let checklistState = {};
+
+        function selectStandard(standard) {
+            currentStandard = standard;
+            document.querySelectorAll('.standard-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.closest('.standard-btn').classList.add('active');
+            document.getElementById('standardName').textContent = checklists[standard].name;
+            renderChecklist();
+            calculateScore();
+        }
+
+        function renderChecklist() {
+            const content = document.getElementById('checklistContent');
+            const standard = checklists[currentStandard];
+            
+            content.innerHTML = standard.categories.map((category, catIdx) => `
+                <div class="checklist-category">
+                    <div class="category-title">${category.title}</div>
+                    ${category.items.map((item, itemIdx) => {
+                        const key = `${catIdx}-${itemIdx}`;
+                        const isChecked = checklistState[key] || false;
+                        return `
+                            <div class="checklist-item ${isChecked ? 'checked' : ''}" onclick="toggleItem('${key}')">
+                                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleItem('${key}')">
+                                <label>${item.text}</label>
+                                <span class="item-code">${item.code}</span>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `).join('');
+        }
+
+        function toggleItem(key) {
+            checklistState[key] = !checklistState[key];
+            renderChecklist();
+            calculateScore();
+        }
+
+        function calculateScore() {
+            const standard = checklists[currentStandard];
+            let totalItems = 0;
+            let checkedItems = 0;
+
+            standard.categories.forEach((category, catIdx) => {
+                category.items.forEach((item, itemIdx) => {
+                    totalItems++;
+                    if (checklistState[`${catIdx}-${itemIdx}`]) {
+                        checkedItems++;
+                    }
+                });
+            });
+
+            const score = totalItems > 0 ? (checkedItems / totalItems) * 100 : 0;
+            
+            document.getElementById('scoreValue').textContent = Math.round(score) + '%';
+            document.getElementById('scoreFill').style.width = score + '%';
+
+            const statusEl = document.getElementById('scoreStatus');
+            if (score >= 90) {
+                statusEl.textContent = '✅ Instalación Conforme';
+                statusEl.className = 'score-status status-excellent';
+            } else if (score >= 70) {
+                statusEl.textContent = '⚠️ Cumplimiento Parcial';
+                statusEl.className = 'score-status status-good';
+            } else {
+                statusEl.textContent = '❌ Instalación No Conforme';
+                statusEl.className = 'score-status status-poor';
+            }
+
+            updateRecommendations(score);
+        }
+
+        function updateRecommendations(score) {
+            const recList = document.getElementById('recommendationsList');
+            const recommendations = [];
+
+            if (score < 100) {
+                const standard = checklists[currentStandard];
+                standard.categories.forEach((category, catIdx) => {
+                    category.items.forEach((item, itemIdx) => {
+                        if (!checklistState[`${catIdx}-${itemIdx}`]) {
+                            recommendations.push(item.text);
+                        }
+                    });
+                });
+            }
+
+            if (recommendations.length === 0) {
+                recList.innerHTML = '<div class="rec-item" style="background: #d1fae5; border-left-color: #10b981; color: #065f46;">✅ ¡Excelente! Todos los requisitos cumplidos</div>';
+            } else {
+                recList.innerHTML = recommendations.slice(0, 5).map(rec => 
+                    `<div class="rec-item">⚠️ ${rec}</div>`
+                ).join('');
+            }
+        }
+
+        function generateReport() {
+            const standard = checklists[currentStandard];
+            const score = document.getElementById('scoreValue').textContent;
+            
+            let reportHTML = `
+                <div class="report-section">
+                    <h3>📊 Resumen</h3>
+                    <p><strong>Norma:</strong> ${standard.name}</p>
+                    <p><strong>Puntuación:</strong> ${score}</p>
+                    <p><strong>Fecha:</strong> ${new Date().toLocaleDateString()}</p>
+                </div>
+            `;
+
+            standard.categories.forEach((category, catIdx) => {
+                reportHTML += `<div class="report-section"><h3>${category.title}</h3>`;
+                category.items.forEach((item, itemIdx) => {
+                    const key = `${catIdx}-${itemIdx}`;
+                    const isChecked = checklistState[key] || false;
+                    reportHTML += `
+                        <div class="report-item ${isChecked ? 'pass' : 'fail'}">
+                            <span>${item.text} <small style="color: #64748b;">(${item.code})</small></span>
+                            <span style="font-weight: 700; color: ${isChecked ? '#10b981' : '#ef4444'};">
+                                ${isChecked ? '✓ CUMPLE' : '✗ NO CUMPLE'}
+                            </span>
+                        </div>
+                    `;
+                });
+                reportHTML += '</div>';
+            });
+
+            document.getElementById('reportContent').innerHTML = reportHTML;
+            document.getElementById('reportModal').classList.add('active');
+        }
+
+        function closeReport() {
+            document.getElementById('reportModal').classList.remove('active');
+        }
+
+        function resetChecklist() {
+            if (confirm('¿Está seguro de reiniciar la lista de verificación?')) {
+                checklistState = {};
+                renderChecklist();
+                calculateScore();
+            }
+        }
+
+        // Inicializar
+        renderChecklist();
+        calculateScore();
+    </script>
+</body>
+</html>

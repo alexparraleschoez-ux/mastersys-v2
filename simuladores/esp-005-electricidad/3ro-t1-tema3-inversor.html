@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador: Tipos de Onda de Inversor</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #c0392b; text-align: center; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 25px; }
+        .wave-selector { display: flex; justify-content: center; gap: 10px; margin: 20px 0; flex-wrap: wrap; }
+        .wave-btn { padding: 12px 24px; border: 2px solid #c0392b; background: white; color: #c0392b; border-radius: 25px; cursor: pointer; font-weight: bold; transition: all 0.3s; }
+        .wave-btn:hover { background: #c0392b; color: white; }
+        .wave-btn.active { background: #c0392b; color: white; }
+        canvas { border: 2px solid #34495e; border-radius: 10px; display: block; margin: 20px auto; background: #000; }
+        .info-panel { background: #ecf0f1; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        .info-row { display: flex; justify-content: space-between; margin: 10px 0; padding: 10px; background: white; border-radius: 5px; }
+        .info-label { font-weight: bold; color: #2c3e50; }
+        .info-value { color: #c0392b; font-weight: bold; }
+        .comparison { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 20px 0; }
+        .comp-card { background: #f8f9fa; padding: 15px; border-radius: 8px; text-align: center; border-top: 4px solid #c0392b; }
+        .comp-title { font-weight: bold; color: #2c3e50; margin-bottom: 10px; }
+        .comp-value { font-size: 20px; color: #c0392b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌊 Simulador: Tipos de Onda de Inversor</h1>
+        <p class="subtitle">Compara onda cuadrada, senoidal modificada y senoidal pura</p>
+
+        <div class="wave-selector">
+            <button class="wave-btn active" onclick="setWave('square', this)">Onda Cuadrada</button>
+            <button class="wave-btn" onclick="setWave('modified', this)">Senoidal Modificada</button>
+            <button class="wave-btn" onclick="setWave('sine', this)">Senoidal Pura</button>
+        </div>
+
+        <canvas id="waveCanvas" width="860" height="300"></canvas>
+
+        <div class="info-panel">
+            <div class="info-row">
+                <span class="info-label">Tipo de Onda:</span>
+                <span class="info-value" id="waveType">Cuadrada</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">THD (Distorsión Armónica Total):</span>
+                <span class="info-value" id="thdValue">48.3%</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Eficiencia Típica:</span>
+                <span class="info-value" id="effValue">85-90%</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Compatibilidad:</span>
+                <span class="info-value" id="compatValue">Solo cargas resistivas</span>
+            </div>
+        </div>
+
+        <div class="comparison">
+            <div class="comp-card">
+                <div class="comp-title">Cuadrada</div>
+                <div class="comp-value">$</div>
+                <div style="font-size: 12px; color: #7f8c8d;">Más barata</div>
+            </div>
+            <div class="comp-card">
+                <div class="comp-title">Modificada</div>
+                <div class="comp-value">$$</div>
+                <div style="font-size: 12px; color: #7f8c8d;">Precio medio</div>
+            </div>
+            <div class="comp-card">
+                <div class="comp-title">Senoidal Pura</div>
+                <div class="comp-value">$$$</div>
+                <div style="font-size: 12px; color: #7f8c8d;">Más cara</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('waveCanvas');
+        const ctx = canvas.getContext('2d');
+        let currentWave = 'square';
+        let time = 0;
+
+        function setWave(type, btn) {
+            currentWave = type;
+            document.querySelectorAll('.wave-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const info = {
+                square: { type: 'Cuadrada', thd: '48.3%', eff: '85-90%', compat: 'Solo cargas resistivas' },
+                modified: { type: 'Senoidal Modificada', thd: '20-30%', eff: '90-93%', compat: 'La mayoría de equipos' },
+                sine: { type: 'Senoidal Pura', thd: '<3%', eff: '93-97%', compat: 'Todos los equipos' }
+            };
+
+            document.getElementById('waveType').textContent = info[type].type;
+            document.getElementById('thdValue').textContent = info[type].thd;
+            document.getElementById('effValue').textContent = info[type].eff;
+            document.getElementById('compatValue').textContent = info[type].compat;
+        }
+
+        function drawWave() {
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Grid
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 1;
+            for (let i = 0; i < canvas.width; i += 50) {
+                ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height); ctx.stroke();
+            }
+            for (let i = 0; i < canvas.height; i += 50) {
+                ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(canvas.width, i); ctx.stroke();
+            }
+
+            // Center line
+            ctx.strokeStyle = '#555';
+            ctx.beginPath();
+            ctx.moveTo(0, canvas.height / 2);
+            ctx.lineTo(canvas.width, canvas.height / 2);
+            ctx.stroke();
+
+            const amplitude = canvas.height / 2 - 30;
+            const frequency = 0.02;
+
+            ctx.strokeStyle = '#e74c3c';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+
+            for (let x = 0; x < canvas.width; x++) {
+                const t = (x + time) * frequency;
+                let y = 0;
+
+                if (currentWave === 'square') {
+                    y = Math.sin(t) > 0 ? -amplitude : amplitude;
+                } else if (currentWave === 'modified') {
+                    const sinVal = Math.sin(t);
+                    if (sinVal > 0.707) y = -amplitude;
+                    else if (sinVal < -0.707) y = amplitude;
+                    else if (sinVal > 0) y = -amplitude * 0.5;
+                    else y = amplitude * 0.5;
+                } else if (currentWave === 'sine') {
+                    y = -Math.sin(t) * amplitude;
+                }
+
+                if (x === 0) ctx.moveTo(x, canvas.height / 2 + y);
+                else ctx.lineTo(x, canvas.height / 2 + y);
+            }
+            ctx.stroke();
+
+            // Labels
+            ctx.fillStyle = '#e74c3c';
+            ctx.font = 'bold 16px Arial';
+            ctx.fillText('Voltaje de Salida', 10, 30);
+
+            time += 2;
+            requestAnimationFrame(drawWave);
+        }
+
+        drawWave();
+    </script>
+</body>
+</html>

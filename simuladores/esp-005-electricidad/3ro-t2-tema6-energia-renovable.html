@@ -1,0 +1,331 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energías Renovables - Sistema Híbrido - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%); min-height: 100vh; padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #e2e8f0; }
+        
+        .environment-view { background: linear-gradient(to bottom, #87ceeb 0%, #e0f6ff 50%, #8b6f47 50%, #4a3728 100%); border-radius: 12px; padding: 1rem; margin-bottom: 2rem; position: relative; height: 250px; overflow: hidden; }
+        canvas { width: 100%; height: 100%; display: block; }
+        
+        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .dash-card { background: #f8fafc; border-radius: 8px; padding: 1rem; text-align: center; border-top: 4px solid #1e40af; }
+        .dash-card.solar { border-top-color: #f59e0b; }
+        .dash-card.wind { border-top-color: #3b82f6; }
+        .dash-card.battery { border-top-color: #10b981; }
+        .dash-card.load { border-top-color: #ef4444; }
+        .dash-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .dash-label { font-size: 0.85rem; color: #64748b; font-weight: 600; }
+        .dash-value { font-size: 1.8rem; font-weight: 800; color: #1e293b; margin: 0.5rem 0; }
+        .dash-unit { font-size: 0.9rem; color: #64748b; }
+        .dash-bar { height: 8px; background: #e2e8f0; border-radius: 4px; margin-top: 0.5rem; overflow: hidden; }
+        .dash-bar-fill { height: 100%; transition: width 0.5s; }
+
+        .controls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        @media (max-width: 768px) { .controls-grid { grid-template-columns: 1fr; } }
+        .control-box { background: #f8fafc; border-radius: 8px; padding: 1.5rem; }
+        .control-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label { display: block; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .control-group input[type="range"] { width: 100%; height: 6px; border-radius: 3px; background: #cbd5e1; outline: none; -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+        .control-group input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #1e40af; cursor: pointer; }
+        .control-value { display: inline-block; background: #1e40af; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-weight: 700; font-size: 0.85rem; margin-left: 0.5rem; }
+
+        .energy-flow { background: #1e293b; color: white; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; }
+        .flow-row { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid #334155; }
+        .flow-row:last-child { border-bottom: none; }
+        .flow-label { font-weight: 600; }
+        .flow-value { font-family: 'Courier New', monospace; font-weight: 700; font-size: 1.1rem; }
+        .flow-positive { color: #10b981; }
+        .flow-negative { color: #ef4444; }
+
+        .theory { background: #f8fafc; border-left: 4px solid #1e40af; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula { background: #1e293b; color: #e2e8f0; padding: 0.75rem 1rem; border-radius: 6px; font-family: 'Courier New', monospace; margin: 0.5rem 0; font-size: 0.95rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.5rem; background: #1e40af; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌱 Energías Renovables - Sistema Híbrido</h1>
+        <div class="meta"><strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 6</div>
+
+        <div class="environment-view">
+            <canvas id="envCanvas"></canvas>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dash-card solar">
+                <div class="dash-icon">☀️</div>
+                <div class="dash-label">Generación Solar</div>
+                <div class="dash-value" id="valSolar">0</div>
+                <div class="dash-unit">Watts</div>
+                <div class="dash-bar"><div class="dash-bar-fill" id="barSolar" style="width: 0%; background: #f59e0b;"></div></div>
+            </div>
+            <div class="dash-card wind">
+                <div class="dash-icon">💨</div>
+                <div class="dash-label">Generación Eólica</div>
+                <div class="dash-value" id="valWind">0</div>
+                <div class="dash-unit">Watts</div>
+                <div class="dash-bar"><div class="dash-bar-fill" id="barWind" style="width: 0%; background: #3b82f6;"></div></div>
+            </div>
+            <div class="dash-card battery">
+                <div class="dash-icon">🔋</div>
+                <div class="dash-label">Banco de Baterías</div>
+                <div class="dash-value" id="valBatt">50</div>
+                <div class="dash-unit">% Carga</div>
+                <div class="dash-bar"><div class="dash-bar-fill" id="barBatt" style="width: 50%; background: #10b981;"></div></div>
+            </div>
+            <div class="dash-card load">
+                <div class="dash-icon">🏠</div>
+                <div class="dash-label">Consumo (Carga)</div>
+                <div class="dash-value" id="valLoad">500</div>
+                <div class="dash-unit">Watts</div>
+                <div class="dash-bar"><div class="dash-bar-fill" id="barLoad" style="width: 50%; background: #ef4444;"></div></div>
+            </div>
+        </div>
+
+        <div class="controls-grid">
+            <div class="control-box">
+                <h3>🌤️ Condiciones Ambientales</h3>
+                <div class="control-group">
+                    <label>Hora del Día
+                        <span class="control-value" id="timeVal">12:00</span>
+                    </label>
+                    <input type="range" id="timeSlider" min="0" max="24" value="12" step="0.5" oninput="updateEnv()">
+                </div>
+                <div class="control-group">
+                    <label>Velocidad del Viento
+                        <span class="control-value" id="windVal">10 km/h</span>
+                    </label>
+                    <input type="range" id="windSlider" min="0" max="50" value="10" step="1" oninput="updateEnv()">
+                </div>
+            </div>
+            <div class="control-box">
+                <h3>🏠 Demanda de Energía</h3>
+                <div class="control-group">
+                    <label>Consumo de la Carga
+                        <span class="control-value" id="loadVal">500 W</span>
+                    </label>
+                    <input type="range" id="loadSlider" min="0" max="2000" value="500" step="50" oninput="updateEnv()">
+                </div>
+                <div class="control-group">
+                    <label>Capacidad del Banco
+                        <span class="control-value" id="capVal">10 kWh</span>
+                    </label>
+                    <input type="range" id="capSlider" min="5" max="50" value="10" step="1" oninput="updateEnv()">
+                </div>
+            </div>
+        </div>
+
+        <div class="energy-flow">
+            <h3 style="color: #fbbf24; margin-bottom: 1rem;">⚡ Balance Energético en Tiempo Real</h3>
+            <div class="flow-row">
+                <span class="flow-label">Generación Total (Solar + Eólica)</span>
+                <span class="flow-value flow-positive" id="flowGen">0 W</span>
+            </div>
+            <div class="flow-row">
+                <span class="flow-label">Consumo de la Carga</span>
+                <span class="flow-value flow-negative" id="flowLoad">-500 W</span>
+            </div>
+            <div class="flow-row">
+                <span class="flow-label">Excedente / Déficit (Flujo a Batería)</span>
+                <span class="flow-value" id="flowNet">-500 W</span>
+            </div>
+            <div class="flow-row">
+                <span class="flow-label">Autonomía Estimada</span>
+                <span class="flow-value" id="flowAuto">0.0 horas</span>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Sistemas Híbridos Renovables</h3>
+            <ul>
+                <li><strong>Energía Solar Fotovoltaica:</strong> Depende de la irradiancia solar. Máxima al mediodía, nula de noche. Sigue una curva senoidal durante el día.</li>
+                <li><strong>Energía Eólica:</strong> La potencia es proporcional al <strong>cubo</strong> de la velocidad del viento (P ∝ v³). Pequeños aumentos de viento generan mucha más energía.</li>
+                <li><strong>Banco de Baterías:</strong> Almacena el excedente de energía para usarlo cuando la generación es menor que el consumo (ej. de noche).</li>
+                <li><strong>Balance Energético:</strong> Generación - Consumo = Flujo a Batería. Si es positivo, carga; si es negativo, descarga.</li>
+            </ul>
+            <div class="formula">P_solar = P_max × sin(π × (hora - 6) / 12) [para 6h < hora < 18h]</div>
+            <div class="formula">P_eólica = 0.5 × ρ × A × v³ × Cp [Ley de Betz]</div>
+            <div class="formula">Autonomía = (Capacidad_batería × %carga) / Consumo [horas]</div>
+        </div>
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('envCanvas');
+        const ctx = canvas.getContext('2d');
+        let batteryLevel = 50; // porcentaje
+        let turbineAngle = 0;
+        let lastUpdate = Date.now();
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function updateEnv() {
+            const now = Date.now();
+            const deltaTime = (now - lastUpdate) / 1000; // segundos
+            lastUpdate = now;
+
+            const hour = parseFloat(document.getElementById('timeSlider').value);
+            const windSpeed = parseInt(document.getElementById('windSlider').value);
+            const load = parseInt(document.getElementById('loadSlider').value);
+            const capacity = parseInt(document.getElementById('capSlider').value);
+
+            document.getElementById('timeVal').textContent = Math.floor(hour) + ':' + (hour % 1 === 0 ? '00' : '30');
+            document.getElementById('windVal').textContent = windSpeed + ' km/h';
+            document.getElementById('loadVal').textContent = load + ' W';
+            document.getElementById('capVal').textContent = capacity + ' kWh';
+
+            // Cálculo Solar (Curva senoidal de 6am a 6pm)
+            let solarPower = 0;
+            const maxSolar = 1500; // Watts pico
+            if (hour >= 6 && hour <= 18) {
+                solarPower = maxSolar * Math.sin((Math.PI * (hour - 6)) / 12);
+            }
+            // Añadir un poco de ruido realista
+            solarPower = Math.max(0, solarPower + (Math.random() - 0.5) * 50);
+
+            // Cálculo Eólico (Proporcional al cubo de la velocidad)
+            const maxWind = 2000; // Watts a 50 km/h
+            const windPower = maxWind * Math.pow(windSpeed / 50, 3);
+
+            // Balance energético
+            const totalGen = solarPower + windPower;
+            const netFlow = totalGen - load; // Positivo = carga batería, Negativo = descarga
+
+            // Actualizar batería (simulación basada en tiempo real)
+            const batteryCapacityWh = capacity * 1000;
+            const currentEnergyWh = (batteryLevel / 100) * batteryCapacityWh;
+            const energyChange = (netFlow / 3600) * deltaTime; // Wh por segundo
+            const newEnergyWh = currentEnergyWh + energyChange;
+            batteryLevel = Math.max(0, Math.min(100, (newEnergyWh / batteryCapacityWh) * 100));
+
+            // Actualizar UI
+            document.getElementById('valSolar').textContent = Math.round(solarPower);
+            document.getElementById('barSolar').style.width = (solarPower / maxSolar * 100) + '%';
+            
+            document.getElementById('valWind').textContent = Math.round(windPower);
+            document.getElementById('barWind').style.width = (windPower / maxWind * 100) + '%';
+            
+            document.getElementById('valBatt').textContent = Math.round(batteryLevel);
+            document.getElementById('barBatt').style.width = batteryLevel + '%';
+            document.getElementById('barBatt').style.background = batteryLevel < 20 ? '#ef4444' : '#10b981';
+            
+            document.getElementById('valLoad').textContent = load;
+            document.getElementById('barLoad').style.width = (load / 2000 * 100) + '%';
+
+            document.getElementById('flowGen').textContent = '+' + Math.round(totalGen) + ' W';
+            document.getElementById('flowLoad').textContent = '-' + load + ' W';
+            
+            const netEl = document.getElementById('flowNet');
+            netEl.textContent = (netFlow >= 0 ? '+' : '') + Math.round(netFlow) + ' W';
+            netEl.className = 'flow-value ' + (netFlow >= 0 ? 'flow-positive' : 'flow-negative');
+
+            const autonomy = load > 0 ? (currentEnergyWh / load) : 999;
+            document.getElementById('flowAuto').textContent = autonomy.toFixed(1) + ' horas';
+        }
+
+        function drawEnvironment() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const hour = parseFloat(document.getElementById('timeSlider').value);
+            const windSpeed = parseInt(document.getElementById('windSlider').value);
+
+            // Cielo (cambia según hora)
+            let skyColor = '#87ceeb';
+            if (hour < 6 || hour > 18) skyColor = '#0f172a'; // Noche
+            else if (hour < 8 || hour > 16) skyColor = '#fdba74'; // Amanecer/Atardecer
+            
+            const gradient = ctx.createLinearGradient(0, 0, 0, h/2);
+            gradient.addColorStop(0, skyColor);
+            gradient.addColorStop(1, '#e0f6ff');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, w, h/2);
+
+            // Sol / Luna
+            const sunX = (hour / 24) * w;
+            const sunY = h/2 - Math.sin((hour / 24) * Math.PI) * (h/2 - 20);
+            
+            if (hour >= 6 && hour <= 18) {
+                ctx.fillStyle = '#fbbf24';
+                ctx.shadowColor = '#fbbf24';
+                ctx.shadowBlur = 20;
+                ctx.beginPath(); ctx.arc(sunX, sunY, 25, 0, Math.PI*2); ctx.fill();
+                ctx.shadowBlur = 0;
+            } else {
+                ctx.fillStyle = '#f1f5f9';
+                ctx.shadowColor = '#f1f5f9';
+                ctx.shadowBlur = 10;
+                ctx.beginPath(); ctx.arc(sunX, sunY, 20, 0, Math.PI*2); ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+
+            // Suelo
+            ctx.fillStyle = '#8b6f47';
+            ctx.fillRect(0, h/2, w, h/2);
+
+            // Panel Solar
+            const panelX = w * 0.2;
+            const panelY = h * 0.75;
+            ctx.fillStyle = '#1e40af';
+            ctx.fillRect(panelX, panelY, 80, 40);
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(panelX, panelY, 80, 40);
+            // Líneas del panel
+            ctx.beginPath(); ctx.moveTo(panelX+40, panelY); ctx.lineTo(panelX+40, panelY+40); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(panelX, panelY+20); ctx.lineTo(panelX+80, panelY+20); ctx.stroke();
+            // Soporte
+            ctx.fillStyle = '#64748b';
+            ctx.fillRect(panelX+35, panelY+40, 10, 20);
+
+            // Aerogenerador
+            const turbineX = w * 0.7;
+            const turbineY = h * 0.6;
+            // Torre
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.moveTo(turbineX, turbineY); ctx.lineTo(turbineX, h/2 + 20); ctx.stroke();
+            // Aspas (rotan con el viento)
+            const speed = windSpeed / 50;
+            turbineAngle += speed * 0.1;
+            ctx.save();
+            ctx.translate(turbineX, turbineY);
+            ctx.rotate(turbineAngle);
+            ctx.fillStyle = 'white';
+            for(let i=0; i<3; i++) {
+                ctx.rotate((Math.PI * 2) / 3);
+                ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(5, -40); ctx.lineTo(-5, -40); ctx.closePath(); ctx.fill();
+            }
+            ctx.restore();
+            // Nacelle
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillRect(turbineX-10, turbineY-10, 20, 20);
+        }
+
+        function animate() {
+            drawEnvironment();
+            updateEnv();
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>

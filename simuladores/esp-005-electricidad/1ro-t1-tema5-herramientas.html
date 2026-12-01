@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador: Herramientas del Taller</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #8e44ad; text-align: center; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 25px; }
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 25px 0; }
+        .tool-card { background: #f8f9fa; padding: 20px; border-radius: 10px; text-align: center; cursor: pointer; transition: all 0.3s; border: 3px solid transparent; }
+        .tool-card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .tool-card.selected { border-color: #9b59b6; background: #f5eef8; }
+        .tool-icon { font-size: 50px; margin-bottom: 10px; }
+        .tool-name { font-weight: bold; color: #2c3e50; margin-bottom: 5px; }
+        .tool-desc { font-size: 12px; color: #7f8c8d; }
+        .info-panel { background: #f5eef8; padding: 25px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #9b59b6; min-height: 150px; }
+        .info-panel h3 { color: #8e44ad; margin-bottom: 10px; }
+        .info-panel ul { margin-left: 20px; color: #2c3e50; }
+        .info-panel li { margin: 8px 0; }
+        .warning { background: #fff3cd; padding: 15px; border-radius: 8px; border-left: 5px solid #f39c12; margin: 15px 0; }
+        .warning strong { color: #856404; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Simulador: Herramientas del Taller de Electrónica</h1>
+        <p class="subtitle">Haz clic en cada herramienta para conocer su uso y precauciones</p>
+
+        <div class="tools-grid">
+            <div class="tool-card" onclick="selectTool('multimetro', this)">
+                <div class="tool-icon">📊</div>
+                <div class="tool-name">Multímetro</div>
+                <div class="tool-desc">Medición eléctrica</div>
+            </div>
+            <div class="tool-card" onclick="selectTool('cautin', this)">
+                <div class="tool-icon">🔥</div>
+                <div class="tool-name">Cautín</div>
+                <div class="tool-desc">Soldadura</div>
+            </div>
+            <div class="tool-card" onclick="selectTool('pelacables', this)">
+                <div class="tool-icon">✂️</div>
+                <div class="tool-name">Pelacables</div>
+                <div class="tool-desc">Preparar cables</div>
+            </div>
+            <div class="tool-card" onclick="selectTool('pinzas', this)">
+                <div class="tool-icon">🔩</div>
+                <div class="tool-name">Pinzas</div>
+                <div class="tool-desc">Sujetar componentes</div>
+            </div>
+            <div class="tool-card" onclick="selectTool('destornillador', this)">
+                <div class="tool-icon">🪛</div>
+                <div class="tool-name">Destornilladores</div>
+                <div class="tool-desc">Ajuste de tornillos</div>
+            </div>
+            <div class="tool-card" onclick="selectTool('protoboard', this)">
+                <div class="tool-icon">🟦</div>
+                <div class="tool-name">Protoboard</div>
+                <div class="tool-desc">Circuitos de prueba</div>
+            </div>
+            <div class="tool-card" onclick="selectTool('lupa', this)">
+                <div class="tool-icon">🔍</div>
+                <div class="tool-name">Lupa</div>
+                <div class="tool-desc">Inspección</div>
+            </div>
+            <div class="tool-card" onclick="selectTool('jumpers', this)">
+                <div class="tool-icon">🔗</div>
+                <div class="tool-name">Cables Jumper</div>
+                <div class="tool-desc">Conexiones</div>
+            </div>
+        </div>
+
+        <div class="info-panel" id="infoPanel">
+            <h3>👆 Selecciona una herramienta</h3>
+            <p>Haz clic en cualquier herramienta de arriba para ver información detallada sobre su uso, precauciones y aplicaciones.</p>
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ Recuerda:</strong> Siempre usa las herramientas correctamente y con el EPP adecuado (gafas de seguridad, guantes cuando sea necesario).
+        </div>
+    </div>
+
+    <script>
+        const toolsInfo = {
+            multimetro: {
+                name: "📊 Multímetro Digital",
+                uses: [
+                    "Medir voltaje (V) en paralelo con el componente",
+                    "Medir corriente (A) en serie con el circuito",
+                    "Medir resistencia (Ω) con el componente desconectado",
+                    "Verificar continuidad de cables (suena el buzzer)",
+                    "Probar diodos y transistores"
+                ],
+                precautions: [
+                    "NUNCA medir corriente en paralelo (daña el fusible interno)",
+                    "Seleccionar el rango correcto antes de medir",
+                    "Cable negro en COM, cable rojo en el borne correspondiente",
+                    "No medir voltajes superiores al máximo del multímetro"
+                ]
+            },
+            cautin: {
+                name: "🔥 Cautín (Soldador)",
+                uses: [
+                    "Unir componentes electrónicos con estaño",
+                    "Reparar pistas de circuitos impresos (PCB)",
+                    "Crear uniones eléctricas permanentes",
+                    "Trabajar con estaño de 0.8mm o 1mm para electrónica"
+                ],
+                precautions: [
+                    "Temperatura de trabajo: 300-400°C",
+                    "NUNCA tocar la punta con los dedos",
+                    "Usar siempre el soporte para cautín",
+                    "Trabajar en área ventilada (el humo del flux es tóxico)",
+                    "Desconectar cuando no se use"
+                ]
+            },
+            pelacables: {
+                name: "✂️ Pelacables",
+                uses: [
+                    "Remover el aislamiento de cables sin dañar el conductor",
+                    "Preparar cables para soldadura o conexión",
+                    "Cortar cables a la longitud deseada",
+                    "Trabajar con calibres específicos (22-26 AWG para electrónica)"
+                ],
+                precautions: [
+                    "Usar el calibre correcto para no dañar el conductor",
+                    "No usar tijeras normales (pueden cortar el cobre)",
+                    "Mantener las cuchillas afiladas",
+                    "Verificar que el cable esté desconectado antes de pelar"
+                ]
+            },
+            pinzas: {
+                name: "🔩 Pinzas de Electrónica",
+                uses: [
+                    "Pinzas de punta: sujetar componentes pequeños",
+                    "Pinzas de corte: cortar terminales y cables finos",
+                    "Doblar patas de componentes antes de soldar",
+                    "Extraer componentes de lugares difíciles"
+                ],
+                precautions: [
+                    "No usar pinzas de corte para apretar tornillos",
+                    "Mantener limpias y sin óxido",
+                    "Usar pinzas antiestáticas para componentes sensibles",
+                    "No forzar componentes frágiles"
+                ]
+            },
+            destornillador: {
+                name: "🪛 Destornilladores",
+                uses: [
+                    "Destornillador plano: tornillos de ranura",
+                    "Destornillador Phillips: tornillos de cruz",
+                    "Ajustar potenciómetros y trimmers",
+                    "Abrir carcasas de equipos"
+                ],
+                precautions: [
+                    "Usar destornilladores aislados para trabajo eléctrico",
+                    "Seleccionar el tamaño correcto del tornillo",
+                    "No usar como palanca o cincel",
+                    "Mantener la punta en buen estado"
+                ]
+            },
+            protoboard: {
+                name: "🟦 Protoboard (Breadboard)",
+                uses: [
+                    "Armar circuitos de prueba sin soldar",
+                    "Probar diseños antes de hacer PCB",
+                    "Conectar componentes temporalmente",
+                    "Aprender electrónica de forma práctica"
+                ],
+                precautions: [
+                    "Verificar conexiones antes de energizar",
+                    "No exceder el voltaje máximo (generalmente 30V)",
+                    "Los rieles laterales son para alimentación (+/-)",
+                    "Los puntos centrales están conectados en filas de 5"
+                ]
+            },
+            lupa: {
+                name: "🔍 Lupa / Microscopio",
+                uses: [
+                    "Inspeccionar soldaduras (buscar puentes o soldaduras frías)",
+                    "Leer valores de componentes SMD pequeños",
+                    "Verificar pistas de circuitos impresos",
+                    "Trabajar con componentes de montaje superficial"
+                ],
+                precautions: [
+                    "Usar buena iluminación",
+                    "No tocar componentes con la lupa",
+                    "Mantener las lentes limpias",
+                    "Usar soporte para manos libres cuando sea posible"
+                ]
+            },
+            jumpers: {
+                name: "🔗 Cables Jumper",
+                uses: [
+                    "Conectar puntos en el protoboard",
+                    "Hacer puentes entre componentes",
+                    "Conectar módulos a Arduino/Raspberry Pi",
+                    "Crear conexiones temporales de prueba"
+                ],
+                precautions: [
+                    "Verificar que estén bien insertados",
+                    "No usar cables dañados o con aislamiento roto",
+                    "Organizarlos por colores (rojo=+, negro=-)",
+                    "Mantenerlos ordenados para facilitar el diagnóstico"
+                ]
+            }
+        };
+
+        function selectTool(toolId, element) {
+            document.querySelectorAll('.tool-card').forEach(card => card.classList.remove('selected'));
+            element.classList.add('selected');
+
+            const tool = toolsInfo[toolId];
+            const infoPanel = document.getElementById('infoPanel');
+            
+            infoPanel.innerHTML = `
+                <h3>${tool.name}</h3>
+                <p style="margin: 15px 0;"><strong>Usos principales:</strong></p>
+                <ul>
+                    ${tool.uses.map(use => `<li>${use}</li>`).join('')}
+                </ul>
+                <p style="margin: 15px 0;"><strong>⚠️ Precauciones:</strong></p>
+                <ul>
+                    ${tool.precautions.map(prec => `<li>${prec}</li>`).join('')}
+                </ul>
+            `;
+        }
+    </script>
+</body>
+</html>

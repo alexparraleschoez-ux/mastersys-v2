@@ -1,0 +1,308 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procesamiento de Señales - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #10b981 0%, #059669 100%); min-height: 100vh; padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #e2e8f0; }
+        
+        .filter-selector { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .filter-btn { flex: 1; min-width: 150px; padding: 0.75rem; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; cursor: pointer; font-weight: 700; transition: all 0.2s; }
+        .filter-btn:hover { border-color: #10b981; }
+        .filter-btn.active { background: #10b981; color: white; border-color: #10b981; }
+        
+        .sim-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        @media (max-width: 900px) { .sim-grid { grid-template-columns: 1fr; } }
+        
+        .scope-container { background: #0f172a; border-radius: 12px; padding: 1.5rem; }
+        .scope-container h3 { color: #fbbf24; margin-bottom: 1rem; text-align: center; }
+        canvas { width: 100%; height: 200px; display: block; background: #020617; border-radius: 6px; margin-bottom: 1rem; }
+        .scope-label { color: #94a3b8; font-size: 0.85rem; margin-bottom: 0.25rem; display: block; }
+        
+        .controls-box { background: #f8fafc; border-radius: 12px; padding: 1.5rem; }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label { display: block; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .control-group input[type="range"] { width: 100%; height: 6px; border-radius: 3px; background: #cbd5e1; outline: none; -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+        .control-group input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; -moz-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #10b981; cursor: pointer; }
+        .control-value { display: inline-block; background: #10b981; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-weight: 700; font-size: 0.85rem; margin-left: 0.5rem; }
+        
+        .spectrum-container { background: #0f172a; border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; }
+        .spectrum-container h3 { color: #fbbf24; margin-bottom: 1rem; text-align: center; }
+        #spectrumCanvas { height: 150px; }
+        
+        .theory { background: #f8fafc; border-left: 4px solid #1e40af; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.5rem; background: #1e40af; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Procesamiento de Señales (Filtros Digitales)</h1>
+        <div class="meta"><strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 5</div>
+
+        <div class="filter-selector">
+            <button class="filter-btn active" onclick="selectFilter('lowpass')">⬇️ Pasa-Bajos (LPF)</button>
+            <button class="filter-btn" onclick="selectFilter('highpass')">⬆️ Pasa-Altos (HPF)</button>
+            <button class="filter-btn" onclick="selectFilter('bandpass')">↔️ Pasa-Banda (BPF)</button>
+            <button class="filter-btn" onclick="selectFilter('none')">❌ Sin Filtro</button>
+        </div>
+
+        <div class="sim-grid">
+            <div class="scope-container">
+                <h3>📟 Dominio del Tiempo</h3>
+                <span class="scope-label">Señal de Entrada (Mezcla + Ruido):</span>
+                <canvas id="inputCanvas"></canvas>
+                <span class="scope-label">Señal de Salida (Filtrada):</span>
+                <canvas id="outputCanvas"></canvas>
+            </div>
+
+            <div class="controls-box">
+                <h3>🎛️ Generador de Señal</h3>
+                <div class="control-group">
+                    <label>Frecuencia Baja (Hz)
+                        <span class="control-value" id="fLowVal">5 Hz</span>
+                    </label>
+                    <input type="range" id="fLow" min="1" max="20" value="5" oninput="updateParams()">
+                </div>
+                <div class="control-group">
+                    <label>Frecuencia Alta (Hz)
+                        <span class="control-value" id="fHighVal">30 Hz</span>
+                    </label>
+                    <input type="range" id="fHigh" min="20" max="60" value="30" oninput="updateParams()">
+                </div>
+                <div class="control-group">
+                    <label>Nivel de Ruido
+                        <span class="control-value" id="noiseVal">20%</span>
+                    </label>
+                    <input type="range" id="noise" min="0" max="50" value="20" oninput="updateParams()">
+                </div>
+
+                <h3 style="margin-top: 2rem;">⚙️ Filtro Digital</h3>
+                <div class="control-group">
+                    <label>Frecuencia de Corte (Hz)
+                        <span class="control-value" id="cutoffVal">15 Hz</span>
+                    </label>
+                    <input type="range" id="cutoff" min="5" max="50" value="15" oninput="updateParams()">
+                </div>
+            </div>
+        </div>
+
+        <div class="spectrum-container">
+            <h3>📈 Espectro de Frecuencias (FFT Simulada)</h3>
+            <canvas id="spectrumCanvas"></canvas>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Filtros Digitales y FFT</h3>
+            <ul>
+                <li><strong>Filtro Pasa-Bajos (LPF):</strong> Deja pasar frecuencias bajas y atenúa las altas. Útil para eliminar ruido agudo.</li>
+                <li><strong>Filtro Pasa-Altos (HPF):</strong> Deja pasar frecuencias altas y atenúa las bajas. Útil para eliminar offset DC o zumbido de 50/60Hz.</li>
+                <li><strong>Filtro Pasa-Banda (BPF):</strong> Solo deja pasar un rango específico de frecuencias. Usado en radios y comunicaciones.</li>
+                <li><strong>FFT (Fast Fourier Transform):</strong> Algoritmo que convierte una señal del dominio del tiempo al dominio de la frecuencia, mostrando qué frecuencias la componen.</li>
+            </ul>
+        </div>
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const inputCanvas = document.getElementById('inputCanvas');
+        const inputCtx = inputCanvas.getContext('2d');
+        const outputCanvas = document.getElementById('outputCanvas');
+        const outputCtx = outputCanvas.getContext('2d');
+        const spectrumCanvas = document.getElementById('spectrumCanvas');
+        const spectrumCtx = spectrumCanvas.getContext('2d');
+        
+        let currentFilter = 'lowpass';
+        let time = 0;
+        let signalBuffer = [];
+        let filteredBuffer = [];
+        const bufferSize = 500;
+
+        function resizeCanvases() {
+            [inputCanvas, outputCanvas, spectrumCanvas].forEach(c => {
+                c.width = c.offsetWidth;
+                c.height = c.offsetHeight;
+            });
+        }
+        resizeCanvases();
+        window.addEventListener('resize', resizeCanvases);
+
+        function selectFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            signalBuffer = [];
+            filteredBuffer = [];
+        }
+
+        function updateParams() {
+            document.getElementById('fLowVal').textContent = document.getElementById('fLow').value + ' Hz';
+            document.getElementById('fHighVal').textContent = document.getElementById('fHigh').value + ' Hz';
+            document.getElementById('noiseVal').textContent = document.getElementById('noise').value + '%';
+            document.getElementById('cutoffVal').textContent = document.getElementById('cutoff').value + ' Hz';
+        }
+
+        function drawGrid(ctx, w, h) {
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 10; i++) {
+                const x = (i / 10) * w;
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+            }
+            ctx.strokeStyle = '#475569';
+            ctx.beginPath(); ctx.moveTo(0, h/2); ctx.lineTo(w, h/2); ctx.stroke();
+        }
+
+        function applyFilter(input) {
+            if (currentFilter === 'none') return input;
+            if (filteredBuffer.length === 0) return input;
+            
+            const prev = filteredBuffer[filteredBuffer.length - 1];
+            const cutoff = parseInt(document.getElementById('cutoff').value);
+            const fLow = parseInt(document.getElementById('fLow').value);
+            const fHigh = parseInt(document.getElementById('fHigh').value);
+            
+            // Simulación simple de filtro IIR de 1er orden
+            const alpha = cutoff / (cutoff + 30); // Factor de suavizado
+            
+            if (currentFilter === 'lowpass') {
+                return prev + alpha * (input - prev);
+            } else if (currentFilter === 'highpass') {
+                return input - (prev + alpha * (input - prev));
+            } else if (currentFilter === 'bandpass') {
+                // Aproximación visual de pasa banda
+                const lp = prev + (cutoff/50) * (input - prev);
+                return lp - (lp * 0.5); 
+            }
+            return input;
+        }
+
+        function drawSpectrum() {
+            const w = spectrumCanvas.width;
+            const h = spectrumCanvas.height;
+            spectrumCtx.clearRect(0, 0, w, h);
+            spectrumCtx.fillStyle = '#020617';
+            spectrumCtx.fillRect(0, 0, w, h);
+
+            const fLow = parseInt(document.getElementById('fLow').value);
+            const fHigh = parseInt(document.getElementById('fHigh').value);
+            const cutoff = parseInt(document.getElementById('cutoff').value);
+
+            // Dibujar barras de espectro simuladas
+            const numBars = 50;
+            const barWidth = w / numBars;
+            
+            for (let i = 0; i < numBars; i++) {
+                const freq = (i / numBars) * 60;
+                let magnitude = 0;
+
+                // Picos de las señales originales
+                if (Math.abs(freq - fLow) < 2) magnitude = 80;
+                if (Math.abs(freq - fHigh) < 2) magnitude = 60;
+                if (freq > 40) magnitude += 20; // Ruido alta frecuencia
+
+                // Aplicar atenuación del filtro
+                if (currentFilter === 'lowpass' && freq > cutoff) magnitude *= 0.1;
+                if (currentFilter === 'highpass' && freq < cutoff) magnitude *= 0.1;
+                if (currentFilter === 'bandpass') {
+                    if (freq < cutoff - 5 || freq > cutoff + 5) magnitude *= 0.1;
+                }
+
+                const barHeight = (magnitude / 100) * h;
+                const gradient = spectrumCtx.createLinearGradient(0, h, 0, h - barHeight);
+                gradient.addColorStop(0, '#10b981');
+                gradient.addColorStop(1, '#fbbf24');
+                
+                spectrumCtx.fillStyle = gradient;
+                spectrumCtx.fillRect(i * barWidth + 1, h - barHeight, barWidth - 2, barHeight);
+            }
+
+            // Línea de corte
+            const cutoffX = (cutoff / 60) * w;
+            spectrumCtx.strokeStyle = '#ef4444';
+            spectrumCtx.lineWidth = 2;
+            spectrumCtx.setLineDash([5, 5]);
+            spectrumCtx.beginPath();
+            spectrumCtx.moveTo(cutoffX, 0);
+            spectrumCtx.lineTo(cutoffX, h);
+            spectrumCtx.stroke();
+            spectrumCtx.setLineDash([]);
+            
+            spectrumCtx.fillStyle = '#ef4444';
+            spectrumCtx.font = 'bold 10px Arial';
+            spectrumCtx.fillText('fc=' + cutoff + 'Hz', cutoffX + 5, 15);
+        }
+
+        function processAndDraw() {
+            const w = inputCanvas.width;
+            const h = inputCanvas.height;
+            const fLow = parseInt(document.getElementById('fLow').value);
+            const fHigh = parseInt(document.getElementById('fHigh').value);
+            const noise = parseInt(document.getElementById('noise').value) / 100;
+
+            // Generar nueva muestra
+            const t = time * 0.1;
+            const signal = Math.sin(2 * Math.PI * (fLow/10) * t) * 0.5 + 
+                           Math.sin(2 * Math.PI * (fHigh/10) * t) * 0.3 + 
+                           (Math.random() - 0.5) * noise;
+            
+            signalBuffer.push(signal);
+            if (signalBuffer.length > w) signalBuffer.shift();
+
+            const filtered = applyFilter(signal);
+            filteredBuffer.push(filtered);
+            if (filteredBuffer.length > w) filteredBuffer.shift();
+
+            // Dibujar Input
+            inputCtx.clearRect(0, 0, w, h);
+            drawGrid(inputCtx, w, h);
+            inputCtx.strokeStyle = '#3b82f6';
+            inputCtx.lineWidth = 2;
+            inputCtx.beginPath();
+            for (let i = 0; i < signalBuffer.length; i++) {
+                const x = i;
+                const y = (h / 2) - signalBuffer[i] * (h / 2);
+                if (i === 0) inputCtx.moveTo(x, y);
+                else inputCtx.lineTo(x, y);
+            }
+            inputCtx.stroke();
+
+            // Dibujar Output
+            outputCtx.clearRect(0, 0, w, h);
+            drawGrid(outputCtx, w, h);
+            outputCtx.strokeStyle = '#10b981';
+            outputCtx.lineWidth = 2;
+            outputCtx.shadowColor = '#10b981';
+            outputCtx.shadowBlur = 5;
+            outputCtx.beginPath();
+            for (let i = 0; i < filteredBuffer.length; i++) {
+                const x = i;
+                const y = (h / 2) - filteredBuffer[i] * (h / 2);
+                if (i === 0) outputCtx.moveTo(x, y);
+                else outputCtx.lineTo(x, y);
+            }
+            outputCtx.stroke();
+            outputCtx.shadowBlur = 0;
+
+            drawSpectrum();
+            time++;
+        }
+
+        function animate() {
+            processAndDraw();
+            requestAnimationFrame(animate);
+        }
+
+        updateParams();
+        animate();
+    </script>
+</body>
+</html>

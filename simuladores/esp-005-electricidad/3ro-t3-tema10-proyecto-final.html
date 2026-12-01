@@ -1,0 +1,523 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Final - Planta Industrial 4.0 - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); min-height: 100vh; padding: 1rem; color: white; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        h1 { color: #38bdf8; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { color: #94a3b8; font-size: 0.9rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #334155; }
+        
+        .header-bar { background: #1e293b; border-radius: 12px; padding: 1rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border: 1px solid #334155; }
+        .status-indicator { display: flex; align-items: center; gap: 0.5rem; }
+        .status-dot { width: 12px; height: 12px; border-radius: 50%; background: #10b981; animation: pulse 2s infinite; }
+        .status-dot.alert { background: #ef4444; }
+        .status-dot.warning { background: #f59e0b; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        
+        .main-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+        @media (max-width: 1000px) { .main-grid { grid-template-columns: 1fr; } }
+        
+        .card { background: #1e293b; border-radius: 12px; padding: 1.25rem; border: 1px solid #334155; }
+        .card h3 { color: #fbbf24; margin-bottom: 1rem; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem; }
+        
+        .plant-view { position: relative; height: 400px; background: #0f172a; border-radius: 8px; overflow: hidden; }
+        .plant-view canvas { width: 100%; height: 100%; display: block; }
+        
+        .machine { position: absolute; background: #334155; border: 2px solid #475569; border-radius: 6px; padding: 0.5rem; font-size: 0.75rem; text-align: center; cursor: pointer; transition: all 0.3s; }
+        .machine:hover { border-color: #38bdf8; transform: scale(1.05); }
+        .machine.running { border-color: #10b981; box-shadow: 0 0 15px rgba(16, 185, 129, 0.5); }
+        .machine.alert { border-color: #ef4444; box-shadow: 0 0 15px rgba(239, 68, 68, 0.5); animation: shake 0.5s infinite; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+        .machine-icon { font-size: 1.5rem; margin-bottom: 0.25rem; }
+        .machine-name { font-weight: 700; color: #f8fafc; }
+        .machine-status { font-size: 0.65rem; color: #94a3b8; margin-top: 0.25rem; }
+        
+        .sensors-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-bottom: 1rem; }
+        .sensor-card { background: #0f172a; border-radius: 8px; padding: 0.75rem; border-left: 4px solid #38bdf8; }
+        .sensor-card.temp { border-left-color: #ef4444; }
+        .sensor-card.pressure { border-left-color: #f59e0b; }
+        .sensor-card.vibration { border-left-color: #8b5cf6; }
+        .sensor-card.flow { border-left-color: #10b981; }
+        .sensor-label { font-size: 0.75rem; color: #94a3b8; margin-bottom: 0.25rem; }
+        .sensor-value { font-size: 1.3rem; font-weight: 800; color: #f8fafc; font-family: 'Courier New', monospace; }
+        .sensor-unit { font-size: 0.8rem; color: #64748b; }
+        
+        .chart-container { height: 180px; position: relative; margin-top: 1rem; }
+        .chart-container canvas { width: 100%; height: 100%; }
+        
+        .control-panel { background: #0f172a; border-radius: 8px; padding: 1rem; margin-top: 1rem; }
+        .control-row { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid #334155; }
+        .control-row:last-child { border-bottom: none; }
+        .control-label { font-size: 0.85rem; color: #cbd5e1; }
+        .control-btn { padding: 0.4rem 0.8rem; background: #334155; border: none; border-radius: 4px; color: white; cursor: pointer; font-weight: 600; font-size: 0.8rem; }
+        .control-btn:hover { background: #475569; }
+        .control-btn.active { background: #10b981; }
+        .control-btn.danger { background: #ef4444; }
+        
+        .ai-panel { background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); border-radius: 8px; padding: 1rem; margin-top: 1rem; border: 1px solid #4c1d95; }
+        .ai-panel h4 { color: #a78bfa; margin-bottom: 0.75rem; font-size: 0.95rem; }
+        .ai-prediction { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; background: rgba(0,0,0,0.3); border-radius: 6px; margin-bottom: 0.5rem; }
+        .ai-label { font-size: 0.85rem; color: #cbd5e1; }
+        .ai-value { font-weight: 700; font-family: monospace; }
+        .ai-value.normal { color: #10b981; }
+        .ai-value.warning { color: #f59e0b; }
+        .ai-value.critical { color: #ef4444; }
+        
+        .event-log { background: #020617; border-radius: 8px; padding: 1rem; font-family: 'Courier New', monospace; font-size: 0.8rem; height: 200px; overflow-y: auto; border: 1px solid #334155; }
+        .log-entry { padding: 0.25rem 0; border-bottom: 1px solid #1e293b; color: #94a3b8; }
+        .log-entry:last-child { border-bottom: none; }
+        .log-time { color: #64748b; }
+        .log-info { color: #38bdf8; }
+        .log-warning { color: #f59e0b; font-weight: bold; }
+        .log-error { color: #ef4444; font-weight: bold; }
+        .log-success { color: #10b981; }
+        
+        .emergency-btn { width: 100%; padding: 1rem; background: #ef4444; color: white; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 800; cursor: pointer; margin-top: 1rem; text-transform: uppercase; letter-spacing: 1px; }
+        .emergency-btn:hover { background: #dc2626; }
+        .emergency-btn.active { background: #7f1d1d; animation: pulse-red 1s infinite; }
+        @keyframes pulse-red { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+        
+        .theory { background: #1e293b; border-left: 4px solid #38bdf8; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
+        .theory h3 { color: #38bdf8; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #cbd5e1; }
+        .theory li { margin-bottom: 0.5rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.5rem; background: #38bdf8; color: #0f172a; text-decoration: none; border-radius: 6px; font-weight: 600; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏭 Proyecto Final: Planta Industrial 4.0</h1>
+        <div class="meta"><strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 10 · <strong>Integrador</strong></div>
+
+        <div class="header-bar">
+            <div class="status-indicator">
+                <div class="status-dot" id="systemDot"></div>
+                <span id="systemStatus">Sistema Operativo</span>
+            </div>
+            <div style="font-size: 0.9rem; color: #94a3b8;">
+                🕐 <span id="clock">00:00:00</span> | 📡 MQTT: <span style="color: #10b981;">Conectado</span> | 🧠 IA: <span style="color: #a78bfa;">Activa</span>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="card">
+                <h3>🏭 Vista de la Planta</h3>
+                <div class="plant-view">
+                    <canvas id="plantCanvas"></canvas>
+                    <div class="machine running" id="machine1" style="top: 20px; left: 20px;">
+                        <div class="machine-icon">⚙️</div>
+                        <div class="machine-name">Motor Principal</div>
+                        <div class="machine-status" id="m1Status">1450 RPM</div>
+                    </div>
+                    <div class="machine running" id="machine2" style="top: 20px; right: 20px;">
+                        <div class="machine-icon">🔥</div>
+                        <div class="machine-name">Horno Industrial</div>
+                        <div class="machine-status" id="m2Status">245°C</div>
+                    </div>
+                    <div class="machine running" id="machine3" style="bottom: 20px; left: 20px;">
+                        <div class="machine-icon">💧</div>
+                        <div class="machine-name">Bomba Hidráulica</div>
+                        <div class="machine-status" id="m3Status">4.2 bar</div>
+                    </div>
+                    <div class="machine running" id="machine4" style="bottom: 20px; right: 20px;">
+                        <div class="machine-icon">🤖</div>
+                        <div class="machine-name">Brazo Robot</div>
+                        <div class="machine-status" id="m4Status">Operando</div>
+                    </div>
+                </div>
+
+                <div class="control-panel">
+                    <h4 style="color: #fbbf24; margin-bottom: 0.75rem;">🎛️ Control de Procesos</h4>
+                    <div class="control-row">
+                        <span class="control-label">Control PID Temperatura (Horno)</span>
+                        <button class="control-btn active" id="btnPID" onclick="togglePID()">Activado</button>
+                    </div>
+                    <div class="control-row">
+                        <span class="control-label">Setpoint Temperatura</span>
+                        <input type="range" id="setpoint" min="200" max="300" value="250" oninput="updateSetpoint()" style="width: 150px;">
+                        <span id="setpointVal" style="color: #fbbf24; font-weight: bold; min-width: 60px;">250°C</span>
+                    </div>
+                    <div class="control-row">
+                        <span class="control-label">Modo Operación</span>
+                        <button class="control-btn" onclick="setMode('auto')">Automático</button>
+                        <button class="control-btn" onclick="setMode('manual')">Manual</button>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="card" style="margin-bottom: 1rem;">
+                    <h3>📡 Sensores en Tiempo Real</h3>
+                    <div class="sensors-grid">
+                        <div class="sensor-card temp">
+                            <div class="sensor-label">🌡️ Temperatura</div>
+                            <div class="sensor-value" id="valTemp">245</div>
+                            <div class="sensor-unit">°C</div>
+                        </div>
+                        <div class="sensor-card pressure">
+                            <div class="sensor-label">🔵 Presión</div>
+                            <div class="sensor-value" id="valPressure">4.2</div>
+                            <div class="sensor-unit">bar</div>
+                        </div>
+                        <div class="sensor-card vibration">
+                            <div class="sensor-label">📳 Vibración</div>
+                            <div class="sensor-value" id="valVibration">2.3</div>
+                            <div class="sensor-unit">mm/s</div>
+                        </div>
+                        <div class="sensor-card flow">
+                            <div class="sensor-label">💧 Flujo</div>
+                            <div class="sensor-value" id="valFlow">12.5</div>
+                            <div class="sensor-unit">L/min</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🧠 IA - Detección de Anomalías</h3>
+                    <div class="ai-panel">
+                        <h4>🔍 Análisis Predictivo</h4>
+                        <div class="ai-prediction">
+                            <span class="ai-label">Estado del Motor:</span>
+                            <span class="ai-value normal" id="aiMotor">Normal (98%)</span>
+                        </div>
+                        <div class="ai-prediction">
+                            <span class="ai-label">Riesgo de Falla:</span>
+                            <span class="ai-value normal" id="aiRisk">Bajo (2%)</span>
+                        </div>
+                        <div class="ai-prediction">
+                            <span class="ai-label">Mantenimiento:</span>
+                            <span class="ai-value normal" id="aiMaint">En 45 días</span>
+                        </div>
+                        <div class="ai-prediction">
+                            <span class="ai-label">Eficiencia:</span>
+                            <span class="ai-value normal" id="aiEff">94.2%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="card">
+                <h3>📈 Telemetría - Temperatura del Horno (Últimos 60s)</h3>
+                <div class="chart-container">
+                    <canvas id="tempChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📜 Log de Eventos</h3>
+                <div class="event-log" id="eventLog"></div>
+                <button class="emergency-btn" id="emergencyBtn" onclick="toggleEmergency()">🚨 PARO DE EMERGENCIA</button>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>🎓 Proyecto Integrador - Industria 4.0</h3>
+            <ul>
+                <li><strong>Sensores Industriales:</strong> 4-20mA, termopares, piezoeléctricos para vibración, caudalímetros.</li>
+                <li><strong>Control PID:</strong> Algoritmo de control en lazo cerrado para mantener el setpoint del horno industrial.</li>
+                <li><strong>IoT & MQTT:</strong> Comunicación en tiempo real entre dispositivos edge y el dashboard central.</li>
+                <li><strong>IA en el Edge (TinyML):</strong> Detección de anomalías en vibraciones del motor para mantenimiento predictivo.</li>
+                <li><strong>Ciberseguridad Industrial:</strong> Protocolos seguros, autenticación de dispositivos, cifrado de datos.</li>
+                <li><strong>Integración Total:</strong> Este proyecto combina TODO lo aprendido: electrónica, microcontroladores, comunicaciones, control, IoT e IA.</li>
+            </ul>
+        </div>
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        // Estado del sistema
+        const state = {
+            temp: 245,
+            pressure: 4.2,
+            vibration: 2.3,
+            flow: 12.5,
+            setpoint: 250,
+            pidEnabled: true,
+            emergency: false,
+            tempHistory: Array(60).fill(245),
+            time: 0
+        };
+
+        // Canvas setup
+        const plantCanvas = document.getElementById('plantCanvas');
+        const plantCtx = plantCanvas.getContext('2d');
+        const chartCanvas = document.getElementById('tempChart');
+        const chartCtx = chartCanvas.getContext('2d');
+
+        function resizeCanvases() {
+            plantCanvas.width = plantCanvas.offsetWidth;
+            plantCanvas.height = plantCanvas.offsetHeight;
+            chartCanvas.width = chartCanvas.offsetWidth;
+            chartCanvas.height = chartCanvas.offsetHeight;
+        }
+        resizeCanvases();
+        window.addEventListener('resize', resizeCanvases);
+
+        function addLog(message, type = 'info') {
+            const log = document.getElementById('eventLog');
+            const now = new Date();
+            const time = `[${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}]`;
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            entry.innerHTML = `<span class="log-time">${time}</span> <span class="log-${type}">${message}</span>`;
+            log.insertBefore(entry, log.firstChild);
+            if (log.children.length > 50) log.removeChild(log.lastChild);
+        }
+
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('clock').textContent = 
+                `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+        }
+
+        function togglePID() {
+            state.pidEnabled = !state.pidEnabled;
+            const btn = document.getElementById('btnPID');
+            btn.textContent = state.pidEnabled ? 'Activado' : 'Desactivado';
+            btn.classList.toggle('active', state.pidEnabled);
+            addLog(`Control PID ${state.pidEnabled ? 'activado' : 'desactivado'}`, 'info');
+        }
+
+        function updateSetpoint() {
+            state.setpoint = parseInt(document.getElementById('setpoint').value);
+            document.getElementById('setpointVal').textContent = state.setpoint + '°C';
+        }
+
+        function setMode(mode) {
+            addLog(`Modo cambiado a: ${mode.toUpperCase()}`, 'info');
+        }
+
+        function toggleEmergency() {
+            state.emergency = !state.emergency;
+            const btn = document.getElementById('emergencyBtn');
+            btn.classList.toggle('active', state.emergency);
+            btn.textContent = state.emergency ? '🚨 EMERGENCIA ACTIVA - CLICK PARA REANUDAR' : '🚨 PARO DE EMERGENCIA';
+            
+            document.querySelectorAll('.machine').forEach(m => {
+                m.classList.toggle('running', !state.emergency);
+                m.classList.toggle('alert', state.emergency);
+            });
+            
+            addLog(state.emergency ? '🚨 PARO DE EMERGENCIA ACTIVADO' : '✅ Sistema reanudado', state.emergency ? 'error' : 'success');
+        }
+
+        function simulateSensors() {
+            if (state.emergency) return;
+
+            // Simulación de temperatura con control PID
+            if (state.pidEnabled) {
+                const error = state.setpoint - state.temp;
+                state.temp += error * 0.05 + (Math.random() - 0.5) * 2;
+            } else {
+                state.temp += (Math.random() - 0.5) * 5;
+            }
+            state.temp = Math.max(180, Math.min(320, state.temp));
+
+            // Otros sensores con variación realista
+            state.pressure = 4.2 + Math.sin(state.time * 0.1) * 0.3 + (Math.random() - 0.5) * 0.2;
+            state.vibration = 2.3 + Math.abs(Math.sin(state.time * 0.3)) * 0.5 + (Math.random() - 0.5) * 0.3;
+            state.flow = 12.5 + Math.cos(state.time * 0.2) * 0.5 + (Math.random() - 0.5) * 0.3;
+
+            // Actualizar UI
+            document.getElementById('valTemp').textContent = state.temp.toFixed(1);
+            document.getElementById('valPressure').textContent = state.pressure.toFixed(1);
+            document.getElementById('valVibration').textContent = state.vibration.toFixed(1);
+            document.getElementById('valFlow').textContent = state.flow.toFixed(1);
+
+            document.getElementById('m2Status').textContent = state.temp.toFixed(0) + '°C';
+            document.getElementById('m3Status').textContent = state.pressure.toFixed(1) + ' bar';
+
+            // Historial para gráfico
+            state.tempHistory.push(state.temp);
+            if (state.tempHistory.length > 60) state.tempHistory.shift();
+
+            // IA - Detección de anomalías
+            updateAI();
+
+            // Alertas
+            if (state.temp > 290) {
+                document.getElementById('machine2').classList.add('alert');
+                if (state.time % 10 === 0) addLog('⚠️ Temperatura crítica en horno', 'warning');
+            } else {
+                document.getElementById('machine2').classList.remove('alert');
+            }
+
+            if (state.vibration > 4) {
+                document.getElementById('machine1').classList.add('alert');
+                if (state.time % 15 === 0) addLog('⚠️ Vibración anormal en motor', 'warning');
+            } else {
+                document.getElementById('machine1').classList.remove('alert');
+            }
+
+            state.time++;
+        }
+
+        function updateAI() {
+            const motorHealth = Math.max(0, 100 - state.vibration * 10);
+            const risk = Math.min(100, state.vibration * 15 + (state.temp > 280 ? 30 : 0));
+            const efficiency = Math.max(70, 100 - Math.abs(state.temp - state.setpoint) * 0.5 - state.vibration * 2);
+            const maintenanceDays = Math.max(1, Math.floor(60 - state.vibration * 10));
+
+            const motorEl = document.getElementById('aiMotor');
+            const riskEl = document.getElementById('aiRisk');
+            const maintEl = document.getElementById('aiMaint');
+            const effEl = document.getElementById('aiEff');
+
+            motorEl.textContent = motorHealth > 80 ? `Normal (${motorHealth.toFixed(0)}%)` : `Degradado (${motorHealth.toFixed(0)}%)`;
+            motorEl.className = 'ai-value ' + (motorHealth > 80 ? 'normal' : motorHealth > 50 ? 'warning' : 'critical');
+
+            riskEl.textContent = `${risk.toFixed(0)}%`;
+            riskEl.className = 'ai-value ' + (risk < 30 ? 'normal' : risk < 60 ? 'warning' : 'critical');
+
+            maintEl.textContent = `En ${maintenanceDays} días`;
+            maintEl.className = 'ai-value ' + (maintenanceDays > 30 ? 'normal' : maintenanceDays > 14 ? 'warning' : 'critical');
+
+            effEl.textContent = `${efficiency.toFixed(1)}%`;
+            effEl.className = 'ai-value ' + (efficiency > 85 ? 'normal' : efficiency > 70 ? 'warning' : 'critical');
+        }
+
+        function drawPlant() {
+            const w = plantCanvas.width;
+            const h = plantCanvas.height;
+            plantCtx.clearRect(0, 0, w, h);
+
+            // Fondo industrial
+            const gradient = plantCtx.createLinearGradient(0, 0, 0, h);
+            gradient.addColorStop(0, '#1e293b');
+            gradient.addColorStop(1, '#0f172a');
+            plantCtx.fillStyle = gradient;
+            plantCtx.fillRect(0, 0, w, h);
+
+            // Grid
+            plantCtx.strokeStyle = '#334155';
+            plantCtx.lineWidth = 1;
+            for (let i = 0; i < w; i += 50) {
+                plantCtx.beginPath(); plantCtx.moveTo(i, 0); plantCtx.lineTo(i, h); plantCtx.stroke();
+            }
+            for (let i = 0; i < h; i += 50) {
+                plantCtx.beginPath(); plantCtx.moveTo(0, i); plantCtx.lineTo(w, i); plantCtx.stroke();
+            }
+
+            // Conexiones entre máquinas (líneas de flujo)
+            plantCtx.strokeStyle = state.emergency ? '#ef4444' : '#10b981';
+            plantCtx.lineWidth = 3;
+            plantCtx.setLineDash([10, 5]);
+            
+            const machines = [
+                {x: 80, y: 80}, {x: w-80, y: 80},
+                {x: 80, y: h-80}, {x: w-80, y: h-80}
+            ];
+            
+            plantCtx.beginPath();
+            plantCtx.moveTo(machines[0].x, machines[0].y);
+            plantCtx.lineTo(machines[1].x, machines[1].y);
+            plantCtx.lineTo(machines[3].x, machines[3].y);
+            plantCtx.lineTo(machines[2].x, machines[2].y);
+            plantCtx.closePath();
+            plantCtx.stroke();
+            plantCtx.setLineDash([]);
+
+            // Partículas de flujo (animadas)
+            if (!state.emergency) {
+                const particlePos = (state.time * 2) % 100;
+                plantCtx.fillStyle = '#38bdf8';
+                for (let i = 0; i < 4; i++) {
+                    const t = (particlePos + i * 25) / 100;
+                    let px, py;
+                    if (t < 0.25) {
+                        px = machines[0].x + (machines[1].x - machines[0].x) * (t * 4);
+                        py = machines[0].y;
+                    } else if (t < 0.5) {
+                        px = machines[1].x;
+                        py = machines[1].y + (machines[3].y - machines[1].y) * ((t - 0.25) * 4);
+                    } else if (t < 0.75) {
+                        px = machines[3].x + (machines[2].x - machines[3].x) * ((t - 0.5) * 4);
+                        py = machines[3].y;
+                    } else {
+                        px = machines[2].x;
+                        py = machines[2].y + (machines[0].y - machines[2].y) * ((t - 0.75) * 4);
+                    }
+                    plantCtx.beginPath();
+                    plantCtx.arc(px, py, 5, 0, Math.PI * 2);
+                    plantCtx.fill();
+                }
+            }
+
+            // Título
+            plantCtx.fillStyle = '#94a3b8';
+            plantCtx.font = 'bold 14px Arial';
+            plantCtx.textAlign = 'center';
+            plantCtx.fillText('PLANTA INDUSTRIAL 4.0 - VISTA SUPERIOR', w/2, 30);
+        }
+
+        function drawChart() {
+            const w = chartCanvas.width;
+            const h = chartCanvas.height;
+            chartCtx.clearRect(0, 0, w, h);
+
+            chartCtx.fillStyle = '#020617';
+            chartCtx.fillRect(0, 0, w, h);
+
+            // Grid
+            chartCtx.strokeStyle = '#1e293b';
+            chartCtx.lineWidth = 1;
+            for (let i = 0; i <= 5; i++) {
+                const y = (i / 5) * h;
+                chartCtx.beginPath(); chartCtx.moveTo(0, y); chartCtx.lineTo(w, y); chartCtx.stroke();
+            }
+
+            // Línea de setpoint
+            const spY = h - ((state.setpoint - 180) / 140) * h;
+            chartCtx.strokeStyle = '#fbbf24';
+            chartCtx.lineWidth = 2;
+            chartCtx.setLineDash([5, 5]);
+            chartCtx.beginPath(); chartCtx.moveTo(0, spY); chartCtx.lineTo(w, spY); chartCtx.stroke();
+            chartCtx.setLineDash([]);
+            chartCtx.fillStyle = '#fbbf24';
+            chartCtx.font = 'bold 11px Arial';
+            chartCtx.textAlign = 'left';
+            chartCtx.fillText('Setpoint: ' + state.setpoint + '°C', 10, spY - 5);
+
+            // Línea de temperatura
+            chartCtx.strokeStyle = '#ef4444';
+            chartCtx.lineWidth = 2;
+            chartCtx.shadowColor = '#ef4444';
+            chartCtx.shadowBlur = 5;
+            chartCtx.beginPath();
+            for (let i = 0; i < state.tempHistory.length; i++) {
+                const x = (i / (state.tempHistory.length - 1)) * w;
+                const y = h - ((state.tempHistory[i] - 180) / 140) * h;
+                if (i === 0) chartCtx.moveTo(x, y);
+                else chartCtx.lineTo(x, y);
+            }
+            chartCtx.stroke();
+            chartCtx.shadowBlur = 0;
+
+            // Leyenda
+            chartCtx.fillStyle = '#ef4444';
+            chartCtx.fillText('Temperatura Real', 10, 20);
+        }
+
+        function loop() {
+            simulateSensors();
+            drawPlant();
+            drawChart();
+            updateClock();
+            requestAnimationFrame(loop);
+        }
+
+        // Inicialización
+        addLog('🚀 Sistema Industrial 4.0 inicializado', 'success');
+        addLog('📡 Conectado al broker MQTT', 'info');
+        addLog('🧠 Modelo IA cargado (TinyML)', 'info');
+        addLog('🎛️ Control PID activado', 'info');
+        loop();
+    </script>
+</body>
+</html>

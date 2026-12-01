@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador: Curvas MOSFET</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; }
+        canvas { border: 1px solid #ccc; background: #fafafa; width: 100%; }
+        .controls { margin: 20px 0; }
+        label { display: block; margin: 10px 0 5px; }
+        input[type="range"] { width: 100%; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ Curvas Características MOSFET N-Channel</h1>
+        <canvas id="mosfetCanvas" width="760" height="400"></canvas>
+        <div class="controls">
+            <label>Voltaje Gate-Source (Vgs): <span id="vgsVal">2.0</span> V</label>
+            <input type="range" id="vgs" min="0" max="5" step="0.1" value="2.0">
+            <label>Voltaje Drain-Source (Vds): <span id="vdsVal">5.0</span> V</label>
+            <input type="range" id="vds" min="0" max="20" step="0.5" value="5.0">
+        </div>
+        <p><strong>Corriente de Drain (Id):</strong> <span id="idVal">0.00</span> A</p>
+        <p><strong>Región:</strong> <span id="region">Corte</span></p>
+    </div>
+    <script>
+        const canvas = document.getElementById('mosfetCanvas');
+        const ctx = canvas.getContext('2d');
+        const vgsSlider = document.getElementById('vgs');
+        const vdsSlider = document.getElementById('vds');
+        const Vth = 2.0; // Threshold voltage
+        const K = 0.5; // Transconductance parameter
+
+        function draw() {
+            const vgs = parseFloat(vgsSlider.value);
+            const vds = parseFloat(vdsSlider.value);
+            
+            document.getElementById('vgsVal').textContent = vgs.toFixed(1);
+            document.getElementById('vdsVal').textContent = vds.toFixed(1);
+
+            // Calculate Id
+            let id = 0;
+            let region = "Corte";
+            if (vgs > Vth) {
+                if (vds < (vgs - Vth)) {
+                    // Linear region
+                    id = K * ((vgs - Vth) * vds - (vds * vds) / 2);
+                    region = "Lineal (Óhmica)";
+                } else {
+                    // Saturation region
+                    id = (K / 2) * Math.pow(vgs - Vth, 2);
+                    region = "Saturación";
+                }
+            }
+            document.getElementById('idVal').textContent = id.toFixed(2);
+            document.getElementById('region').textContent = region;
+
+            // Draw graph
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#333';
+            ctx.beginPath();
+            ctx.moveTo(50, 350);
+            ctx.lineTo(700, 350); // X axis (Vds)
+            ctx.moveTo(50, 350);
+            ctx.lineTo(50, 50); // Y axis (Id)
+            ctx.stroke();
+
+            // Labels
+            ctx.fillStyle = '#333';
+            ctx.font = '14px Arial';
+            ctx.fillText('Vds (V)', 650, 370);
+            ctx.fillText('Id (A)', 10, 60);
+
+            // Draw curves for different Vgs
+            for (let v = 2.5; v <= 5; v += 0.5) {
+                ctx.strokeStyle = v === vgs ? 'red' : 'blue';
+                ctx.lineWidth = v === vgs ? 3 : 1;
+                ctx.beginPath();
+                for (let x = 0; x <= 20; x += 0.5) {
+                    let y = 0;
+                    if (v > Vth) {
+                        if (x < (v - Vth)) y = K * ((v - Vth) * x - (x * x) / 2);
+                        else y = (K / 2) * Math.pow(v - Vth, 2);
+                    }
+                    const px = 50 + (x / 20) * 650;
+                    const py = 350 - (y / 5) * 300;
+                    if (x === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+                ctx.fillStyle = v === vgs ? 'red' : 'blue';
+                ctx.fillText(`Vgs=${v.toFixed(1)}V`, 705, 350 - (((K/2)*Math.pow(v-Vth,2))/5)*300);
+            }
+
+            // Draw current point
+            const px = 50 + (vds / 20) * 650;
+            const py = 350 - (id / 5) * 300;
+            ctx.fillStyle = 'red';
+            ctx.beginPath();
+            ctx.arc(px, py, 6, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        vgsSlider.addEventListener('input', draw);
+        vdsSlider.addEventListener('input', draw);
+        draw();
+    </script>
+</body>
+</html>

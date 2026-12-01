@@ -1,0 +1,416 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mantenimiento de Sistemas Eléctricos - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #64748b 0%, #475569 100%); min-height: 100vh; padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #e2e8f0; }
+        
+        .game-header { background: #1e293b; color: white; padding: 1rem; border-radius: 8px; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .game-info { display: flex; gap: 2rem; }
+        .info-item { text-align: center; }
+        .info-label { font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.25rem; }
+        .info-value { font-size: 1.5rem; font-weight: 800; color: #10b981; }
+        .scenario-badge { background: #3b82f6; padding: 0.5rem 1rem; border-radius: 20px; font-weight: 700; font-size: 0.9rem; }
+        
+        .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        @media (max-width: 900px) { .sim-grid { grid-template-columns: 1fr; } }
+        
+        .circuit-view { background: #0f172a; border-radius: 12px; padding: 1.5rem; color: white; }
+        .circuit-view h3 { color: #fbbf24; margin-bottom: 1rem; text-align: center; }
+        canvas { width: 100%; height: 350px; display: block; background: #020617; border-radius: 6px; border: 2px solid #334155; }
+        
+        .multimeter { background: #f8fafc; border-radius: 12px; padding: 1.5rem; border: 4px solid #475569; }
+        .multimeter h3 { color: #1e40af; margin-bottom: 1rem; }
+        .meter-display { background: #94a3b8; color: #0f172a; padding: 1.5rem; border-radius: 8px; text-align: center; margin-bottom: 1rem; box-shadow: inset 2px 2px 5px rgba(0,0,0,0.2); }
+        .meter-value { font-size: 3rem; font-weight: 800; font-family: 'Courier New', monospace; color: #0f172a; }
+        .meter-unit { font-size: 1.2rem; color: #1e293b; margin-top: 0.5rem; }
+        .meter-mode { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+        .mode-btn { flex: 1; padding: 0.75rem; background: #e2e8f0; border: 2px solid #cbd5e1; border-radius: 6px; cursor: pointer; font-weight: 700; transition: all 0.2s; }
+        .mode-btn:hover { border-color: #1e40af; }
+        .mode-btn.active { background: #1e40af; color: white; border-color: #1e40af; }
+        
+        .test-points { background: white; border: 2px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+        .test-points h4 { color: #1e40af; margin-bottom: 0.75rem; font-size: 0.95rem; }
+        .tp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+        .tp-btn { padding: 0.75rem; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; cursor: pointer; font-weight: 600; transition: all 0.2s; text-align: center; }
+        .tp-btn:hover { border-color: #1e40af; background: #eff6ff; }
+        .tp-btn.active { background: #1e40af; color: white; border-color: #1e40af; }
+        
+        .diagnosis-panel { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; }
+        .diagnosis-panel h3 { color: #92400e; margin-bottom: 1rem; }
+        .fault-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-bottom: 1rem; }
+        @media (max-width: 600px) { .fault-options { grid-template-columns: 1fr; } }
+        .fault-btn { padding: 1rem; background: white; border: 2px solid #cbd5e1; border-radius: 8px; cursor: pointer; font-weight: 700; transition: all 0.2s; text-align: center; }
+        .fault-btn:hover { border-color: #1e40af; transform: translateY(-2px); }
+        .fault-btn.correct { background: #d1fae5; border-color: #10b981; color: #065f46; }
+        .fault-btn.incorrect { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+        
+        .btn-group { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        .btn { flex: 1; padding: 0.75rem; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; transition: all 0.2s; font-size: 0.95rem; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: #1e40af; color: white; }
+        .btn-primary:hover { background: #1e3a8a; }
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; }
+        .btn-warning { background: #f59e0b; color: white; }
+        .btn-warning:hover { background: #d97706; }
+        
+        .feedback-box { background: white; border-radius: 8px; padding: 1rem; margin-top: 1rem; border-left: 4px solid #1e40af; }
+        .feedback-box h4 { color: #1e40af; margin-bottom: 0.5rem; }
+        .feedback-box p { color: #475569; line-height: 1.6; }
+        
+        .theory { background: #f8fafc; border-left: 4px solid #1e40af; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula { background: #1e293b; color: #e2e8f0; padding: 0.75rem 1rem; border-radius: 6px; font-family: 'Courier New', monospace; margin: 0.5rem 0; font-size: 0.95rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.5rem; background: #1e40af; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Mantenimiento de Sistemas Eléctricos</h1>
+        <div class="meta"><strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 10</div>
+
+        <div class="game-header">
+            <div class="game-info">
+                <div class="info-item">
+                    <div class="info-label">Escenario</div>
+                    <div class="info-value" id="scenarioNum">1</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Aciertos</div>
+                    <div class="info-value" id="correctCount">0</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Intentos</div>
+                    <div class="info-value" id="attemptCount">0</div>
+                </div>
+            </div>
+            <div class="scenario-badge" id="scenarioBadge">Circuito Residencial</div>
+        </div>
+
+        <div class="sim-grid">
+            <div class="circuit-view">
+                <h3>📐 Circuito con Falla</h3>
+                <canvas id="circuitCanvas"></canvas>
+            </div>
+
+            <div class="multimeter">
+                <h3>🔬 Multímetro Digital</h3>
+                
+                <div class="meter-display">
+                    <div class="meter-value" id="meterValue">0.00</div>
+                    <div class="meter-unit" id="meterUnit">V DC</div>
+                </div>
+
+                <div class="meter-mode">
+                    <button class="mode-btn active" onclick="setMeterMode('voltage')">⎓ Voltaje</button>
+                    <button class="mode-btn" onclick="setMeterMode('resistance')">Ω Resistencia</button>
+                    <button class="mode-btn" onclick="setMeterMode('continuity')">🔊 Continuidad</button>
+                </div>
+
+                <div class="test-points">
+                    <h4>📍 Puntos de Prueba</h4>
+                    <div class="tp-grid">
+                        <button class="tp-btn" onclick="measurePoint('A')">TP-A (Fuente)</button>
+                        <button class="tp-btn" onclick="measurePoint('B')">TP-B (Breaker)</button>
+                        <button class="tp-btn" onclick="measurePoint('C')">TP-C (Carga)</button>
+                        <button class="tp-btn" onclick="measurePoint('D')">TP-D (Neutro)</button>
+                    </div>
+                </div>
+
+                <div class="feedback-box">
+                    <h4>📟 Consola de Medición</h4>
+                    <p id="consoleLog">Selecciona un modo y un punto de prueba para medir.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="diagnosis-panel">
+            <h3>🩺 Diagnóstico de la Falla</h3>
+            <p style="margin-bottom: 1rem; color: #92400e;">Basado en tus mediciones, ¿qué tipo de falla presenta el circuito?</p>
+            
+            <div class="fault-options">
+                <button class="fault-btn" onclick="diagnose('short')">⚡ Cortocircuito</button>
+                <button class="fault-btn" onclick="diagnose('open')">🔌 Circuito Abierto</button>
+                <button class="fault-btn" onclick="diagnose('overload')">🔥 Sobrecarga</button>
+                <button class="fault-btn" onclick="diagnose('ground')">🌍 Falla a Tierra</button>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-warning" onclick="newScenario()">🔄 Nuevo Escenario</button>
+                <button class="btn btn-success" onclick="showHint()">💡 Pista</button>
+                <button class="btn btn-primary" onclick="showSolution()">📖 Ver Solución</button>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Tipos de Fallas Eléctricas</h3>
+            <ul>
+                <li><strong>Cortocircuito:</strong> Contacto directo entre fase y neutro (R ≈ 0Ω). Corriente muy alta, breaker se dispara inmediatamente.</li>
+                <li><strong>Circuito Abierto:</strong> Interrupción en el conductor. No hay continuidad, la carga no recibe energía.</li>
+                <li><strong>Sobrecarga:</strong> Demasiadas cargas conectadas. Corriente excede la capacidad del conductor, calentamiento excesivo.</li>
+                <li><strong>Falla a Tierra:</strong> Corriente se fuga a tierra. Riesgo de electrocución, el diferencial (GFCI) debe dispararse.</li>
+            </ul>
+            <div class="formula">Cortocircuito: V ≈ 0V, R ≈ 0Ω, I → ∞</div>
+            <div class="formula">Circuito Abierto: V = fuente, R = ∞, I = 0A</div>
+            <div class="formula">Sobrecarga: V normal, R normal, I > Inominal</div>
+            <div class="formula">Falla a Tierra: V fase-neutro normal, V fase-tierra ≠ 0</div>
+        </div>
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('circuitCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let currentMode = 'voltage';
+        let currentScenario = 0;
+        let correctCount = 0;
+        let attemptCount = 0;
+        let currentFault = null;
+        let measurements = {};
+
+        const scenarios = [
+            {
+                name: 'Circuito Residencial',
+                fault: 'short',
+                description: 'Cortocircuito en el tomacorriente de la cocina',
+                values: { voltage: { A: 120, B: 0, C: 0, D: 0 }, resistance: { A: 0.1, B: 0.1, C: 0.1, D: 0.1 }, continuity: { A: true, B: true, C: true, D: true } }
+            },
+            {
+                name: 'Circuito de Iluminación',
+                fault: 'open',
+                description: 'Cable cortado en el interruptor del dormitorio',
+                values: { voltage: { A: 120, B: 120, C: 0, D: 0 }, resistance: { A: 1000, B: 1000, C: 1000, D: 1000 }, continuity: { A: true, B: true, C: false, D: false } }
+            },
+            {
+                name: 'Circuito de Motor',
+                fault: 'overload',
+                description: 'Motor industrial con exceso de carga mecánica',
+                values: { voltage: { A: 120, B: 118, C: 115, D: 0 }, resistance: { A: 10, B: 10, C: 10, D: 10 }, continuity: { A: true, B: true, C: true, D: true } }
+            },
+            {
+                name: 'Circuito de Baño',
+                fault: 'ground',
+                description: 'Fuga de corriente en el calentador eléctrico',
+                values: { voltage: { A: 120, B: 120, C: 118, D: 2 }, resistance: { A: 50, B: 50, C: 50, D: 50 }, continuity: { A: true, B: true, C: true, D: true } }
+            }
+        ];
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            drawCircuit();
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function newScenario() {
+            currentScenario = Math.floor(Math.random() * scenarios.length);
+            currentFault = scenarios[currentScenario].fault;
+            measurements = {};
+            
+            document.getElementById('scenarioNum').textContent = currentScenario + 1;
+            document.getElementById('scenarioBadge').textContent = scenarios[currentScenario].name;
+            document.getElementById('consoleLog').textContent = 'Nuevo escenario: ' + scenarios[currentScenario].description + '. Realiza mediciones para diagnosticar.';
+            
+            document.querySelectorAll('.fault-btn').forEach(btn => btn.classList.remove('correct', 'incorrect'));
+            document.getElementById('meterValue').textContent = '0.00';
+            
+            drawCircuit();
+        }
+
+        function setMeterMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const units = { voltage: 'V DC', resistance: 'Ω', continuity: '🔊' };
+            document.getElementById('meterUnit').textContent = units[mode];
+            document.getElementById('meterValue').textContent = '0.00';
+            document.getElementById('consoleLog').textContent = 'Modo cambiado a ' + units[mode] + '. Selecciona un punto de prueba.';
+        }
+
+        function measurePoint(point) {
+            const scenario = scenarios[currentScenario];
+            const values = scenario.values[currentMode];
+            const value = values[point];
+            
+            measurements[point] = { mode: currentMode, value: value };
+            
+            let displayValue = value;
+            if (currentMode === 'voltage') displayValue = value.toFixed(1);
+            else if (currentMode === 'resistance') displayValue = value < 1 ? value.toFixed(2) : value.toFixed(0);
+            else if (currentMode === 'continuity') displayValue = value ? '✓' : '✗';
+            
+            document.getElementById('meterValue').textContent = displayValue;
+            
+            const modeNames = { voltage: 'Voltaje', resistance: 'Resistencia', continuity: 'Continuidad' };
+            document.getElementById('consoleLog').textContent = `Medición en TP-${point}: ${modeNames[currentMode]} = ${displayValue} ${currentMode === 'continuity' ? '' : (currentMode === 'voltage' ? 'V' : 'Ω')}`;
+            
+            // Highlight test point
+            document.querySelectorAll('.tp-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            drawCircuit();
+        }
+
+        function diagnose(fault) {
+            attemptCount++;
+            document.getElementById('attemptCount').textContent = attemptCount;
+            
+            const buttons = document.querySelectorAll('.fault-btn');
+            buttons.forEach(btn => btn.classList.remove('correct', 'incorrect'));
+            
+            const selectedBtn = event.target;
+            
+            if (fault === currentFault) {
+                selectedBtn.classList.add('correct');
+                correctCount++;
+                document.getElementById('correctCount').textContent = correctCount;
+                document.getElementById('consoleLog').innerHTML = `<strong style="color:#10b981;">🎉 ¡CORRECTO! La falla es: ${getFaultName(fault)}</strong>`;
+            } else {
+                selectedBtn.classList.add('incorrect');
+                document.getElementById('consoleLog').innerHTML = `<strong style="color:#ef4444;">❌ Incorrecto. Revisa las mediciones e intenta de nuevo.</strong>`;
+            }
+        }
+
+        function getFaultName(fault) {
+            const names = { short: 'Cortocircuito', open: 'Circuito Abierto', overload: 'Sobrecarga', ground: 'Falla a Tierra' };
+            return names[fault];
+        }
+
+        function showHint() {
+            const hints = {
+                short: '💡 Pista: Busca resistencia muy baja (< 1Ω) y voltaje cercano a 0V en la carga.',
+                open: '💡 Pista: Busca puntos donde no hay continuidad y el voltaje se "corta".',
+                overload: '💡 Pista: Todos los valores parecen normales, pero la corriente es alta.',
+                ground: '💡 Pista: Busca voltaje entre fase y tierra, o resistencia baja a tierra.'
+            };
+            document.getElementById('consoleLog').textContent = hints[currentFault];
+        }
+
+        function showSolution() {
+            const scenario = scenarios[currentScenario];
+            const solution = `
+📖 SOLUCIÓN:
+Tipo de falla: ${getFaultName(scenario.fault)}
+Descripción: ${scenario.description}
+
+Mediciones clave:
+• TP-A (Fuente): ${scenario.values.voltage.A}V
+• TP-B (Breaker): ${scenario.values.voltage.B}V
+• TP-C (Carga): ${scenario.values.voltage.C}V
+• TP-D (Neutro): ${scenario.values.voltage.D}V
+
+Diagnóstico: ${getDiagnosisExplanation(scenario.fault)}
+            `;
+            document.getElementById('consoleLog').textContent = solution;
+        }
+
+        function getDiagnosisExplanation(fault) {
+            const explanations = {
+                short: 'Cortocircuito detectado: resistencia casi cero y voltaje colapsado en la carga.',
+                open: 'Circuito abierto: no hay continuidad después del punto de falla.',
+                overload: 'Sobrecarga: voltajes ligeramente bajos por caída en conductores.',
+                ground: 'Falla a tierra: voltaje presente entre fase y tierra indica fuga.'
+            };
+            return explanations[fault];
+        }
+
+        function drawCircuit() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            // Fondo
+            ctx.fillStyle = '#020617';
+            ctx.fillRect(0, 0, w, h);
+
+            // Dibujar circuito simple
+            const startX = 50;
+            const endX = w - 50;
+            const topY = 80;
+            const bottomY = h - 80;
+
+            // Línea de fase (arriba)
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(startX, topY);
+            ctx.lineTo(endX, topY);
+            ctx.stroke();
+
+            // Línea de neutro (abajo)
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(startX, bottomY);
+            ctx.lineTo(endX, bottomY);
+            ctx.stroke();
+
+            // Fuente
+            ctx.fillStyle = '#10b981';
+            ctx.fillRect(startX - 30, topY - 20, 60, 40);
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 14px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('120V', startX, topY + 5);
+
+            // Breaker
+            ctx.fillStyle = '#f59e0b';
+            ctx.fillRect(w/2 - 100, topY - 15, 40, 30);
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 12px Arial';
+            ctx.fillText('BRK', w/2 - 80, topY + 5);
+
+            // Carga (motor/lámpara)
+            ctx.fillStyle = '#8b5cf6';
+            ctx.beginPath();
+            ctx.arc(endX - 80, (topY + bottomY) / 2, 30, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 14px Arial';
+            ctx.fillText('LOAD', endX - 80, (topY + bottomY) / 2 + 5);
+
+            // Puntos de prueba
+            const testPoints = [
+                { x: startX, y: topY, label: 'A' },
+                { x: w/2 - 80, y: topY, label: 'B' },
+                { x: endX - 80, y: topY, label: 'C' },
+                { x: endX - 80, y: bottomY, label: 'D' }
+            ];
+
+            testPoints.forEach(tp => {
+                const isMeasured = measurements[tp.label];
+                ctx.fillStyle = isMeasured ? '#10b981' : '#ef4444';
+                ctx.beginPath();
+                ctx.arc(tp.x, tp.y, 12, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = 'white';
+                ctx.font = 'bold 12px Arial';
+                ctx.fillText('TP-' + tp.label, tp.x, tp.y + 4);
+            });
+
+            // Indicador de falla
+            if (currentFault) {
+                ctx.fillStyle = '#ef4444';
+                ctx.font = 'bold 16px Arial';
+                ctx.textAlign = 'left';
+                ctx.fillText('⚠️ FALLA: ' + getFaultName(currentFault), 20, 30);
+            }
+        }
+
+        // Inicializar
+        newScenario();
+    </script>
+</body>
+</html>

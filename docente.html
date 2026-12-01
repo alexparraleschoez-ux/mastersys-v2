@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ===== FAVICON ===== -->
+    <link rel="icon" type="image/x-icon" href="MasterSys.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="MasterSys.ico">
+    <title>Docente | MasterSys</title>
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/components.css">
+
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; overflow-x: hidden; }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; height: 56px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white; display: flex; align-items: center; justify-content: space-between;
+            padding: 0 1.5rem; z-index: 1000; box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+            border-bottom: 2px solid transparent;
+            border-image: linear-gradient(90deg, #1e40af, #14b8a6, #0ea5e9) 1;
+        }
+        .navbar-left, .navbar-right { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+        .navbar-title { font-size: 1.05rem; font-weight: 700; color: white; white-space: nowrap; margin: 0; }
+        .navbar-logo { display: flex; align-items: center; justify-content: center; flex: 1; margin: 0 1rem; }
+        .logo-img { height: 38px; width: auto; max-width: 150px; object-fit: contain; border-radius: 6px; background: white; padding: 3px 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); transition: transform 0.2s ease; }
+        .logo-img:hover { transform: scale(1.05); }
+        .user-info { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.85rem; color: white; white-space: nowrap; }
+        .badge { padding: 0.15rem 0.5rem; border-radius: 12px; font-size: 0.65rem; font-weight: 700; display: inline-block; }
+        .badge-admin, .badge-warning { background: #f59e0b; color: white; }
+        .badge-primary { background: #1e40af; color: white; }
+        .badge-success { background: #10b981; color: white; }
+
+        /* ===== LEVEL SELECTOR ===== */
+        .level-selector {
+            position: fixed; top: 56px; left: 0; right: 0;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            padding: 0.4rem 1.5rem; height: 42px; z-index: 998;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.2); border-bottom: 2px solid transparent;
+            border-image: linear-gradient(90deg, #1e40af, #14b8a6, #0ea5e9) 1; display: flex; align-items: center;
+        }
+        .level-selector-inner { display: flex; align-items: center; gap: 0.75rem; max-width: 1400px; margin: 0 auto; width: 100%; flex-wrap: nowrap; }
+        .level-selector label { font-weight: 700; color: #e2e8f0; font-size: 0.8rem; white-space: nowrap; display: flex; align-items: center; gap: 0.4rem; }
+        .level-selector select {
+            padding: 0.25rem 1.8rem 0.25rem 0.75rem; border: 1.5px solid rgba(20, 184, 166, 0.4); border-radius: 20px;
+            font-size: 0.8rem; font-weight: 700; cursor: pointer; background: rgba(255,255,255,0.08); color: #5eead4;
+            min-width: 110px; max-width: 140px; height: 30px; appearance: none; -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat; background-position: right 0.5rem center; background-size: 12px; transition: all 0.2s;
+        }
+        .level-selector select:hover { background-color: rgba(255,255,255,0.15); border-color: #14b8a6; }
+        .level-selector select:focus { outline: none; border-color: #14b8a6; box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2); }
+        .level-selector select option { background: #0f172a; color: #e2e8f0; font-weight: 600; }
+        .nivel-info { color: #94a3b8; font-size: 0.75rem; white-space: nowrap; padding: 0.2rem 0.6rem; background: rgba(255,255,255,0.05); border-radius: 12px; border-left: 3px solid #14b8a6; }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar { position: fixed; top: 98px; left: 0; width: 230px; height: calc(100vh - 98px); background: white; border-right: 1px solid #e2e8f0; overflow-y: auto; padding: 0.75rem 0; z-index: 997; }
+        .sidebar-section { margin-bottom: 1rem; padding: 0 0.5rem; }
+        .sidebar-title { font-size: 0.65rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.4rem 0.9rem; margin-bottom: 0.3rem; }
+        .sidebar-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.9rem; color: #475569; text-decoration: none; font-weight: 500; font-size: 0.82rem; transition: all 0.2s; border-left: 3px solid transparent; border-radius: 0 6px 6px 0; margin-bottom: 0.2rem; cursor: pointer; }
+        .sidebar-item:hover { background: #f1f5f9; color: #1e293b; }
+        .sidebar-item.active { background: #eff6ff; color: #1e40af; border-left-color: #1e40af; font-weight: 600; }
+        .sidebar-icon { font-size: 0.95rem; flex-shrink: 0; }
+        .sidebar::-webkit-scrollbar { width: 5px; }
+        .sidebar::-webkit-scrollbar-track { background: #f1f5f9; }
+        .sidebar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content { margin-left: 230px; margin-top: 98px; padding: 1.5rem 2rem; min-height: calc(100vh - 98px); width: calc(100% - 230px); }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .card { background: white; border-radius: 10px; padding: 1rem 1.1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+        .grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+        .btn { padding: 0.5rem 1rem; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: all 0.2s; }
+        .btn-primary { background: #1e40af; color: white; }
+        .btn-primary:hover { background: #1e3a8a; }
+        .btn-secondary { background: #e2e8f0; color: #1e293b; }
+        .btn-secondary:hover { background: #cbd5e1; }
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; }
+        .topic-card { cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+        .topic-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.1); }
+        .topic-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem; }
+        .topic-title { font-size: 0.95rem; color: #1e293b; margin: 0; }
+        .topic-meta { font-size: 0.78rem; color: #64748b; }
+        .trimester-tabs { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.75rem; flex-wrap: wrap; }
+        .trimester-tab { padding: 0.5rem 1rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: all 0.2s; }
+        .text-muted { color: #64748b; }
+        h1 { color: #1e293b; font-size: 1.4rem; margin: 0 0 0.4rem 0; }
+        h3 { color: #1e293b; font-size: 0.95rem; margin: 0 0 0.4rem 0; }
+        .main-content .card p { font-size: 0.85rem; }
+        #count-activos, #count-bloqueados, #count-modulos-nivel, #count-simuladores-doc { font-size: 1.75rem !important; font-weight: 800 !important; line-height: 1.1 !important; margin: 0.25rem 0 !important; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.3s ease-out; }
+        .hidden { display: none !important; }
+
+        /* ===== MODAL DE QUIZ ===== */
+        .quiz-modal-overlay { position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; background: rgba(15, 23, 42, 0.85) !important; display: none !important; align-items: center !important; justify-content: center !important; z-index: 99999 !important; padding: 1rem !important; overflow-y: auto !important; }
+        .quiz-modal-overlay.open { display: flex !important; }
+        .quiz-modal { background: white !important; border-radius: 16px !important; max-width: 780px !important; width: 100% !important; max-height: 90vh !important; overflow-y: auto !important; padding: 2rem !important; box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5) !important; position: relative !important; margin: auto !important; }
+        .quiz-modal h2 { color: #1e40af !important; margin-bottom: 0.5rem !important; font-size: 1.4rem !important; padding-right: 90px !important; line-height: 1.3 !important; }
+        .quiz-modal .quiz-question { background: #f8fafc !important; border: 1px solid #e2e8f0 !important; border-radius: 10px !important; padding: 1.25rem !important; margin: 1rem 0 !important; }
+        .quiz-modal .quiz-question > p { font-weight: 700 !important; color: #1e293b !important; margin-bottom: 1rem !important; font-size: 1rem !important; line-height: 1.5 !important; }
+        .quiz-modal .quiz-options { display: flex !important; flex-direction: column !important; gap: 0.5rem !important; }
+        .quiz-modal .quiz-option { display: flex !important; align-items: flex-start !important; gap: 0.75rem !important; padding: 0.85rem 1rem !important; margin: 0 !important; cursor: pointer !important; border-radius: 8px !important; transition: all 0.2s !important; border: 2px solid transparent !important; background: white !important; width: 100% !important; box-sizing: border-box !important; }
+        .quiz-modal .quiz-option:hover { background: #eef2ff !important; border-color: #c7d2fe !important; }
+        .quiz-modal .quiz-option input[type="radio"] { width: 18px !important; height: 18px !important; min-width: 18px !important; min-height: 18px !important; margin: 2px 0 0 0 !important; padding: 0 !important; flex-shrink: 0 !important; cursor: pointer !important; accent-color: #1e40af !important; }
+        .quiz-modal .quiz-option .option-text { flex: 1 !important; color: #334155 !important; font-size: 0.95rem !important; line-height: 1.5 !important; word-break: break-word !important; text-align: left !important; }
+        .quiz-modal .quiz-option.selected { background: #dbeafe !important; border-color: #1e40af !important; }
+        .quiz-result { padding: 1rem !important; border-radius: 10px !important; margin-top: 1rem !important; font-weight: 700 !important; text-align: center !important; }
+        .quiz-result.pass { background: #d1fae5 !important; color: #065f46 !important; }
+        .quiz-result.fail { background: #fee2e2 !important; color: #991b1b !important; }
+        .btn-close-modal { position: absolute !important; top: 1rem !important; right: 1rem !important; background: #ef4444 !important; color: white !important; border: none !important; padding: 0.5rem 1rem !important; border-radius: 8px !important; cursor: pointer !important; font-weight: 700 !important; z-index: 10 !important; }
+        .btn-close-modal:hover { background: #dc2626 !important; }
+        .btn-check-quiz { background: #1e40af !important; color: white !important; border: none !important; padding: 0.75rem 2rem !important; border-radius: 8px !important; cursor: pointer !important; font-weight: 700 !important; font-size: 1rem !important; }
+        .btn-check-quiz:hover { background: #1e3a8a !important; }
+
+        /* ===== SIMULADORES ===== */
+        .simulators-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+        .simulator-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: transform 0.2s, box-shadow 0.2s; border: 1px solid #e2e8f0; }
+        .simulator-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+        .simulator-preview { height: 110px; position: relative; }
+        .simulator-type-badge { position: absolute; top: 8px; right: 8px; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.65rem; font-weight: 700; color: white; }
+        .badge-download { background: #f59e0b; }
+        .badge-launch { background: #10b981; }
+        .simulator-info { padding: 0.9rem; }
+        .simulator-name { font-size: 0.92rem; margin-bottom: 0.3rem; color: #1e293b; }
+        .simulator-desc { font-size: 0.78rem; color: #64748b; margin-bottom: 0.6rem; }
+        .simulator-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .btn-sim-action { flex: 1; min-width: 100px; padding: 0.45rem; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.8rem; transition: opacity 0.2s; }
+        .btn-sim-action:hover { opacity: 0.9; }
+        .btn-launch { background: #1e40af; color: white; }
+        .btn-guide { background: #f59e0b; color: white; }
+
+        /* ===== EVAL TRIMESTRE ===== */
+        .fila-card { margin-bottom: 1.5rem; padding: 1rem; background: #f8fafc; border-radius: 8px; border-left: 4px solid #1e40af; }
+        .fila-card h3 { color: #1e40af; margin-bottom: 1rem; font-size: 1.1rem; }
+        .fila-pregunta { margin-bottom: 1rem; padding: 0.75rem; background: white; border-radius: 6px; border: 1px solid #e2e8f0; }
+        .fila-pregunta p { font-weight: 600; margin: 0 0 0.5rem 0; color: #1e293b; }
+        .fila-opciones { font-size: 0.85rem; margin-left: 1rem; }
+        .fila-opciones div { padding: 0.25rem 0; color: #475569; }
+        .fila-opciones div.correcta { color: #059669; font-weight: 600; }
+        .tema-info { font-size: 0.75rem; color: #64748b; font-style: italic; margin-bottom: 0.5rem; }
+
+        /* ===== MODAL ASIGNAR TAREA ===== */
+        #modalAsignarTarea .quiz-modal h2 { padding-right: 100px; font-size: 1.3rem; }
+        #modalAsignarTarea input[type="date"] { cursor: pointer; }
+        #modalAsignarTarea input[type="date"]:focus,
+        #modalAsignarTarea select:focus { outline: none; border-color: #1e40af; box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.15); }
+
+        /* ===== BOTÓN HAMBURGUESA Y OVERLAY ===== */
+        .btn-hamburguesa { display: none; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: white; font-size: 1.3rem; cursor: pointer; padding: 0.35rem 0.7rem; border-radius: 8px; transition: all 0.2s; line-height: 1; flex-shrink: 0; }
+        .btn-hamburguesa:hover { background: rgba(255,255,255,0.18); border-color: rgba(20, 184, 166, 0.5); }
+        .btn-hamburguesa:active { transform: scale(0.95); }
+        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 996; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1100px) {
+            .sidebar { width: 200px; }
+            .main-content { margin-left: 200px; width: calc(100% - 200px); padding: 1.25rem; }
+            .grid-auto { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+        }
+        @media (max-width: 768px) {
+            .btn-hamburguesa { display: block; }
+            .navbar-logo { display: none; }
+            .sidebar { transform: translateX(-100%); transition: transform 0.3s ease; z-index: 997; width: 240px; }
+            .sidebar.open { transform: translateX(0); }
+            .sidebar-overlay.show { display: block; }
+            .main-content { margin-left: 0; width: 100%; padding: 1rem; }
+            .navbar { padding: 0 1rem; }
+            .navbar-title { font-size: 0.9rem; }
+            .level-selector { padding: 0.3rem 1rem; height: 38px; }
+            .level-selector-inner { gap: 0.5rem; }
+            .level-selector select { min-width: 100px; font-size: 0.75rem; }
+            .sidebar-item { font-size: 0.78rem; padding: 0.4rem 0.75rem; }
+            .grid-auto { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; }
+            .card { padding: 0.85rem; }
+            h1 { font-size: 1.2rem; }
+        }
+        @media (max-width: 600px) {
+            .navbar { padding: 0 0.75rem; }
+            .user-info { font-size: 0.75rem; }
+            .level-selector { padding: 0.3rem 0.75rem; height: 36px; }
+            .level-selector label { font-size: 0.75rem; }
+            .grid-auto { grid-template-columns: 1fr; }
+            .card { padding: 0.75rem; }
+            h1 { font-size: 1.1rem; }
+            .btn { padding: 0.4rem 0.75rem; font-size: 0.8rem; }
+            .quiz-modal { padding: 1.5rem; max-width: 95%; }
+        }
+        @media (max-width: 480px) {
+            .navbar { padding: 0 0.5rem; }
+            .navbar-title { font-size: 0.8rem; }
+            .user-info { font-size: 0.7rem; }
+            .badge { font-size: 0.6rem; }
+            .level-selector { padding: 0.25rem 0.5rem; height: 34px; }
+            .level-selector-inner { gap: 0.4rem; }
+            .level-selector label { font-size: 0.7rem; }
+            .level-selector select { min-width: 90px; font-size: 0.7rem; height: 26px; }
+            .nivel-info { font-size: 0.7rem; padding: 0.15rem 0.5rem; }
+            .main-content { padding: 0.5rem; }
+            h1 { font-size: 1rem; }
+            h3 { font-size: 0.85rem; }
+            .card { padding: 0.65rem; }
+            .btn { padding: 0.35rem 0.65rem; font-size: 0.75rem; }
+            .quiz-modal { padding: 1rem; }
+            .quiz-modal h2 { font-size: 1.1rem; padding-right: 70px; }
+        }
+        @media (max-width: 1024px) and (orientation: landscape) {
+            .sidebar { width: 180px; }
+            .main-content { margin-left: 180px; width: calc(100% - 180px); }
+        }
+        @media (min-width: 1400px) {
+            .container { max-width: 1300px; }
+            .grid-auto { grid-template-columns: repeat(4, 1fr); }
+        }
+        @media print {
+            .navbar, .sidebar, .level-selector, .btn, .btn-hamburguesa, .sidebar-overlay { display: none !important; }
+            .main-content { margin-left: 0; width: 100%; padding: 0; }
+        }
+    </style>
+</head>
+<body class="bg-main">
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="navbar-left">
+            <button class="btn-hamburguesa" onclick="toggleSidebarDoc()">☰</button>
+            <h1 class="navbar-title">MasterSys - Docente</h1>
+        </div>
+        <div class="navbar-logo">
+            <img src="assets/img/MasterSys.jpg" alt="MasterSys Logo" class="logo-img">
+        </div>
+        <div class="navbar-right">
+            <span class="user-info">
+                <span id="docente-nombre">Administrador General</span>
+                <span class="badge badge-admin">ADMIN</span>
+            </span>
+            <button class="btn btn-secondary" onclick="cerrarSesion()">Salir</button>
+        </div>
+    </nav>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebarDoc()"></div>
+
+    <!-- ===== LEVEL SELECTOR ===== -->
+    <div class="level-selector">
+        <div class="level-selector-inner">
+            <label for="nivel-select-doc">📊 Nivel:</label>
+            <select id="nivel-select-doc" onchange="cambiarNivelDocente(this.value)">
+                <option value="1ero">1ero BTI</option>
+                <option value="2do">2do BTI</option>
+                <option value="3ro">3ro BTI</option>
+            </select>
+            <span id="nivel-info-doc" class="nivel-info">Gestionando 1ero BTI</span>
+        </div>
+    </div>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar-docente">
+        <div class="sidebar-section">
+            <div class="sidebar-title">Herramientas</div>
+            <a href="#" class="sidebar-item active" onclick="cambiarVistaDoc('dashboard-doc', this)"><span class="sidebar-icon">📊</span> Resumen General</a>
+            <a href="#" class="sidebar-item" onclick="cambiarVistaDoc('gestion-temas', this)"><span class="sidebar-icon">🎯</span> Activar Temas</a>
+            <a href="#" class="sidebar-item" onclick="cambiarVistaDoc('gestion-trimestres', this)"><span class="sidebar-icon">📚</span> Trimestres</a>
+            <a href="#" class="sidebar-item" onclick="cambiarVistaDoc('tareas-doc', this)"><span class="sidebar-icon">📝</span> Tareas</a>
+            <a href="#" class="sidebar-item" onclick="cambiarVistaDoc('eval-trimestre-doc', this)"><span class="sidebar-icon">🎓</span> Eval. de Trimestre</a>
+            <a href="#" class="sidebar-item" onclick="cambiarVistaDoc('reportes', this)"><span class="sidebar-icon">📥</span> Exportar Reportes</a>
+            <a href="#" class="sidebar-item" onclick="cambiarVistaDoc('gestion-estudiantes', this)"><span class="sidebar-icon">👥</span> Gestión de Estudiantes</a>
+            <a href="#" class="sidebar-item" onclick="cambiarVistaDoc('trazabilidad-curricular', this)"><span class="sidebar-icon">📊</span> Trazabilidad Curricular</a>
+            <a href="#" class="sidebar-item" onclick="cambiarVistaDoc('rubricas', this)"><span class="sidebar-icon">📋</span> Rúbricas</a>
+        </div>
+        <div class="sidebar-section">
+            <div class="sidebar-title">Vista de Estudiante</div>
+            <a href="#" class="sidebar-item" onclick="cambiarVistaDoc('modulos-doc', this)"><span class="sidebar-icon">📖</span> Ver Módulos</a>
+            <a href="#" class="sidebar-item" onclick="cambiarVistaDoc('simuladores-doc', this)"><span class="sidebar-icon">🎮</span> Probar Simuladores</a>
+            <a href="#" class="sidebar-item" onclick="cambiarVistaDoc('evaluaciones-doc', this)"><span class="sidebar-icon">📝</span> Probar Evaluaciones</a>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">Módulos del Nivel</div>
+            <div id="docente-modules-list"></div>
+        </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+        <div class="container">
+            <!-- ===== DASHBOARD ===== -->
+            <section id="view-dashboard-doc" class="view-section animate-fade-in">
+                <h1>Bienvenido, <span id="docente-welcome-name">Profesor/a</span> 👨‍🏫</h1>
+                <p style="font-size: 0.95rem; margin-bottom: 1.5rem; color: #64748b;">Control total sobre el contenido. Puedes gestionar temas y probar la experiencia del estudiante.</p>
+                <div class="grid-auto">
+                    <div class="card" style="border-left: 3px solid #1e40af;"><h3>Temas Activos</h3><div style="font-weight: 800; color: #1e40af;" id="count-activos">0</div><p class="text-muted">Visibles para estudiantes</p></div>
+                    <div class="card" style="border-left: 3px solid #f59e0b;"><h3>Temas Bloqueados</h3><div style="font-weight: 800; color: #f59e0b;" id="count-bloqueados">0</div><p class="text-muted">Aún no impartidos</p></div>
+                    <div class="card" style="border-left: 3px solid #0ea5e9;"><h3>Módulos del Nivel</h3><div style="font-weight: 800; color: #0ea5e9;" id="count-modulos-nivel">0</div><p class="text-muted" id="modulos-nivel-label">En 1ero BTI</p></div>
+                    <div class="card" style="border-left: 3px solid #10b981;"><h3>Simuladores</h3><div style="font-weight: 800; color: #10b981;" id="count-simuladores-doc">0</div><p class="text-muted">Disponibles para probar</p></div>
+                </div>
+            </section>
+
+            <!-- ===== GESTIÓN POR TEMA ===== -->
+            <section id="view-gestion-temas" class="view-section hidden animate-fade-in">
+                <h1>🎯 Gestión Granular por Tema</h1>
+                <p class="text-muted">Activa o desactiva <strong>cada tema individualmente</strong>. Los estudiantes solo verán los temas que marques como activos.</p>
+                <div class="card" style="margin-top: 1.5rem;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div><label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Módulo:</label><select id="filtro-modulo" onchange="renderizarGestionPorTema()" style="width: 100%; padding: 0.6rem; border: 2px solid #cbd5e1; border-radius: 6px;"></select></div>
+                        <div><label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Trimestre:</label><select id="filtro-trimestre" onchange="renderizarGestionPorTema()" style="width: 100%; padding: 0.6rem; border: 2px solid #cbd5e1; border-radius: 6px;"></select></div>
+                        <div><label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Acción Rápida:</label><div style="display: flex; gap: 0.5rem;"><button class="btn btn-secondary" style="flex: 1; padding: 0.6rem; font-size: 0.85rem;" onclick="activarTodos()">✅ Todos</button><button class="btn btn-secondary" style="flex: 1; padding: 0.6rem; font-size: 0.85rem;" onclick="desactivarTodos()">❌ Ninguno</button></div></div>
+                        <div><label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">&nbsp;</label><div style="display: flex; gap: 0.5rem;"><button class="btn btn-primary" onclick="guardarCambiosTemas()" style="padding: 0.6rem 1.5rem;">💾 Guardar</button><button class="btn" onclick="resetTotal()" style="padding: 0.6rem 1rem; background: #ef4444; color: white;">🗑️ Reset</button></div></div>
+                    </div>
+                    <div id="lista-temas-doc" style="display: grid; gap: 0.75rem;"></div>
+                    <div id="estado-cambios" style="margin-top: 1.5rem; padding: 1rem; background: #f0f9ff; border-radius: 8px; display: none;"><p style="color: #0369a1; font-weight: 600;">✅ Cambios guardados correctamente.</p></div>
+                </div>
+            </section>
+
+            <!-- ===== GESTIÓN TRIMESTRES ===== -->
+            <section id="view-gestion-trimestres" class="view-section hidden animate-fade-in">
+                <h1>📚 Activar/Desactivar Trimestres Completos</h1>
+                <p class="text-muted">Control rápido: activa o desactiva un trimestre entero de un módulo.</p>
+                <div class="card" style="margin-top: 1.5rem;"><div id="gestion-trimestres-container"></div></div>
+            </section>
+
+            <!-- ===== TAREAS ===== -->
+            <section id="view-tareas-doc" class="view-section hidden animate-fade-in">
+                <h1>📝 Gestión de Tareas</h1>
+                <p class="text-muted">Asigna tareas pre-cargadas o crea tareas personalizadas para tus estudiantes.</p>
+                <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+                    <button class="btn btn-primary" onclick="mostrarTareasPredefinidas()">📋 Tareas Predefinidas</button>
+                    <button class="btn btn-secondary" onclick="mostrarFormularioTarea()">➕ Nueva Tarea Personalizada</button>
+                </div>
+                <div id="tareas-doc-container"></div>
+                <div id="formulario-tarea" style="display: none; margin-top: 2rem;">
+                    <div class="card">
+                        <h3>Crear Tarea Personalizada</h3>
+                        <div style="display: grid; gap: 1rem; margin-top: 1rem;">
+                            <div><label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Título de la tarea:</label><input type="text" id="tarea-titulo" style="width: 100%; padding: 0.6rem; border: 2px solid #cbd5e1; border-radius: 6px;"></div>
+                            <div><label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Objetivo de aprendizaje:</label><textarea id="tarea-objetivo" rows="3" style="width: 100%; padding: 0.6rem; border: 2px solid #cbd5e1; border-radius: 6px;"></textarea></div>
+                            <div><label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Indicaciones (una por línea):</label><textarea id="tarea-indicaciones" rows="5" style="width: 100%; padding: 0.6rem; border: 2px solid #cbd5e1; border-radius: 6px;"></textarea></div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div><label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Formato de entrega:</label><select id="tarea-formato" style="width: 100%; padding: 0.6rem; border: 2px solid #cbd5e1; border-radius: 6px;"><option value="Cuaderno de 100 hojas">Cuaderno de 100 hojas</option><option value="Hoja de carpeta">Hoja de carpeta</option><option value="Documento digital">Documento digital</option></select></div>
+                                <div><label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Puntaje total:</label><input type="number" id="tarea-puntos" value="10" min="1" max="100" style="width: 100%; padding: 0.6rem; border: 2px solid #cbd5e1; border-radius: 6px;"></div>
+                            </div>
+                            <div><label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Criterios de rúbrica (formato: Nombre | Puntos | Descripción):</label><textarea id="tarea-rubrica" rows="4" placeholder="Ejemplo:&#10;Contenido | 4 | Incluye todos los temas&#10;Organización | 3 | Bien estructurado&#10;Presentación | 2 | Limpio y ordenado&#10;Puntualidad | 1 | Entrega a tiempo" style="width: 100%; padding: 0.6rem; border: 2px solid #cbd5e1; border-radius: 6px;"></textarea></div>
+                            <div style="display: flex; gap: 0.5rem;"><button class="btn btn-primary" onclick="guardarTareaPersonalizada()">💾 Guardar Tarea</button><button class="btn btn-secondary" onclick="cancelarFormularioTarea()">❌ Cancelar</button></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== EVALUACION DE TRIMESTRE ===== -->
+            <section id="view-eval-trimestre-doc" class="view-section hidden animate-fade-in">
+                <h1>🎓 Generar Evaluación de Trimestre</h1>
+                <p class="text-muted">Marca los temas que ya impartiste. El sistema genera filas (A, B, C, D, E) con 10 preguntas de 1 punto cada una (total 10 pts), descargables en Word.</p>
+                <div class="card" style="margin-top: 1.5rem;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div><label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Módulo:</label><select id="eval-trim-modulo" onchange="renderizarEvalTrimestre()" style="width: 100%; padding: 0.6rem; border: 2px solid #cbd5e1; border-radius: 6px;"></select></div>
+                        <div><label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Trimestre:</label><select id="eval-trim-trimestre" onchange="renderizarEvalTrimestre()" style="width: 100%; padding: 0.6rem; border: 2px solid #cbd5e1; border-radius: 6px;"></select></div>
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+                            <label style="font-weight: 600;">Temas impartidos:</label>
+                            <div style="display: flex; gap: 0.5rem;"><button class="btn btn-secondary" style="padding: 0.3rem 0.7rem; font-size: 0.75rem;" onclick="seleccionarTodosTemasEval()">✅ Todos</button><button class="btn btn-secondary" style="padding: 0.3rem 0.7rem; font-size: 0.75rem;" onclick="deseleccionarTodosTemasEval()">❌ Ninguno</button></div>
+                        </div>
+                        <div id="lista-temas-eval-trim" style="display: grid; gap: 0.5rem; max-height: 320px; overflow-y: auto; padding: 1rem; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;"></div>
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Número de filas:</label>
+                        <select id="eval-trim-filas" style="width: 220px; padding: 0.6rem; border: 2px solid #cbd5e1; border-radius: 6px;">
+                            <option value="1">1 fila</option><option value="2">2 filas (A, B)</option><option value="3">3 filas (A, B, C)</option><option value="4">4 filas (A, B, C, D)</option><option value="5" selected>5 filas (A, B, C, D, E)</option>
+                        </select>
+                        <p class="text-muted" style="font-size: 0.8rem; margin-top: 0.5rem;">Cada fila tiene 10 preguntas diferentes del banco de los temas marcados.</p>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="generarEvaluacionTrimestre()">🎯 Generar Evaluación</button>
+                        <button class="btn btn-success" onclick="descargarTodasFilasWord()">📥 Descargar Todas las Filas (Word)</button>
+                    </div>
+                    <div id="resultado-eval-trim" style="margin-top: 1.5rem;"></div>
+                </div>
+            </section>
+
+            <!-- ===== VISTA MÓDULOS ===== -->
+            <section id="view-modulos-doc" class="view-section hidden animate-fade-in">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                    <div><h1 id="modulo-titulo-vista-doc" style="margin-bottom: 0.2rem;">Módulos de Estudio 📚</h1><p id="modulo-desc-vista-doc" class="text-muted" style="margin: 0;">Vista de prueba: así ven los estudiantes el contenido.</p></div>
+                    <button class="btn btn-secondary" id="btn-volver-modulos-doc" onclick="volverAModulosDoc()" style="display:none;">← Volver</button>
+                </div>
+                <div id="modules-container-doc" class="grid-auto"></div>
+            </section>
+
+            <!-- ===== VISTA SIMULADORES ===== -->
+            <section id="view-simuladores-doc" class="view-section hidden animate-fade-in">
+                <h1>Laboratorio de Simuladores 🎮</h1>
+                <p class="text-muted">Prueba los simuladores antes de que los usen los estudiantes.</p>
+                <div style="display: flex; gap: 0.5rem; margin: 1.5rem 0; flex-wrap: wrap;" id="simulador-filtros-doc"></div>
+                <div id="simulators-container-doc" class="simulators-grid"></div>
+            </section>
+
+            <!-- ===== VISTA EVALUACIONES ===== -->
+            <section id="view-evaluaciones-doc" class="view-section hidden animate-fade-in">
+                <h1>📝 Probar Evaluaciones</h1>
+                <p class="text-muted">Selecciona un tema y prueba el quiz real tal como lo verá el estudiante.</p>
+                <div class="card" style="margin-top: 1.5rem;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div><label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Módulo:</label><select id="eval-modulo" onchange="renderizarEvaluacionesDoc()" style="width: 100%; padding: 0.6rem; border: 2px solid #cbd5e1; border-radius: 6px;"></select></div>
+                        <div><label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Trimestre:</label><select id="eval-trimestre" onchange="renderizarEvaluacionesDoc()" style="width: 100%; padding: 0.6rem; border: 2px solid #cbd5e1; border-radius: 6px;"></select></div>
+                    </div>
+                    <div id="lista-evaluaciones-doc" style="display: grid; gap: 0.75rem;"></div>
+                </div>
+            </section>
+
+            <!-- ===== GESTIÓN DE ESTUDIANTES ===== -->
+            <section id="view-gestion-estudiantes" class="view-section hidden animate-fade-in">
+                <h1>👥 Gestión de Estudiantes</h1>
+                <p class="text-muted">Administra los registros de estudiantes. Puedes eliminar estudiantes que se retiraron o se registraron incorrectamente.</p>
+                <div class="card" style="margin-top: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+                        <h3 style="margin: 0;">Lista de Estudiantes Registrados</h3>
+                        <button class="btn btn-primary" onclick="cargarEstudiantes()" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">🔄 Actualizar Lista</button>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table id="tabla-estudiantes" style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+                            <thead>
+                                <tr style="background: #f1f5f9; border-bottom: 2px solid #e2e8f0;">
+                                    <th style="padding: 0.6rem; text-align: left;">Cédula</th>
+                                    <th style="padding: 0.6rem; text-align: left;">Apellidos</th>
+                                    <th style="padding: 0.6rem; text-align: left;">Nombres</th>
+                                    <th style="padding: 0.6rem; text-align: left;">Sexo</th>
+                                    <th style="padding: 0.6rem; text-align: left;">Email</th>
+                                    <th style="padding: 0.6rem; text-align: left;">Nivel</th>
+                                    <th style="padding: 0.6rem; text-align: center;">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-estudiantes">
+                                <tr><td colspan="7" style="padding: 1rem; text-align: center; color: #64748b;">Cargando estudiantes...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="mensaje-gestion" style="margin-top: 1rem; padding: 0.75rem; border-radius: 6px; display: none;"></div>
+                </div>
+            </section>
+
+            <!-- ===== REPORTES ===== -->
+            <section id="view-reportes" class="view-section hidden animate-fade-in">
+                <h1>Reportes 📈</h1>
+                <div class="card" style="margin-top: 1.5rem; text-align: center;">
+                    <h3>Resultados de Quizzes</h3>
+                    <button class="btn btn-primary" style="margin-top: 1rem;" onclick="exportarExcel()">📊 Exportar Reportes en Excel</button>
+                </div>
+            </section>
+
+            <!-- ===== TRAZABILIDAD CURRICULAR ===== -->
+            <section id="view-trazabilidad-curricular" class="view-section hidden animate-fade-in">
+                <iframe src="trazabilidad-curricular.html" style="width: 100%; height: calc(100vh - 200px); border: none; border-radius: 8px;"></iframe>
+            </section>
+
+            <!-- ===== RÚBRICAS ===== -->
+            <section id="view-rubricas" class="view-section hidden animate-fade-in">
+                <iframe src="rubricas.html" style="width: 100%; height: calc(100vh - 200px); border: none; border-radius: 8px;"></iframe>
+            </section>
+        </div>
+    </main>
+
+    <!-- ===== MODAL ASIGNAR TAREA ===== -->
+    <div class="quiz-modal-overlay" id="modalAsignarTarea">
+        <div class="quiz-modal" style="max-width: 500px;">
+            <button class="btn-close-modal" onclick="cerrarModalAsignar()">✕ Cerrar</button>
+            <h2 id="modalAsignarTitulo">Asignar Tarea</h2>
+            <div style="margin: 1.5rem 0;">
+                <div style="margin-bottom: 1rem;"><label style="font-weight: 600; display: block; margin-bottom: 0.5rem; color: #1e293b;">📅 Fecha límite:</label><input type="date" id="modalFechaLimite" style="width: 100%; padding: 0.7rem; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem;"></div>
+                <div style="margin-bottom: 1rem;"><label style="font-weight: 600; display: block; margin-bottom: 0.5rem; color: #1e293b;">⏱️ Duración:</label><select id="modalDuracion" style="width: 100%; padding: 0.7rem; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; background: white;"><option value="proxima_clase">Próxima clase</option><option value="1_semana">1 semana</option><option value="2_semanas">2 semanas</option><option value="15_dias">15 días</option><option value="30_dias">1 mes</option></select></div>
+            </div>
+            <div style="display: flex; gap: 0.75rem; justify-content: flex-end;"><button class="btn btn-secondary" onclick="cerrarModalAsignar()">Cancelar</button><button class="btn btn-primary" onclick="confirmarAsignacion()">✅ Asignar Tarea</button></div>
+        </div>
+    </div>
+
+    <!-- ===== MODAL DESASIGNAR TAREA ===== -->
+    <div class="quiz-modal-overlay" id="modalDesasignarTarea">
+        <div class="quiz-modal" style="max-width: 520px;">
+            <button class="btn-close-modal" onclick="cerrarModalDesasignar()">✕ Cerrar</button>
+            <h2 style="padding-right: 90px;">↩️ Retirar Tarea</h2>
+            <div style="background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; padding: 1rem; margin: 1rem 0;"><p style="margin: 0; color: #92400e; font-weight: 600;">¿Retirar la tarea "<span id="modalDesasignarNombre" style="color:#78350f;"></span>"?</p></div>
+            <div style="margin: 1.5rem 0;"><ul style="margin: 0; padding-left: 1.5rem; color: #475569; font-size: 0.95rem; line-height: 1.8;"><li>El estudiante ya <strong>NO la verá</strong> en "Mis Tareas".</li><li>La tarea <strong>NO se elimina</strong> del sistema.</li><li>Podrás <strong>volver a asignarla</strong> cuando quieras.</li></ul></div>
+            <div style="display: flex; gap: 0.75rem; justify-content: flex-end;"><button class="btn btn-secondary" onclick="cerrarModalDesasignar()">Cancelar</button><button class="btn" style="background: #f59e0b; color: white;" onclick="confirmarDesasignacion()">↩️ Sí, retirar tarea</button></div>
+        </div>
+    </div>
+
+    <!-- ===== MODAL CONFIRMAR ELIMINACIÓN ===== -->
+    <div class="quiz-modal-overlay" id="modalEliminarEstudiante">
+        <div class="quiz-modal" style="max-width: 450px;">
+            <button class="btn-close-modal" onclick="cerrarModalEliminar()">✕ Cerrar</button>
+            <h2 style="color: #ef4444 !important; padding-right: 90px;">🗑️ Eliminar Estudiante</h2>
+            <p style="color: #64748b; margin-bottom: 1.5rem; font-size: 0.95rem;">Esta acción eliminará permanentemente el registro del estudiante.</p>
+            <div style="background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem;"><p style="margin: 0; color: #92400e; font-weight: 600; font-size: 0.9rem;">⚠️ ¿Estás seguro de eliminar a este estudiante?</p></div>
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem;">
+                <div style="margin-bottom: 0.5rem;"><span style="font-size: 0.8rem; color: #64748b; font-weight: 600;">Cédula:</span><p id="modalEliminarCedula" style="margin: 0.25rem 0 0 0; font-size: 1rem; color: #1e293b; font-weight: 700;">-</p></div>
+                <div><span style="font-size: 0.8rem; color: #64748b; font-weight: 600;">Nombre:</span><p id="modalEliminarNombre" style="margin: 0.25rem 0 0 0; font-size: 1rem; color: #1e293b; font-weight: 700;">-</p></div>
+            </div>
+            <div style="background: #fee2e2; border: 1px solid #ef4444; border-radius: 8px; padding: 0.75rem; margin-bottom: 1.5rem;"><p style="margin: 0; color: #991b1b; font-size: 0.85rem; font-weight: 600;">🚫 Esta acción NO se puede deshacer. El estudiante perderá acceso inmediato a la plataforma.</p></div>
+            <div style="display: flex; gap: 0.75rem; justify-content: flex-end;"><button class="btn btn-secondary" onclick="cerrarModalEliminar()">Cancelar</button><button class="btn" style="background: #ef4444; color: white;" onclick="confirmarEliminacion()">🗑️ Sí, eliminar</button></div>
+        </div>
+    </div>
+
+    <!-- ===== MODAL REPORTES ===== -->
+    <div class="quiz-modal-overlay" id="modalReportes">
+        <div class="quiz-modal" style="max-width: 950px;">
+            <button class="btn-close-modal" onclick="cerrarModalReportes()">✕ Cerrar</button>
+            <h2 style="padding-right: 90px;">📊 Exportar Reportes en Excel</h2>
+            <p class="text-muted" style="margin-bottom: 1rem; font-size:0.9rem;">Filtra los resultados de quizzes y evaluaciones de unidad, visualízalos y descárgalos en Excel con formato profesional.</p>
+
+            <!-- Filtros -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; margin-bottom: 1rem;">
+                <div>
+                    <label style="font-weight:600; font-size:0.78rem; display:block; margin-bottom:0.3rem; color:#1e293b;">Nivel</label>
+                    <select id="rep-filtro-nivel" onchange="aplicarFiltrosReporte()" style="width:100%; padding:0.5rem; border:2px solid #cbd5e1; border-radius:6px; font-size:0.85rem;">
+                        <option value="">Todos</option>
+                        <option value="1ero">1ero BTI</option>
+                        <option value="2do">2do BTI</option>
+                        <option value="3ro">3ro BTI</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-weight:600; font-size:0.78rem; display:block; margin-bottom:0.3rem; color:#1e293b;">Módulo</label>
+                    <select id="rep-filtro-modulo" onchange="aplicarFiltrosReporte()" style="width:100%; padding:0.5rem; border:2px solid #cbd5e1; border-radius:6px; font-size:0.85rem;">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-weight:600; font-size:0.78rem; display:block; margin-bottom:0.3rem; color:#1e293b;">Trimestre</label>
+                    <select id="rep-filtro-trimestre" onchange="aplicarFiltrosReporte()" style="width:100%; padding:0.5rem; border:2px solid #cbd5e1; border-radius:6px; font-size:0.85rem;">
+                        <option value="">Todos</option>
+                        <option value="1">Trimestre 1</option>
+                        <option value="2">Trimestre 2</option>
+                        <option value="3">Trimestre 3</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-weight:600; font-size:0.78rem; display:block; margin-bottom:0.3rem; color:#1e293b;">Tipo</label>
+                    <select id="rep-filtro-tipo" onchange="aplicarFiltrosReporte()" style="width:100%; padding:0.5rem; border:2px solid #cbd5e1; border-radius:6px; font-size:0.85rem;">
+                        <option value="">Todos</option>
+                        <option value="mini">Mini Quiz</option>
+                        <option value="unidad">Evaluación de Unidad</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-weight:600; font-size:0.78rem; display:block; margin-bottom:0.3rem; color:#1e293b;">Estado</label>
+                    <select id="rep-filtro-estado" onchange="aplicarFiltrosReporte()" style="width:100%; padding:0.5rem; border:2px solid #cbd5e1; border-radius:6px; font-size:0.85rem;">
+                        <option value="">Todos</option>
+                        <option value="aprobado">Aprobados</option>
+                        <option value="no_aprobado">No aprobados</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Estadísticas rápidas -->
+            <div id="rep-stats" style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.75rem;"></div>
+
+            <!-- Contador + acciones secundarias -->
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.6rem 0.85rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                <span id="rep-contador" style="font-weight:600; color:#1e293b; font-size:0.85rem;">Mostrando 0 resultados</span>
+                <div style="display:flex; gap:0.5rem;">
+                    <button class="btn btn-secondary" style="padding:0.35rem 0.7rem; font-size:0.78rem;" onclick="limpiarFiltrosReporte()">🔄 Limpiar filtros</button>
+                    <button class="btn" style="padding:0.35rem 0.7rem; font-size:0.78rem; background:#ef4444; color:white;" onclick="confirmarLimpiarReportes()">🗑️ Borrar historial</button>
+                </div>
+            </div>
+
+            <!-- Tabla preview -->
+            <div style="max-height: 340px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 1rem;">
+                <table id="rep-tabla" style="width:100%; border-collapse: collapse; font-size: 0.8rem;">
+                    <thead style="position: sticky; top: 0; background: #1e40af; color: white; z-index: 1;">
+                        <tr>
+                            <th style="padding:0.6rem; text-align:left;">Fecha</th>
+                            <th style="padding:0.6rem; text-align:left;">Estudiante</th>
+                            <th style="padding:0.6rem; text-align:left;">Módulo</th>
+                            <th style="padding:0.6rem; text-align:left;">Tema</th>
+                            <th style="padding:0.6rem; text-align:center;">Tipo</th>
+                            <th style="padding:0.6rem; text-align:center;">Nota</th>
+                            <th style="padding:0.6rem; text-align:center;">Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rep-tbody">
+                        <tr><td colspan="7" style="padding:2rem; text-align:center; color:#64748b;">Sin datos</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Botones principales -->
+            <div style="display: flex; gap: 0.75rem; justify-content: flex-end; flex-wrap: wrap;">
+                <button class="btn btn-secondary" onclick="cerrarModalReportes()">Cancelar</button>
+                <button class="btn" style="background:#64748b; color:white;" onclick="copiarReportePortapapeles()">📋 Copiar al portapapeles</button>
+                <button class="btn btn-success" onclick="descargarReporteCSV()">📥 Descargar Excel (.xls)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODAL DE QUIZ ===== -->
+    <div class="quiz-modal-overlay" id="quizOverlay">
+        <div class="quiz-modal">
+            <button class="btn-close-modal" onclick="cerrarQuiz()">✕ Cerrar</button>
+            <h2 id="quizTitulo">Quiz</h2>
+            <p id="quizInfo" style="color: #64748b; margin-bottom: 1rem;">Cargando preguntas...</p>
+            <div id="quizContenido"></div>
+            <div style="text-align: center; margin-top: 1.5rem;"><button class="btn-check-quiz" id="btnCalificar" onclick="calificarQuiz()">✅ Calificar Respuestas</button></div>
+            <div id="quizResultado"></div>
+        </div>
+    </div>
+
+    <!-- ===== SCRIPT EXTERNO ===== -->
+    <script type="module" src="docente.js"></script>
+
+    <!-- ===== SIDEBAR MÓVIL ===== -->
+    <script>
+    window.toggleSidebarDoc = function() {
+        const sidebar = document.getElementById('sidebar-docente');
+        const overlay = document.getElementById('sidebarOverlay');
+        if (sidebar && overlay) {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+    };
+    window.toggleSidebar = window.toggleSidebarDoc;
+
+    const originalCambiarVistaDoc = window.cambiarVistaDoc;
+    window.cambiarVistaDoc = function(vistaId, elementoMenu) {
+        if (originalCambiarVistaDoc) originalCambiarVistaDoc(vistaId, elementoMenu);
+        cerrarSidebarMovil();
+    };
+
+    window.cerrarSidebarMovil = function() {
+        const sidebar = document.getElementById('sidebar-docente');
+        const overlay = document.getElementById('sidebarOverlay');
+        if (sidebar && sidebar.classList.contains('open')) {
+            sidebar.classList.remove('open');
+            if (overlay) overlay.classList.remove('show');
+        }
+    };
+
+    document.addEventListener('click', function(e) {
+        const item = e.target.closest('.sidebar-item');
+        if (item && window.innerWidth <= 768) { setTimeout(cerrarSidebarMovil, 100); }
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            const sidebar = document.getElementById('sidebar-docente');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar && sidebar.classList.contains('open')) {
+                sidebar.classList.remove('open');
+                if (overlay) overlay.classList.remove('show');
+            }
+        }
+    });
+    </script>
+    <script>
+// 🔧 DIAGNÓSTICO Y REPARACIÓN DEL SIDEBAR
+console.log('🔍 Diagnóstico del sidebar docente...');
+
+// Verificar que la función existe
+if (typeof window.cambiarVistaDoc === 'undefined') {
+    console.error('❌ cambiarVistaDoc NO está definida');
+    window.cambiarVistaDoc = function(vistaId, elementoMenu) {
+        console.log('🔄 Cambiando a vista:', vistaId);
+        document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+        const vista = document.getElementById('view-' + vistaId);
+        if (vista) {
+            vista.classList.remove('hidden');
+            console.log('✅ Vista mostrada:', vistaId);
+        } else {
+            console.error('❌ Vista no encontrada:', 'view-' + vistaId);
+        }
+        document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+        if (elementoMenu) elementoMenu.classList.add('active');
+    };
+} else {
+    console.log('✅ cambiarVistaDoc está definida');
+}
+
+// Verificar que los elementos del sidebar tienen onclick
+document.querySelectorAll('.sidebar-item').forEach((item, index) => {
+    const onclick = item.getAttribute('onclick');
+    console.log(`📌 Item ${index}:`, onclick || 'SIN onclick');
+});
+
+// Forzar que todos los sidebar-item tengan onclick
+document.querySelectorAll('.sidebar-item').forEach(item => {
+    const onclick = item.getAttribute('onclick');
+    if (onclick && onclick.includes('cambiarVistaDoc')) {
+        item.addEventListener('click', function(e) {
+            e.preventDefault();
+            console.log('🖱️ Clic en:', this.textContent.trim());
+        });
+    }
+});
+
+console.log('✅ Diagnóstico completado');
+</script>
+
+    <!-- ============================================================ -->
+    <!-- 🌐 INYECTOR DE SIMULADORES EXTERNOS EN DOCENTE (a prueba de duplicados) -->
+    <!-- ============================================================ -->
+    <script>
+    (function inyectarSimuladoresExternosDocente() {
+        const enlaces = [
+            { href: 'simuladores-externos.html', icono: '🌐', texto: 'Simuladores Externos' },
+            { href: 'simuladores-pc.html',       icono: '🧠', texto: 'Pensamiento Computacional' },
+            { href: 'simuladores-tic.html',      icono: '💼', texto: 'Fundamentos de las TIC' },
+            { href: 'simuladores-redes.html',    icono: '🔌', texto: 'Redes y Conectividad' },
+            { href: 'simuladores-so.html',       icono: '🖥️', texto: 'Sistemas Operativos' },
+            { href: 'simuladores-sti.html',      icono: '🔧', texto: 'Soporte Técnico' },
+            { href: 'simuladores-etica.html',    icono: '🛡️', texto: 'Ética y Ciudadanía' }
+        ];
+
+        function limpiarDuplicados(sidebar) {
+            // Deja solo UNA sección de simuladores y elimina enlaces repetidos
+            const secciones = sidebar.querySelectorAll('.sidebar-section');
+            let primera = null;
+            secciones.forEach(s => {
+                const t = s.querySelector('.sidebar-title');
+                if (t && t.textContent.trim() === 'Simuladores Externos') {
+                    if (!primera) primera = s;
+                    else s.remove();
+                }
+            });
+            if (primera) {
+                const vistos = new Set();
+                primera.querySelectorAll('a').forEach(a => {
+                    const h = a.getAttribute('href');
+                    if (vistos.has(h)) a.remove();
+                    else vistos.add(h);
+                });
+            }
+        }
+
+        function agregarSeccion() {
+            const sidebar = document.getElementById('sidebar-docente');
+            if (!sidebar) return;
+
+            limpiarDuplicados(sidebar);
+
+            // Si ya existe una sección válida con los 7 enlaces, NO hacer nada
+            let yaExiste = false;
+            sidebar.querySelectorAll('.sidebar-section').forEach(s => {
+                const t = s.querySelector('.sidebar-title');
+                if (t && t.textContent.trim() === 'Simuladores Externos' && s.querySelectorAll('a').length >= 7) {
+                    yaExiste = true;
+                }
+            });
+            if (yaExiste) return;
+
+            const seccion = document.createElement('div');
+            seccion.className = 'sidebar-section';
+            seccion.id = 'seccion-simuladores-externos-doc';
+
+            const titulo = document.createElement('div');
+            titulo.className = 'sidebar-title';
+            titulo.textContent = 'Simuladores Externos';
+            seccion.appendChild(titulo);
+
+            enlaces.forEach(e => {
+                const a = document.createElement('a');
+                a.href = e.href;
+                a.className = 'sidebar-item';
+                a.innerHTML = '<span class="sidebar-icon">' + e.icono + '</span> ' + e.texto;
+                seccion.appendChild(a);
+            });
+
+            // Insertar antes de "Módulos del Nivel" si existe; si no, al final
+            let insertado = false;
+            sidebar.querySelectorAll('.sidebar-section').forEach(s => {
+                const t = s.querySelector('.sidebar-title');
+                if (!insertado && t && t.textContent.includes('Módulos del Nivel')) {
+                    s.parentNode.insertBefore(seccion, s);
+                    insertado = true;
+                }
+            });
+            if (!insertado) sidebar.appendChild(seccion);
+        }
+
+        // Debounce para que el MutationObserver no dispare duplicados
+        let timer = null;
+        function schedule() {
+            clearTimeout(timer);
+            timer = setTimeout(agregarSeccion, 250);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', schedule);
+        } else {
+            schedule();
+        }
+
+        const sidebar = document.getElementById('sidebar-docente');
+        if (sidebar && window.MutationObserver) {
+            new MutationObserver(schedule).observe(sidebar, { childList: true, subtree: true });
+        }
+    })();
+    </script>
+
+    <!-- ============================================================ -->
+    <!-- 🎯 REGISTRO DE ORIGEN: cuando el docente navega a simuladores -->
+    <!-- ============================================================ -->
+    <script>
+    (function registrarOrigenDocente() {
+        const sidebar = document.getElementById('sidebar-docente');
+        if (!sidebar) return;
+        sidebar.addEventListener('click', function(e) {
+            const a = e.target.closest('a[href^="simuladores-"]');
+            if (a) {
+                try { localStorage.setItem('mastersys_origen', 'docente'); } catch(err) {}
+            }
+        });
+    })();
+    </script>
+
+        <!-- ============================================================ -->
+    <!-- 🛡️ BLOQUEO ANTI-DOBLE-INTERFAZ: si docente.html se carga     -->
+    <!--    dentro del iframe (por un clic viejo en caché), lo        -->
+    <!--    redirige de inmediato a la vista correcta del padre.       -->
+    <!-- ============================================================ -->
+    <script>
+    (function evitarDobleInterfaz() {
+        // Detectar si ESTAMOS dentro de un iframe
+        const enIframe = (window.self !== window.top);
+        if (!enIframe) return;
+
+        // Si docente.html se abrió dentro del iframe, cerrar esa vista del padre
+        try {
+            const parentDoc = window.parent.document;
+            const secciones = parentDoc.querySelectorAll('.view-section');
+            secciones.forEach(el => el.classList.add('hidden'));
+            const dash = parentDoc.getElementById('view-dashboard-doc');
+            if (dash) dash.classList.remove('hidden');
+            const item = parentDoc.querySelector('.sidebar-item[onclick*="dashboard-doc"]');
+            parentDoc.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+            if (item) item.classList.add('active');
+            console.warn('⚠️ docente.html detectado dentro del iframe → vista restaurada en el padre.');
+        } catch (e) {
+            // Si por alguna razón no hay acceso, al menos no dejar la doble interfaz visible
+            document.body.style.display = 'none';
+        }
+    })();
+    </script>
+
+</body>
+</html>

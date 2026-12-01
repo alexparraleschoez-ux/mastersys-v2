@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador: Transistor como Interruptor</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 25px; }
+        .circuit-display { background: #ecf0f1; padding: 30px; border-radius: 10px; margin: 20px 0; position: relative; height: 400px; }
+        .controls { background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        .control-group { margin: 15px 0; }
+        .control-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #2c3e50; }
+        .control-group input[type="range"] { width: 100%; }
+        .value-display { display: inline-block; background: #3498db; color: white; padding: 5px 15px; border-radius: 15px; margin-left: 10px; font-weight: bold; }
+        .measurements { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0; }
+        .measurement-card { background: white; padding: 20px; border-radius: 10px; text-align: center; border-top: 4px solid #667eea; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .measurement-value { font-size: 32px; font-weight: bold; color: #667eea; margin: 10px 0; }
+        .measurement-label { color: #7f8c8d; font-size: 14px; }
+        .status { padding: 15px; border-radius: 8px; margin: 15px 0; text-align: center; font-weight: bold; font-size: 18px; }
+        .status.cutoff { background: #e74c3c; color: white; }
+        .status.active { background: #f39c12; color: white; }
+        .status.saturation { background: #2ecc71; color: white; }
+        .info { background: #e8f4f8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #3498db; }
+        .led { width: 60px; height: 60px; border-radius: 50%; margin: 20px auto; transition: all 0.3s; }
+        .led.off { background: #555; box-shadow: 0 0 10px rgba(0,0,0,0.3); }
+        .led.on { background: #ffeb3b; box-shadow: 0 0 30px #ffeb3b, 0 0 50px #ffeb3b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔌 Simulador: Transistor NPN como Interruptor</h1>
+        <p class="subtitle">Controla un LED variando el voltaje de base</p>
+
+        <div class="circuit-display">
+            <canvas id="circuitCanvas" width="900" height="350"></canvas>
+            <div class="led" id="ledVisual"></div>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>Voltaje de entrada (Vb): <span class="value-display" id="vbDisplay">0.0V</span></label>
+                <input type="range" id="vbSlider" min="0" max="5" step="0.1" value="0" oninput="updateCircuit()">
+            </div>
+            <div class="control-group">
+                <label>Resistencia de base (Rb): <span class="value-display" id="rbDisplay">10kΩ</span></label>
+                <input type="range" id="rbSlider" min="1" max="100" step="1" value="10" oninput="updateCircuit()">
+            </div>
+            <div class="control-group">
+                <label>Resistencia de colector (Rc): <span class="value-display" id="rcDisplay">330Ω</span></label>
+                <input type="range" id="rcSlider" min="100" max="1000" step="10" value="330" oninput="updateCircuit()">
+            </div>
+        </div>
+
+        <div class="status cutoff" id="status">
+            ⚪ CORTE - Transistor apagado
+        </div>
+
+        <div class="measurements">
+            <div class="measurement-card">
+                <div class="measurement-label">Corriente de Base (Ib)</div>
+                <div class="measurement-value" id="ibValue">0.0 mA</div>
+            </div>
+            <div class="measurement-card">
+                <div class="measurement-label">Corriente de Colector (Ic)</div>
+                <div class="measurement-value" id="icValue">0.0 mA</div>
+            </div>
+            <div class="measurement-card">
+                <div class="measurement-label">Voltaje Vce</div>
+                <div class="measurement-value" id="vceValue">9.0 V</div>
+            </div>
+            <div class="measurement-card">
+                <div class="measurement-label">Estado del LED</div>
+                <div class="measurement-value" id="ledStatus">Apagado</div>
+            </div>
+        </div>
+
+        <div class="info">
+            <strong>📋 Instrucciones:</strong><br>
+            • Aumenta el voltaje de base (Vb) para ver cómo el transistor pasa de corte a saturación<br>
+            • Observa cómo cambia la corriente de base (Ib) y de colector (Ic)<br>
+            • El LED se enciende cuando el transistor entra en saturación<br>
+            • Ajusta Rb y Rc para ver cómo afectan el punto de operación
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('circuitCanvas');
+        const ctx = canvas.getContext('2d');
+        const VCC = 9;
+        const VBE = 0.7;
+        const BETA = 100;
+
+        function updateCircuit() {
+            const vb = parseFloat(document.getElementById('vbSlider').value);
+            const rb = parseInt(document.getElementById('rbSlider').value) * 1000;
+            const rc = parseInt(document.getElementById('rcSlider').value);
+
+            document.getElementById('vbDisplay').textContent = vb.toFixed(1) + 'V';
+            document.getElementById('rbDisplay').textContent = (rb/1000).toFixed(0) + 'kΩ';
+            document.getElementById('rcDisplay').textContent = rc + 'Ω';
+
+            // Calcular corrientes
+            let ib = 0;
+            let ic = 0;
+            let vce = VCC;
+            let state = 'cutoff';
+
+            if (vb > VBE) {
+                ib = (vb - VBE) / rb;
+                ic = ib * BETA;
+                vce = VCC - (ic * rc);
+
+                if (vce <= 0.2) {
+                    vce = 0.2;
+                    ic = (VCC - vce) / rc;
+                    state = 'saturation';
+                } else {
+                    state = 'active';
+                }
+            }
+
+            // Actualizar displays
+            document.getElementById('ibValue').textContent = (ib * 1000).toFixed(2) + ' mA';
+            document.getElementById('icValue').textContent = (ic * 1000).toFixed(2) + ' mA';
+            document.getElementById('vceValue').textContent = vce.toFixed(2) + ' V';
+
+            const ledVisual = document.getElementById('ledVisual');
+            const ledStatus = document.getElementById('ledStatus');
+            const statusDiv = document.getElementById('status');
+
+            if (state === 'cutoff') {
+                ledVisual.className = 'led off';
+                ledStatus.textContent = 'Apagado';
+                statusDiv.className = 'status cutoff';
+                statusDiv.textContent = '⚪ CORTE - Transistor apagado';
+            } else if (state === 'active') {
+                ledVisual.className = 'led on';
+                ledStatus.textContent = 'Encendido (parcial)';
+                statusDiv.className = 'status active';
+                statusDiv.textContent = '🟡 ACTIVA - Amplificando';
+            } else {
+                ledVisual.className = 'led on';
+                ledStatus.textContent = 'Encendido (máximo)';
+                statusDiv.className = 'status saturation';
+                statusDiv.textContent = '🟢 SATURACIÓN - Interruptor cerrado';
+            }
+
+            drawCircuit(vb, ib, ic, vce, state);
+        }
+
+        function drawCircuit(vb, ib, ic, vce, state) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Dibujar circuito
+            ctx.strokeStyle = '#2c3e50';
+            ctx.lineWidth = 3;
+            
+            // Fuente Vcc
+            ctx.fillStyle = '#e74c3c';
+            ctx.font = 'bold 16px Arial';
+            ctx.fillText('Vcc = 9V', 50, 30);
+            
+            // Líneas del circuito
+            ctx.beginPath();
+            ctx.moveTo(100, 50);
+            ctx.lineTo(100, 150);
+            ctx.lineTo(250, 150);
+            ctx.stroke();
+            
+            // Resistencia Rc
+            drawResistor(250, 150, 350, 150, 'Rc');
+            
+            // Línea al colector
+            ctx.beginPath();
+            ctx.moveTo(350, 150);
+            ctx.lineTo(450, 150);
+            ctx.lineTo(450, 200);
+            ctx.stroke();
+            
+            // Transistor
+            drawTransistor(450, 200, state);
+            
+            // Línea al emisor
+            ctx.beginPath();
+            ctx.moveTo(450, 280);
+            ctx.lineTo(450, 320);
+            ctx.lineTo(100, 320);
+            ctx.lineTo(100, 350);
+            ctx.stroke();
+            
+            // Tierra
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = '14px Arial';
+            ctx.fillText('GND', 80, 370);
+            
+            // LED
+            drawLED(550, 150, state !== 'cutoff');
+            
+            // Base
+            ctx.beginPath();
+            ctx.moveTo(450, 240);
+            ctx.lineTo(600, 240);
+            ctx.lineTo(600, 100);
+            ctx.stroke();
+            
+            // Resistencia Rb
+            drawResistor(600, 100, 750, 100, 'Rb');
+            
+            // Entrada Vb
+            ctx.fillStyle = '#3498db';
+            ctx.font = 'bold 16px Arial';
+            ctx.fillText('Vb = ' + vb.toFixed(1) + 'V', 780, 105);
+            
+            // Etiquetas de corrientes
+            ctx.fillStyle = '#27ae60';
+            ctx.font = '14px Arial';
+            ctx.fillText('Ic = ' + (ic*1000).toFixed(1) + ' mA', 300, 130);
+            ctx.fillText('Ib = ' + (ib*1000000).toFixed(0) + ' μA', 650, 80);
+            ctx.fillText('Vce = ' + vce.toFixed(2) + 'V', 470, 260);
+        }
+
+        function drawResistor(x1, y1, x2, y2, label) {
+            ctx.strokeStyle = '#8e44ad';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            
+            const steps = 10;
+            const dx = (x2 - x1) / steps;
+            const dy = (y2 - y1) / steps;
+            
+            for (let i = 0; i < steps; i++) {
+                const offset = (i % 2 === 0) ? 10 : -10;
+                ctx.lineTo(x1 + dx * i + offset, y1 + dy * i);
+            }
+            
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+            
+            ctx.fillStyle = '#8e44ad';
+            ctx.font = 'bold 14px Arial';
+            ctx.fillText(label, (x1+x2)/2 - 10, y1 - 15);
+        }
+
+        function drawTransistor(x, y, state) {
+            ctx.strokeStyle = '#2c3e50';
+            ctx.lineWidth = 3;
+            
+            // Círculo del transistor
+            ctx.beginPath();
+            ctx.arc(x, y + 40, 40, 0, Math.PI * 2);
+            ctx.stroke();
+            
+            // Línea base
+            ctx.beginPath();
+            ctx.moveTo(x - 40, y + 40);
+            ctx.lineTo(x - 20, y + 40);
+            ctx.stroke();
+            
+            // Línea vertical
+            ctx.beginPath();
+            ctx.moveTo(x - 20, y + 20);
+            ctx.lineTo(x - 20, y + 60);
+            ctx.stroke();
+            
+            // Colector
+            ctx.beginPath();
+            ctx.moveTo(x - 20, y + 25);
+            ctx.lineTo(x + 10, y);
+            ctx.stroke();
+            
+            // Emisor con flecha
+            ctx.beginPath();
+            ctx.moveTo(x - 20, y + 55);
+            ctx.lineTo(x + 10, y + 80);
+            ctx.stroke();
+            
+            // Flecha del emisor
+            ctx.beginPath();
+            ctx.moveTo(x + 5, y + 75);
+            ctx.lineTo(x + 15, y + 80);
+            ctx.lineTo(x + 8, y + 85);
+            ctx.fillStyle = state === 'cutoff' ? '#95a5a6' : '#27ae60';
+            ctx.fill();
+            
+            // Etiquetas
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'bold 12px Arial';
+            ctx.fillText('C', x + 15, y - 5);
+            ctx.fillText('B', x - 50, y + 45);
+            ctx.fillText('E', x + 15, y + 90);
+        }
+
+        function drawLED(x, y, on) {
+            ctx.fillStyle = on ? '#ffeb3b' : '#555';
+            ctx.beginPath();
+            ctx.arc(x, y, 20, 0, Math.PI * 2);
+            ctx.fill();
+            
+            if (on) {
+                ctx.shadowBlur = 20;
+                ctx.shadowColor = '#ffeb3b';
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+            
+            ctx.strokeStyle = '#2c3e50';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = '12px Arial';
+            ctx.fillText('LED', x - 12, y + 35);
+        }
+
+        updateCircuit();
+    </script>
+</body>
+</html>

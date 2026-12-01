@@ -1,0 +1,402 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensores Electrónicos - LDR - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .sensor-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 768px) { .sensor-grid { grid-template-columns: 1fr; } }
+        .sensor-visual {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 2rem;
+            color: white;
+            text-align: center;
+        }
+        .sensor-visual h3 { color: #fbbf24; margin-bottom: 1.5rem; }
+        .ldr-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 2rem auto;
+        }
+        .ldr-body {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fbbf24 0%, #d97706 100%);
+            border: 4px solid #92400e;
+            position: relative;
+            transition: all 0.3s;
+        }
+        .light-rays {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 2px dashed #fbbf24;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .light-rays.active { opacity: 0.6; }
+        .meter-display {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .meter-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #10b981;
+            font-family: 'Courier New', monospace;
+        }
+        .meter-label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        .meter-bar {
+            height: 20px;
+            background: #334155;
+            border-radius: 10px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+        .meter-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981 0%, #fbbf24 50%, #ef4444 100%);
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+        .controls-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.5rem; }
+        .control-group label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .control-group input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #cbd5e1;
+            outline: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+        }
+        .control-group input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+            border: none;
+        }
+        .control-value {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+        .readings-box {
+            background: #dbeafe;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .readings-box h4 { color: #1e40af; margin-bottom: 0.75rem; }
+        .reading-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #bfdbfe;
+        }
+        .reading-item:last-child { border-bottom: none; }
+        .reading-label { color: #64748b; font-size: 0.9rem; }
+        .reading-value { font-weight: 700; color: #1e293b; }
+        .circuit-diagram {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .circuit-diagram h3 { color: #1e40af; margin-bottom: 1rem; }
+        .circuit-svg {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            display: block;
+        }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📡 Sensores Electrónicos - LDR</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 7
+        </div>
+
+        <div class="sensor-grid">
+            <div class="sensor-visual">
+                <h3>💡 Sensor LDR en Acción</h3>
+
+                <div class="ldr-container">
+                    <div class="light-rays" id="lightRays"></div>
+                    <div class="ldr-body" id="ldrBody"></div>
+                </div>
+
+                <div class="meter-display">
+                    <div class="meter-value" id="resistanceValue">10 kΩ</div>
+                    <div class="meter-label">Resistencia del LDR</div>
+                    <div class="meter-bar">
+                        <div class="meter-bar-fill" id="resistanceBar" style="width: 50%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-box">
+                <h3>🎛️ Controles del Sensor</h3>
+
+                <div class="control-group">
+                    <label>
+                        Intensidad de Luz
+                        <span class="control-value" id="lightValue">50%</span>
+                    </label>
+                    <input type="range" id="lightIntensity" min="0" max="100" value="50" step="1">
+                </div>
+
+                <div class="control-group">
+                    <label>
+                        Voltaje de Alimentación
+                        <span class="control-value" id="voltageValue">5 V</span>
+                    </label>
+                    <input type="range" id="supplyVoltage" min="3" max="12" value="5" step="0.5">
+                </div>
+
+                <div class="control-group">
+                    <label>
+                        Resistencia Fija (R1)
+                        <span class="control-value" id="r1Value">10 kΩ</span>
+                    </label>
+                    <input type="range" id="r1Resistance" min="1" max="100" value="10" step="1">
+                </div>
+
+                <div class="readings-box">
+                    <h4>📊 Lecturas en Tiempo Real</h4>
+                    <div class="reading-item">
+                        <span class="reading-label">Resistencia LDR:</span>
+                        <span class="reading-value" id="readingRld">10 kΩ</span>
+                    </div>
+                    <div class="reading-item">
+                        <span class="reading-label">Voltaje en LDR:</span>
+                        <span class="reading-value" id="readingVld">2.50 V</span>
+                    </div>
+                    <div class="reading-item">
+                        <span class="reading-label">Voltaje en R1:</span>
+                        <span class="reading-value" id="readingVr1">2.50 V</span>
+                    </div>
+                    <div class="reading-item">
+                        <span class="reading-label">Corriente del circuito:</span>
+                        <span class="reading-value" id="readingCurrent">0.25 mA</span>
+                    </div>
+                    <div class="reading-item">
+                        <span class="reading-label">Valor analógico (0-1023):</span>
+                        <span class="reading-value" id="readingAnalog">512</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="circuit-diagram">
+            <h3>🔌 Circuito Divisor de Voltaje con LDR</h3>
+            <svg class="circuit-svg" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+                <!-- Líneas del circuito -->
+                <line x1="100" y1="50" x2="250" y2="50" stroke="#64748b" stroke-width="3"/>
+                <line x1="250" y1="50" x2="250" y2="150" stroke="#64748b" stroke-width="3"/>
+                <line x1="250" y1="150" x2="400" y2="150" stroke="#64748b" stroke-width="3"/>
+                <line x1="400" y1="150" x2="400" y2="50" stroke="#64748b" stroke-width="3"/>
+                <line x1="400" y1="50" x2="500" y2="50" stroke="#64748b" stroke-width="3"/>
+
+                <!-- LDR -->
+                <circle cx="250" cy="100" r="30" fill="#fbbf24" stroke="#d97706" stroke-width="3"/>
+                <text x="250" y="105" text-anchor="middle" fill="white" font-size="14" font-weight="bold">LDR</text>
+                <text x="250" y="180" text-anchor="middle" fill="#64748b" font-size="12">R_LDR</text>
+
+                <!-- Resistencia R1 -->
+                <rect x="370" y="70" width="60" height="60" fill="#3b82f6" stroke="#1e40af" stroke-width="3"/>
+                <text x="400" y="105" text-anchor="middle" fill="white" font-size="14" font-weight="bold">R1</text>
+                <text x="400" y="180" text-anchor="middle" fill="#64748b" font-size="12">10 kΩ</text>
+
+                <!-- Fuente de voltaje -->
+                <circle cx="100" cy="100" r="25" fill="#10b981" stroke="#059669" stroke-width="3"/>
+                <text x="100" y="105" text-anchor="middle" fill="white" font-size="12" font-weight="bold">5V</text>
+
+                <!-- Tierra -->
+                <line x1="480" y1="100" x2="520" y2="100" stroke="#64748b" stroke-width="3"/>
+                <line x1="490" y1="110" x2="510" y2="110" stroke="#64748b" stroke-width="3"/>
+                <line x1="495" y1="120" x2="505" y2="120" stroke="#64748b" stroke-width="3"/>
+
+                <!-- Punto de medición -->
+                <circle cx="325" cy="150" r="8" fill="#ef4444" stroke="#dc2626" stroke-width="2"/>
+                <text x="325" y="175" text-anchor="middle" fill="#ef4444" font-size="11" font-weight="bold">V_out</text>
+            </svg>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Sensor LDR (Light Dependent Resistor)</h3>
+            <ul>
+                <li><strong>Funcionamiento:</strong> La resistencia del LDR disminuye cuando aumenta la intensidad de luz.</li>
+                <li><strong>En oscuridad:</strong> Resistencia alta (1-10 MΩ).</li>
+                <li><strong>Con luz brillante:</strong> Resistencia baja (100-1000 Ω).</li>
+                <li><strong>Aplicaciones:</strong> Control automático de iluminación, alarmas, medidores de luz.</li>
+                <li><strong>Circuito divisor:</strong> Se usa con una resistencia fija para convertir cambios de resistencia en cambios de voltaje.</li>
+            </ul>
+            <div class="formula">V_out = V_in × (R_LDR / (R_LDR + R1))</div>
+            <div class="formula">I = V_in / (R_LDR + R1) [Ley de Ohm]</div>
+            <div class="formula">Valor_analógico = (V_out / V_in) × 1023 [ADC de 10 bits]</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const lightSlider = document.getElementById('lightIntensity');
+        const voltageSlider = document.getElementById('supplyVoltage');
+        const r1Slider = document.getElementById('r1Resistance');
+
+        function calculateLDR() {
+            const lightPercent = parseInt(lightSlider.value);
+            const voltage = parseFloat(voltageSlider.value);
+            const r1 = parseInt(r1Slider.value);
+
+            // Actualizar labels
+            document.getElementById('lightValue').textContent = lightPercent + '%';
+            document.getElementById('voltageValue').textContent = voltage + ' V';
+            document.getElementById('r1Value').textContent = r1 + ' kΩ';
+
+            // Calcular resistencia del LDR (inversamente proporcional a la luz)
+            // En oscuridad (0%): ~1000 kΩ, en luz brillante (100%): ~1 kΩ
+            const rLDR = 1000 * Math.pow(0.99, lightPercent); // Fórmula exponencial simplificada
+
+            // Calcular voltajes usando divisor de voltaje
+            const totalResistance = rLDR + r1;
+            const current = voltage / totalResistance; // en mA
+            const vLDR = current * rLDR;
+            const vR1 = current * r1;
+
+            // Valor analógico (0-1023)
+            const analogValue = Math.round((vR1 / voltage) * 1023);
+
+            // Actualizar visualización
+            document.getElementById('resistanceValue').textContent = rLDR.toFixed(1) + ' kΩ';
+            document.getElementById('resistanceBar').style.width = (100 - lightPercent) + '%';
+
+            // Actualizar LDR visual
+            const ldrBody = document.getElementById('ldrBody');
+            const lightRays = document.getElementById('lightRays');
+            const brightness = lightPercent / 100;
+            ldrBody.style.background = `radial-gradient(circle, rgba(251,191,36,${brightness}) 0%, rgba(217,119,6,${brightness}) 100%)`;
+            lightRays.classList.toggle('active', lightPercent > 30);
+
+            // Actualizar lecturas
+            document.getElementById('readingRld').textContent = rLDR.toFixed(2) + ' kΩ';
+            document.getElementById('readingVld').textContent = vLDR.toFixed(2) + ' V';
+            document.getElementById('readingVr1').textContent = vR1.toFixed(2) + ' V';
+            document.getElementById('readingCurrent').textContent = current.toFixed(3) + ' mA';
+            document.getElementById('readingAnalog').textContent = analogValue;
+        }
+
+        lightSlider.addEventListener('input', calculateLDR);
+        voltageSlider.addEventListener('input', calculateLDR);
+        r1Slider.addEventListener('input', calculateLDR);
+
+        // Inicializar
+        calculateLDR();
+    </script>
+</body>
+</html>

@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simuladores Externos | MasterSys</title>
+    <link rel="icon" type="image/x-icon" href="MasterSys.ico">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a;
+            color: white;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .header {
+            max-width: 1400px;
+            margin: 0 auto 2rem auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .header h1 {
+            color: #38bdf8;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-back {
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+
+        .platform-section { max-width: 1400px; margin: 0 auto 3rem auto; }
+        .platform-title {
+            color: #38bdf8;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .platform-desc { color: #94a3b8; margin-bottom: 1.5rem; font-size: 0.95rem; }
+        .platform-desc .verified { color: #10b981; font-weight: 700; }
+
+        .simulators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        .sim-card {
+            background: #1e293b;
+            border: 2px solid #334155;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .sim-card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.2);
+        }
+        .sim-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .sim-icon { font-size: 1.5rem; }
+        .sim-title { font-size: 1.2rem; font-weight: 700; }
+        .sim-card.phet .sim-title { color: #fbbf24; }
+        .sim-card.tinkercad .sim-title { color: #06b6d4; }
+        .sim-card.falstad .sim-title { color: #a855f7; }
+        .sim-card.wokwi .sim-title { color: #ef4444; }
+
+        .sim-description {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+        .sim-features { list-style: none; margin-bottom: 1.5rem; }
+        .sim-features li {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            padding: 0.25rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .sim-features li::before { content: '✓'; color: #10b981; font-weight: bold; }
+
+        .btn-open {
+            width: 100%;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: white;
+        }
+        .btn-open:hover { transform: scale(1.02); }
+        .btn-open.phet { background: #fbbf24; color: #0f172a; }
+        .btn-open.tinkercad { background: #06b6d4; }
+        .btn-open.falstad { background: #a855f7; }
+        .btn-open.wokwi { background: #ef4444; }
+
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-left: 0.5rem;
+        }
+        .badge-embed { background: #10b981; color: white; }
+        .badge-external { background: #f59e0b; color: white; }
+
+        /* ============================================================ */
+        /* 🎨 MODALES PERSONALIZADOS (reemplazan alert/confirm nativos) */
+        /* ============================================================ */
+        .ms-modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            padding: 1rem;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .ms-modal-overlay.open { display: flex; opacity: 1; }
+
+        .ms-modal {
+            background: #1e293b;
+            border: 2px solid #334155;
+            border-radius: 16px;
+            max-width: 480px;
+            width: 100%;
+            padding: 2rem;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+            transform: scale(0.9);
+            transition: transform 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .ms-modal-overlay.open .ms-modal { transform: scale(1); }
+
+        .ms-modal-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem auto;
+        }
+        .ms-modal-icon.info { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
+        .ms-modal-icon.warning { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+        .ms-modal-icon.danger { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+        .ms-modal-icon.success { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+
+        .ms-modal h3 {
+            color: white;
+            font-size: 1.3rem;
+            text-align: center;
+            margin-bottom: 0.75rem;
+        }
+        .ms-modal p {
+            color: #cbd5e1;
+            text-align: center;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+        .ms-modal p strong { color: #fbbf24; }
+
+        .ms-modal-actions {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+        .ms-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 120px;
+        }
+        .ms-btn:hover { transform: translateY(-2px); }
+        .ms-btn-primary { background: #1e40af; color: white; }
+        .ms-btn-primary:hover { background: #1e3a8a; }
+        .ms-btn-danger { background: #ef4444; color: white; }
+        .ms-btn-danger:hover { background: #dc2626; }
+        .ms-btn-success { background: #10b981; color: white; }
+        .ms-btn-success:hover { background: #059669; }
+        .ms-btn-secondary { background: #334155; color: #e2e8f0; }
+        .ms-btn-secondary:hover { background: #475569; }
+
+        /* ============================================================ */
+        /* 🖥️ MODAL DE VISOR DE SIMULADOR (iframe)                      */
+        /* ============================================================ */
+        .simulator-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 99998;
+            padding: 1rem;
+        }
+        .simulator-modal.active { display: flex; }
+        .simulator-modal-inner {
+            background: #1e293b;
+            border-radius: 12px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 2px solid #334155;
+        }
+        .simulator-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.85rem 1.25rem;
+            background: #0f172a;
+            border-bottom: 2px solid #334155;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .simulator-modal-header h3 {
+            color: #38bdf8;
+            margin: 0;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .simulator-modal-header .live-dot {
+            width: 8px; height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: livePulse 1.5s infinite;
+        }
+        @keyframes livePulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+        .simulator-modal-actions { display: flex; gap: 0.5rem; }
+        .simulator-modal-actions button {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .sim-btn-fs { background: #334155; color: white; }
+        .sim-btn-fs:hover { background: #475569; }
+        .sim-btn-close { background: #ef4444; color: white; }
+        .sim-btn-close:hover { background: #dc2626; }
+        #simulatorFrameContainer {
+            flex: 1;
+            background: white;
+            position: relative;
+        }
+        #simulatorFrameContainer iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+        .frame-loading {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: #0f172a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            color: #38bdf8;
+            font-weight: 700;
+        }
+        .spinner {
+            width: 40px; height: 40px;
+            border: 4px solid #334155;
+            border-top-color: #38bdf8;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .theory {
+            background: #1e293b;
+            border-left: 4px solid #38bdf8;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 2rem auto 0 auto;
+            max-width: 1400px;
+        }
+        .theory h3 { color: #38bdf8; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #cbd5e1; }
+        .theory li { margin-bottom: 0.5rem; }
+
+        /* ============================================================ */
+        /* 🎯 BADGES DE COMPETENCIAS CURRICULARES (RA/CE) */
+        /* ============================================================ */
+        .competencias-badges {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .badge-ra {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .badge-ce {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .badge-uc {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎮 Laboratorio de Simuladores</h1>
+        <a href="estudiante.html" class="btn-back">← Volver a MasterSys</a>
+    </div>
+
+    <!-- PHET -->
+    <div class="platform-section">
+        <h2 class="platform-title">⚛️ PhET Simulations</h2>
+        <p class="platform-desc">
+            PhET es una plataforma de la Universidad de Colorado con simulaciones educativas gratuitas.
+            <span class="verified">✅ Todos los enlaces han sido verificados y funcionan correctamente.</span>
+        </p>
+        <div class="simulators-grid">
+            <div class="sim-card phet">
+                <div class="sim-header">
+                    <span class="sim-icon">💡</span>
+                    <span class="sim-title">Ohm's Law</span>
+                    <span class="badge badge-embed">EMBED</span>
+                </div>
+                <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+                <div class="competencias-badges">
+                    <span class="badge-uc">🎯 UC1</span>
+                    <span class="badge-ra">📚 RA1</span>
+                    <span class="badge-ce">✓ CE1.1</span>
+                    <span class="badge-ce">✓ CE1.2</span>
+                </div>
+                <p class="sim-description">Simulador específico para entender la Ley de Ohm (V = I × R).</p>
+                <ul class="sim-features">
+                    <li>Ajusta voltaje y resistencia</li>
+                    <li>Ve la corriente en tiempo real</li>
+                    <li>Gráficos interactivos</li>
+                    <li>Perfecto para principiantes</li>
+                </ul>
+                <button class="btn-open phet" onclick="openSimulator('https://phet.colorado.edu/sims/html/ohms-law/latest/ohms-law_all.html', 'Ley de Ohm - PhET')">🚀 Abrir Simulador</button>
+            </div>
+
+            <div class="sim-card phet">
+                <div class="sim-header">
+                    <span class="sim-icon">⚡</span>
+                    <span class="sim-title">Circuit Construction Kit: DC</span>
+                    <span class="badge badge-embed">EMBED</span>
+                </div>
+                <div class="competencias-badges">
+                    <span class="badge-uc">🎯 UC1</span>
+                    <span class="badge-ra">📚 RA1</span>
+                    <span class="badge-ce">✓ CE1.1</span>
+                    <span class="badge-ce">✓ CE1.2</span>
+                </div>
+                <p class="sim-description">Construye circuitos DC con baterías, resistencias, LEDs y más.</p>
+                <ul class="sim-features">
+                    <li>Arrastra y suelta componentes</li>
+                    <li>Mide voltaje y corriente</li>
+                    <li>Ve el flujo de electrones</li>
+                    <li>Serie y paralelo</li>
+                </ul>
+                <button class="btn-open phet" onclick="openSimulator('https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_all.html', 'Circuitos DC - PhET')">🚀 Abrir Simulador</button>
+            </div>
+
+            <div class="sim-card phet">
+                <div class="sim-header">
+                    <span class="sim-icon">🔌</span>
+                    <span class="sim-title">Circuit Construction Kit: AC</span>
+                    <span class="badge badge-embed">EMBED</span>
+                </div>
+                <div class="competencias-badges">
+                    <span class="badge-uc">🎯 UC1</span>
+                    <span class="badge-ra">📚 RA1</span>
+                    <span class="badge-ce">✓ CE1.1</span>
+                    <span class="badge-ce">✓ CE1.2</span>
+                </div>
+                <p class="sim-description">Simula circuitos con corriente alterna, capacitores e inductores.</p>
+                <ul class="sim-features">
+                    <li>Corriente alterna (AC)</li>
+                    <li>Capacitores e inductores</li>
+                    <li>Osciloscopio virtual</li>
+                    <li>Filtros de frecuencia</li>
+                </ul>
+                <button class="btn-open phet" onclick="openSimulator('https://phet.colorado.edu/sims/html/circuit-construction-kit-ac/latest/circuit-construction-kit-ac_all.html', 'Circuitos AC - PhET')">🚀 Abrir Simulador</button>
+            </div>
+
+            <div class="sim-card phet">
+                <div class="sim-header">
+                    <span class="sim-icon">🔋</span>
+                    <span class="sim-title">Capacitor Lab: Basics</span>
+                    <span class="badge badge-embed">EMBED</span>
+                </div>
+                <div class="competencias-badges">
+                    <span class="badge-uc">🎯 UC1</span>
+                    <span class="badge-ra">📚 RA1</span>
+                    <span class="badge-ce">✓ CE1.1</span>
+                    <span class="badge-ce">✓ CE1.2</span>
+                </div>
+                <p class="sim-description">Explora cómo funcionan los capacitores y su carga.</p>
+                <ul class="sim-features">
+                    <li>Cambia placas y dieléctrico</li>
+                    <li>Mide capacitancia</li>
+                    <li>Visualiza el campo eléctrico</li>
+                    <li>Carga y descarga</li>
+                </ul>
+                <button class="btn-open phet" onclick="openSimulator('https://phet.colorado.edu/sims/html/capacitor-lab-basics/latest/capacitor-lab-basics_all.html', 'Capacitor Lab - PhET')">🚀 Abrir Simulador</button>
+            </div>
+
+            <div class="sim-card phet">
+                <div class="sim-header">
+                    <span class="sim-icon">🔬</span>
+                    <span class="sim-title">Resistance in a Wire</span>
+                    <span class="badge badge-embed">EMBED</span>
+                </div>
+                <div class="competencias-badges">
+                    <span class="badge-uc">🎯 UC1</span>
+                    <span class="badge-ra">📚 RA1</span>
+                    <span class="badge-ce">✓ CE1.1</span>
+                    <span class="badge-ce">✓ CE1.2</span>
+                </div>
+                <p class="sim-description">Descubre cómo la resistividad, longitud y área afectan la resistencia.</p>
+                <ul class="sim-features">
+                    <li>Cambia material del cable</li>
+                    <li>Ajusta longitud y área</li>
+                    <li>Ve la fórmula R = ρL/A</li>
+                    <li>Visualiza electrones</li>
+                </ul>
+                <button class="btn-open phet" onclick="openSimulator('https://phet.colorado.edu/sims/html/resistance-in-a-wire/latest/resistance-in-a-wire_all.html', 'Resistencia en Cable - PhET')">🚀 Abrir Simulador</button>
+            </div>
+
+            <div class="sim-card phet">
+                <div class="sim-header">
+                    <span class="sim-icon">🔥</span>
+                    <span class="sim-title">Energy Forms and Changes</span>
+                    <span class="badge badge-embed">EMBED</span>
+                </div>
+                <div class="competencias-badges">
+                    <span class="badge-uc">🎯 UC1</span>
+                    <span class="badge-ra">📚 RA1</span>
+                    <span class="badge-ce">✓ CE1.1</span>
+                    <span class="badge-ce">✓ CE1.2</span>
+                </div>
+                <p class="sim-description">Descubre cómo la energía se transforma entre diferentes formas.</p>
+                <ul class="sim-features">
+                    <li>Energía química a eléctrica</li>
+                    <li>Baterías y conversión de energía</li>
+                    <li>Conservación de la energía</li>
+                    <li>Sistemas interactivos</li>
+                </ul>
+                <button class="btn-open phet" onclick="openSimulator('https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_all.html', 'Energy Forms - PhET')">🚀 Abrir Simulador</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- WOKWI + TINKERCAD -->
+    <div class="platform-section">
+        <h2 class="platform-title">🤖 Simuladores de Microcontroladores</h2>
+        <p class="platform-desc">
+            Simula circuitos con Arduino, ESP32 y componentes reales con código.
+            <span class="verified">✅ Wokwi permite embeds directos sin cuenta.</span>
+        </p>
+        <div class="simulators-grid">
+            <div class="sim-card wokwi">
+                <div class="sim-header">
+                    <span class="sim-icon">🚀</span>
+                    <span class="sim-title">Wokwi Arduino</span>
+                    <span class="badge badge-embed">EMBED</span>
+                </div>
+                <div class="competencias-badges">
+                    <span class="badge-uc">🎯 UC5</span>
+                    <span class="badge-ra">📚 RA2</span>
+                    <span class="badge-ce">✓ CE2.1</span>
+                    <span class="badge-ce">✓ CE2.2</span>
+                    <span class="badge-ce">✓ CE2.3</span>
+                </div>
+                <p class="sim-description">Simulador de Arduino UNO en el navegador. Alternativa gratuita a Tinkercad.</p>
+                <ul class="sim-features">
+                    <li>Arduino UNO, Nano, Mega</li>
+                    <li>Editor de código integrado</li>
+                    <li>Sensores y actuadores reales</li>
+                    <li>Sin cuenta requerida</li>
+                </ul>
+                <button class="btn-open wokwi" onclick="openSimulator('https://wokwi.com/projects/new/arduino-uno', 'Wokwi Arduino Simulator')">🚀 Abrir Simulador</button>
+            </div>
+
+            <div class="sim-card wokwi">
+                <div class="sim-header">
+                    <span class="sim-icon">📡</span>
+                    <span class="sim-title">Wokwi ESP32</span>
+                    <span class="badge badge-embed">EMBED</span>
+                </div>
+                <div class="competencias-badges">
+                    <span class="badge-uc">🎯 UC5</span>
+                    <span class="badge-ra">📚 RA2</span>
+                    <span class="badge-ce">✓ CE2.1</span>
+                    <span class="badge-ce">✓ CE2.2</span>
+                    <span class="badge-ce">✓ CE2.3</span>
+                </div>
+                <p class="sim-description">Simula proyectos IoT con ESP32, WiFi y Bluetooth.</p>
+                <ul class="sim-features">
+                    <li>ESP32 DevKit V1</li>
+                    <li>WiFi y Bluetooth simulados</li>
+                    <li>Sensores IoT (DHT11, BMP280)</li>
+                    <li>Perfecto para proyectos MasterSys</li>
+                </ul>
+                <button class="btn-open wokwi" onclick="openSimulator('https://wokwi.com/projects/new/esp32', 'Wokwi ESP32 Simulator')">🚀 Abrir Simulador</button>
+            </div>
+
+            <div class="sim-card tinkercad">
+                <div class="sim-header">
+                    <span class="sim-icon">🎨</span>
+                    <span class="sim-title">Tinkercad Circuits</span>
+                    <span class="badge badge-external">EXTERNAL</span>
+                </div>
+                <div class="competencias-badges">
+                    <span class="badge-uc">🎯 UC5</span>
+                    <span class="badge-ra">📚 RA2</span>
+                    <span class="badge-ce">✓ CE2.1</span>
+                    <span class="badge-ce">✓ CE2.2</span>
+                    <span class="badge-ce">✓ CE2.3</span>
+                </div>
+                <p class="sim-description">Plataforma de Autodesk para simular circuitos con Arduino. Requiere cuenta gratuita.</p>
+                <ul class="sim-features">
+                    <li>Interfaz visual intuitiva</li>
+                    <li>Componentes 3D realistas</li>
+                    <li>Programación por bloques o código</li>
+                    <li>Requiere cuenta Autodesk</li>
+                </ul>
+                <button class="btn-open tinkercad" onclick="openExternalSimulator('https://www.tinkercad.com/circuits', 'Tinkercad Circuits')">🚀 Abrir en Nueva Pestaña</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FALSTAD -->
+    <div class="platform-section">
+        <h2 class="platform-title">🔬 Simuladores Avanzados de Circuitos</h2>
+        <p class="platform-desc">Falstad es un simulador de circuitos avanzado y gratuito, ideal para electrónica analógica.</p>
+        <div class="simulators-grid">
+            <div class="sim-card falstad" style="grid-column: 1 / -1;">
+                <div class="sim-header">
+                    <span class="sim-icon">🔬</span>
+                    <span class="sim-title">Falstad Circuit Simulator</span>
+                    <span class="badge badge-embed">EMBED</span>
+                </div>
+                <div class="competencias-badges">
+                    <span class="badge-uc">🎯 UC1</span>
+                    <span class="badge-ra">📚 RA1</span>
+                    <span class="badge-ce">✓ CE1.1</span>
+                    <span class="badge-ce">✓ CE1.2</span>
+                    <span class="badge-ce">✓ CE1.3</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 1rem;">
+                    <div>
+                        <h4 style="color: #a855f7; margin-bottom: 0.75rem;">🎯 Características avanzadas:</h4>
+                        <ul class="sim-features">
+                            <li>Componentes: R, L, C, diodos, transistores, op-amps</li>
+                            <li>Osciloscopio integrado</li>
+                            <li>Visualización de corriente en tiempo real</li>
+                            <li>Análisis de frecuencia (Bode)</li>
+                            <li>Circuitos digitales y analógicos</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: #a855f7; margin-bottom: 0.75rem;">🎓 Ideal para:</h4>
+                        <ul class="sim-features">
+                            <li>Estudiantes de electrónica</li>
+                            <li>Filtros activos y pasivos</li>
+                            <li>Amplificadores operacionales</li>
+                            <li>Osciladores y temporizadores</li>
+                            <li>Fuentes de poder</li>
+                        </ul>
+                    </div>
+                </div>
+                <button class="btn-open falstad" onclick="openSimulator('https://www.falstad.com/circuit/', 'Falstad Circuit Simulator')" style="max-width: 400px; margin: 0 auto;">🚀 Abrir Falstad Circuit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 🖥️ VISOR DE SIMULADOR (iframe embebido)                       -->
+    <!-- ============================================================ -->
+    <div class="simulator-modal" id="simulatorModal">
+        <div class="simulator-modal-inner">
+            <div class="simulator-modal-header">
+                <h3><span class="live-dot"></span> <span id="modalTitle">Simulador</span></h3>
+                <div class="simulator-modal-actions">
+                    <button class="sim-btn-fs" onclick="toggleFullscreen()">⛶ Pantalla Completa</button>
+                    <button class="sim-btn-close" onclick="requestCloseSimulator()">✕ Cerrar</button>
+                </div>
+            </div>
+            <div id="simulatorFrameContainer"></div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 🎨 MODAL DE CONFIRMACIÓN (reemplaza confirm nativo)           -->
+    <!-- ============================================================ -->
+    <div class="ms-modal-overlay" id="confirmModal">
+        <div class="ms-modal">
+            <div class="ms-modal-icon warning" id="confirmIcon">⚠️</div>
+            <h3 id="confirmTitle">¿Confirmar acción?</h3>
+            <p id="confirmMessage">Mensaje</p>
+            <div class="ms-modal-actions">
+                <button class="ms-btn ms-btn-secondary" onclick="closeConfirmModal()">Cancelar</button>
+                <button class="ms-btn ms-btn-primary" id="confirmAcceptBtn">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 🎨 MODAL DE INFORMATIVO (reemplaza alert nativo)              -->
+    <!-- ============================================================ -->
+    <div class="ms-modal-overlay" id="infoModal">
+        <div class="ms-modal">
+            <div class="ms-modal-icon info" id="infoIcon">ℹ️</div>
+            <h3 id="infoTitle">Información</h3>
+            <p id="infoMessage">Mensaje</p>
+            <div class="ms-modal-actions">
+                <button class="ms-btn ms-btn-primary" onclick="closeInfoModal()">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="theory">
+        <h3>📚 ¿Por qué estos simuladores?</h3>
+        <ul>
+            <li><strong>PhET:</strong> Universidad de Colorado. Licencia abierta, sin registro, funciona offline.</li>
+            <li><strong>Wokwi:</strong> Simulador de microcontroladores en el navegador. Alternativa moderna a Tinkercad.</li>
+            <li><strong>Falstad:</strong> Simulador de circuitos analógicos con visualización de corriente en tiempo real.</li>
+            <li><strong>Tinkercad:</strong> Requiere cuenta Autodesk, por eso se abre en pestaña nueva.</li>
+        </ul>
+    </div>
+
+    <script>
+        // ============================================================
+        // 🎨 SISTEMA DE MODALES PERSONALIZADOS (sin alert/confirm nativos)
+        // ============================================================
+        function showConfirm(options) {
+            const modal = document.getElementById('confirmModal');
+            const icon = document.getElementById('confirmIcon');
+            const title = document.getElementById('confirmTitle');
+            const msg = document.getElementById('confirmMessage');
+            const acceptBtn = document.getElementById('confirmAcceptBtn');
+
+            icon.textContent = options.icon || '⚠️';
+            icon.className = 'ms-modal-icon ' + (options.type || 'warning');
+            title.textContent = options.title || '¿Confirmar?';
+            msg.innerHTML = options.message || '';
+            acceptBtn.textContent = options.acceptText || 'Aceptar';
+            acceptBtn.className = 'ms-btn ' + (options.acceptClass || 'ms-btn-primary');
+
+            // Remover listener anterior y asignar nuevo
+            const newBtn = acceptBtn.cloneNode(true);
+            acceptBtn.parentNode.replaceChild(newBtn, acceptBtn);
+            newBtn.addEventListener('click', () => {
+                closeConfirmModal();
+                if (options.onAccept) options.onAccept();
+            });
+
+            modal.classList.add('open');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.remove('open');
+        }
+
+        function showInfo(options) {
+            const modal = document.getElementById('infoModal');
+            const icon = document.getElementById('infoIcon');
+            const title = document.getElementById('infoTitle');
+            const msg = document.getElementById('infoMessage');
+
+            icon.textContent = options.icon || 'ℹ️';
+            icon.className = 'ms-modal-icon ' + (options.type || 'info');
+            title.textContent = options.title || 'Información';
+            msg.innerHTML = options.message || '';
+
+            modal.classList.add('open');
+        }
+
+        function closeInfoModal() {
+            document.getElementById('infoModal').classList.remove('open');
+        }
+
+        // ============================================================
+        // 🖥️ VISOR DE SIMULADOR (con manejo limpio de beforeunload)
+        // ============================================================
+        let currentIframe = null;
+
+        function openSimulator(url, title) {
+            const modal = document.getElementById('simulatorModal');
+            const container = document.getElementById('simulatorFrameContainer');
+            const titleEl = document.getElementById('modalTitle');
+
+            titleEl.textContent = title;
+
+            // Si ya hay un iframe activo, pedir confirmación antes de reemplazarlo
+            if (currentIframe) {
+                showConfirm({
+                    icon: '🔄',
+                    type: 'warning',
+                    title: 'Ya hay un simulador abierto',
+                    message: '¿Deseas cerrar el simulador actual y abrir <strong>' + title + '</strong>?',
+                    acceptText: 'Abrir nuevo',
+                    acceptClass: 'ms-btn-primary',
+                    onAccept: () => {
+                        destroyCurrentIframe();
+                        createNewIframe(url);
+                        modal.classList.add('active');
+                    }
+                });
+                return;
+            }
+
+            createNewIframe(url);
+            modal.classList.add('active');
+        }
+
+        function createNewIframe(url) {
+            const container = document.getElementById('simulatorFrameContainer');
+
+            // Pantalla de carga
+            const loader = document.createElement('div');
+            loader.className = 'frame-loading';
+            loader.innerHTML = '<div class="spinner"></div><span>Cargando simulador...</span>';
+            container.appendChild(loader);
+
+            // Crear iframe nuevo (NO cambiar src de uno existente)
+            const iframe = document.createElement('iframe');
+            iframe.src = url;
+            iframe.allow = 'fullscreen; autoplay; gamepad; clipboard-write';
+            iframe.setAttribute('allowfullscreen', 'true');
+            iframe.addEventListener('load', () => {
+                if (loader.parentNode) loader.remove();
+            });
+
+            container.appendChild(iframe);
+            currentIframe = iframe;
+        }
+
+        function destroyCurrentIframe() {
+            // Eliminar el iframe del DOM completamente.
+            // Esto NO dispara beforeunload porque no se está navegando,
+            // se está removiendo el elemento.
+            if (currentIframe && currentIframe.parentNode) {
+                currentIframe.parentNode.removeChild(currentIframe);
+            }
+            currentIframe = null;
+            const container = document.getElementById('simulatorFrameContainer');
+            container.innerHTML = '';
+        }
+
+        function requestCloseSimulator() {
+            // Modal personalizado de confirmación (reemplaza el "¿Deseas abandonar el sitio?")
+            showConfirm({
+                icon: '🚪',
+                type: 'danger',
+                title: '¿Cerrar el simulador?',
+                message: 'Se cerrará el simulador actual. Si tenías trabajo sin guardar en el simulador, se perderá.<br><br><strong>¿Deseas continuar?</strong>',
+                acceptText: 'Sí, cerrar',
+                acceptClass: 'ms-btn-danger',
+                onAccept: () => {
+                    closeSimulator();
+                }
+            });
+        }
+
+        function closeSimulator() {
+            const modal = document.getElementById('simulatorModal');
+
+            // SALIDA LIMPIA: ocultar el modal con display:none y mantener el iframe.
+            // El navegador NO dispara beforeunload cuando el iframe está oculto
+            // y no se está navegando. Al abrir otro simulador, lo destruiremos.
+            modal.classList.remove('active');
+
+            // Salir de pantalla completa si estaba activa
+            if (document.fullscreenElement) {
+                document.exitFullscreen().catch(() => {});
+            }
+        }
+
+        function toggleFullscreen() {
+            const modal = document.getElementById('simulatorModal');
+            if (!document.fullscreenElement) {
+                if (modal.requestFullscreen) {
+                    modal.requestFullscreen().catch(() => {
+                        showInfo({
+                            icon: '⚠️',
+                            type: 'warning',
+                            title: 'Pantalla completa no disponible',
+                            message: 'Tu navegador no permite activar pantalla completa en este momento.'
+                        });
+                    });
+                }
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // ============================================================
+        // 🌐 SIMULADORES EXTERNOS (Tinkercad) - modal personalizado
+        // ============================================================
+        function openExternalSimulator(url, name) {
+            showConfirm({
+                icon: '🌐',
+                type: 'info',
+                title: 'Abrir ' + name,
+                message: '<strong>' + name + '</strong> requiere abrirse en una nueva pestaña porque su plataforma no permite ser embebida dentro de otras páginas.<br><br>Se abrirá en una pestaña nueva de tu navegador.',
+                acceptText: '🚀 Abrir ahora',
+                acceptClass: 'ms-btn-primary',
+                onAccept: () => {
+                    const win = window.open(url, '_blank', 'noopener,noreferrer');
+                    if (!win) {
+                        showInfo({
+                            icon: '🚫',
+                            type: 'danger',
+                            title: 'Bloqueado por el navegador',
+                            message: 'Tu navegador bloqueó la apertura de la nueva pestaña.<br><br>Permite las ventanas emergentes para este sitio y vuelve a intentarlo.'
+                        });
+                    } else {
+                        showInfo({
+                            icon: '✅',
+                            type: 'success',
+                            title: 'Abierto exitosamente',
+                            message: '<strong>' + name + '</strong> se abrió en una nueva pestaña.<br><br>Recuerda crear una cuenta gratuita para usarlo.'
+                        });
+                    }
+                }
+            });
+        }
+
+        // ============================================================
+        // ⌨️ ATAJOS DE TECLADO
+        // ============================================================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                // Cerrar modal de simulador con confirmación
+                const simModal = document.getElementById('simulatorModal');
+                if (simModal.classList.contains('active')) {
+                    requestCloseSimulator();
+                    return;
+                }
+                // Cerrar modales de confirmación/información
+                closeConfirmModal();
+                closeInfoModal();
+            }
+        });
+
+        // Cerrar modales al hacer clic fuera de ellos
+        document.getElementById('confirmModal').addEventListener('click', (e) => {
+            if (e.target.id === 'confirmModal') closeConfirmModal();
+        });
+        document.getElementById('infoModal').addEventListener('click', (e) => {
+            if (e.target.id === 'infoModal') closeInfoModal();
+        });
+    </script>
+
+    <!-- ============================================================ -->
+    <!-- 🎯 REGRESO INTELIGENTE v2: usa history.back() para evitar     -->
+    <!--    que docente.js dispare su validación de sesión.            -->
+    <!-- ============================================================ -->
+    <script>
+    (function regresoInteligente() {
+        const btn = document.querySelector('.btn-back');
+        if (!btn) return;
+
+        // Remover el href fijo para evitar navegación directa
+        btn.removeAttribute('href');
+        btn.style.cursor = 'pointer';
+
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            // ✅ PRIORIDAD 1: Retroceder en el historial
+            // Esto NO dispara la validación de docente.js
+            // y mantiene la sesión intacta.
+            if (window.history.length > 1) {
+                window.history.back();
+                return;
+            }
+
+            // ⚠️ PRIORIDAD 2 (respaldo): Si no hay historial
+            // (ej: el simulador se abrió en pestaña nueva),
+            // usar el origen guardado en localStorage.
+            try {
+                const origen = localStorage.getItem('mastersys_origen');
+                const destino = (origen === 'docente') ? 'docente.html' : 'estudiante.html';
+                // Usamos replace para no acumular historial
+                window.location.replace(destino);
+            } catch(err) {
+                // Último recurso: ir a estudiante.html
+                window.location.replace('estudiante.html');
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

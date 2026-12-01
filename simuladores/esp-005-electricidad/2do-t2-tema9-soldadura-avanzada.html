@@ -1,0 +1,485 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Técnicas de Soldadura Avanzada SMD - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .soldering-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) { .soldering-grid { grid-template-columns: 1fr; } }
+        .station-visual {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 2rem;
+            color: white;
+            text-align: center;
+        }
+        .station-visual h3 { color: #fbbf24; margin-bottom: 1.5rem; }
+        .soldering-iron {
+            position: relative;
+            width: 200px;
+            height: 300px;
+            margin: 2rem auto;
+        }
+        .iron-handle {
+            width: 40px;
+            height: 150px;
+            background: linear-gradient(90deg, #475569 0%, #64748b 50%, #475569 100%);
+            margin: 0 auto;
+            border-radius: 8px;
+            position: relative;
+        }
+        .iron-tip {
+            width: 20px;
+            height: 80px;
+            background: linear-gradient(90deg, #94a3b8 0%, #cbd5e1 50%, #94a3b8 100%);
+            margin: 0 auto;
+            clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+            position: relative;
+        }
+        .iron-tip.hot {
+            background: linear-gradient(90deg, #ef4444 0%, #fbbf24 50%, #ef4444 100%);
+            box-shadow: 0 0 30px #ef4444;
+        }
+        .heat-glow {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #fbbf24 0%, #ef4444 50%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .heat-glow.active { opacity: 0.8; }
+        .temperature-display {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1.5rem;
+        }
+        .temp-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #10b981;
+            font-family: 'Courier New', monospace;
+        }
+        .temp-label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        .controls-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .control-group input[type="range"],
+        .control-group select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+        }
+        .control-group input[type="range"] {
+            height: 6px;
+            border-radius: 3px;
+            background: #cbd5e1;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            padding: 0;
+        }
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+        }
+        .control-group input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+            border: none;
+        }
+        .control-value {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+        .btn-solder {
+            width: 100%;
+            padding: 1rem;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.2s;
+        }
+        .btn-solder:hover { background: #dc2626; transform: scale(1.02); }
+        .btn-solder:active { transform: scale(0.98); }
+        .btn-solder.soldering { background: #f59e0b; animation: pulse 1s infinite; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .solder-joint {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            text-align: center;
+        }
+        .joint-visual {
+            width: 100px;
+            height: 100px;
+            margin: 1rem auto;
+            border-radius: 50%;
+            background: #cbd5e1;
+            border: 4px solid #94a3b8;
+            transition: all 0.5s;
+        }
+        .joint-visual.good {
+            background: #d1fae5;
+            border-color: #10b981;
+            box-shadow: 0 0 20px #10b981;
+        }
+        .joint-visual.bad {
+            background: #fee2e2;
+            border-color: #ef4444;
+        }
+        .joint-status {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+        .joint-status.good { color: #10b981; }
+        .joint-status.bad { color: #ef4444; }
+        .component-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .component-card {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+            transition: all 0.2s;
+        }
+        .component-card:hover { border-color: #1e40af; }
+        .component-card.active {
+            border-color: #10b981;
+            background: #d1fae5;
+        }
+        .component-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .component-name { font-weight: 700; color: #1e293b; font-size: 0.9rem; }
+        .component-desc { font-size: 0.8rem; color: #64748b; margin-top: 0.25rem; }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔥 Técnicas de Soldadura Avanzada - SMD</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 9
+        </div>
+
+        <div class="component-types">
+            <div class="component-card active" onclick="selectComponent('smd-resistor')">
+                <div class="component-icon">📏</div>
+                <div class="component-name">Resistencia SMD</div>
+                <div class="component-desc">0402, 0603, 0805</div>
+            </div>
+            <div class="component-card" onclick="selectComponent('smd-capacitor')">
+                <div class="component-icon">⚡</div>
+                <div class="component-name">Capacitor SMD</div>
+                <div class="component-desc">Cerámico, electrolítico</div>
+            </div>
+            <div class="component-card" onclick="selectComponent('smd-ic')">
+                <div class="component-icon">🔲</div>
+                <div class="component-name">IC SMD</div>
+                <div class="component-desc">SOIC, QFP, BGA</div>
+            </div>
+            <div class="component-card" onclick="selectComponent('tht-component')">
+                <div class="component-icon">🔌</div>
+                <div class="component-name">Componente THT</div>
+                <div class="component-desc">Through-hole</div>
+            </div>
+        </div>
+
+        <div class="soldering-grid">
+            <div class="station-visual">
+                <h3>🔧 Estación de Soldadura</h3>
+
+                <div class="soldering-iron">
+                    <div class="iron-handle"></div>
+                    <div class="iron-tip" id="ironTip"></div>
+                    <div class="heat-glow" id="heatGlow"></div>
+                </div>
+
+                <div class="temperature-display">
+                    <div class="temp-value" id="tempDisplay">25°C</div>
+                    <div class="temp-label">Temperatura de la Punta</div>
+                </div>
+
+                <div class="solder-joint">
+                    <h4 style="color: #1e40af; margin-bottom: 0.5rem;">Unión de Soldadura</h4>
+                    <div class="joint-visual" id="jointVisual"></div>
+                    <div class="joint-status" id="jointStatus">Esperando soldar...</div>
+                </div>
+            </div>
+
+            <div class="controls-box">
+                <h3>🎛️ Control de la Estación</h3>
+
+                <div class="control-group">
+                    <label>Temperatura Objetivo (°C)
+                        <span class="control-value" id="targetTempValue">350°C</span>
+                    </label>
+                    <input type="range" id="targetTemp" min="200" max="450" value="350" step="10">
+                </div>
+
+                <div class="control-group">
+                    <label>Tipo de Punta</label>
+                    <select id="tipType">
+                        <option value="fine">Punta Fina (0.5mm) - SMD</option>
+                        <option value="medium" selected>Punta Media (1.5mm) - General</option>
+                        <option value="chisel">Punta Cincel (3mm) - THT</option>
+                        <option value="knife">Punta Cuchilla - Retrabajo</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Tipo de Soldadura</label>
+                    <select id="solderType">
+                        <option value="60-40">Sn60/Pb40 (350°C)</option>
+                        <option value="63-37" selected>Sn63/Pb37 (eutéctica)</option>
+                        <option value="lead-free">Sin Plomo SAC305 (370°C)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Tiempo de Contacto (seg)
+                        <span class="control-value" id="contactTimeValue">2.0 s</span>
+                    </label>
+                    <input type="range" id="contactTime" min="0.5" max="5" value="2" step="0.5">
+                </div>
+
+                <button class="btn-solder" id="solderBtn" onclick="startSoldering()">
+                    🔥 Iniciar Soldadura
+                </button>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Técnicas de Soldadura</h3>
+            <ul>
+                <li><strong>SMD (Surface Mount Device):</strong> Componentes montados en superficie. Requieren punta fina y precisión.</li>
+                <li><strong>THT (Through-Hole Technology):</strong> Componentes con leads que atraviesan el PCB. Más fáciles de soldar.</li>
+                <li><strong>Temperatura óptima:</strong> 350-370°C para soldadura con plomo, 370-400°C para sin plomo.</li>
+                <li><strong>Tiempo de contacto:</strong> 2-3 segundos máximo para evitar daño térmico al componente.</li>
+                <li><strong>Unión buena:</strong> Brillante, cóncava, cubre completamente el pad y el lead.</li>
+                <li><strong>Unión mala (cold joint):</strong> Opaca, granulada, puede tener falsos contactos.</li>
+            </ul>
+            <div class="formula">Temperatura eutéctica Sn63/Pb37: 183°C (fusión)</div>
+            <div class="formula">Sin plomo SAC305: 217-220°C (fusión)</div>
+            <div class="formula">Regla: 3 segundos máximo de contacto</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        let currentComponent = 'smd-resistor';
+        let currentTemp = 25;
+        let targetTemp = 350;
+        let isSoldering = false;
+        let solderInterval = null;
+
+        function selectComponent(comp) {
+            currentComponent = comp;
+            document.querySelectorAll('.component-card').forEach(card => card.classList.remove('active'));
+            event.target.closest('.component-card').classList.add('active');
+        }
+
+        document.getElementById('targetTemp').addEventListener('input', (e) => {
+            targetTemp = parseInt(e.target.value);
+            document.getElementById('targetTempValue').textContent = targetTemp + '°C';
+        });
+
+        document.getElementById('contactTime').addEventListener('input', (e) => {
+            const time = parseFloat(e.target.value);
+            document.getElementById('contactTimeValue').textContent = time.toFixed(1) + ' s';
+        });
+
+        function startSoldering() {
+            if (isSoldering) return;
+            isSoldering = true;
+
+            const btn = document.getElementById('solderBtn');
+            btn.textContent = '🔥 Soldando...';
+            btn.classList.add('soldering');
+
+            const ironTip = document.getElementById('ironTip');
+            const heatGlow = document.getElementById('heatGlow');
+            ironTip.classList.add('hot');
+            heatGlow.classList.add('active');
+
+            // Simular calentamiento
+            let heatingInterval = setInterval(() => {
+                if (currentTemp < targetTemp) {
+                    currentTemp += 10;
+                    document.getElementById('tempDisplay').textContent = currentTemp + '°C';
+                } else {
+                    clearInterval(heatingInterval);
+                    completeSoldering();
+                }
+            }, 50);
+        }
+
+        function completeSoldering() {
+            const contactTime = parseFloat(document.getElementById('contactTime').value);
+            const tipType = document.getElementById('tipType').value;
+            const solderType = document.getElementById('solderType').value;
+
+            // Evaluar calidad de la unión
+            let isGood = true;
+            let reason = '';
+
+            if (currentTemp < 300) {
+                isGood = false;
+                reason = 'Temperatura muy baja';
+            } else if (currentTemp > 420) {
+                isGood = false;
+                reason = 'Temperatura muy alta (daño térmico)';
+            } else if (contactTime < 1) {
+                isGood = false;
+                reason = 'Tiempo insuficiente';
+            } else if (contactTime > 4) {
+                isGood = false;
+                reason = 'Exceso de tiempo (daño al componente)';
+            } else if (tipType === 'chisel' && currentComponent.startsWith('smd')) {
+                isGood = false;
+                reason = 'Punta incorrecta para SMD';
+            }
+
+            const jointVisual = document.getElementById('jointVisual');
+            const jointStatus = document.getElementById('jointStatus');
+
+            if (isGood) {
+                jointVisual.className = 'joint-visual good';
+                jointStatus.className = 'joint-status good';
+                jointStatus.textContent = '✓ Unión perfecta';
+            } else {
+                jointVisual.className = 'joint-visual bad';
+                jointStatus.className = 'joint-status bad';
+                jointStatus.textContent = '✗ ' + reason;
+            }
+
+            // Resetear
+            setTimeout(() => {
+                isSoldering = false;
+                const btn = document.getElementById('solderBtn');
+                btn.textContent = '🔥 Iniciar Soldadura';
+                btn.classList.remove('soldering');
+
+                const ironTip = document.getElementById('ironTip');
+                const heatGlow = document.getElementById('heatGlow');
+                ironTip.classList.remove('hot');
+                heatGlow.classList.remove('active');
+
+                currentTemp = 25;
+                document.getElementById('tempDisplay').textContent = '25°C';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

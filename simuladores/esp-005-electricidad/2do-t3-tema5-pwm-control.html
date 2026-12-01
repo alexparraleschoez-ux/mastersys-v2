@@ -1,0 +1,535 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control PWM y Motores - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) { .simulator-grid { grid-template-columns: 1fr; } }
+        .motor-visual {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 2rem;
+            color: white;
+            text-align: center;
+        }
+        .motor-visual h3 { color: #fbbf24; margin-bottom: 1.5rem; }
+        .motor-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 2rem auto;
+        }
+        .motor-housing {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #475569 0%, #1e293b 100%);
+            border: 8px solid #64748b;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .motor-shaft {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: #94a3b8;
+            border-radius: 50%;
+            border: 4px solid #cbd5e1;
+        }
+        .motor-rotor {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 120px;
+            height: 120px;
+            margin-top: -60px;
+            margin-left: -60px;
+            transition: transform 0.1s linear;
+        }
+        .rotor-blade {
+            position: absolute;
+            width: 10px;
+            height: 50px;
+            background: #f59e0b;
+            left: 55px;
+            top: 10px;
+            border-radius: 5px;
+        }
+        .rotor-blade:nth-child(2) {
+            transform: rotate(120deg);
+            transform-origin: 5px 50px;
+        }
+        .rotor-blade:nth-child(3) {
+            transform: rotate(240deg);
+            transform-origin: 5px 50px;
+        }
+        .rpm-display {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1.5rem;
+        }
+        .rpm-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #10b981;
+            font-family: 'Courier New', monospace;
+        }
+        .rpm-label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        .pwm-visual {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            height: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        .pwm-label {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .pwm-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+        }
+        .controls-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .control-group input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #cbd5e1;
+            outline: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+        }
+        .control-group input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+            border: none;
+        }
+        .control-value {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+        .direction-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        .direction-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid #cbd5e1;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .direction-btn:hover { border-color: #1e40af; }
+        .direction-btn.active {
+            background: #1e40af;
+            color: white;
+            border-color: #1e40af;
+        }
+        .results-box {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .results-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .result-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .result-label { font-size: 0.9rem; color: #64748b; font-weight: 600; }
+        .result-value { font-size: 1.3rem; font-weight: 800; color: #1e40af; }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚙️ Control PWM y Motores DC</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 5
+        </div>
+
+        <div class="simulator-grid">
+            <div class="motor-visual">
+                <h3>🔌 Motor DC con Control PWM</h3>
+
+                <div class="motor-container">
+                    <div class="motor-housing">
+                        <div class="motor-rotor" id="motorRotor">
+                            <div class="rotor-blade"></div>
+                            <div class="rotor-blade"></div>
+                            <div class="rotor-blade"></div>
+                        </div>
+                        <div class="motor-shaft"></div>
+                    </div>
+                </div>
+
+                <div class="rpm-display">
+                    <div class="rpm-value" id="rpmValue">0</div>
+                    <div class="rpm-label">RPM (Revoluciones por minuto)</div>
+                </div>
+
+                <div class="pwm-visual">
+                    <div class="pwm-label">📊 Señal PWM (Pulse Width Modulation)</div>
+                    <svg class="pwm-wave" id="pwmWave" viewBox="0 0 400 80"></svg>
+                </div>
+            </div>
+
+            <div class="controls-box">
+                <h3>🎛️ Control del Motor</h3>
+
+                <div class="control-group">
+                    <label>Velocidad (PWM Duty Cycle)
+                        <span class="control-value" id="speedValue">0%</span>
+                    </label>
+                    <input type="range" id="motorSpeed" min="0" max="100" value="0" step="1">
+                </div>
+
+                <div class="control-group">
+                    <label>Voltaje de Alimentación
+                        <span class="control-value" id="voltageValue">12 V</span>
+                    </label>
+                    <input type="range" id="motorVoltage" min="3" max="24" value="12" step="1">
+                </div>
+
+                <div class="control-group">
+                    <label>Frecuencia PWM (Hz)
+                        <span class="control-value" id="freqValue">1000 Hz</span>
+                    </label>
+                    <input type="range" id="pwmFreq" min="100" max="20000" value="1000" step="100">
+                </div>
+
+                <div class="control-group">
+                    <label>Dirección de Giro</label>
+                    <div class="direction-buttons">
+                        <button class="direction-btn active" id="btnForward" onclick="setDirection('forward')">
+                            ▶️ Adelante
+                        </button>
+                        <button class="direction-btn" id="btnReverse" onclick="setDirection('reverse')">
+                            ◀️ Reversa
+                        </button>
+                        <button class="direction-btn" id="btnStop" onclick="setDirection('stop')">
+                            ⏹️ Detener
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-box">
+            <h3>📊 Parámetros del Motor</h3>
+            <div class="result-item">
+                <span class="result-label">Velocidad actual</span>
+                <span class="result-value" id="readingSpeed">0 RPM</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Voltaje efectivo</span>
+                <span class="result-value" id="readingVoltage">0.0 V</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Corriente consumida</span>
+                <span class="result-value" id="readingCurrent">0.00 A</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Potencia mecánica</span>
+                <span class="result-value" id="readingPower">0.0 W</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Torque estimado</span>
+                <span class="result-value" id="readingTorque">0.00 N·m</span>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Control de Motores DC con PWM</h3>
+            <ul>
+                <li><strong>PWM (Pulse Width Modulation):</strong> Técnica para controlar la velocidad variando el ciclo de trabajo (duty cycle) de una señal cuadrada.</li>
+                <li><strong>Ciclo de trabajo (Duty Cycle):</strong> Porcentaje de tiempo que la señal está en HIGH durante un período completo.</li>
+                <li><strong>Voltaje efectivo:</strong> Veff = Vcc × (Duty Cycle / 100). A mayor duty cycle, mayor velocidad.</li>
+                <li><strong>Puente H:</strong> Circuito que permite controlar la dirección de giro del motor invirtiendo la polaridad.</li>
+                <li><strong>Frecuencia PWM:</strong> Típicamente 1-20 kHz para motores DC. Frecuencias bajas causan vibración audible.</li>
+                <li><strong>Corriente y torque:</strong> La corriente consumida es proporcional al torque requerido por la carga.</li>
+            </ul>
+            <div class="formula">V_efectivo = V_alimentación × (Duty Cycle / 100)</div>
+            <div class="formula">RPM = (V_efectivo / V_nominal) × RPM_nominal</div>
+            <div class="formula">P = V × I [Potencia eléctrica en Watts]</div>
+            <div class="formula">T = (P × 60) / (2π × RPM) [Torque en N·m]</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const motorRotor = document.getElementById('motorRotor');
+
+        let currentSpeed = 0;
+        let currentVoltage = 12;
+        let pwmFrequency = 1000;
+        let direction = 'forward';
+        let rotationAngle = 0;
+
+        function updateMotor() {
+            currentSpeed = parseInt(document.getElementById('motorSpeed').value);
+            currentVoltage = parseInt(document.getElementById('motorVoltage').value);
+            pwmFrequency = parseInt(document.getElementById('pwmFreq').value);
+
+            document.getElementById('speedValue').textContent = currentSpeed + '%';
+            document.getElementById('voltageValue').textContent = currentVoltage + ' V';
+            document.getElementById('freqValue').textContent = pwmFrequency + ' Hz';
+
+            // Calcular RPM (máximo 3000 RPM a 100% duty cycle y voltaje nominal)
+            const maxRPM = 3000;
+            const nominalVoltage = 12;
+            const rpm = Math.round((currentSpeed / 100) * maxRPM * (currentVoltage / nominalVoltage));
+
+            document.getElementById('rpmValue').textContent = rpm;
+            document.getElementById('readingSpeed').textContent = rpm + ' RPM';
+
+            // Calcular voltaje efectivo
+            const effectiveVoltage = currentVoltage * (currentSpeed / 100);
+            document.getElementById('readingVoltage').textContent = effectiveVoltage.toFixed(1) + ' V';
+
+            // Calcular corriente (simulación: 0.5A a plena carga)
+            const maxCurrent = 0.5;
+            const current = maxCurrent * (currentSpeed / 100);
+            document.getElementById('readingCurrent').textContent = current.toFixed(2) + ' A';
+
+            // Calcular potencia
+            const power = effectiveVoltage * current;
+            document.getElementById('readingPower').textContent = power.toFixed(2) + ' W';
+
+            // Calcular torque (simulación: 0.1 N·m a plena carga)
+            const maxTorque = 0.1;
+            const torque = rpm > 0 ? (power / (rpm * 2 * Math.PI / 60)) : 0;
+            document.getElementById('readingTorque').textContent = torque.toFixed(3) + ' N·m';
+
+            // Actualizar animación del rotor
+            if (currentSpeed > 0 && direction !== 'stop') {
+                const rotationSpeed = (rpm / 60) * 6; // grados por frame a 60fps
+                if (direction === 'reverse') {
+                    rotationAngle -= rotationSpeed;
+                } else {
+                    rotationAngle += rotationSpeed;
+                }
+                motorRotor.style.transform = `rotate(${rotationAngle}deg)`;
+            }
+
+            // Dibujar onda PWM
+            drawPWMWave(currentSpeed, pwmFrequency);
+        }
+
+        function drawPWMWave(dutyCycle, frequency) {
+            const svg = document.getElementById('pwmWave');
+            svg.innerHTML = '';
+
+            const width = 400;
+            const height = 80;
+            const period = 1000 / frequency; // en ms
+            const highTime = (dutyCycle / 100) * period;
+            const lowTime = period - highTime;
+
+            // Dibujar varios ciclos
+            let x = 0;
+            while (x < width) {
+                // Parte alta (HIGH)
+                const rect1 = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect1.setAttribute('x', x);
+                rect1.setAttribute('y', 10);
+                rect1.setAttribute('width', (highTime / period) * 50);
+                rect1.setAttribute('height', height - 20);
+                rect1.setAttribute('fill', '#10b981');
+                svg.appendChild(rect1);
+
+                x += (highTime / period) * 50;
+
+                // Parte baja (LOW)
+                if (x < width) {
+                    const rect2 = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                    rect2.setAttribute('x', x);
+                    rect2.setAttribute('y', height - 10);
+                    rect2.setAttribute('width', (lowTime / period) * 50);
+                    rect2.setAttribute('height', 10);
+                    rect2.setAttribute('fill', '#ef4444');
+                    svg.appendChild(rect2);
+
+                    x += (lowTime / period) * 50;
+                }
+            }
+
+            // Etiquetas
+            const text1 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            text1.setAttribute('x', 10);
+            text1.setAttribute('y', 15);
+            text1.setAttribute('fill', '#10b981');
+            text1.setAttribute('font-size', '10');
+            text1.setAttribute('font-weight', 'bold');
+            text1.textContent = 'HIGH';
+            svg.appendChild(text1);
+
+            const text2 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            text2.setAttribute('x', 10);
+            text2.setAttribute('y', height - 5);
+            text2.setAttribute('fill', '#ef4444');
+            text2.setAttribute('font-size', '10');
+            text2.setAttribute('font-weight', 'bold');
+            text2.textContent = 'LOW';
+            svg.appendChild(text2);
+
+            // Duty cycle label
+            const text3 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            text3.setAttribute('x', width / 2);
+            text3.setAttribute('y', height / 2);
+            text3.setAttribute('fill', 'white');
+            text3.setAttribute('font-size', '14');
+            text3.setAttribute('font-weight', 'bold');
+            text3.setAttribute('text-anchor', 'middle');
+            text3.textContent = 'Duty: ' + dutyCycle + '%';
+            svg.appendChild(text3);
+        }
+
+        function setDirection(dir) {
+            direction = dir;
+            document.querySelectorAll('.direction-btn').forEach(btn => btn.classList.remove('active'));
+
+            if (dir === 'forward') {
+                document.getElementById('btnForward').classList.add('active');
+            } else if (dir === 'reverse') {
+                document.getElementById('btnReverse').classList.add('active');
+            } else {
+                document.getElementById('btnStop').classList.add('active');
+                currentSpeed = 0;
+                document.getElementById('motorSpeed').value = 0;
+            }
+
+            updateMotor();
+        }
+
+        document.getElementById('motorSpeed').addEventListener('input', updateMotor);
+        document.getElementById('motorVoltage').addEventListener('input', updateMotor);
+        document.getElementById('pwmFreq').addEventListener('input', updateMotor);
+
+        function animate() {
+            updateMotor();
+            requestAnimationFrame(animate);
+        }
+
+        // Iniciar animación
+        animate();
+    </script>
+</body>
+</html>

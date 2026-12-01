@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trazabilidad Curricular | MasterSys</title>
+    <link rel="icon" type="image/x-icon" href="MasterSys.ico">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a;
+            color: white;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .header {
+            max-width: 1400px;
+            margin: 0 auto 2rem auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .header h1 {
+            color: #10b981;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-back {
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: background 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            max-width: 1400px;
+            margin: 0 auto 2rem auto;
+        }
+        .stat-card {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid #10b981;
+        }
+        .stat-label { color: #94a3b8; font-size: 0.85rem; margin-bottom: 0.5rem; }
+        .stat-value { color: #10b981; font-size: 2rem; font-weight: 800; }
+
+        .filters {
+            max-width: 1400px;
+            margin: 0 auto 2rem auto;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .filter-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        .filter-group label { font-size: 0.85rem; color: #94a3b8; font-weight: 600; }
+        .filter-group select {
+            padding: 0.6rem 1rem;
+            background: #1e293b;
+            border: 2px solid #334155;
+            border-radius: 6px;
+            color: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .filter-group select:focus { outline: none; border-color: #10b981; }
+
+        .modulo-section {
+            max-width: 1400px;
+            margin: 0 auto 2rem auto;
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 2px solid #334155;
+        }
+        .modulo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #334155;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .modulo-title { color: #10b981; font-size: 1.3rem; font-weight: 700; }
+        .modulo-uc {
+            background: #f59e0b;
+            color: #0f172a;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .ra-section { margin-bottom: 1.5rem; }
+        .ra-header {
+            background: #8b5cf6;
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .ra-code { font-size: 1.1rem; margin-right: 0.5rem; }
+
+        .ce-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+        .ce-card {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 1rem;
+            border-left: 3px solid #06b6d4;
+        }
+        .ce-code { color: #06b6d4; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.5rem; }
+        .ce-descripcion { color: #cbd5e1; font-size: 0.85rem; margin-bottom: 0.75rem; line-height: 1.5; }
+        .ce-simuladores { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .ce-simulador-badge {
+            background: #10b981;
+            color: #0f172a;
+            padding: 0.25rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+        .ce-simulador-badge.no-simulador { background: #ef4444; color: white; }
+
+        .cobertura-info {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid #10b981;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .cobertura-item { text-align: center; }
+        .cobertura-label { color: #94a3b8; font-size: 0.8rem; margin-bottom: 0.25rem; }
+        .cobertura-value { color: #10b981; font-size: 1.5rem; font-weight: 800; }
+
+        .export-btn {
+            padding: 0.75rem 1.5rem;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .export-btn:hover { background: #059669; }
+
+        /* ============================================================ */
+        /* MODAL PERSONALIZADO MASTERYS (reemplaza alert/confirm) */
+        /* ============================================================ */
+        .modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(4px);
+            display: none; align-items: center; justify-content: center;
+            z-index: 99999; padding: 1rem;
+            opacity: 0; transition: opacity 0.25s ease;
+        }
+        .modal-overlay.open { display: flex; opacity: 1; }
+        .modal-box {
+            background: #1e293b; border: 2px solid #334155;
+            border-radius: 16px; max-width: 420px; width: 100%;
+            padding: 2rem; box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+            transform: scale(0.9); transition: transform 0.25s ease;
+            text-align: center;
+        }
+        .modal-overlay.open .modal-box { transform: scale(1); }
+        .modal-icon {
+            width: 72px; height: 72px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; margin: 0 auto 1rem auto;
+        }
+        .modal-icon.success { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+        .modal-icon.warning { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+        .modal-icon.error { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+        .modal-icon.info { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
+        .modal-box h3 { color: white; font-size: 1.3rem; margin-bottom: 0.75rem; }
+        .modal-box p { color: #cbd5e1; line-height: 1.6; font-size: 0.95rem; margin-bottom: 1.5rem; }
+        .modal-box p strong { color: #fbbf24; }
+        .modal-btn {
+            padding: 0.75rem 2rem; border: none; border-radius: 8px;
+            font-weight: 700; font-size: 0.95rem; cursor: pointer;
+            transition: all 0.2s; min-width: 120px;
+        }
+        .modal-btn:hover { transform: translateY(-2px); }
+        .modal-btn-success { background: #10b981; color: white; }
+        .modal-btn-success:hover { background: #059669; }
+        .modal-btn-primary { background: #3b82f6; color: white; }
+        .modal-btn-primary:hover { background: #1e40af; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 Trazabilidad Curricular</h1>
+        <button class="btn-back" onclick="volverAlPadre()">← Volver al Panel Docente</button>
+    </div>
+
+    <div class="stats-grid" id="statsGrid"></div>
+
+    <div class="filters">
+        <div class="filter-group">
+            <label>Filtrar por Módulo:</label>
+            <select id="filtroModulo" onchange="aplicarFiltros()">
+                <option value="">Todos los módulos</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>Filtrar por Unidad de Competencia (UC):</label>
+            <select id="filtroUC" onchange="aplicarFiltros()">
+                <option value="">Todas las UC</option>
+            </select>
+        </div>
+        <button class="export-btn" onclick="exportarReporte()">📥 Exportar Reporte (Excel)</button>
+    </div>
+
+    <div id="modulosContainer"></div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL PERSONALIZADO (ubicado ANTES del script) -->
+    <!-- ============================================================ -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <div class="modal-icon" id="modalIcon">✅</div>
+            <h3 id="modalTitle">Título</h3>
+            <p id="modalMessage">Mensaje</p>
+            <button class="modal-btn modal-btn-success" id="modalBtn" onclick="cerrarModal()">Aceptar</button>
+        </div>
+    </div>
+
+    <script src="datos-curriculares.js"></script>
+    <script>
+        // ============================================================
+        // MAPEO OFICIAL: RA -> Simuladores MasterSys
+        // (clave: 'moduloId:RA')
+        // ============================================================
+        const simuladoresPorRA = {
+            'fundamentos-tic:RA1': ['Cisco IT Essentials'],
+            'fundamentos-tic:RA2': ['Cisco IT Essentials', 'COMPSIMU'],
+            'fundamentos-tic:RA3': ['VirtualBox', 'WSL2'],
+            'fundamentos-tic:RA4': ['Simulador de Circuitos', 'PhET'],
+            'fundamentos-tic:RA5': ['Cisco Packet Tracer'],
+            'fundamentos-tic:RA6': ['Google Workspace', 'Microsoft 365', 'Notion'],
+
+            'pensamiento-computacional:RA1': ['Code.org', 'Scratch'],
+            'pensamiento-computacional:RA2': ['Code.org', 'PSeInt'],
+            'pensamiento-computacional:RA3': ['Replit', 'Code.org'],
+            'pensamiento-computacional:RA4': ['JSFiddle', 'CodePen'],
+            'pensamiento-computacional:RA5': ['Trello', 'Notion'],
+
+            'etica-digital:RA1': ['Casos Éticos Interactivos'],
+            'etica-digital:RA2': ['Simulador de Licencias'],
+            'etica-digital:RA3': ['Simulador de Privacidad'],
+            'etica-digital:RA4': ['Simulador Ciudadanía Digital'],
+
+            'sistemas-operativos:RA1': ['COMPSIMU', 'Ensimu PC Lab'],
+            'sistemas-operativos:RA2': ['VirtualBox', 'VMware', 'Rufus', 'WSL2'],
+            'sistemas-operativos:RA3': ['VirtualBox', 'Docker'],
+
+            'mantenimiento:RA1': ['Simulador de Circuitos'],
+            'mantenimiento:RA2': ['COMPSIMU', 'Ensimu PC Lab'],
+            'mantenimiento:RA3': ['CPU-Z', 'CrystalDiskInfo'],
+            'mantenimiento:RA4': ['MemTest86', "Hiren's BootCD"],
+            'mantenimiento:RA5': ['OBS Studio', 'LibreOffice'],
+
+            'redes:RA1': ['Cisco Packet Tracer'],
+            'redes:RA2': ['Cisco Packet Tracer', 'GNS3'],
+            'redes:RA3': ['GNS3'],
+            'redes:RA4': ['LibreOffice', 'OBS Studio'],
+
+            'soporte-tecnico:RA1': ['Ensimu PC Lab'],
+            'soporte-tecnico:RA2': ['MobaXterm', "Hiren's BootCD"],
+            'soporte-tecnico:RA3': ['CPU-Z', 'CrystalDiskInfo'],
+            'soporte-tecnico:RA4': ['OBS Studio'],
+
+            'electricidad:RA1': ['Simulador de Circuitos', 'PhET'],
+            'electricidad:RA2': ['Simulador de Seguridad Eléctrica'],
+            'electricidad:RA3': ['PhET'],
+            'electricidad:RA4': ['PhET']
+        };
+
+        function getSimuladores(moduloId, raCode) {
+            return simuladoresPorRA[moduloId + ':' + raCode] || [];
+        }
+
+        // ============================================================
+        // ESTADISTICAS GENERALES
+        // ============================================================
+        function calcularEstadisticas() {
+            let totalRA = 0;
+            let totalCE = 0;
+            let ceConSimulador = 0;
+            let modulosConSimuladores = 0;
+
+            Object.keys(datosCurriculares).forEach(moduloId => {
+                const modulo = datosCurriculares[moduloId];
+                let moduloTieneSim = false;
+
+                Object.keys(modulo.ra || {}).forEach(raCode => {
+                    totalRA++;
+                    const ceKeys = Object.keys(modulo.ra[raCode].ce || {});
+                    totalCE += ceKeys.length;
+                    if (getSimuladores(moduloId, raCode).length > 0) {
+                        moduloTieneSim = true;
+                        ceConSimulador += ceKeys.length;
+                    }
+                });
+
+                if (moduloTieneSim) modulosConSimuladores++;
+            });
+
+            return { totalRA, totalCE, ceConSimulador, modulosConSimuladores };
+        }
+
+        function renderizarEstadisticas() {
+            const stats = calcularEstadisticas();
+            document.getElementById('statsGrid').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-label">Criterios de Evaluación (CE) Totales</div>
+                    <div class="stat-value">${stats.totalCE}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">CE Cubiertos por Simuladores</div>
+                    <div class="stat-value">${stats.ceConSimulador}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Resultados de Aprendizaje (RA)</div>
+                    <div class="stat-value">${stats.totalRA}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Módulos con Simuladores</div>
+                    <div class="stat-value">${stats.modulosConSimuladores} / ${Object.keys(datosCurriculares).length}</div>
+                </div>
+            `;
+        }
+
+        // ============================================================
+        // FILTROS
+        // ============================================================
+        function cargarFiltros() {
+            const selectModulo = document.getElementById('filtroModulo');
+            const selectUC = document.getElementById('filtroUC');
+
+            Object.keys(datosCurriculares).forEach(moduloId => {
+                const modulo = datosCurriculares[moduloId];
+                const option = document.createElement('option');
+                option.value = moduloId;
+                option.textContent = modulo.nombre;
+                selectModulo.appendChild(option);
+
+                const ucOption = document.createElement('option');
+                ucOption.value = modulo.uc.codigo;
+                ucOption.textContent = modulo.uc.codigo + ' - ' + modulo.nombre;
+                selectUC.appendChild(ucOption);
+            });
+        }
+
+        function aplicarFiltros() {
+            const moduloFiltro = document.getElementById('filtroModulo').value;
+            const ucFiltro = document.getElementById('filtroUC').value;
+            renderizarModulos(moduloFiltro, ucFiltro);
+        }
+
+        // ============================================================
+        // RENDERIZAR MODULOS (CON SIMULADORES REALES)
+        // ============================================================
+        function renderizarModulos(moduloFiltro = '', ucFiltro = '') {
+            const container = document.getElementById('modulosContainer');
+            let html = '';
+
+            Object.keys(datosCurriculares).forEach(moduloId => {
+                const modulo = datosCurriculares[moduloId];
+                if (moduloFiltro && moduloId !== moduloFiltro) return;
+                if (ucFiltro && modulo.uc.codigo !== ucFiltro) return;
+
+                const totalCEModulo = Object.values(modulo.ra || {})
+                    .reduce((acc, ra) => acc + Object.keys(ra.ce || {}).length, 0);
+
+                html += `
+                    <div class="modulo-section">
+                        <div class="modulo-header">
+                            <div class="modulo-title">${modulo.nombre}</div>
+                            <div class="modulo-uc">${modulo.uc.codigo}</div>
+                        </div>
+                        <div class="cobertura-info">
+                            <div class="cobertura-item">
+                                <div class="cobertura-label">RA del Módulo</div>
+                                <div class="cobertura-value">${Object.keys(modulo.ra || {}).length}</div>
+                            </div>
+                            <div class="cobertura-item">
+                                <div class="cobertura-label">CE Totales</div>
+                                <div class="cobertura-value">${totalCEModulo}</div>
+                            </div>
+                            <div class="cobertura-item">
+                                <div class="cobertura-label">Unidad de Competencia</div>
+                                <div class="cobertura-value">${modulo.uc.codigo}</div>
+                            </div>
+                        </div>
+                `;
+
+                Object.keys(modulo.ra || {}).forEach(raCode => {
+                    const ra = modulo.ra[raCode];
+                    const sims = getSimuladores(moduloId, raCode);
+
+                    html += `
+                        <div class="ra-section">
+                            <div class="ra-header">
+                                <span class="ra-code">${raCode}:</span> ${ra.descripcion}
+                            </div>
+                            <div class="ce-grid">
+                    `;
+
+                    Object.keys(ra.ce || {}).forEach(ceCode => {
+                        const ce = ra.ce[ceCode];
+                        const badges = sims.length > 0
+                            ? sims.map(s => '<span class="ce-simulador-badge">🎮 ' + s + '</span>').join('')
+                            : '<span class="ce-simulador-badge no-simulador">⚠️ Sin simulador asignado</span>';
+
+                        html += `
+                            <div class="ce-card">
+                                <div class="ce-code">${ceCode}</div>
+                                <div class="ce-descripcion">${ce}</div>
+                                <div class="ce-simuladores">${badges}</div>
+                            </div>
+                        `;
+                    });
+
+                    html += '</div></div>';
+                });
+
+                html += '</div>';
+            });
+
+            container.innerHTML = html;
+        }
+
+        // ============================================================
+        // EXPORTAR REPORTE A EXCEL (formato HTML table)
+        // Las etiquetas de cierre del documento Excel se ARMAN por
+        // partes con concatenacion para que el parser HTML de este
+        // archivo nunca las vea como secuencias reales dentro del
+        // script. (Nunca escribir esas secuencias literales aqui.)
+        // ============================================================
+        const LT = '<';
+        const SLASH = '/';
+        const TAG_BODY_CLOSE = LT + SLASH + 'body>';
+        const TAG_HTML_CLOSE = LT + SLASH + 'html>';
+
+        function esc(txt) {
+            return String(txt).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function exportarReporte() {
+            let filas = 0;
+
+            let html = LT + 'html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">' +
+                LT + 'head>' +
+                LT + 'meta charset="UTF-8">' +
+                LT + 'style>' +
+                'table { border-collapse: collapse; width: 100%; font-family: Calibri, Arial; }' +
+                'th { background-color: #1e40af; color: white; font-weight: bold; padding: 10px; border: 1px solid #334155; text-align: left; }' +
+                'td { padding: 8px 10px; border: 1px solid #cbd5e1; vertical-align: top; }' +
+                'tr:nth-child(even) { background-color: #f1f5f9; }' +
+                'h1 { color: #1e40af; font-size: 18px; margin-bottom: 5px; }' +
+                '.info { color: #64748b; font-size: 11px; margin-bottom: 20px; }' +
+                LT + SLASH + 'style>' +
+                LT + SLASH + 'head>' +
+                LT + 'body>' +
+                LT + 'h1>Trazabilidad Curricular - MasterSys' + LT + SLASH + 'h1>' +
+                LT + 'p class="info">Generado el ' + new Date().toLocaleString('es-EC') + ' | Currículo Oficial MINEDUC - FIP Soporte Informático' + LT + SLASH + 'p>' +
+                LT + 'table>' +
+                LT + 'thead>' +
+                LT + 'tr>' +
+                LT + 'th style="width: 4%;">#' + LT + SLASH + 'th>' +
+                LT + 'th style="width: 16%;">Módulo' + LT + SLASH + 'th>' +
+                LT + 'th style="width: 7%;">UC' + LT + SLASH + 'th>' +
+                LT + 'th style="width: 7%;">RA' + LT + SLASH + 'th>' +
+                LT + 'th style="width: 8%;">CE' + LT + SLASH + 'th>' +
+                LT + 'th style="width: 35%;">Descripción del CE' + LT + SLASH + 'th>' +
+                LT + 'th style="width: 18%;">Simuladores MasterSys' + LT + SLASH + 'th>' +
+                LT + SLASH + 'tr>' +
+                LT + SLASH + 'thead>' +
+                LT + 'tbody>';
+
+            let numero = 0;
+            Object.keys(datosCurriculares).forEach(moduloId => {
+                const modulo = datosCurriculares[moduloId];
+                Object.keys(modulo.ra || {}).forEach(raCode => {
+                    const ra = modulo.ra[raCode];
+                    const sims = getSimuladores(moduloId, raCode);
+                    Object.keys(ra.ce || {}).forEach(ceCode => {
+                        numero++;
+                        filas++;
+                        html += LT + 'tr>' +
+                            LT + 'td style="text-align: center; font-weight: bold;">' + numero + LT + SLASH + 'td>' +
+                            LT + 'td><strong>' + esc(modulo.nombre) + LT + SLASH + 'strong>' + LT + SLASH + 'td>' +
+                            LT + 'td>' + esc(modulo.uc.codigo) + LT + SLASH + 'td>' +
+                            LT + 'td>' + esc(raCode) + LT + SLASH + 'td>' +
+                            LT + 'td style="font-weight: bold; color: #1e40af;">' + esc(ceCode) + LT + SLASH + 'td>' +
+                            LT + 'td>' + esc(ra.ce[ceCode]) + LT + SLASH + 'td>' +
+                            LT + 'td>' + esc(sims.length > 0 ? sims.join(', ') : 'Sin simulador') + LT + SLASH + 'td>' +
+                            LT + SLASH + 'tr>';
+                    });
+                });
+            });
+
+            html += LT + SLASH + 'tbody>' +
+                LT + SLASH + 'table>' +
+                LT + 'p class="info" style="margin-top: 20px;">' + LT + 'strong>Resumen: ' + LT + SLASH + 'strong>' + filas + ' Criterios de Evaluación | ' + Object.keys(datosCurriculares).length + ' Módulos del currículo oficial' + LT + SLASH + 'p>' +
+                TAG_BODY_CLOSE +
+                TAG_HTML_CLOSE;
+
+            const BOM = '\uFEFF';
+            const blob = new Blob([BOM + html], { type: 'application/vnd.ms-excel;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'trazabilidad_curricular_' + new Date().toISOString().split('T')[0] + '.xls';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            mostrarModal('success', 'Reporte exportado exitosamente',
+                'Se generó el archivo Excel con <strong>' + filas + ' criterios de evaluación</strong> de los <strong>' + Object.keys(datosCurriculares).length + ' módulos</strong> del currículo oficial MINEDUC.<br><br>📁 El archivo se descargó en tu carpeta de Descargas.');
+        }
+
+        // ============================================================
+        // FUNCIONES DEL MODAL PERSONALIZADO
+        // ============================================================
+        function mostrarModal(tipo, titulo, mensaje) {
+            const overlay = document.getElementById('modalOverlay');
+            const icon = document.getElementById('modalIcon');
+            const title = document.getElementById('modalTitle');
+            const msg = document.getElementById('modalMessage');
+            const btn = document.getElementById('modalBtn');
+
+            const iconos = { success: '✅', warning: '⚠️', error: '❌', info: 'ℹ️' };
+            icon.textContent = iconos[tipo] || 'ℹ️';
+            icon.className = 'modal-icon ' + tipo;
+
+            title.textContent = titulo;
+            msg.innerHTML = mensaje;
+
+            const colores = {
+                success: 'modal-btn-success',
+                warning: 'modal-btn-primary',
+                error: 'modal-btn-primary',
+                info: 'modal-btn-primary'
+            };
+            btn.className = 'modal-btn ' + (colores[tipo] || 'modal-btn-primary');
+
+            overlay.classList.add('open');
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalOverlay').classList.remove('open');
+        }
+
+        document.addEventListener('click', function(e) {
+            if (e.target.id === 'modalOverlay') cerrarModal();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') cerrarModal();
+        });
+
+        // ============================================================
+        // VOLVER AL PADRE
+        // ============================================================
+        function volverAlPadre() {
+            try {
+                if (window.parent && typeof window.parent.cambiarVistaDoc === 'function') {
+                    const item = window.parent.document.querySelector('.sidebar-item[onclick*="dashboard-doc"]');
+                    window.parent.cambiarVistaDoc('dashboard-doc', item);
+                    return;
+                }
+            } catch (err) { console.warn('No se pudo acceder al padre:', err); }
+            window.parent.location.href = 'docente.html';
+        }
+
+        // ============================================================
+        // INICIALIZAR
+        // ============================================================
+        renderizarEstadisticas();
+        cargarFiltros();
+        renderizarModulos();
+    </script>
+</body>
+</html>

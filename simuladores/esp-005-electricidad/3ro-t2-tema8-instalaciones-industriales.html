@@ -1,0 +1,324 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instalaciones Industriales - Diagrama Unifilar - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #64748b 0%, #475569 100%); min-height: 100vh; padding: 2rem; }
+        .container { max-width: 1400px; margin: 0 auto; background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #e2e8f0; }
+        
+        .diagram-container { background: #f8fafc; border-radius: 12px; padding: 2rem; margin-bottom: 2rem; border: 2px solid #e2e8f0; }
+        .diagram-container h3 { color: #1e40af; margin-bottom: 1rem; text-align: center; }
+        .unifilar-diagram { display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 2rem; padding: 2rem; background: white; border-radius: 8px; }
+        .diagram-block { background: #1e293b; color: white; padding: 1.5rem; border-radius: 8px; text-align: center; min-width: 150px; position: relative; cursor: pointer; transition: all 0.3s; }
+        .diagram-block:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .diagram-block.active { border: 3px solid #10b981; }
+        .block-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .block-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.25rem; }
+        .block-value { font-size: 1.2rem; font-weight: 800; color: #fbbf24; }
+        .connection-line { width: 60px; height: 4px; background: #64748b; position: relative; }
+        .connection-line::after { content: '→'; position: absolute; right: -10px; top: -12px; color: #64748b; font-size: 1.5rem; }
+        
+        .calculation-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        @media (max-width: 900px) { .calculation-grid { grid-template-columns: 1fr; } }
+        
+        .loads-panel { background: #f8fafc; border-radius: 12px; padding: 1.5rem; }
+        .loads-panel h3 { color: #1e40af; margin-bottom: 1rem; }
+        .load-item { background: white; border: 2px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 1rem; align-items: center; }
+        @media (max-width: 768px) { .load-item { grid-template-columns: 1fr; } }
+        .load-name { font-weight: 700; color: #1e293b; }
+        .load-input { padding: 0.5rem; border: 2px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; width: 100%; }
+        .load-input:focus { border-color: #1e40af; outline: none; }
+        .btn-remove { background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-weight: 700; }
+        .btn-remove:hover { background: #dc2626; }
+        .btn-add { width: 100%; padding: 0.75rem; background: #10b981; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 1rem; }
+        .btn-add:hover { background: #059669; }
+        
+        .results-panel { background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-radius: 12px; padding: 1.5rem; }
+        .results-panel h3 { color: #1e40af; margin-bottom: 1rem; }
+        .result-item { background: white; padding: 1rem; border-radius: 6px; margin-bottom: 0.75rem; }
+        .result-label { font-size: 0.85rem; color: #64748b; margin-bottom: 0.25rem; }
+        .result-value { font-size: 1.3rem; font-weight: 800; color: #1e40af; }
+        .result-status { font-size: 0.8rem; margin-top: 0.25rem; }
+        .status-ok { color: #10b981; font-weight: 700; }
+        .status-warning { color: #f59e0b; font-weight: 700; }
+        .status-error { color: #ef4444; font-weight: 700; }
+        
+        .protection-selector { background: #f8fafc; border-radius: 8px; padding: 1rem; margin-top: 1rem; }
+        .protection-selector h4 { color: #1e40af; margin-bottom: 0.75rem; font-size: 0.95rem; }
+        .protection-option { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: white; border-radius: 6px; margin-bottom: 0.5rem; cursor: pointer; border: 2px solid #e2e8f0; }
+        .protection-option:hover { border-color: #1e40af; }
+        .protection-option.selected { border-color: #10b981; background: #d1fae5; }
+        .protection-option input[type="radio"] { margin: 0; }
+        
+        .theory { background: #f8fafc; border-left: 4px solid #1e40af; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula { background: #1e293b; color: #e2e8f0; padding: 0.75rem 1rem; border-radius: 6px; font-family: 'Courier New', monospace; margin: 0.5rem 0; font-size: 0.95rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.5rem; background: #1e40af; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏭 Instalaciones Industriales - Diagrama Unifilar</h1>
+        <div class="meta"><strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 8</div>
+
+        <div class="diagram-container">
+            <h3>📐 Diagrama Unifilar de la Instalación</h3>
+            <div class="unifilar-diagram">
+                <div class="diagram-block" id="blockSource">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Acometida</div>
+                    <div class="block-value" id="sourceVoltage">480V</div>
+                    <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem;">3F + N + T</div>
+                </div>
+                <div class="connection-line"></div>
+                <div class="diagram-block" id="blockMain">
+                    <div class="block-icon">🔌</div>
+                    <div class="block-title">Tablero Principal</div>
+                    <div class="block-value" id="mainBreaker">400A</div>
+                    <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem;">Breaker Principal</div>
+                </div>
+                <div class="connection-line"></div>
+                <div class="diagram-block" id="blockLoads">
+                    <div class="block-icon">🏭</div>
+                    <div class="block-title">Cargas</div>
+                    <div class="block-value" id="totalLoad">0 kW</div>
+                    <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem;" id="totalCurrent">0 A</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="calculation-grid">
+            <div class="loads-panel">
+                <h3>⚙️ Cargas de la Instalación</h3>
+                <div id="loadsList">
+                    <div class="load-item">
+                        <input type="text" class="load-input" placeholder="Nombre de la carga" value="Motor Principal">
+                        <input type="number" class="load-input" placeholder="Potencia (kW)" value="15" oninput="calculate()">
+                        <input type="number" class="load-input" placeholder="Factor Potencia" value="0.85" step="0.01" min="0.1" max="1" oninput="calculate()">
+                        <button class="btn-remove" onclick="removeLoad(this)">🗑️</button>
+                    </div>
+                    <div class="load-item">
+                        <input type="text" class="load-input" placeholder="Nombre de la carga" value="Iluminación">
+                        <input type="number" class="load-input" placeholder="Potencia (kW)" value="5" oninput="calculate()">
+                        <input type="number" class="load-input" placeholder="Factor Potencia" value="0.95" step="0.01" min="0.1" max="1" oninput="calculate()">
+                        <button class="btn-remove" onclick="removeLoad(this)">🗑️</button>
+                    </div>
+                    <div class="load-item">
+                        <input type="text" class="load-input" placeholder="Nombre de la carga" value="Toma Corrientes">
+                        <input type="number" class="load-input" placeholder="Potencia (kW)" value="3" oninput="calculate()">
+                        <input type="number" class="load-input" placeholder="Factor Potencia" value="0.90" step="0.01" min="0.1" max="1" oninput="calculate()">
+                        <button class="btn-remove" onclick="removeLoad(this)">🗑️</button>
+                    </div>
+                </div>
+                <button class="btn-add" onclick="addLoad()">➕ Agregar Carga</button>
+            </div>
+
+            <div class="results-panel">
+                <h3>📊 Resultados del Cálculo</h3>
+                
+                <div class="result-item">
+                    <div class="result-label">Potencia Total Instalada</div>
+                    <div class="result-value" id="resTotalPower">23 kW</div>
+                </div>
+
+                <div class="result-item">
+                    <div class="result-label">Potencia Total (con FP)</div>
+                    <div class="result-value" id="resApparentPower">26.5 kVA</div>
+                </div>
+
+                <div class="result-item">
+                    <div class="result-label">Corriente Total</div>
+                    <div class="result-value" id="resTotalCurrent">32 A</div>
+                </div>
+
+                <div class="result-item">
+                    <div class="result-label">Breaker Recomendado</div>
+                    <div class="result-value" id="resBreaker">40 A</div>
+                    <div class="result-status status-ok" id="breakerStatus">✓ Correcto</div>
+                </div>
+
+                <div class="result-item">
+                    <div class="result-label">Caída de Tensión</div>
+                    <div class="result-value" id="resVoltageDrop">2.4%</div>
+                    <div class="result-status status-ok" id="voltageStatus">✓ Dentro de norma (< 5%)</div>
+                </div>
+
+                <div class="result-item">
+                    <div class="result-label">Calibre de Cable</div>
+                    <div class="result-value" id="resCableSize">8 AWG</div>
+                </div>
+
+                <div class="protection-selector">
+                    <h4>🔒 Tipo de Protección</h4>
+                    <label class="protection-option">
+                        <input type="radio" name="protection" value="thermal" checked onchange="updateProtection()">
+                        <span>Termomagnético (Estándar)</span>
+                    </label>
+                    <label class="protection-option">
+                        <input type="radio" name="protection" value="electronic" onchange="updateProtection()">
+                        <span>Electrónico (Alta precisión)</span>
+                    </label>
+                    <label class="protection-option">
+                        <input type="radio" name="protection" value="differential" onchange="updateProtection()">
+                        <span>Diferencial (30mA - Protección personal)</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Diseño de Instalaciones Industriales</h3>
+            <ul>
+                <li><strong>Diagrama Unifilar:</strong> Representación simplificada de un sistema trifásico usando una sola línea. Muestra la ruta de energía desde la acometida hasta las cargas.</li>
+                <li><strong>Cálculo de Cargas:</strong> Suma de todas las potencias instaladas con sus factores de demanda y uso simultáneo.</li>
+                <li><strong>Factor de Potencia (FP):</strong> Relación entre potencia real (kW) y aparente (kVA). Ideal > 0.9. Se corrige con bancos de capacitores.</li>
+                <li><strong>Caída de Tensión:</strong> Pérdida de voltaje en los conductores. Norma NEC: máximo 5% para alimentadores + ramales.</li>
+                <li><strong>Selección de Protecciones:</strong> Breaker debe ser 125% de la corriente nominal para motores, 100% para cargas resistivas.</li>
+            </ul>
+            <div class="formula">I = P / (√3 × V × FP) [Corriente trifásica]</div>
+            <div class="formula">S = P / FP [Potencia aparente en kVA]</div>
+            <div class="formula">ΔV% = (2 × L × I × R) / V × 100 [Caída de tensión]</div>
+            <div class="formula">Breaker = 1.25 × I_nominal [Para motores]</div>
+        </div>
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const cableSizes = [
+            { size: '14 AWG', ampacity: 15 },
+            { size: '12 AWG', ampacity: 20 },
+            { size: '10 AWG', ampacity: 30 },
+            { size: '8 AWG', ampacity: 40 },
+            { size: '6 AWG', ampacity: 55 },
+            { size: '4 AWG', ampacity: 70 },
+            { size: '2 AWG', ampacity: 95 },
+            { size: '1/0 AWG', ampacity: 125 },
+            { size: '2/0 AWG', ampacity: 145 },
+            { size: '3/0 AWG', ampacity: 165 },
+            { size: '4/0 AWG', ampacity: 195 },
+            { size: '250 MCM', ampacity: 215 },
+            { size: '300 MCM', ampacity: 240 },
+            { size: '350 MCM', ampacity: 260 },
+            { size: '400 MCM', ampacity: 280 },
+            { size: '500 MCM', ampacity: 320 }
+        ];
+
+        const breakerSizes = [15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200, 225, 250, 300, 350, 400, 450, 500];
+
+        function calculate() {
+            const loadItems = document.querySelectorAll('.load-item');
+            let totalPower = 0;
+            let totalApparentPower = 0;
+
+            loadItems.forEach(item => {
+                const inputs = item.querySelectorAll('input[type="number"]');
+                const power = parseFloat(inputs[0].value) || 0;
+                const pf = parseFloat(inputs[1].value) || 0.9;
+                totalPower += power;
+                totalApparentPower += power / pf;
+            });
+
+            const voltage = 480;
+            const totalCurrent = (totalApparentPower * 1000) / (Math.sqrt(3) * voltage);
+
+            // Caída de tensión (asumiendo 50m de cable)
+            const length = 50;
+            const cableResistance = 0.002; // Ohms/metro (aproximado para calibre estándar)
+            const voltageDrop = (2 * length * totalCurrent * cableResistance / voltage) * 100;
+
+            // Seleccionar cable
+            let selectedCable = cableSizes[0];
+            for (let cable of cableSizes) {
+                if (cable.ampacity >= totalCurrent * 1.25) {
+                    selectedCable = cable;
+                    break;
+                }
+            }
+
+            // Seleccionar breaker
+            let selectedBreaker = breakerSizes[0];
+            for (let breaker of breakerSizes) {
+                if (breaker >= totalCurrent * 1.25) {
+                    selectedBreaker = breaker;
+                    break;
+                }
+            }
+
+            // Actualizar UI
+            document.getElementById('totalLoad').textContent = totalPower.toFixed(1) + ' kW';
+            document.getElementById('totalCurrent').textContent = totalCurrent.toFixed(0) + ' A';
+            document.getElementById('mainBreaker').textContent = selectedBreaker + 'A';
+
+            document.getElementById('resTotalPower').textContent = totalPower.toFixed(1) + ' kW';
+            document.getElementById('resApparentPower').textContent = totalApparentPower.toFixed(1) + ' kVA';
+            document.getElementById('resTotalCurrent').textContent = totalCurrent.toFixed(1) + ' A';
+            document.getElementById('resBreaker').textContent = selectedBreaker + ' A';
+            document.getElementById('resVoltageDrop').textContent = voltageDrop.toFixed(1) + '%';
+            document.getElementById('resCableSize').textContent = selectedCable.size;
+
+            // Estados
+            const breakerStatus = document.getElementById('breakerStatus');
+            if (selectedBreaker >= totalCurrent * 1.25) {
+                breakerStatus.textContent = '✓ Correcto (125% de In)';
+                breakerStatus.className = 'result-status status-ok';
+            } else {
+                breakerStatus.textContent = '⚠ Revisar selección';
+                breakerStatus.className = 'result-status status-warning';
+            }
+
+            const voltageStatus = document.getElementById('voltageStatus');
+            if (voltageDrop < 3) {
+                voltageStatus.textContent = '✓ Excelente (< 3%)';
+                voltageStatus.className = 'result-status status-ok';
+            } else if (voltageDrop < 5) {
+                voltageStatus.textContent = '⚠ Aceptable (3-5%)';
+                voltageStatus.className = 'result-status status-warning';
+            } else {
+                voltageStatus.textContent = '✗ Excede norma (> 5%)';
+                voltageStatus.className = 'result-status status-error';
+            }
+        }
+
+        function addLoad() {
+            const loadsList = document.getElementById('loadsList');
+            const newLoad = document.createElement('div');
+            newLoad.className = 'load-item';
+            newLoad.innerHTML = `
+                <input type="text" class="load-input" placeholder="Nombre de la carga">
+                <input type="number" class="load-input" placeholder="Potencia (kW)" value="1" oninput="calculate()">
+                <input type="number" class="load-input" placeholder="Factor Potencia" value="0.90" step="0.01" min="0.1" max="1" oninput="calculate()">
+                <button class="btn-remove" onclick="removeLoad(this)">🗑️</button>
+            `;
+            loadsList.appendChild(newLoad);
+            calculate();
+        }
+
+        function removeLoad(btn) {
+            const loadItem = btn.closest('.load-item');
+            const loadsList = document.getElementById('loadsList');
+            if (loadsList.children.length > 1) {
+                loadItem.remove();
+                calculate();
+            } else {
+                alert('Debe haber al menos una carga');
+            }
+        }
+
+        function updateProtection() {
+            const selected = document.querySelector('input[name="protection"]:checked').value;
+            document.querySelectorAll('.protection-option').forEach(opt => opt.classList.remove('selected'));
+            event.target.closest('.protection-option').classList.add('selected');
+        }
+
+        // Inicializar
+        calculate();
+    </script>
+</body>
+</html>

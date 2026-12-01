@@ -1,0 +1,304 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas de Control PID - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); min-height: 100vh; padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #e2e8f0; }
+        
+        .sim-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        @media (max-width: 900px) { .sim-grid { grid-template-columns: 1fr; } }
+        
+        .response-plot { background: #0f172a; border-radius: 12px; padding: 1.5rem; }
+        .response-plot h3 { color: #10b981; margin-bottom: 1rem; text-align: center; }
+        canvas { width: 100%; height: 350px; display: block; border-radius: 6px; background: #020617; }
+        
+        .controls-box { background: #f8fafc; border-radius: 12px; padding: 1.5rem; }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label { display: block; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .control-group input[type="range"] { width: 100%; height: 6px; border-radius: 3px; background: #cbd5e1; outline: none; -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+        .control-group input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; -moz-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #1e40af; cursor: pointer; }
+        .control-value { display: inline-block; background: #1e40af; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-weight: 700; font-size: 0.85rem; margin-left: 0.5rem; }
+        
+        .metrics-box { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; }
+        .metrics-box h3 { color: #92400e; margin-bottom: 1rem; }
+        .metric-item { background: white; padding: 1rem; border-radius: 6px; margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center; }
+        .metric-label { font-size: 0.9rem; color: #64748b; font-weight: 600; }
+        .metric-value { font-size: 1.3rem; font-weight: 800; color: #92400e; font-family: 'Courier New', monospace; }
+        
+        .setpoint-control { background: #dbeafe; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+        .setpoint-control h4 { color: #1e40af; margin-bottom: 0.75rem; }
+        .setpoint-slider { display: flex; align-items: center; gap: 1rem; }
+        .setpoint-slider input[type="range"] { flex: 1; }
+        
+        .theory { background: #f8fafc; border-left: 4px solid #1e40af; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula { background: #1e293b; color: #e2e8f0; padding: 0.75rem 1rem; border-radius: 6px; font-family: 'Courier New', monospace; margin: 0.5rem 0; font-size: 0.95rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.5rem; background: #1e40af; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎛️ Sistemas de Control PID</h1>
+        <div class="meta"><strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 2</div>
+
+        <div class="sim-grid">
+            <div class="response-plot">
+                <h3>📊 Respuesta del Sistema</h3>
+                <canvas id="responseCanvas"></canvas>
+            </div>
+
+            <div class="controls-box">
+                <h3>⚙️ Parámetros PID</h3>
+                
+                <div class="control-group">
+                    <label>Ganancia Proporcional (Kp)
+                        <span class="control-value" id="kpValue">1.0</span>
+                    </label>
+                    <input type="range" id="kp" min="0" max="10" value="1" step="0.1" oninput="updatePID()">
+                </div>
+
+                <div class="control-group">
+                    <label>Ganancia Integral (Ki)
+                        <span class="control-value" id="kiValue">0.1</span>
+                    </label>
+                    <input type="range" id="ki" min="0" max="5" value="0.1" step="0.1" oninput="updatePID()">
+                </div>
+
+                <div class="control-group">
+                    <label>Ganancia Derivativa (Kd)
+                        <span class="control-value" id="kdValue">0.05</span>
+                    </label>
+                    <input type="range" id="kd" min="0" max="2" value="0.05" step="0.01" oninput="updatePID()">
+                </div>
+
+                <div class="setpoint-control">
+                    <h4>🎯 Valor de Referencia (Setpoint)</h4>
+                    <div class="setpoint-slider">
+                        <input type="range" id="setpoint" min="0" max="100" value="50" oninput="updatePID()">
+                        <span class="control-value" id="setpointValue">50</span>
+                    </div>
+                </div>
+
+                <button class="tool-btn" style="width:100%; padding:0.75rem; background:#10b981; color:white; border:none; border-radius:6px; cursor:pointer; font-weight:700;" onclick="resetSystem()">🔄 Reiniciar Sistema</button>
+            </div>
+        </div>
+
+        <div class="metrics-box">
+            <h3>📈 Métricas de Desempeño</h3>
+            <div class="metric-item">
+                <span class="metric-label">Sobreimpulso (Overshoot)</span>
+                <span class="metric-value" id="overshoot">0%</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Tiempo de Establecimiento (Ts)</span>
+                <span class="metric-value" id="settlingTime">0.0 s</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Error en Estado Estacionario</span>
+                <span class="metric-value" id="steadyError">0.0</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-label">Tiempo de Subida (Tr)</span>
+                <span class="metric-value" id="riseTime">0.0 s</span>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Controlador PID</h3>
+            <ul>
+                <li><strong>Proporcional (P):</strong> Responde al error actual. Kp alto = respuesta rápida pero puede oscilar.</li>
+                <li><strong>Integral (I):</strong> Elimina el error en estado estacionario acumulando errores pasados. Ki alto = elimina error pero puede causar inestabilidad.</li>
+                <li><strong>Derivativo (D):</strong> Anticipa el futuro basándose en la tasa de cambio. Kd alto = reduce sobreimpulso pero amplifica ruido.</li>
+                <li><strong>Sobreimpulso:</strong> Cuánto excede la respuesta al valor final. Ideal < 10%.</li>
+                <li><strong>Tiempo de establecimiento:</strong> Tiempo para que la respuesta permanezca dentro del ±2% del valor final.</li>
+            </ul>
+            <div class="formula">u(t) = Kp·e(t) + Ki·∫e(t)dt + Kd·de(t)/dt</div>
+            <div class="formula">Sobreimpulso % = ((Ymax - Yfinal) / Yfinal) × 100</div>
+            <div class="formula">Ts (2%) ≈ 4 / (ζ·ωn) [segundos]</div>
+        </div>
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('responseCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let kp = 1, ki = 0.1, kd = 0.05;
+        let setpoint = 50;
+        let systemOutput = 0;
+        let previousError = 0;
+        let integral = 0;
+        let time = 0;
+        let responseHistory = [];
+        let setpointHistory = [];
+        let maxOutput = 0;
+        let settlingTime = 0;
+        let riseTime = 0;
+        let firstCrossing = false;
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function updatePID() {
+            kp = parseFloat(document.getElementById('kp').value);
+            ki = parseFloat(document.getElementById('ki').value);
+            kd = parseFloat(document.getElementById('kd').value);
+            setpoint = parseInt(document.getElementById('setpoint').value);
+
+            document.getElementById('kpValue').textContent = kp.toFixed(1);
+            document.getElementById('kiValue').textContent = ki.toFixed(1);
+            document.getElementById('kdValue').textContent = kd.toFixed(2);
+            document.getElementById('setpointValue').textContent = setpoint;
+        }
+
+        function resetSystem() {
+            systemOutput = 0;
+            previousError = 0;
+            integral = 0;
+            time = 0;
+            responseHistory = [];
+            setpointHistory = [];
+            maxOutput = 0;
+            settlingTime = 0;
+            riseTime = 0;
+            firstCrossing = false;
+        }
+
+        function simulatePID() {
+            const error = setpoint - systemOutput;
+            integral += error * 0.016;
+            const derivative = (error - previousError) / 0.016;
+            
+            const control = kp * error + ki * integral + kd * derivative;
+            
+            // Simulación de sistema de segundo orden
+            const acceleration = control - 0.5 * systemOutput - 0.3 * (systemOutput - (responseHistory[responseHistory.length - 1] || 0));
+            systemOutput += acceleration * 0.016;
+            
+            if (systemOutput < 0) systemOutput = 0;
+            if (systemOutput > 150) systemOutput = 150;
+            
+            previousError = error;
+            time += 0.016;
+            
+            responseHistory.push(systemOutput);
+            setpointHistory.push(setpoint);
+            
+            if (responseHistory.length > 500) {
+                responseHistory.shift();
+                setpointHistory.shift();
+            }
+            
+            // Calcular métricas
+            if (systemOutput > maxOutput) maxOutput = systemOutput;
+            
+            if (!firstCrossing && systemOutput >= setpoint * 0.9) {
+                riseTime = time;
+                firstCrossing = true;
+            }
+            
+            if (Math.abs(systemOutput - setpoint) < setpoint * 0.02 && time > 1) {
+                if (settlingTime === 0) settlingTime = time;
+            }
+        }
+
+        function drawResponse() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            ctx.fillStyle = '#020617';
+            ctx.fillRect(0, 0, w, h);
+
+            // Grid
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 10; i++) {
+                const x = (i / 10) * w;
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+            }
+            for (let i = 0; i <= 5; i++) {
+                const y = (i / 5) * h;
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+            }
+
+            if (responseHistory.length < 2) return;
+
+            const maxVal = Math.max(100, ...responseHistory, setpoint);
+            const scaleY = (h - 40) / maxVal;
+            const scaleX = w / 500;
+
+            // Setpoint (línea punteada)
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            const spY = h - 20 - setpoint * scaleY;
+            ctx.moveTo(0, spY);
+            ctx.lineTo(w, spY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('Setpoint: ' + setpoint, 10, spY - 5);
+
+            // Respuesta del sistema
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 3;
+            ctx.shadowColor = '#10b981';
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            
+            for (let i = 0; i < responseHistory.length; i++) {
+                const x = i * scaleX;
+                const y = h - 20 - responseHistory[i] * scaleY;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+
+            // Etiquetas
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '11px Arial';
+            ctx.textAlign = 'right';
+            ctx.fillText('Tiempo →', w - 10, h - 5);
+            ctx.textAlign = 'left';
+            ctx.fillText('Salida', 10, 15);
+
+            // Actualizar métricas en UI
+            const overshoot = maxOutput > setpoint ? ((maxOutput - setpoint) / setpoint * 100) : 0;
+            const steadyError = Math.abs(systemOutput - setpoint);
+            
+            document.getElementById('overshoot').textContent = overshoot.toFixed(1) + '%';
+            document.getElementById('settlingTime').textContent = settlingTime > 0 ? settlingTime.toFixed(1) + ' s' : '> 5 s';
+            document.getElementById('steadyError').textContent = steadyError.toFixed(1);
+            document.getElementById('riseTime').textContent = riseTime > 0 ? riseTime.toFixed(1) + ' s' : '-';
+        }
+
+        function animate() {
+            simulatePID();
+            drawResponse();
+            requestAnimationFrame(animate);
+        }
+
+        updatePID();
+        animate();
+    </script>
+</body>
+</html>

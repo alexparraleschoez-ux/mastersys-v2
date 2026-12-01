@@ -1,0 +1,429 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automatización Básica - PLC - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .plc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 768px) { .plc-grid { grid-template-columns: 1fr; } }
+        .ladder-diagram {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 2rem;
+            color: white;
+        }
+        .ladder-diagram h3 { color: #fbbf24; margin-bottom: 1.5rem; }
+        .ladder-rung {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #10b981;
+        }
+        .ladder-rung.active {
+            border-left-color: #fbbf24;
+            background: #334155;
+        }
+        .rung-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        .rung-number {
+            background: #10b981;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        .rung-status {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+        .ladder-logic {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+        }
+        .contact {
+            padding: 0.5rem 1rem;
+            background: #475569;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+        .contact:hover { border-color: #fbbf24; }
+        .contact.active {
+            background: #10b981;
+            border-color: #059669;
+        }
+        .contact.not-active {
+            background: #ef4444;
+            border-color: #dc2626;
+        }
+        .coil {
+            padding: 0.5rem 1rem;
+            background: #3b82f6;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+        .coil.energized {
+            background: #10b981;
+            box-shadow: 0 0 15px #10b981;
+        }
+        .operator {
+            color: #fbbf24;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        .io-panel {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .io-panel h3 { color: #1e40af; margin-bottom: 1rem; }
+        .io-section {
+            margin-bottom: 1.5rem;
+        }
+        .io-section h4 {
+            color: #475569;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+        }
+        .io-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem;
+            background: white;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            border: 2px solid #e2e8f0;
+        }
+        .io-label { font-weight: 600; color: #1e293b; }
+        .io-indicator {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            transition: all 0.3s;
+        }
+        .io-indicator.on {
+            background: #10b981;
+            box-shadow: 0 0 10px #10b981;
+        }
+        .io-button {
+            padding: 0.5rem 1rem;
+            background: #1e40af;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .io-button:hover { background: #1e3a8a; }
+        .io-button.active {
+            background: #10b981;
+        }
+        .status-display {
+            background: #1e293b;
+            color: #10b981;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            min-height: 80px;
+        }
+        .status-label {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+        .info-box {
+            background: #dbeafe;
+            border-left: 4px solid #3b82f6;
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1rem;
+        }
+        .info-box p { color: #1e40af; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏭 Automatización Básica - PLC</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 9
+        </div>
+
+        <div class="info-box">
+            <p>💡 <strong>Instrucciones:</strong> Haz clic en los contactos (I0.0, I0.1, I0.2) para cambiar su estado y observa cómo se activan las salidas (Q0.0, Q0.1).</p>
+        </div>
+
+        <div class="plc-grid">
+            <div class="ladder-diagram">
+                <h3>📐 Diagrama Ladder (Lógica de Escalera)</h3>
+
+                <div class="ladder-rung" id="rung1">
+                    <div class="rung-header">
+                        <span class="rung-number">Rung 1</span>
+                        <span class="rung-status">AND Logic</span>
+                    </div>
+                    <div class="ladder-logic">
+                        <span class="contact" id="contact1" onclick="toggleContact(1)">I0.0</span>
+                        <span class="operator">AND</span>
+                        <span class="contact" id="contact2" onclick="toggleContact(2)">I0.1</span>
+                        <span class="operator">→</span>
+                        <span class="coil" id="coil1">Q0.0</span>
+                    </div>
+                </div>
+
+                <div class="ladder-rung" id="rung2">
+                    <div class="rung-header">
+                        <span class="rung-number">Rung 2</span>
+                        <span class="rung-status">OR Logic</span>
+                    </div>
+                    <div class="ladder-logic">
+                        <span class="contact" id="contact3" onclick="toggleContact(3)">I0.0</span>
+                        <span class="operator">OR</span>
+                        <span class="contact" id="contact4" onclick="toggleContact(4)">I0.2</span>
+                        <span class="operator">→</span>
+                        <span class="coil" id="coil2">Q0.1</span>
+                    </div>
+                </div>
+
+                <div class="ladder-rung" id="rung3">
+                    <div class="rung-header">
+                        <span class="rung-number">Rung 3</span>
+                        <span class="rung-status">NOT Logic</span>
+                    </div>
+                    <div class="ladder-logic">
+                        <span class="contact" id="contact5" onclick="toggleContact(5)">I0.1</span>
+                        <span class="operator">NOT</span>
+                        <span class="operator">→</span>
+                        <span class="coil" id="coil3">Q0.2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="io-panel">
+                <h3>🔌 Panel de Entradas y Salidas</h3>
+
+                <div class="io-section">
+                    <h4>Entradas Digitales (Inputs)</h4>
+                    <div class="io-item">
+                        <span class="io-label">I0.0 - Botón 1</span>
+                        <button class="io-button" id="btnI00" onclick="toggleInput('I00')">OFF</button>
+                    </div>
+                    <div class="io-item">
+                        <span class="io-label">I0.1 - Botón 2</span>
+                        <button class="io-button" id="btnI01" onclick="toggleInput('I01')">OFF</button>
+                    </div>
+                    <div class="io-item">
+                        <span class="io-label">I0.2 - Botón 3</span>
+                        <button class="io-button" id="btnI02" onclick="toggleInput('I02')">OFF</button>
+                    </div>
+                </div>
+
+                <div class="io-section">
+                    <h4>Salidas Digitales (Outputs)</h4>
+                    <div class="io-item">
+                        <span class="io-label">Q0.0 - Motor</span>
+                        <div class="io-indicator" id="indicatorQ00"></div>
+                    </div>
+                    <div class="io-item">
+                        <span class="io-label">Q0.1 - Válvula</span>
+                        <div class="io-indicator" id="indicatorQ01"></div>
+                    </div>
+                    <div class="io-item">
+                        <span class="io-label">Q0.2 - Alarma</span>
+                        <div class="io-indicator" id="indicatorQ02"></div>
+                    </div>
+                </div>
+
+                <div class="status-display">
+                    <div class="status-label">📟 Estado del PLC:</div>
+                    <div id="plcStatus">PLC en modo RUN. Escaneando programa...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 PLC (Programmable Logic Controller)</h3>
+            <ul>
+                <li><strong>Definición:</strong> Computadora industrial diseñada para automatización de procesos electromecánicos.</li>
+                <li><strong>Diagrama Ladder:</strong> Lenguaje de programación gráfico que simula circuitos de relés.</li>
+                <li><strong>Rung (Escalón):</strong> Cada línea del programa ladder representa una lógica de control.</li>
+                <li><strong>Contactos:</strong> Representan entradas (I) o condiciones lógicas (normally open/closed).</li>
+                <li><strong>Bobinas (Coils):</strong> Representan salidas (Q) que se activan según la lógica.</li>
+                <li><strong>Ciclo de escaneo:</strong> El PLC lee entradas, ejecuta programa y actualiza salidas continuamente.</li>
+            </ul>
+            <div class="formula">AND: Q = I1 · I2 (ambas entradas deben estar activas)</div>
+            <div class="formula">OR: Q = I1 + I2 (al menos una entrada activa)</div>
+            <div class="formula">NOT: Q = I' (salida inversa a la entrada)</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const inputs = {
+            I00: false,
+            I01: false,
+            I02: false
+        };
+
+        function toggleInput(input) {
+            inputs[input] = !inputs[input];
+            const btn = document.getElementById('btn' + input);
+            btn.textContent = inputs[input] ? 'ON' : 'OFF';
+            btn.classList.toggle('active');
+
+            updateLadderLogic();
+        }
+
+        function toggleContact(contactNum) {
+            const contact = document.getElementById('contact' + contactNum);
+            contact.classList.toggle('active');
+
+            // Mapear contactos a entradas
+            const contactMap = {
+                1: 'I00',
+                2: 'I01',
+                3: 'I00',
+                4: 'I02',
+                5: 'I01'
+            };
+
+            const inputId = contactMap[contactNum];
+            if (inputId) {
+                inputs[inputId] = !inputs[inputId];
+                const btn = document.getElementById('btn' + inputId);
+                btn.textContent = inputs[inputId] ? 'ON' : 'OFF';
+                btn.classList.toggle('active');
+            }
+
+            updateLadderLogic();
+        }
+
+        function updateLadderLogic() {
+            // Rung 1: AND logic (I0.0 AND I0.1 → Q0.0)
+            const rung1 = document.getElementById('rung1');
+            const contact1 = document.getElementById('contact1');
+            const contact2 = document.getElementById('contact2');
+            const coil1 = document.getElementById('coil1');
+
+            contact1.className = 'contact ' + (inputs.I00 ? 'active' : 'not-active');
+            contact2.className = 'contact ' + (inputs.I01 ? 'active' : 'not-active');
+
+            const q00 = inputs.I00 && inputs.I01;
+            coil1.className = 'coil ' + (q00 ? 'energized' : '');
+            rung1.classList.toggle('active', q00);
+
+            // Rung 2: OR logic (I0.0 OR I0.2 → Q0.1)
+            const rung2 = document.getElementById('rung2');
+            const contact3 = document.getElementById('contact3');
+            const contact4 = document.getElementById('contact4');
+            const coil2 = document.getElementById('coil2');
+
+            contact3.className = 'contact ' + (inputs.I00 ? 'active' : 'not-active');
+            contact4.className = 'contact ' + (inputs.I02 ? 'active' : 'not-active');
+
+            const q01 = inputs.I00 || inputs.I02;
+            coil2.className = 'coil ' + (q01 ? 'energized' : '');
+            rung2.classList.toggle('active', q01);
+
+            // Rung 3: NOT logic (NOT I0.1 → Q0.2)
+            const rung3 = document.getElementById('rung3');
+            const contact5 = document.getElementById('contact5');
+            const coil3 = document.getElementById('coil3');
+
+            contact5.className = 'contact ' + (inputs.I01 ? 'not-active' : 'active');
+
+            const q02 = !inputs.I01;
+            coil3.className = 'coil ' + (q02 ? 'energized' : '');
+            rung3.classList.toggle('active', q02);
+
+            // Actualizar indicadores de salida
+            document.getElementById('indicatorQ00').classList.toggle('on', q00);
+            document.getElementById('indicatorQ01').classList.toggle('on', q01);
+            document.getElementById('indicatorQ02').classList.toggle('on', q02);
+
+            // Actualizar estado del PLC
+            const statusText = `I0.0=${inputs.I00 ? '1' : '0'}, I0.1=${inputs.I01 ? '1' : '0'}, I0.2=${inputs.I02 ? '1' : '0'} → Q0.0=${q00 ? '1' : '0'}, Q0.1=${q01 ? '1' : '0'}, Q0.2=${q02 ? '1' : '0'}`;
+            document.getElementById('plcStatus').textContent = statusText;
+        }
+
+        // Inicializar
+        updateLadderLogic();
+    </script>
+</body>
+</html>

@@ -1,0 +1,810 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunicación Serial UART/SPI/I2C - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .protocol-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .protocol-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 1rem;
+            background: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .protocol-btn:hover { border-color: #1e40af; transform: translateY(-2px); }
+        .protocol-btn.active {
+            background: #1e40af;
+            color: white;
+            border-color: #1e40af;
+        }
+        .protocol-btn .proto-icon { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+        .protocol-btn .proto-speed { font-size: 0.75rem; opacity: 0.8; margin-top: 0.25rem; }
+        
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) { .simulator-grid { grid-template-columns: 1fr; } }
+        
+        .waveform-display {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .waveform-display h3 { color: #fbbf24; margin-bottom: 1rem; text-align: center; }
+        canvas { width: 100%; height: 350px; display: block; border-radius: 6px; }
+        
+        .controls-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .control-group input[type="range"],
+        .control-group input[type="number"],
+        .control-group select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+        }
+        .control-group input[type="range"] {
+            height: 6px;
+            border-radius: 3px;
+            background: #cbd5e1;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            padding: 0;
+        }
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+        }
+        .control-group input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+            border: none;
+        }
+        .control-value {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+        .btn {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: all 0.2s;
+        }
+        .btn-primary { background: #1e40af; color: white; }
+        .btn-primary:hover { background: #1e3a8a; }
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; }
+        
+        .data-display {
+            background: #1e293b;
+            color: #10b981;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            min-height: 100px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        .data-label {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .comparison-table {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+        }
+        .comparison-table h3 { color: #1e40af; margin-bottom: 1rem; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        th, td {
+            padding: 0.75rem;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        th {
+            background: #1e40af;
+            color: white;
+            font-weight: 700;
+        }
+        tr:nth-child(even) { background: #f1f5f9; }
+        .highlight { background: #fef3c7 !important; font-weight: 700; }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+        }
+        .stat-label { font-size: 0.8rem; color: #64748b; margin-bottom: 0.5rem; }
+        .stat-value { font-size: 1.5rem; font-weight: 800; color: #1e40af; }
+        .stat-unit { font-size: 0.8rem; color: #94a3b8; }
+        
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📡 Comunicación Serial - UART / SPI / I2C</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 3
+        </div>
+
+        <div class="protocol-selector">
+            <button class="protocol-btn active" onclick="selectProtocol('UART')">
+                <span class="proto-icon">🔌</span>
+                UART
+                <span class="proto-speed">Hasta 115,200 bps</span>
+            </button>
+            <button class="protocol-btn" onclick="selectProtocol('SPI')">
+                <span class="proto-icon">⚡</span>
+                SPI
+                <span class="proto-speed">Hasta 50 Mbps</span>
+            </button>
+            <button class="protocol-btn" onclick="selectProtocol('I2C')">
+                <span class="proto-icon">🔗</span>
+                I2C
+                <span class="proto-speed">Hasta 3.4 Mbps</span>
+            </button>
+        </div>
+
+        <div class="simulator-grid">
+            <div class="waveform-display">
+                <h3>📊 Diagrama de Tiempo - <span id="protoName">UART</span></h3>
+                <canvas id="waveformCanvas"></canvas>
+            </div>
+
+            <div class="controls-box">
+                <h3>🎛️ Parámetros</h3>
+
+                <div class="control-group">
+                    <label>Dato a Transmitir (Hex)
+                        <span class="control-value" id="dataValue">0x41</span>
+                    </label>
+                    <input type="number" id="dataByte" min="0" max="255" value="65" oninput="updateData()">
+                </div>
+
+                <div class="control-group" id="baudGroup">
+                    <label>Velocidad (Baud Rate)
+                        <span class="control-value" id="baudValue">9600 bps</span>
+                    </label>
+                    <select id="baudRate" onchange="updateBaud()">
+                        <option value="1200">1200 bps</option>
+                        <option value="2400">2400 bps</option>
+                        <option value="4800">4800 bps</option>
+                        <option value="9600" selected>9600 bps</option>
+                        <option value="19200">19200 bps</option>
+                        <option value="38400">38400 bps</option>
+                        <option value="57600">57600 bps</option>
+                        <option value="115200">115200 bps</option>
+                    </select>
+                </div>
+
+                <div class="control-group" id="clockGroup" style="display:none;">
+                    <label>Frecuencia de Reloj (MHz)
+                        <span class="control-value" id="clockValue">1 MHz</span>
+                    </label>
+                    <input type="range" id="clockFreq" min="0.1" max="50" value="1" step="0.1" oninput="updateClock()">
+                </div>
+
+                <div class="control-group">
+                    <label>Bits de Datos
+                        <span class="control-value" id="bitsValue">8 bits</span>
+                    </label>
+                    <select id="dataBits" onchange="updateBits()">
+                        <option value="7">7 bits</option>
+                        <option value="8" selected>8 bits</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-success" onclick="transmitData()">📤 Transmitir Dato</button>
+                <button class="btn btn-primary" onclick="toggleAutoTransmit()" id="autoBtn">🔄 Auto-Transmitir: OFF</button>
+            </div>
+        </div>
+
+        <div class="data-display">
+            <div class="data-label">📟 Registro de Transmisión:</div>
+            <div id="transmissionLog">Esperando transmisión...</div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Velocidad</div>
+                <div class="stat-value" id="statSpeed">9600</div>
+                <div class="stat-unit">bps</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Tiempo/Byte</div>
+                <div class="stat-value" id="statTime">1.04</div>
+                <div class="stat-unit">ms</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Bytes/Segundo</div>
+                <div class="stat-value" id="statBytes">960</div>
+                <div class="stat-unit">B/s</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Hilos</div>
+                <div class="stat-value" id="statWires">2</div>
+                <div class="stat-unit">TX + RX</div>
+            </div>
+        </div>
+
+        <div class="comparison-table">
+            <h3>📋 Comparativa de Protocolos Seriales</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Característica</th>
+                        <th>UART</th>
+                        <th>SPI</th>
+                        <th>I2C</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Velocidad Máx</strong></td>
+                        <td>115 kbps</td>
+                        <td class="highlight">50 Mbps</td>
+                        <td>3.4 Mbps</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nº de Hilos</strong></td>
+                        <td>2 (TX, RX)</td>
+                        <td class="highlight">4 (MOSI, MISO, SCK, SS)</td>
+                        <td>2 (SDA, SCL)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Topología</strong></td>
+                        <td>Punto a punto</td>
+                        <td>Maestro-Esclavo</td>
+                        <td class="highlight">Multi-maestro</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Direccionalidad</strong></td>
+                        <td>Full-duplex</td>
+                        <td class="highlight">Full-duplex</td>
+                        <td>Half-duplex</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Direcciones</strong></td>
+                        <td>No</td>
+                        <td>Por SS</td>
+                        <td class="highlight">7 o 10 bits</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dispositivos Máx</strong></td>
+                        <td>2</td>
+                        <td>Múltiples (1 SS c/u)</td>
+                        <td class="highlight">127 (7-bit)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Aplicación Típica</strong></td>
+                        <td>GPS, Bluetooth</td>
+                        <td class="highlight">SD Cards, Displays</td>
+                        <td>Sensores, EEPROM</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Protocolos de Comunicación Serial</h3>
+            <ul>
+                <li><strong>UART (Universal Asynchronous Receiver-Transmitter):</strong> Asíncrono, sin reloj compartido. Usa start bit, data bits, parity bit (opcional) y stop bit. Simple pero lento.</li>
+                <li><strong>SPI (Serial Peripheral Interface):</strong> Síncrono, maestro-esclavo, full-duplex. Muy rápido. Usa 4 hilos: MOSI (datos maestro→esclavo), MISO (esclavo→maestro), SCK (reloj), SS (selección de esclavo).</li>
+                <li><strong>I2C (Inter-Integrated Circuit):</strong> Síncrono, multi-maestro, half-duplex. Solo 2 hilos (SDA datos, SCL reloj). Cada dispositivo tiene dirección única. Ideal para sensores.</li>
+                <li><strong>USART:</strong> UART con capacidad síncrona (modo híbrido).</li>
+            </ul>
+            <div class="formula">UART: 1 start + 8 data + 1 stop = 10 bits/byte</div>
+            <div class="formula">Tiempo/byte = 10 / BaudRate [segundos]</div>
+            <div class="formula">SPI: Velocidad = Fclock / 2 (típicamente)</div>
+            <div class="formula">I2C: Dirección 7-bit = 128 dispositivos posibles</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('waveformCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let currentProtocol = 'UART';
+        let dataByte = 65; // 0x41 = 'A'
+        let baudRate = 9600;
+        let clockFreq = 1;
+        let dataBits = 8;
+        let autoTransmit = false;
+        let autoInterval = null;
+        let animationProgress = 0;
+        let isTransmitting = false;
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function selectProtocol(proto) {
+            currentProtocol = proto;
+            document.querySelectorAll('.protocol-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.closest('.protocol-btn').classList.add('active');
+            document.getElementById('protoName').textContent = proto;
+
+            // Mostrar/ocultar controles específicos
+            const baudGroup = document.getElementById('baudGroup');
+            const clockGroup = document.getElementById('clockGroup');
+            
+            if (proto === 'UART') {
+                baudGroup.style.display = 'block';
+                clockGroup.style.display = 'none';
+                updateStats(2, baudRate);
+            } else if (proto === 'SPI') {
+                baudGroup.style.display = 'none';
+                clockGroup.style.display = 'block';
+                updateStats(4, clockFreq * 1000000);
+            } else if (proto === 'I2C') {
+                baudGroup.style.display = 'none';
+                clockGroup.style.display = 'block';
+                updateStats(2, clockFreq * 1000000);
+            }
+        }
+
+        function updateData() {
+            dataByte = parseInt(document.getElementById('dataByte').value) || 0;
+            if (dataByte > 255) dataByte = 255;
+            if (dataByte < 0) dataByte = 0;
+            document.getElementById('dataValue').textContent = '0x' + dataByte.toString(16).toUpperCase().padStart(2, '0');
+        }
+
+        function updateBaud() {
+            baudRate = parseInt(document.getElementById('baudRate').value);
+            document.getElementById('baudValue').textContent = baudRate + ' bps';
+            updateStats(2, baudRate);
+        }
+
+        function updateClock() {
+            clockFreq = parseFloat(document.getElementById('clockFreq').value);
+            document.getElementById('clockValue').textContent = clockFreq + ' MHz';
+            const speed = clockFreq * 1000000;
+            const wires = currentProtocol === 'SPI' ? 4 : 2;
+            updateStats(wires, speed);
+        }
+
+        function updateBits() {
+            dataBits = parseInt(document.getElementById('dataBits').value);
+            document.getElementById('bitsValue').textContent = dataBits + ' bits';
+        }
+
+        function updateStats(wires, speed) {
+            document.getElementById('statSpeed').textContent = speed >= 1000000 ? (speed/1000000).toFixed(1) + 'M' : speed >= 1000 ? (speed/1000).toFixed(0) + 'k' : speed;
+            const bitsPerByte = currentProtocol === 'UART' ? 10 : (dataBits + 2);
+            const timePerByte = (bitsPerByte / speed) * 1000;
+            document.getElementById('statTime').textContent = timePerByte.toFixed(2);
+            document.getElementById('statBytes').textContent = Math.floor(speed / bitsPerByte);
+            document.getElementById('statWires').textContent = wires;
+        }
+
+        function transmitData() {
+            isTransmitting = true;
+            animationProgress = 0;
+            
+            const binary = dataByte.toString(2).padStart(dataBits, '0');
+            const hex = '0x' + dataByte.toString(16).toUpperCase().padStart(2, '0');
+            const ascii = dataByte >= 32 && dataByte <= 126 ? String.fromCharCode(dataByte) : '?';
+            
+            let logMsg = '📤 Transmitiendo: ' + hex + ' (' + binary + ') = "' + ascii + '"';
+            
+            if (currentProtocol === 'UART') {
+                logMsg += ' @ ' + baudRate + ' baud';
+            } else {
+                logMsg += ' @ ' + clockFreq + ' MHz';
+            }
+            
+            appendLog(logMsg);
+            
+            setTimeout(() => {
+                isTransmitting = false;
+                appendLog('✅ Transmisión completada');
+            }, 2000);
+        }
+
+        function appendLog(message) {
+            const log = document.getElementById('transmissionLog');
+            const time = new Date().toLocaleTimeString();
+            log.innerHTML = '<div><span style="color:#94a3b8;">[' + time + ']</span> ' + message + '</div>' + log.innerHTML;
+        }
+
+        function toggleAutoTransmit() {
+            autoTransmit = !autoTransmit;
+            const btn = document.getElementById('autoBtn');
+            
+            if (autoTransmit) {
+                btn.textContent = '🔄 Auto-Transmitir: ON';
+                btn.style.background = '#ef4444';
+                autoInterval = setInterval(() => {
+                    dataByte = Math.floor(Math.random() * 256);
+                    document.getElementById('dataByte').value = dataByte;
+                    updateData();
+                    transmitData();
+                }, 1500);
+            } else {
+                btn.textContent = '🔄 Auto-Transmitir: OFF';
+                btn.style.background = '#10b981';
+                if (autoInterval) {
+                    clearInterval(autoInterval);
+                    autoInterval = null;
+                }
+            }
+        }
+
+        function drawWaveform() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            // Fondo
+            ctx.fillStyle = '#020617';
+            ctx.fillRect(0, 0, w, h);
+
+            // Cuadrícula
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 10; i++) {
+                const x = (i / 10) * w;
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, h);
+                ctx.stroke();
+            }
+            for (let i = 0; i <= 6; i++) {
+                const y = (i / 6) * h;
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+                ctx.stroke();
+            }
+
+            const binary = dataByte.toString(2).padStart(dataBits, '0');
+            const numBits = currentProtocol === 'UART' ? dataBits + 2 : dataBits;
+            const bitWidth = (w - 100) / numBits;
+            const highY = h * 0.25;
+            const lowY = h * 0.75;
+            const midY = h / 2;
+
+            if (currentProtocol === 'UART') {
+                drawUARTWaveform(binary, bitWidth, highY, lowY, midY, w, h);
+            } else if (currentProtocol === 'SPI') {
+                drawSPIWaveform(binary, bitWidth, highY, lowY, midY, w, h);
+            } else if (currentProtocol === 'I2C') {
+                drawI2CWaveform(binary, bitWidth, highY, lowY, midY, w, h);
+            }
+
+            // Leyenda
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 14px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText(currentProtocol + ' - Dato: 0x' + dataByte.toString(16).toUpperCase().padStart(2, '0') + ' (' + binary + ')', 10, 25);
+        }
+
+        function drawUARTWaveform(binary, bitWidth, highY, lowY, midY, w, h) {
+            // Start bit (LOW)
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(50, highY);
+            ctx.lineTo(50, lowY);
+            ctx.lineTo(50 + bitWidth, lowY);
+            ctx.stroke();
+
+            ctx.fillStyle = '#10b981';
+            ctx.font = 'bold 11px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('START', 50 + bitWidth/2, highY - 10);
+
+            // Data bits (LSB first)
+            for (let i = 0; i < binary.length; i++) {
+                const bit = binary[binary.length - 1 - i]; // LSB first
+                const x = 50 + bitWidth + i * bitWidth;
+                const y = bit === '1' ? highY : lowY;
+                
+                ctx.strokeStyle = bit === '1' ? '#3b82f6' : '#ef4444';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(x, midY);
+                ctx.lineTo(x, y);
+                ctx.lineTo(x + bitWidth, y);
+                ctx.stroke();
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '10px Arial';
+                ctx.fillText('b' + i, x + bitWidth/2, lowY + 20);
+            }
+
+            // Stop bit (HIGH)
+            const stopX = 50 + bitWidth + binary.length * bitWidth;
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(stopX, lowY);
+            ctx.lineTo(stopX, highY);
+            ctx.lineTo(stopX + bitWidth, highY);
+            ctx.stroke();
+
+            ctx.fillStyle = '#10b981';
+            ctx.font = 'bold 11px Arial';
+            ctx.fillText('STOP', stopX + bitWidth/2, highY - 10);
+
+            // Eje de tiempo
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(50, midY + 50);
+            ctx.lineTo(stopX + bitWidth, midY + 50);
+            ctx.stroke();
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '11px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Tiempo →', (50 + stopX + bitWidth) / 2, midY + 70);
+        }
+
+        function drawSPIWaveform(binary, bitWidth, highY, lowY, midY, w, h) {
+            const signals = ['MOSI', 'MISO', 'SCK', 'SS'];
+            const colors = ['#3b82f6', '#10b981', '#fbbf24', '#ef4444'];
+            const spacing = (h - 80) / signals.length;
+
+            signals.forEach((signal, idx) => {
+                const y = 40 + idx * spacing;
+                
+                // Etiqueta
+                ctx.fillStyle = colors[idx];
+                ctx.font = 'bold 12px Arial';
+                ctx.textAlign = 'left';
+                ctx.fillText(signal, 10, y + 5);
+
+                // Línea de señal
+                ctx.strokeStyle = colors[idx];
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+
+                for (let i = 0; i < binary.length; i++) {
+                    const x = 80 + i * bitWidth;
+                    let value;
+                    
+                    if (signal === 'MOSI') {
+                        value = binary[i] === '1' ? highY : lowY;
+                    } else if (signal === 'MISO') {
+                        value = binary[binary.length - 1 - i] === '1' ? highY : lowY;
+                    } else if (signal === 'SCK') {
+                        value = (i % 2 === 0) ? highY : lowY;
+                    } else if (signal === 'SS') {
+                        value = lowY; // SS activo en LOW
+                    }
+
+                    const yPos = y + (value - midY) * 0.3;
+                    if (i === 0) ctx.moveTo(x, yPos);
+                    else ctx.lineTo(x, yPos);
+                }
+                ctx.stroke();
+            });
+        }
+
+        function drawI2CWaveform(binary, bitWidth, highY, lowY, midY, w, h) {
+            const signals = ['SDA', 'SCL'];
+            const colors = ['#3b82f6', '#fbbf24'];
+            const spacing = 100;
+
+            signals.forEach((signal, idx) => {
+                const y = 60 + idx * spacing;
+                
+                // Etiqueta
+                ctx.fillStyle = colors[idx];
+                ctx.font = 'bold 12px Arial';
+                ctx.textAlign = 'left';
+                ctx.fillText(signal, 10, y + 5);
+
+                // START condition (SDA baja mientras SCL alta)
+                ctx.strokeStyle = colors[idx];
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                
+                if (signal === 'SDA') {
+                    ctx.moveTo(50, highY);
+                    ctx.lineTo(80, highY);
+                    ctx.lineTo(80, lowY);
+                    ctx.lineTo(100, lowY);
+                } else {
+                    ctx.moveTo(50, highY);
+                    ctx.lineTo(100, highY);
+                }
+                ctx.stroke();
+
+                ctx.fillStyle = '#10b981';
+                ctx.font = 'bold 11px Arial';
+                ctx.fillText('START', 60, y - 15);
+
+                // Address + R/W bit (7 bits address + 1 bit R/W)
+                const address = '1010000'; // Dirección ejemplo
+                const rw = '1'; // Read
+                const fullData = address + rw + binary;
+
+                for (let i = 0; i < fullData.length; i++) {
+                    const x = 100 + i * (bitWidth * 0.7);
+                    const bit = fullData[i];
+                    
+                    ctx.strokeStyle = colors[idx];
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+
+                    if (signal === 'SDA') {
+                        const yBit = bit === '1' ? highY : lowY;
+                        ctx.moveTo(x, midY);
+                        ctx.lineTo(x, yBit);
+                        ctx.lineTo(x + bitWidth * 0.7, yBit);
+                    } else {
+                        // SCL: clock pulses
+                        if (i % 2 === 0) {
+                            ctx.moveTo(x, highY);
+                            ctx.lineTo(x + bitWidth * 0.35, highY);
+                            ctx.lineTo(x + bitWidth * 0.35, lowY);
+                            ctx.lineTo(x + bitWidth * 0.7, lowY);
+                        } else {
+                            ctx.moveTo(x, lowY);
+                            ctx.lineTo(x + bitWidth * 0.7, lowY);
+                        }
+                    }
+                    ctx.stroke();
+                }
+
+                // STOP condition
+                const stopX = 100 + fullData.length * (bitWidth * 0.7);
+                ctx.strokeStyle = colors[idx];
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                if (signal === 'SDA') {
+                    ctx.moveTo(stopX, lowY);
+                    ctx.lineTo(stopX + 20, lowY);
+                    ctx.lineTo(stopX + 20, highY);
+                    ctx.lineTo(stopX + 50, highY);
+                } else {
+                    ctx.moveTo(stopX, highY);
+                    ctx.lineTo(stopX + 50, highY);
+                }
+                ctx.stroke();
+
+                ctx.fillStyle = '#ef4444';
+                ctx.font = 'bold 11px Arial';
+                ctx.fillText('STOP', stopX + 10, y - 15);
+            });
+        }
+
+        function animate() {
+            drawWaveform();
+            requestAnimationFrame(animate);
+        }
+
+        // Inicializar
+        updateData();
+        updateStats(2, baudRate);
+        animate();
+    </script>
+</body>
+</html>

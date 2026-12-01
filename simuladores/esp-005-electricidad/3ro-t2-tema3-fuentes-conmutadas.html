@@ -1,0 +1,335 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuentes Conmutadas - Buck Converter - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #27ae60 0%, #229954 100%); min-height: 100vh; padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #e2e8f0; }
+        .sim-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        @media (max-width: 900px) { .sim-grid { grid-template-columns: 1fr; } }
+        .waveform-display { background: #0f172a; border-radius: 12px; padding: 1.5rem; }
+        .waveform-display h3 { color: #10b981; margin-bottom: 1rem; text-align: center; }
+        canvas { width: 100%; height: 250px; display: block; border-radius: 6px; background: #020617; margin-bottom: 1rem; }
+        .controls-box { background: #f8fafc; border-radius: 8px; padding: 1.5rem; }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label { display: block; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .control-group input[type="range"] { width: 100%; height: 6px; border-radius: 3px; background: #cbd5e1; outline: none; -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+        .control-group input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; -moz-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #1e40af; cursor: pointer; }
+        .control-group input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #1e40af; cursor: pointer; border: none; }
+        .control-value { display: inline-block; background: #1e40af; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-weight: 700; font-size: 0.85rem; margin-left: 0.5rem; }
+        .results-box { background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; }
+        .results-box h3 { color: #065f46; margin-bottom: 1rem; }
+        .result-item { background: white; padding: 1rem; border-radius: 6px; margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center; }
+        .result-label { font-size: 0.9rem; color: #64748b; font-weight: 600; }
+        .result-value { font-size: 1.3rem; font-weight: 800; color: #065f46; font-family: 'Courier New', monospace; }
+        .efficiency-meter { background: #1e293b; border-radius: 8px; padding: 1rem; margin-top: 1rem; }
+        .efficiency-meter h4 { color: #10b981; margin-bottom: 0.5rem; }
+        .efficiency-bar { height: 30px; background: #334155; border-radius: 15px; overflow: hidden; position: relative; }
+        .efficiency-fill { height: 100%; background: linear-gradient(90deg, #ef4444 0%, #f59e0b 50%, #10b981 100%); transition: width 0.5s; }
+        .efficiency-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-weight: 700; }
+        .theory { background: #f8fafc; border-left: 4px solid #1e40af; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula { background: #1e293b; color: #e2e8f0; padding: 0.75rem 1rem; border-radius: 6px; font-family: 'Courier New', monospace; margin: 0.5rem 0; font-size: 0.95rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.5rem; background: #1e40af; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; transition: background 0.2s; }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ Fuentes Conmutadas - Buck Converter</h1>
+        <div class="meta"><strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 3</div>
+
+        <div class="sim-grid">
+            <div class="waveform-display">
+                <h3>📊 Formas de Onda del Buck Converter</h3>
+                <canvas id="inductorCanvas"></canvas>
+                <canvas id="capacitorCanvas"></canvas>
+                <canvas id="outputCanvas"></canvas>
+            </div>
+
+            <div class="controls-box">
+                <h3>🎛️ Parámetros de Diseño</h3>
+                <div class="control-group">
+                    <label>Voltaje de Entrada (Vin)
+                        <span class="control-value" id="vinValue">12 V</span>
+                    </label>
+                    <input type="range" id="vin" min="5" max="48" value="12" step="1">
+                </div>
+                <div class="control-group">
+                    <label>Voltaje de Salida Deseado (Vout)
+                        <span class="control-value" id="voutValue">5 V</span>
+                    </label>
+                    <input type="range" id="vout" min="1" max="24" value="5" step="0.5">
+                </div>
+                <div class="control-group">
+                    <label>Corriente de Carga (Iout)
+                        <span class="control-value" id="ioutValue">1 A</span>
+                    </label>
+                    <input type="range" id="iout" min="0.1" max="5" value="1" step="0.1">
+                </div>
+                <div class="control-group">
+                    <label>Frecuencia de Switching (kHz)
+                        <span class="control-value" id="freqValue">100 kHz</span>
+                    </label>
+                    <input type="range" id="freq" min="20" max="500" value="100" step="10">
+                </div>
+                <div class="control-group">
+                    <label>Inductancia (μH)
+                        <span class="control-value" id="indValue">47 μH</span>
+                    </label>
+                    <input type="range" id="inductance" min="10" max="500" value="47" step="5">
+                </div>
+                <div class="control-group">
+                    <label>Capacitancia (μF)
+                        <span class="control-value" id="capValue">100 μF</span>
+                    </label>
+                    <input type="range" id="capacitance" min="10" max="1000" value="100" step="10">
+                </div>
+            </div>
+        </div>
+
+        <div class="results-box">
+            <h3>📊 Resultados del Diseño</h3>
+            <div class="result-item">
+                <span class="result-label">Duty Cycle Calculado</span>
+                <span class="result-value" id="dutyResult">41.7%</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Ripple de Corriente (ΔIL)</span>
+                <span class="result-value" id="rippleCurrent">0.25 A</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Ripple de Voltaje (ΔVout)</span>
+                <span class="result-value" id="rippleVoltage">25 mV</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Corriente Pico en Inductor</span>
+                <span class="result-value" id="peakCurrent">1.13 A</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Potencia de Entrada</span>
+                <span class="result-value" id="pinResult">5.4 W</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Potencia de Salida</span>
+                <span class="result-value" id="poutResult">5.0 W</span>
+            </div>
+
+            <div class="efficiency-meter">
+                <h4>📈 Eficiencia del Convertidor</h4>
+                <div class="efficiency-bar">
+                    <div class="efficiency-fill" id="efficiencyFill" style="width: 93%;"></div>
+                    <div class="efficiency-text" id="efficiencyText">93%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Fuentes Conmutadas (Switching Power Supplies)</h3>
+            <ul>
+                <li><strong>Ventajas vs Lineales:</strong> Mayor eficiencia (80-95%), menor tamaño, menos disipación de calor.</li>
+                <li><strong>Topologías comunes:</strong> Buck (step-down), Boost (step-up), Buck-Boost, Flyback, Forward.</li>
+                <li><strong>Modo de conducción:</strong> Continuo (CCM) o Discontinuo (DCM) según la corriente en el inductor.</li>
+                <li><strong>Componentes clave:</strong> Switch (MOSFET), Inductor, Capacitor, Diodo, Controlador PWM.</li>
+                <li><strong>Ripple:</strong> Variación de corriente/voltaje debido al switching. Se minimiza con L y C adecuados.</li>
+                <li><strong>Frecuencia de switching:</strong> Típicamente 20 kHz - 1 MHz. Mayor frecuencia = componentes más pequeños.</li>
+            </ul>
+            <div class="formula">Duty Cycle: D = Vout / Vin (para Buck)</div>
+            <div class="formula">ΔIL = (Vin - Vout) × D / (L × f)</div>
+            <div class="formula">ΔVout = ΔIL / (8 × C × f)</div>
+            <div class="formula">Eficiencia: η = Pout / Pin × 100%</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const inductorCanvas = document.getElementById('inductorCanvas');
+        const inductorCtx = inductorCanvas.getContext('2d');
+        const capacitorCanvas = document.getElementById('capacitorCanvas');
+        const capacitorCtx = capacitorCanvas.getContext('2d');
+        const outputCanvas = document.getElementById('outputCanvas');
+        const outputCtx = outputCanvas.getContext('2d');
+        let time = 0;
+
+        function resizeCanvases() {
+            [inductorCanvas, capacitorCanvas, outputCanvas].forEach(canvas => {
+                canvas.width = canvas.offsetWidth;
+                canvas.height = canvas.offsetHeight;
+            });
+        }
+        resizeCanvases();
+        window.addEventListener('resize', resizeCanvases);
+
+        function calculate() {
+            const vin = parseFloat(document.getElementById('vin').value);
+            const vout = parseFloat(document.getElementById('vout').value);
+            const iout = parseFloat(document.getElementById('iout').value);
+            const freq = parseInt(document.getElementById('freq').value);
+            const inductance = parseInt(document.getElementById('inductance').value);
+            const capacitance = parseInt(document.getElementById('capacitance').value);
+
+            document.getElementById('vinValue').textContent = vin + ' V';
+            document.getElementById('voutValue').textContent = vout + ' V';
+            document.getElementById('ioutValue').textContent = iout + ' A';
+            document.getElementById('freqValue').textContent = freq + ' kHz';
+            document.getElementById('indValue').textContent = inductance + ' μH';
+            document.getElementById('capValue').textContent = capacitance + ' μF';
+
+            const duty = vout / vin;
+            const rippleCurrent = (vin - vout) * duty / (inductance * 0.000001 * freq * 1000);
+            const rippleVoltage = rippleCurrent / (8 * capacitance * 0.000001 * freq * 1000) * 1000;
+            const peakCurrent = iout + rippleCurrent / 2;
+            const pout = vout * iout;
+            const pin = pout / 0.93;
+            const efficiency = (pout / pin) * 100;
+
+            document.getElementById('dutyResult').textContent = (duty * 100).toFixed(1) + '%';
+            document.getElementById('rippleCurrent').textContent = rippleCurrent.toFixed(2) + ' A';
+            document.getElementById('rippleVoltage').textContent = rippleVoltage.toFixed(0) + ' mV';
+            document.getElementById('peakCurrent').textContent = peakCurrent.toFixed(2) + ' A';
+            document.getElementById('pinResult').textContent = pin.toFixed(1) + ' W';
+            document.getElementById('poutResult').textContent = pout.toFixed(1) + ' W';
+            document.getElementById('efficiencyFill').style.width = efficiency + '%';
+            document.getElementById('efficiencyText').textContent = efficiency.toFixed(0) + '%';
+        }
+
+        function drawWaveforms() {
+            const vin = parseFloat(document.getElementById('vin').value);
+            const vout = parseFloat(document.getElementById('vout').value);
+            const iout = parseFloat(document.getElementById('iout').value);
+            const freq = parseInt(document.getElementById('freq').value);
+            const inductance = parseInt(document.getElementById('inductance').value);
+            const capacitance = parseInt(document.getElementById('capacitance').value);
+
+            const duty = vout / vin;
+            const rippleCurrent = (vin - vout) * duty / (inductance * 0.000001 * freq * 1000);
+            const rippleVoltage = rippleCurrent / (8 * capacitance * 0.000001 * freq * 1000) * 1000;
+
+            drawInductorWaveform(inductorCtx, inductorCanvas, rippleCurrent, iout, duty, time);
+            drawCapacitorWaveform(capacitorCtx, capacitorCanvas, rippleVoltage, vout, duty, time);
+            drawOutputWaveform(outputCtx, outputCanvas, vout, rippleVoltage, duty, time);
+
+            time += 0.05;
+        }
+
+        function drawInductorWaveform(ctx, canvas, ripple, iout, duty, time) {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = '#020617';
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 10; i++) {
+                const x = (i / 10) * w;
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+            }
+
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            const amplitude = (h / 2 - 10) / (ripple * 2);
+            for (let x = 0; x < w; x++) {
+                const t = (x / w) * 4 * Math.PI + time;
+                const phase = t % (2 * Math.PI);
+                const isOn = phase < (duty * 2 * Math.PI);
+                const current = iout + (isOn ? ripple/2 : -ripple/2) * Math.sin(t * 10);
+                const y = (h / 2) - (current - iout) * amplitude;
+                if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            ctx.fillStyle = '#10b981';
+            ctx.font = 'bold 12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('Corriente en Inductor (IL)', 10, 20);
+        }
+
+        function drawCapacitorWaveform(ctx, canvas, ripple, vout, duty, time) {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = '#020617';
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 10; i++) {
+                const x = (i / 10) * w;
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+            }
+
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            const amplitude = (h / 2 - 10) / (ripple * 2);
+            for (let x = 0; x < w; x++) {
+                const t = (x / w) * 4 * Math.PI + time;
+                const voltage = vout + ripple * Math.sin(t * 20) * 0.3;
+                const y = (h / 2) - (voltage - vout) * amplitude;
+                if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            ctx.fillStyle = '#3b82f6';
+            ctx.font = 'bold 12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('Voltaje en Capacitor (VC)', 10, 20);
+        }
+
+        function drawOutputWaveform(ctx, canvas, vout, ripple, duty, time) {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = '#020617';
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 10; i++) {
+                const x = (i / 10) * w;
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+            }
+
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            const amplitude = (h / 2 - 10) / (vout * 1.5);
+            for (let x = 0; x < w; x++) {
+                const t = (x / w) * 4 * Math.PI + time;
+                const voltage = vout + ripple * 0.001 * Math.sin(t * 5);
+                const y = (h / 2) - (voltage - vout * 0.5) * amplitude;
+                if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('Voltaje de Salida (Vout)', 10, 20);
+        }
+
+        function animate() {
+            drawWaveforms();
+            requestAnimationFrame(animate);
+        }
+
+        ['vin', 'vout', 'iout', 'freq', 'inductance', 'capacitance'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calculate);
+        });
+
+        calculate();
+        animate();
+    </script>
+</body>
+</html>

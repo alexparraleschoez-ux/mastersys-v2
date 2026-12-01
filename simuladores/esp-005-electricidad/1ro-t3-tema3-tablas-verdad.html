@@ -1,0 +1,395 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tablas de Verdad - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .constructor-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 768px) { .constructor-grid { grid-template-columns: 1fr; } }
+        .constructor-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .constructor-box h3 { color: #1e40af; margin-bottom: 1rem; font-size: 1.1rem; }
+        .input-group { margin-bottom: 1.25rem; }
+        .input-group label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .input-group select,
+        .input-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+        }
+        .input-group select:focus,
+        .input-group input:focus { border-color: #1e40af; }
+        .function-display {
+            background: #1e293b;
+            color: #10b981;
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 1rem 0;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-generate {
+            width: 100%;
+            padding: 0.75rem;
+            background: #1e40af;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-generate:hover { background: #1e3a8a; }
+        .truth-table-container {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .truth-table-container h3 { color: #1e40af; margin-bottom: 1rem; }
+        .truth-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        .truth-table th,
+        .truth-table td {
+            padding: 0.75rem;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+        }
+        .truth-table th {
+            background: #1e40af;
+            color: white;
+            font-weight: 700;
+        }
+        .truth-table td {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .truth-table tr:nth-child(even) { background: #f8fafc; }
+        .truth-table .output-1 { color: #10b981; font-weight: 800; }
+        .truth-table .output-0 { color: #ef4444; font-weight: 800; }
+        .stats-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .stat-item {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .stat-label { font-size: 0.85rem; color: #64748b; margin-bottom: 0.5rem; }
+        .stat-value { font-size: 1.5rem; font-weight: 800; color: #1e40af; }
+        .examples-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .examples-box h4 { color: #92400e; margin-bottom: 0.75rem; }
+        .examples-box ul {
+            margin-left: 1.5rem;
+            color: #78350f;
+            font-size: 0.9rem;
+        }
+        .examples-box li { margin-bottom: 0.5rem; }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Tablas de Verdad</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 3
+        </div>
+
+        <div class="examples-box">
+            <h4>💡 Ejemplos de funciones lógicas para probar:</h4>
+            <ul>
+                <li><strong>AND:</strong> A·B (salida 1 solo si A=1 Y B=1)</li>
+                <li><strong>OR:</strong> A+B (salida 1 si A=1 O B=1)</li>
+                <li><strong>XOR:</strong> A⊕B (salida 1 si A y B son diferentes)</li>
+                <li><strong>NAND:</strong> (A·B)' (AND negado)</li>
+                <li><strong>Combinada:</strong> A·B + A'·C (función compleja)</li>
+            </ul>
+        </div>
+
+        <div class="constructor-grid">
+            <div class="constructor-box">
+                <h3>🔧 Constructor de Función Lógica</h3>
+
+                <div class="input-group">
+                    <label>Número de variables de entrada:</label>
+                    <select id="numVariables" onchange="updateVariableInputs()">
+                        <option value="2">2 variables (A, B)</option>
+                        <option value="3">3 variables (A, B, C)</option>
+                        <option value="4">4 variables (A, B, C, D)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Función lógica (usa A, B, C, D y operadores):</label>
+                    <input type="text" id="logicFunction" value="A*B" placeholder="Ej: A*B + A'*C" oninput="updateFunctionDisplay()">
+                </div>
+
+                <div class="function-display" id="functionDisplay">
+                    Y = A · B
+                </div>
+
+                <div class="input-group">
+                    <label>Operadores disponibles:</label>
+                    <div style="font-size: 0.85rem; color: #64748b; line-height: 1.6;">
+                        <strong>*</strong> = AND (multiplicación)<br>
+                        <strong>+</strong> = OR (suma)<br>
+                        <strong>'</strong> = NOT (negación, después de la variable)<br>
+                        <strong>()</strong> = Paréntesis para agrupar
+                    </div>
+                </div>
+
+                <button class="btn-generate" onclick="generateTruthTable()">
+                    🎯 Generar Tabla de Verdad
+                </button>
+            </div>
+
+            <div class="constructor-box">
+                <h3>📋 Tabla de Verdad Generada</h3>
+                <div id="truthTableContainer">
+                    <p style="text-align: center; color: #64748b; padding: 2rem;">
+                        Haz clic en "Generar Tabla de Verdad" para ver los resultados
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-box" id="statsBox" style="display: none;">
+            <div class="stat-item">
+                <div class="stat-label">Total de combinaciones</div>
+                <div class="stat-value" id="statTotal">4</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Salidas en 1</div>
+                <div class="stat-value" id="statOnes">1</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Salidas en 0</div>
+                <div class="stat-value" id="statZeros">3</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Probabilidad de 1</div>
+                <div class="stat-value" id="statProbability">25%</div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 ¿Qué es una Tabla de Verdad?</h3>
+            <ul>
+                <li><strong>Definición:</strong> Representación tabular de todas las combinaciones posibles de entradas y sus salidas correspondientes.</li>
+                <li><strong>Combinaciones:</strong> Para n variables, hay 2^n combinaciones posibles.</li>
+                <li><strong>Utilidad:</strong> Permite analizar y diseñar circuitos lógicos de forma sistemática.</li>
+                <li><strong>Aplicaciones:</strong> Diseño de circuitos digitales, verificación de lógica, simplificación de funciones.</li>
+            </ul>
+            <div class="formula">Número de filas = 2^n (donde n = número de variables)</div>
+            <div class="formula">2 variables → 4 filas | 3 variables → 8 filas | 4 variables → 16 filas</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        function updateVariableInputs() {
+            const numVars = parseInt(document.getElementById('numVariables').value);
+            const functionInput = document.getElementById('logicFunction');
+
+            const placeholders = {
+                2: 'Ej: A*B + A\'*B\'',
+                3: 'Ej: A*B*C + A\'*B*C\'',
+                4: 'Ej: A*B + C*D'
+            };
+
+            functionInput.placeholder = placeholders[numVars];
+            updateFunctionDisplay();
+        }
+
+        function updateFunctionDisplay() {
+            const func = document.getElementById('logicFunction').value;
+            const display = document.getElementById('functionDisplay');
+
+            if (!func.trim()) {
+                display.textContent = 'Y = ?';
+                return;
+            }
+
+            // Formatear la función para mejor visualización
+            let formatted = func
+                .replace(/\*/g, ' · ')
+                .replace(/\+/g, ' + ')
+                .replace(/'/g, "'");
+
+            display.textContent = 'Y = ' + formatted;
+        }
+
+        function evaluateLogic(func, values) {
+            try {
+                // Reemplazar variables con sus valores
+                let expression = func;
+                for (let varName in values) {
+                    const varValue = values[varName];
+                    // Reemplazar variable negada
+                    expression = expression.replace(new RegExp(varName + "'", 'g'), varValue ? '0' : '1');
+                    // Reemplazar variable normal
+                    expression = expression.replace(new RegExp(varName, 'g'), varValue.toString());
+                }
+
+                // Evaluar la expresión
+                // Primero manejar NOT (')
+                expression = expression.replace(/'/g, '');
+
+                // Evaluar usando Function constructor (seguro para expresiones matemáticas simples)
+                const result = Function('"use strict"; return (' + expression + ')')();
+
+                return result ? 1 : 0;
+            } catch (e) {
+                return 0;
+            }
+        }
+
+        function generateTruthTable() {
+            const numVars = parseInt(document.getElementById('numVariables').value);
+            const func = document.getElementById('logicFunction').value.trim();
+
+            if (!func) {
+                alert('Por favor ingresa una función lógica');
+                return;
+            }
+
+            const variables = ['A', 'B', 'C', 'D'].slice(0, numVars);
+            const numCombinations = Math.pow(2, numVars);
+
+            let tableHTML = '<table class="truth-table"><thead><tr>';
+            variables.forEach(varName => {
+                tableHTML += '<th>' + varName + '</th>';
+            });
+            tableHTML += '<th>Y (Salida)</th></tr></thead><tbody>';
+
+            let onesCount = 0;
+            let zerosCount = 0;
+
+            for (let i = 0; i < numCombinations; i++) {
+                const values = {};
+                tableHTML += '<tr>';
+
+                // Generar combinación binaria
+                for (let j = numVars - 1; j >= 0; j--) {
+                    const bit = (i >> j) & 1;
+                    values[variables[numVars - 1 - j]] = bit;
+                    tableHTML += '<td>' + bit + '</td>';
+                }
+
+                // Calcular salida
+                const output = evaluateLogic(func, values);
+                const outputClass = output ? 'output-1' : 'output-0';
+                tableHTML += '<td class="' + outputClass + '"><strong>' + output + '</strong></td>';
+                tableHTML += '</tr>';
+
+                if (output) onesCount++;
+                else zerosCount++;
+            }
+
+            tableHTML += '</tbody></table>';
+
+            document.getElementById('truthTableContainer').innerHTML = tableHTML;
+
+            // Actualizar estadísticas
+            document.getElementById('statsBox').style.display = 'grid';
+            document.getElementById('statTotal').textContent = numCombinations;
+            document.getElementById('statOnes').textContent = onesCount;
+            document.getElementById('statZeros').textContent = zerosCount;
+            document.getElementById('statProbability').textContent = ((onesCount / numCombinations) * 100).toFixed(0) + '%';
+        }
+
+        // Inicializar
+        updateFunctionDisplay();
+    </script>
+</body>
+</html>

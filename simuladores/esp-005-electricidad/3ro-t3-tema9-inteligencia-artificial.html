@@ -1,0 +1,244 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA en Sistemas Embebidos (TinyML) - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); min-height: 100vh; padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #e2e8f0; }
+        
+        .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        @media (max-width: 900px) { .ai-grid { grid-template-columns: 1fr; } }
+        
+        .network-view { background: #0f172a; border-radius: 12px; padding: 1.5rem; text-align: center; }
+        .network-view h3 { color: #fbbf24; margin-bottom: 1rem; }
+        canvas { width: 100%; height: 300px; display: block; background: #020617; border-radius: 6px; }
+        
+        .data-panel { background: #f8fafc; border-radius: 12px; padding: 1.5rem; }
+        .data-panel h3 { color: #1e40af; margin-bottom: 1rem; }
+        
+        .input-signal { background: #1e293b; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+        .input-signal h4 { color: #10b981; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .signal-bars { display: flex; align-items: flex-end; gap: 4px; height: 100px; }
+        .signal-bar { flex: 1; background: #3b82f6; border-radius: 2px 2px 0 0; transition: height 0.3s; }
+        
+        .inference-result { background: white; border: 2px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+        .result-header { display: flex; justify-content: space-between; margin-bottom: 0.75rem; font-weight: 700; }
+        .confidence-bar { height: 20px; background: #e2e8f0; border-radius: 10px; overflow: hidden; margin-bottom: 0.5rem; }
+        .confidence-fill { height: 100%; transition: width 0.5s; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; color: white; font-size: 0.75rem; font-weight: bold; }
+        .fill-normal { background: #10b981; }
+        .fill-anomaly { background: #ef4444; }
+        
+        .resource-gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .gauge { background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; text-align: center; }
+        .gauge-label { font-size: 0.8rem; color: #64748b; margin-bottom: 0.5rem; }
+        .gauge-value { font-size: 1.5rem; font-weight: 800; color: #1e40af; }
+        .gauge-bar { height: 6px; background: #e2e8f0; border-radius: 3px; margin-top: 0.5rem; overflow: hidden; }
+        .gauge-fill { height: 100%; background: #8b5cf6; transition: width 0.5s; }
+        
+        .action-buttons { display: flex; gap: 0.5rem; margin-top: 1rem; }
+        .btn { flex: 1; padding: 0.75rem; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: #1e40af; color: white; }
+        .btn-success { background: #10b981; color: white; }
+        .btn-warning { background: #f59e0b; color: white; }
+        
+        .theory { background: #f8fafc; border-left: 4px solid #1e40af; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.5rem; background: #1e40af; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 IA en Sistemas Embebidos (TinyML)</h1>
+        <div class="meta"><strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 9</div>
+
+        <div class="ai-grid">
+            <div class="network-view">
+                <h3>🕸️ Red Neuronal en el Edge (Visualización)</h3>
+                <canvas id="networkCanvas"></canvas>
+            </div>
+
+            <div class="data-panel">
+                <h3>📊 Datos de Entrada (Sensor de Vibración)</h3>
+                
+                <div class="input-signal">
+                    <h4>Espectro de Frecuencias (FFT)</h4>
+                    <div class="signal-bars" id="signalBars"></div>
+                </div>
+
+                <div class="inference-result">
+                    <div class="result-header">
+                        <span>Resultado de Inferencia:</span>
+                        <span id="resultLabel">Analizando...</span>
+                    </div>
+                    <div class="confidence-bar"><div class="confidence-fill fill-normal" id="confNormal" style="width: 50%;">50%</div></div>
+                    <div class="confidence-bar"><div class="confidence-fill fill-anomaly" id="confAnomaly" style="width: 50%;">50%</div></div>
+                </div>
+
+                <div class="resource-gauges">
+                    <div class="gauge">
+                        <div class="gauge-label">Uso de RAM</div>
+                        <div class="gauge-value" id="ramUsage">12 KB</div>
+                        <div class="gauge-bar"><div class="gauge-fill" id="ramBar" style="width: 24%;"></div></div>
+                    </div>
+                    <div class="gauge">
+                        <div class="gauge-label">Flash del Modelo</div>
+                        <div class="gauge-value" id="flashUsage">180 KB</div>
+                        <div class="gauge-bar"><div class="gauge-fill" id="flashBar" style="width: 36%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-success" onclick="simulateNormal()">🟢 Simular Motor Normal</button>
+                    <button class="btn btn-warning" onclick="simulateAnomaly()">🔴 Simular Falla</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 TinyML: Machine Learning en el Edge</h3>
+            <ul>
+                <li><strong>TinyML:</strong> Ejecución de modelos de aprendizaje automático en microcontroladores de muy bajos recursos (KB de RAM, MHz de CPU).</li>
+                <li><strong>Ventajas:</strong> Baja latencia (inferencia local), privacidad (datos no salen del dispositivo), bajo consumo energético, funciona sin internet.</li>
+                <li><strong>Flujo de trabajo:</strong> 1. Recolección de datos en el sensor. 2. Entrenamiento del modelo en la nube (Python/TensorFlow). 3. Conversión a formato ligero (TFLite Micro). 4. Despliegue en el MCU.</li>
+                <li><strong>Aplicaciones:</strong> Detección de palabras clave (Alexa), reconocimiento de gestos, mantenimiento predictivo industrial, monitoreo de salud.</li>
+            </ul>
+        </div>
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('networkCanvas');
+        const ctx = canvas.getContext('2d');
+        let isAnomaly = false;
+        let animationProgress = 0;
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // Crear barras de señal
+        const signalBarsContainer = document.getElementById('signalBars');
+        for(let i=0; i<20; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'signal-bar';
+            bar.style.height = '10%';
+            signalBarsContainer.appendChild(bar);
+        }
+
+        function simulateNormal() {
+            isAnomaly = false;
+            document.getElementById('resultLabel').textContent = '✅ Estado: NORMAL';
+            document.getElementById('resultLabel').style.color = '#10b981';
+            document.getElementById('confNormal').style.width = '92%';
+            document.getElementById('confNormal').textContent = '92%';
+            document.getElementById('confAnomaly').style.width = '8%';
+            document.getElementById('confAnomaly').textContent = '8%';
+            
+            // Generar señal "normal" (baja frecuencia)
+            const bars = document.querySelectorAll('.signal-bar');
+            bars.forEach((bar, i) => {
+                const height = 20 + Math.sin(i/3) * 15 + Math.random() * 10;
+                bar.style.height = height + '%';
+                bar.style.background = '#3b82f6';
+            });
+        }
+
+        function simulateAnomaly() {
+            isAnomaly = true;
+            document.getElementById('resultLabel').textContent = '⚠️ Estado: ANOMALÍA DETECTADA';
+            document.getElementById('resultLabel').style.color = '#ef4444';
+            document.getElementById('confNormal').style.width = '15%';
+            document.getElementById('confNormal').textContent = '15%';
+            document.getElementById('confAnomaly').style.width = '85%';
+            document.getElementById('confAnomaly').textContent = '85%';
+            
+            // Generar señal "anomalía" (picos altos en altas frecuencias)
+            const bars = document.querySelectorAll('.signal-bar');
+            bars.forEach((bar, i) => {
+                const height = i > 12 ? 60 + Math.random() * 40 : 10 + Math.random() * 20;
+                bar.style.height = height + '%';
+                bar.style.background = '#ef4444';
+            });
+        }
+
+        function drawNetwork() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            // Capas de la red: Input (20 nodos), Hidden 1 (8), Hidden 2 (4), Output (2)
+            const layers = [20, 8, 4, 2];
+            const layerX = [w*0.1, w*0.4, w*0.7, w*0.9];
+            const nodes = [];
+
+            // Dibujar conexiones
+            ctx.lineWidth = 1;
+            for(let l=0; l<layers.length-1; l++) {
+                for(let i=0; i<layers[l]; i++) {
+                    for(let j=0; j<layers[l+1]; j++) {
+                        const x1 = layerX[l];
+                        const y1 = (h/(layers[l]+1)) * (i+1);
+                        const x2 = layerX[l+1];
+                        const y2 = (h/(layers[l+1]+1)) * (j+1);
+                        
+                        // Simular activación
+                        const isActive = Math.random() > 0.5;
+                        ctx.strokeStyle = isActive ? (isAnomaly ? 'rgba(239,68,68,0.3)' : 'rgba(59,130,246,0.3)') : 'rgba(100,116,139,0.1)';
+                        ctx.beginPath();
+                        ctx.moveTo(x1, y1);
+                        ctx.lineTo(x2, y2);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            // Dibujar nodos
+            for(let l=0; l<layers.length; l++) {
+                nodes[l] = [];
+                for(let i=0; i<layers[l]; i++) {
+                    const x = layerX[l];
+                    const y = (h/(layers[l]+1)) * (i+1);
+                    nodes[l].push({x, y});
+                    
+                    ctx.fillStyle = '#1e293b';
+                    ctx.strokeStyle = l === layers.length-1 ? (isAnomaly ? '#ef4444' : '#10b981') : '#3b82f6';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.arc(x, y, 8, 0, Math.PI*2);
+                    ctx.fill();
+                    ctx.stroke();
+                }
+            }
+
+            // Etiquetas de capas
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Entrada\n(20 features)', layerX[0], h - 20);
+            ctx.fillText('Oculta 1\n(8 neuronas)', layerX[1], h - 20);
+            ctx.fillText('Oculta 2\n(4 neuronas)', layerX[2], h - 20);
+            ctx.fillText('Salida\n(2 clases)', layerX[3], h - 20);
+        }
+
+        function animate() {
+            drawNetwork();
+            requestAnimationFrame(animate);
+        }
+
+        // Inicializar
+        simulateNormal();
+        animate();
+    </script>
+</body>
+</html>

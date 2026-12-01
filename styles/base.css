@@ -1,0 +1,270 @@
+/* =========================================
+   1. VARIABLES GLOBALES (PALETA TECNOLÓGICA)
+   ========================================= */
+:root {
+  /* Colores Principales - Tono Tecnológico/Educativo */
+  --color-primary: #1E3A8A;        /* Azul Profundo (Confianza/Institucional) */
+  --color-secondary: #0EA5E9;      /* Azul Eléctrico (Tecnología/Interacción) */
+  --color-accent: #10B981;         /* Verde Menta (Éxito/Aprobación) */
+  --color-warning: #F59E0B;        /* Ámbar (Alertas/Tiempo límite) */
+  --color-danger: #EF4444;         /* Rojo (Errores/Reprobado) */
+  
+  /* Fondos y Superficies */
+  --bg-main: #F8FAFC;              /* Gris muy claro (Fondo general) */
+  --bg-card: #FFFFFF;              /* Blanco puro (Tarjetas/Contenedores) */
+  --bg-dark: #0F172A;              /* Azul Oscuro (Modo oscuro/Header) */
+  --bg-hover: #F1F5F9;             /* Gris suave (Hover en elementos) */
+  
+  /* Textos */
+  --text-primary: #1E293B;         /* Gris Oscuro (Texto principal) */
+  --text-secondary: #64748B;       /* Gris Medio (Subtítulos/Metadatos) */
+  --text-light: #FFFFFF;           /* Blanco (Texto sobre fondos oscuros) */
+  --text-muted: #94A3B8;           /* Gris Claro (Placeholders/Deshabilitado) */
+  
+  /* Gradientes Modernos */
+  --gradient-tech: linear-gradient(135deg, #1E3A8A 0%, #0EA5E9 100%);
+  --gradient-success: linear-gradient(135deg, #10B981 0%, #0EA5E9 100%);
+  --gradient-warning: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
+  
+  /* Tipografía */
+  --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Courier New', Courier, monospace; /* Para código o datos técnicos */
+  
+  /* Espaciado y Bordes */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  
+  /* Transiciones */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+}
+
+/* =========================================
+   2. RESET Y ESTILOS BASE
+   ========================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px; /* Base para rem */
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased; /* Texto más nítido */
+}
+
+/* =========================================
+   3. TIPOGRAFÍA GLOBAL
+   ========================================= */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-primary);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+
+p {
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+}
+
+a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+code, pre {
+  font-family: var(--font-mono);
+  background-color: var(--bg-hover);
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9em;
+  color: var(--color-primary);
+}
+
+/* =========================================
+   4. UTILIDADES DE LAYOUT
+   ========================================= */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.hidden { display: none !important; }
+
+/* =========================================
+   5. COMPONENTES BASE REUTILIZABLES
+   ========================================= */
+
+/* Botones Globales */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: var(--gradient-tech);
+  color: var(--text-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  filter: brightness(1.1);
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+
+.btn-secondary:hover {
+  background: var(--color-primary);
+  color: var(--text-light);
+}
+
+.btn-danger {
+  background: var(--color-danger);
+  color: var(--text-light);
+}
+
+/* Tarjetas Base */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Inputs y Formularios */
+input, select, textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #E2E8F0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-main);
+  font-size: 1rem;
+  transition: border-color var(--transition-fast);
+  background: var(--bg-card);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+}
+
+/* Badges / Etiquetas */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-primary { background: rgba(30, 58, 138, 0.1); color: var(--color-primary); }
+.badge-success { background: rgba(16, 185, 129, 0.1); color: var(--color-accent); }
+.badge-warning { background: rgba(245, 158, 11, 0.1); color: var(--color-warning); }
+
+/* Scrollbar Personalizado (Estilo Tech) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* =========================================
+   6. ANIMACIONES BÁSICAS
+   ========================================= */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-pulse {
+  animation: pulse-soft 2s infinite;
+}

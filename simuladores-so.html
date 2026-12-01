@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas Operativos y Aplicaciones | MasterSys</title>
+    <link rel="icon" type="image/x-icon" href="MasterSys.ico">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a;
+            color: white;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .header {
+            max-width: 1400px;
+            margin: 0 auto 2rem auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .header h1 {
+            color: #a78bfa;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-back {
+            padding: 0.75rem 1.5rem;
+            background: #6d28d9;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #5b21b6; }
+
+        .module-info {
+            max-width: 1400px;
+            margin: 0 auto 2rem auto;
+            background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .module-icon { font-size: 3rem; }
+        .module-details h2 { color: white; font-size: 1.4rem; margin-bottom: 0.5rem; }
+        .module-details p { color: #ede9fe; font-size: 0.95rem; }
+        .module-badge {
+            margin-left: auto;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .simulators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .sim-card {
+            background: #1e293b;
+            border: 2px solid #334155;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        .sim-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+        }
+        .sim-card:hover {
+            transform: translateY(-5px);
+            border-color: #8b5cf6;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2);
+        }
+        .sim-card.featured {
+            border-color: #8b5cf6;
+            background: linear-gradient(135deg, #1e293b 0%, #4c1d95 100%);
+        }
+        .sim-card.featured::before {
+            background: linear-gradient(90deg, #f59e0b, #ef4444);
+            height: 5px;
+        }
+
+        .sim-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        .sim-icon { font-size: 2rem; }
+        .sim-title { font-size: 1.2rem; font-weight: 700; color: #a78bfa; }
+        .sim-card.featured .sim-title { color: #fbbf24; }
+
+        .sim-badges {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .badge {
+            padding: 0.25rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+        .badge-module { background: #6d28d9; color: white; }
+        .badge-topic { background: #06b6d4; color: white; }
+        .badge-download { background: #ef4444; color: white; }
+        .badge-native { background: #3b82f6; color: white; }
+        .badge-store { background: #10b981; color: white; }
+        .badge-featured { background: #f59e0b; color: #0f172a; }
+
+        .sim-description {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .sim-skills {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+        .sim-skills h4 {
+            color: #10b981;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .sim-skills ul { list-style: none; padding: 0; }
+        .sim-skills li {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            padding: 0.2rem 0;
+            padding-left: 1rem;
+            position: relative;
+        }
+        .sim-skills li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #8b5cf6;
+        }
+
+        .sim-requirements {
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 3px solid #f59e0b;
+            border-radius: 0 8px 8px 0;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.25rem;
+            font-size: 0.85rem;
+            color: #fcd34d;
+            line-height: 1.5;
+        }
+        .sim-requirements strong { color: #fbbf24; }
+        .sim-requirements.info {
+            background: rgba(16, 185, 129, 0.1);
+            border-left-color: #10b981;
+            color: #6ee7b7;
+        }
+        .sim-requirements.info strong { color: #10b981; }
+
+        .btn-open {
+            width: 100%;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: white;
+        }
+        .btn-open:hover { transform: scale(1.02); }
+        .btn-open.download { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+        .btn-open.download:hover { box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4); }
+        .btn-open.native { background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%); }
+        .btn-open.native:hover { box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4); }
+        .btn-open.store { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .btn-open.store:hover { box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4); }
+        .btn-open.featured { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); }
+        .btn-open.featured:hover { box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4); }
+
+        /* ============================================================ */
+        /* 🎨 MODALES */
+        /* ============================================================ */
+        .ms-modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(4px);
+            display: none; align-items: center; justify-content: center;
+            z-index: 99999; padding: 1rem;
+            opacity: 0; transition: opacity 0.25s ease;
+        }
+        .ms-modal-overlay.open { display: flex; opacity: 1; }
+        .ms-modal {
+            background: #1e293b; border: 2px solid #334155;
+            border-radius: 16px; max-width: 520px; width: 100%;
+            padding: 2rem; box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+            transform: scale(0.9); transition: transform 0.25s ease;
+            max-height: 90vh; overflow-y: auto;
+        }
+        .ms-modal-overlay.open .ms-modal { transform: scale(1); }
+        .ms-modal-icon {
+            width: 64px; height: 64px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; margin: 0 auto 1rem auto;
+        }
+        .ms-modal-icon.warning { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+        .ms-modal-icon.info { background: rgba(139, 92, 246, 0.15); color: #8b5cf6; }
+        .ms-modal-icon.success { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+        .ms-modal h3 { color: white; font-size: 1.3rem; text-align: center; margin-bottom: 0.75rem; }
+        .ms-modal p { color: #cbd5e1; text-align: center; line-height: 1.6; font-size: 0.95rem; margin-bottom: 1.25rem; }
+        .ms-modal p strong { color: #fbbf24; }
+        .ms-modal-steps {
+            background: #0f172a;
+            border-left: 3px solid #8b5cf6;
+            border-radius: 0 8px 8px 0;
+            padding: 0.85rem 1.1rem;
+            margin-bottom: 1.25rem;
+            text-align: left;
+        }
+        .ms-modal-steps h4 { color: #8b5cf6; font-size: 0.85rem; margin-bottom: 0.5rem; }
+        .ms-modal-steps ol { margin: 0; padding-left: 1.25rem; color: #cbd5e1; font-size: 0.85rem; line-height: 1.7; }
+        .ms-modal-steps ol li strong { color: #fbbf24; }
+        .ms-modal-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+        .ms-btn {
+            padding: 0.75rem 1.5rem; border: none; border-radius: 8px;
+            font-weight: 700; font-size: 0.95rem; cursor: pointer;
+            transition: all 0.2s; min-width: 130px;
+        }
+        .ms-btn:hover { transform: translateY(-2px); }
+        .ms-btn-primary { background: #8b5cf6; color: white; }
+        .ms-btn-primary:hover { background: #6d28d9; }
+        .ms-btn-secondary { background: #334155; color: #e2e8f0; }
+        .ms-btn-secondary:hover { background: #475569; }
+
+        .theory {
+            background: #1e293b;
+            border-left: 4px solid #8b5cf6;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 3rem auto 0 auto;
+            max-width: 1400px;
+        }
+        .theory h3 { color: #8b5cf6; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #cbd5e1; }
+        .theory li { margin-bottom: 0.5rem; }
+
+        /* ============================================================ */
+        /* 🎯 BADGES DE COMPETENCIAS CURRICULARES (RA/CE) */
+        /* ============================================================ */
+        .competencias-badges {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .badge-ra {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .badge-ce {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .badge-uc {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🖥️ Sistemas Operativos y Aplicaciones</h1>
+        <a href="estudiante.html" class="btn-back">← Volver a MasterSys</a>
+    </div>
+
+    <div class="module-info">
+        <div class="module-icon">💿</div>
+        <div class="module-details">
+            <h2>Módulo: Sistemas Operativos y Aplicaciones</h2>
+            <p>Domina la virtualización, contenedores, instalación de sistemas operativos y las mejores aplicaciones libres para soporte técnico.</p>
+        </div>
+        <div class="module-badge">12 Simuladores</div>
+    </div>
+
+    <div class="simulators-grid">
+        <!-- 1. ORACLE VIRTUALBOX (FEATURED) -->
+        <div class="sim-card featured">
+            <div class="sim-header">
+                <span class="sim-icon">📦</span>
+                <span class="sim-title">Oracle VirtualBox</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Sistemas Operativos</span>
+                <span class="badge badge-topic">Virtualización</span>
+                <span class="badge badge-featured">⭐ RECOMENDADO</span>
+                <span class="badge badge-download">DESCARGA</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC1</span>
+                <span class="badge-ra">📚 RA2</span>
+                <span class="badge-ce">✓ CE2.1</span>
+                <span class="badge-ce">✓ CE2.2</span>
+                <span class="badge-ce">✓ CE2.3</span>
+                <span class="badge-ce">✓ CE2.4</span>
+            </div>
+            
+            <p class="sim-description">Software de virtualización gratuito de Oracle. Ejecuta múltiples sistemas operativos (Windows, Linux, macOS) simultáneamente en una sola máquina.</p>
+            <div class="sim-requirements">
+                ⚠️ <strong>Requisito:</strong> Activar la <strong>virtualización (VT-x / AMD-V)</strong> desde la BIOS/UEFI.
+            </div>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Creación de máquinas virtuales</li>
+                    <li>Instalación de múltiples SOs</li>
+                    <li>Configuración de redes virtuales</li>
+                    <li>Uso de snapshots</li>
+                </ul>
+            </div>
+            <button class="btn-open featured" onclick="openExternalSimulator('https://www.virtualbox.org/wiki/Downloads', 'Oracle VirtualBox')">⬇️ Descargar VirtualBox</button>
+        </div>
+
+        <!-- 2. DOCKER DESKTOP (FEATURED) -->
+        <div class="sim-card featured">
+            <div class="sim-header">
+                <span class="sim-icon">🐳</span>
+                <span class="sim-title">Docker Desktop</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Sistemas Operativos</span>
+                <span class="badge badge-topic">Contenedores</span>
+                <span class="badge badge-featured">⭐ INDUSTRIA 4.0</span>
+                <span class="badge badge-download">DESCARGA</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC1</span>
+                <span class="badge-ra">📚 RA2</span>
+                <span class="badge-ce">✓ CE2.1</span>
+                <span class="badge-ce">✓ CE2.2</span>
+                <span class="badge-ce">✓ CE2.3</span>
+                <span class="badge-ce">✓ CE2.4</span>
+            </div>
+            
+            <p class="sim-description">Plataforma líder de contenedores. Empaqueta aplicaciones con todas sus dependencias para ejecutarlas en cualquier entorno de forma aislada y eficiente.</p>
+            <div class="sim-requirements">
+                ⚠️ <strong>Requisito:</strong> Windows 10/11 con <strong>WSL2</strong> habilitado y virtualización activada en BIOS.
+            </div>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Crear y ejecutar contenedores</li>
+                    <li>Imágenes Docker (docker pull/run)</li>
+                    <li>Docker Compose para microservicios</li>
+                    <li>Despliegue de aplicaciones web</li>
+                </ul>
+            </div>
+            <button class="btn-open featured" onclick="openExternalSimulator('https://www.docker.com/products/docker-desktop/', 'Docker Desktop')">⬇️ Descargar Docker</button>
+        </div>
+
+        <!-- 3. VMWARE WORKSTATION PLAYER -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">🖥️</span>
+                <span class="sim-title">VMware Workstation Player</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Sistemas Operativos</span>
+                <span class="badge badge-topic">Virtualización</span>
+                <span class="badge badge-download">DESCARGA</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC1</span>
+                <span class="badge-ra">📚 RA2</span>
+                <span class="badge-ce">✓ CE2.1</span>
+                <span class="badge-ce">✓ CE2.2</span>
+                <span class="badge-ce">✓ CE2.3</span>
+                <span class="badge-ce">✓ CE2.4</span>
+            </div>
+            
+            <p class="sim-description">Alternativa profesional a VirtualBox. Gratuito para uso personal, ofrece excelente rendimiento en máquinas virtuales con Windows y Linux.</p>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Virtualización de alto rendimiento</li>
+                    <li>Compatibilidad con VMs de VirtualBox</li>
+                    <li>Uso empresarial de entornos virtuales</li>
+                </ul>
+            </div>
+            <button class="btn-open download" onclick="openExternalSimulator('https://www.vmware.com/products/workstation-player.html', 'VMware Workstation Player')">⬇️ Descargar VMware</button>
+        </div>
+
+        <!-- 4. COMPSIMU (MICROSOFT STORE - CORREGIDO) -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">🧩</span>
+                <span class="sim-title">COMPSIMU</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Sistemas Operativos</span>
+                <span class="badge badge-topic">Simulación de PC</span>
+                <span class="badge badge-store">MS STORE</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC1</span>
+                <span class="badge-ra">📚 RA1</span>
+                <span class="badge-ce">✓ CE1.1</span>
+                <span class="badge-ce">✓ CE1.2</span>
+                <span class="badge-ce">✓ CE1.3</span>
+            </div>
+            
+            <p class="sim-description">Simulador oficial de ensamble y desensamble de PC en un entorno virtual realista. Disponible en la Microsoft Store de Windows.</p>
+            <div class="sim-requirements info">
+                ℹ️ <strong>Nota:</strong> Se instala directamente desde la <strong>Microsoft Store</strong>. Necesitas una cuenta Microsoft gratuita (Outlook, Hotmail o Live).
+            </div>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Ensamblaje completo de PC</li>
+                    <li>Configuración de BIOS/UEFI</li>
+                    <li>Instalación de sistemas operativos</li>
+                    <li>Diagnóstico de fallas</li>
+                </ul>
+            </div>
+            <button class="btn-open store" onclick="openStoreSimulator('https://apps.microsoft.com/detail/9ns4tq5n0hww?hl=es-ES&gl=ES', 'COMPSIMU')">🛒 Obtener en Microsoft Store</button>
+        </div>
+
+        <!-- 5. WINDOWS SANDBOX (NATIVO) -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">🛡️</span>
+                <span class="sim-title">Windows Sandbox</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Sistemas Operativos</span>
+                <span class="badge badge-topic">Entornos Aislados</span>
+                <span class="badge badge-native">NATIVO</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC1</span>
+                <span class="badge-ra">📚 RA2</span>
+                <span class="badge-ce">✓ CE2.4</span>
+            </div>
+            
+            <p class="sim-description">Entorno temporal y aislado incluido en Windows. Perfecto para probar software sospechoso sin riesgo para tu sistema principal.</p>
+            <div class="sim-requirements">
+                ⚠️ <strong>Requisito:</strong> Windows 10/11 <strong>Pro o Enterprise</strong> (no Home).
+            </div>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Pruebas seguras de software</li>
+                    <li>Análisis de archivos sospechosos</li>
+                    <li>Aislamiento de entornos</li>
+                </ul>
+            </div>
+            <button class="btn-open native" onclick="openNativeGuide('sandbox')">⚙️ Ver Cómo Activarlo</button>
+        </div>
+
+        <!-- 6. WSL2 (NATIVO) -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">🐧</span>
+                <span class="sim-title">WSL2 (Linux en Windows)</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Sistemas Operativos</span>
+                <span class="badge badge-topic">Linux Nativo</span>
+                <span class="badge badge-native">NATIVO</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC1</span>
+                <span class="badge-ra">📚 RA2</span>
+                <span class="badge-ce">✓ CE2.1</span>
+                <span class="badge-ce">✓ CE2.2</span>
+                <span class="badge-ce">✓ CE2.3</span>
+                <span class="badge-ce">✓ CE2.4</span>
+            </div>
+            
+            <p class="sim-description">Subsistema de Windows para Linux. Ejecuta Ubuntu, Debian o Fedora directamente dentro de Windows sin máquina virtual completa.</p>
+            <div class="sim-requirements">
+                ⚠️ <strong>Requisito:</strong> Windows 10 (versión 2004+) o Windows 11. Se instala con un solo comando.
+            </div>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Línea de comandos Linux (bash)</li>
+                    <li>Gestión de paquetes (apt)</li>
+                    <li>Servidores locales (Apache, MySQL)</li>
+                    <li>Integración Windows + Linux</li>
+                </ul>
+            </div>
+            <button class="btn-open native" onclick="openNativeGuide('wsl')">⚙️ Ver Cómo Instalarlo</button>
+        </div>
+
+        <!-- 7. RUFUS -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">🔌</span>
+                <span class="sim-title">Rufus</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Sistemas Operativos</span>
+                <span class="badge badge-topic">USB Booteable</span>
+                <span class="badge badge-download">DESCARGA</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC1</span>
+                <span class="badge-ra">📚 RA2</span>
+                <span class="badge-ce">✓ CE2.2</span>
+                <span class="badge-ce">✓ CE2.3</span>
+            </div>
+            
+            <p class="sim-description">Herramienta para crear USBs booteables. Ideal para instalar Linux (Ubuntu, Mint) o Windows desde una memoria USB.</p>
+            <div class="sim-requirements">
+                ⚠️ <strong>Requisito:</strong> Memoria USB de al menos <strong>8 GB</strong> (se formateará).
+            </div>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Creación de USB booteables</li>
+                    <li>Instalación de Linux</li>
+                    <li>Configuración de arranque BIOS/UEFI</li>
+                </ul>
+            </div>
+            <button class="btn-open download" onclick="openExternalSimulator('https://rufus.ie/es/', 'Rufus')">⬇️ Descargar Rufus</button>
+        </div>
+
+        <!-- 8. 7-ZIP -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">🗜️</span>
+                <span class="sim-title">7-Zip</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Aplicaciones</span>
+                <span class="badge badge-topic">Compresión</span>
+                <span class="badge badge-download">DESCARGA</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC1</span>
+                <span class="badge-ra">📚 RA3</span>
+                <span class="badge-ce">✓ CE3.3</span>
+                <span class="badge-ce">✓ CE3.4</span>
+            </div>
+            
+            <p class="sim-description">El mejor descompresor gratuito y open source. Soporta ZIP, RAR, 7Z, ISO y más de 40 formatos. Herramienta esencial para todo técnico.</p>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Comprimir y extraer archivos</li>
+                    <li>Proteger con contraseña</li>
+                    <li>Abrir imágenes ISO</li>
+                    <li>Dividir archivos grandes</li>
+                </ul>
+            </div>
+            <button class="btn-open download" onclick="openExternalSimulator('https://www.7-zip.org/download.html', '7-Zip')">⬇️ Descargar 7-Zip</button>
+        </div>
+
+        <!-- 9. MOBAXTERM -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">📟</span>
+                <span class="sim-title">MobaXterm</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Aplicaciones</span>
+                <span class="badge badge-topic">Administración Remota</span>
+                <span class="badge badge-download">DESCARGA</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC1</span>
+                <span class="badge-ra">📚 RA3</span>
+                <span class="badge-ce">✓ CE3.3</span>
+                <span class="badge-ce">✓ CE3.4</span>
+            </div>
+            
+            <p class="sim-description">Terminal avanzada para administración remota: SSH, RDP, VNC, FTP y SFTP en una sola herramienta. Versión gratuita suficiente para estudiantes.</p>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Conexión SSH a servidores</li>
+                    <li>Administración remota de equipos</li>
+                    <li>Transferencia de archivos (SFTP)</li>
+                    <li>Uso de X11 para apps remotas</li>
+                </ul>
+            </div>
+            <button class="btn-open download" onclick="openExternalSimulator('https://mobaxterm.mobatek.net/download.html', 'MobaXterm')">⬇️ Descargar MobaXterm</button>
+        </div>
+
+        <!-- 10. GIMP -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">🎨</span>
+                <span class="sim-title">GIMP</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Aplicaciones</span>
+                <span class="badge badge-topic">Edición de Imágenes</span>
+                <span class="badge badge-download">DESCARGA</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC1</span>
+                <span class="badge-ra">📚 RA1</span>
+                <span class="badge-ce">✓ CE1.1</span>
+                <span class="badge-ce">✓ CE1.2</span>
+                <span class="badge-ce">✓ CE1.3</span>
+            </div>
+            
+            <p class="sim-description">Editor de imágenes gratuito y open source, alternativa profesional a Photoshop. Ofrece capas, máscaras, filtros y herramientas avanzadas.</p>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Edición de fotos digital</li>
+                    <li>Trabajo con capas y máscaras</li>
+                    <li>Diseño gráfico básico</li>
+                </ul>
+            </div>
+            <button class="btn-open download" onclick="openExternalSimulator('https://www.gimp.org/downloads/', 'GIMP')">⬇️ Descargar GIMP</button>
+        </div>
+
+        <!-- 11. LIBREOFFICE -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">📊</span>
+                <span class="sim-title">LibreOffice</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Aplicaciones</span>
+                <span class="badge badge-topic">Ofimática</span>
+                <span class="badge badge-download">DESCARGA</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC1</span>
+                <span class="badge-ra">📚 RA1</span>
+                <span class="badge-ce">✓ CE1.1</span>
+                <span class="badge-ce">✓ CE1.2</span>
+                <span class="badge-ce">✓ CE1.3</span>
+            </div>
+            
+            <p class="sim-description">Suite ofimática gratuita compatible con Microsoft Office. Incluye Writer, Calc, Impress, Draw, Base y Math.</p>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Procesamiento de textos</li>
+                    <li>Hojas de cálculo y fórmulas</li>
+                    <li>Presentaciones profesionales</li>
+                </ul>
+            </div>
+            <button class="btn-open download" onclick="openExternalSimulator('https://es.libreoffice.org/descarga/', 'LibreOffice')">⬇️ Descargar LibreOffice</button>
+        </div>
+
+        <!-- 12. OBS STUDIO -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">🎥</span>
+                <span class="sim-title">OBS Studio</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Aplicaciones</span>
+                <span class="badge badge-topic">Grabación y Streaming</span>
+                <span class="badge badge-download">DESCARGA</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC1</span>
+                <span class="badge-ra">📚 RA1</span>
+                <span class="badge-ce">✓ CE1.1</span>
+                <span class="badge-ce">✓ CE1.2</span>
+                <span class="badge-ce">✓ CE1.3</span>
+            </div>
+            
+            <p class="sim-description">Software gratuito de grabación de pantalla y transmisión en vivo. Usado por creadores de contenido, docentes y streamers profesionales.</p>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Grabación de pantalla</li>
+                    <li>Streaming a YouTube/Twitch</li>
+                    <li>Composición de escenas</li>
+                </ul>
+            </div>
+            <button class="btn-open download" onclick="openExternalSimulator('https://obsproject.com/download', 'OBS Studio')">⬇️ Descargar OBS Studio</button>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 🎨 MODAL DE CONFIRMACIÓN -->
+    <!-- ============================================================ -->
+    <div class="ms-modal-overlay" id="confirmModal">
+        <div class="ms-modal">
+            <div class="ms-modal-icon warning" id="confirmIcon">⚠️</div>
+            <h3 id="confirmTitle">¿Confirmar acción?</h3>
+            <p id="confirmMessage">Mensaje</p>
+            <div class="ms-modal-steps" id="confirmSteps" style="display:none;">
+                <h4>📋 Pasos recomendados</h4>
+                <ol id="confirmStepsList"></ol>
+            </div>
+            <div class="ms-modal-actions">
+                <button class="ms-btn ms-btn-secondary" onclick="closeConfirmModal()">Cancelar</button>
+                <button class="ms-btn ms-btn-primary" id="confirmAcceptBtn">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 🎨 MODAL INFORMATIVO -->
+    <!-- ============================================================ -->
+    <div class="ms-modal-overlay" id="infoModal">
+        <div class="ms-modal">
+            <div class="ms-modal-icon info" id="infoIcon">ℹ️</div>
+            <h3 id="infoTitle">Información</h3>
+            <p id="infoMessage">Mensaje</p>
+            <div class="ms-modal-steps" id="infoSteps" style="display:none;">
+                <h4>📋 Pasos</h4>
+                <ol id="infoStepsList"></ol>
+            </div>
+            <div class="ms-modal-actions">
+                <button class="ms-btn ms-btn-primary" onclick="closeInfoModal()">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="theory">
+        <h3>📚 ¿Por qué son importantes estas herramientas?</h3>
+        <ul>
+            <li><strong>Virtualización (VirtualBox, VMware):</strong> Practica con múltiples sistemas operativos sin riesgo y sin comprar hardware adicional.</li>
+            <li><strong>Contenedores (Docker):</strong> Es la tecnología estándar de la industria para desplegar aplicaciones. Aprenderlo te da ventaja laboral.</li>
+            <li><strong>WSL2:</strong> Te permite aprender Linux sin salir de Windows, ideal para servidores y desarrollo.</li>
+            <li><strong>COMPSIMU:</strong> Simulador oficial de ensamble de PC disponible en la Microsoft Store, perfecto para practicar sin dañar equipos reales.</li>
+            <li><strong>Software libre (GIMP, LibreOffice, OBS, 7-Zip):</strong> 100% gratuitos, open source y sin límite de uso, ideales para entornos educativos.</li>
+            <li><strong>Administración remota (MobaXterm):</strong> Herramienta esencial para soporte técnico a servidores y equipos remotos.</li>
+        </ul>
+    </div>
+
+    <script>
+        // ============================================================
+        // 🌐 SIMULADORES EXTERNOS (descarga)
+        // ============================================================
+        function openExternalSimulator(url, name) {
+            showConfirm({
+                icon: '⬇️',
+                type: 'info',
+                title: 'Instalar ' + name,
+                message: 'Se abrirá la <strong>página oficial de descarga</strong> de ' + name + ' en una nueva pestaña.<br><br>Selecciona la versión correspondiente a tu sistema operativo.',
+                steps: [
+                    'En la página oficial, busca el botón de <strong>descarga</strong>.',
+                    'Selecciona tu sistema operativo (Windows 64-bit recomendado).',
+                    'Guarda el archivo instalador en tu PC.',
+                    'Ejecuta el instalador y sigue las instrucciones.',
+                    '¡Listo! Ya puedes usar la aplicación.'
+                ],
+                acceptText: '⬇️ Ir a la descarga',
+                acceptClass: 'ms-btn-primary',
+                onAccept: () => {
+                    const win = window.open(url, '_blank', 'noopener,noreferrer');
+                    if (!win) {
+                        showInfo({
+                            icon: '🚫',
+                            type: 'warning',
+                            title: 'Bloqueado por el navegador',
+                            message: 'Tu navegador bloqueó la apertura de la nueva pestaña.<br><br>Permite las ventanas emergentes para este sitio y vuelve a intentarlo.<br><br>O copia manualmente este enlace:<br><strong>' + url + '</strong>'
+                        });
+                    } else {
+                        showInfo({
+                            icon: '✅',
+                            type: 'success',
+                            title: '¡Abierto exitosamente!',
+                            message: 'Se abrió la página de <strong>' + name + '</strong> en una nueva pestaña.<br><br>Sigue los pasos indicados para completar la instalación.'
+                        });
+                    }
+                }
+            });
+        }
+
+        // ============================================================
+        // 🛒 SIMULADORES DE MICROSOFT STORE (COMPSIMU)
+        // ============================================================
+        function openStoreSimulator(url, name) {
+            showConfirm({
+                icon: '🛒',
+                type: 'info',
+                title: 'Instalar ' + name + ' desde Microsoft Store',
+                message: 'Se abrirá la <strong>Microsoft Store</strong> con la página de ' + name + '.<br><br>Necesitas una <strong>cuenta Microsoft gratuita</strong> (Outlook, Hotmail o Live) para completar la instalación.',
+                steps: [
+                    'Se abrirá la Microsoft Store en una nueva pestaña.',
+                    'Si no has iniciado sesión, haz clic en <strong>"Iniciar sesión"</strong> arriba a la derecha.',
+                    'Usa tu cuenta Microsoft (o crea una gratis en <strong>account.microsoft.com</strong>).',
+                    'Haz clic en el botón azul <strong>"Descargar"</strong> o <strong>"Obtener"</strong>.',
+                    'La instalación comenzará automáticamente.',
+                    'Abre la aplicación desde el <strong>Menú Inicio</strong> de Windows.',
+                    '💡 <strong>Tip:</strong> Si prefieres, haz clic en "Ver en Microsoft Store" para abrirla en la app nativa de Windows.'
+                ],
+                acceptText: '🛒 Abrir Microsoft Store',
+                acceptClass: 'ms-btn-primary',
+                onAccept: () => {
+                    const win = window.open(url, '_blank', 'noopener,noreferrer');
+                    if (!win) {
+                        showInfo({
+                            icon: '🚫',
+                            type: 'warning',
+                            title: 'Bloqueado por el navegador',
+                            message: 'Tu navegador bloqueó la apertura de la nueva pestaña.<br><br>Permite las ventanas emergentes para este sitio y vuelve a intentarlo.<br><br>O copia manualmente este enlace:<br><strong>' + url + '</strong>'
+                        });
+                    } else {
+                        showInfo({
+                            icon: '✅',
+                            type: 'success',
+                            title: '¡Microsoft Store abierta!',
+                            message: 'Se abrió la página de <strong>' + name + '</strong> en la Microsoft Store.<br><br>Inicia sesión con tu cuenta Microsoft y haz clic en <strong>"Descargar"</strong> para instalarlo.<br><br>¡Disfruta practicando ensamble de PC! 🧩'
+                        });
+                    }
+                }
+            });
+        }
+
+        // ============================================================
+        // 🛡️ GUÍAS NATIVAS (Windows Sandbox / WSL2)
+        // ============================================================
+        const guiasNativas = {
+            sandbox: {
+                titulo: 'Activar Windows Sandbox',
+                mensaje: 'Windows Sandbox viene incluido en <strong>Windows 10/11 Pro o Enterprise</strong>. No necesitas descargar nada, solo activarlo.<br><br>Sigue estos pasos:',
+                pasos: [
+                    'Abre el menú Inicio y busca <strong>"Características de Windows"</strong>.',
+                    'Haz clic en <strong>"Activar o desactivar las características de Windows"</strong>.',
+                    'En la lista, marca la casilla <strong>"Sandbox de Windows"</strong>.',
+                    'Haz clic en <strong>Aceptar</strong> y espera a que se apliquen los cambios.',
+                    'Reinicia tu computadora.',
+                    'Después del reinicio, busca <strong>"Windows Sandbox"</strong> en el menú Inicio y ábrelo.',
+                    '💡 <strong>Nota:</strong> Si no aparece la opción, verifica que tengas Windows Pro o Enterprise (no Home).',
+                    '⚠️ <strong>Requisito:</strong> La virtualización debe estar activada en la BIOS/UEFI.'
+                ]
+            },
+            wsl: {
+                titulo: 'Instalar WSL2 (Linux en Windows)',
+                mensaje: 'WSL2 se instala con <strong>un solo comando</strong> desde PowerShell. Es la forma más fácil de aprender Linux en Windows.<br><br>Sigue estos pasos:',
+                pasos: [
+                    'Haz clic derecho en el menú Inicio y selecciona <strong>"Terminal (Administrador)"</strong> o <strong>"PowerShell (Administrador)"</strong>.',
+                    'Escribe el comando: <strong>wsl --install</strong> y presiona Enter.',
+                    'Espera a que se descargue e instale Ubuntu automáticamente.',
+                    '<strong>Reinicia tu computadora</strong> cuando te lo pida.',
+                    'Al reiniciar, se abrirá una ventana de configuración de Linux.',
+                    'Crea un <strong>usuario y contraseña</strong> para Linux.',
+                    '¡Listo! Ya tienes Linux corriendo dentro de Windows.',
+                    '💡 <strong>Tip:</strong> Escribe <strong>wsl --list --online</strong> para ver otras distribuciones disponibles (Debian, Fedora, openSUSE).'
+                ]
+            }
+        };
+
+        function openNativeGuide(tipo) {
+            const g = guiasNativas[tipo];
+            if (!g) return;
+            showInfo({
+                icon: tipo === 'wsl' ? '🐧' : '🛡️',
+                type: 'info',
+                title: g.titulo,
+                message: g.mensaje,
+                steps: g.pasos
+            });
+        }
+
+        // ============================================================
+        // 🎨 MODAL DE CONFIRMACIÓN
+        // ============================================================
+        function showConfirm(options) {
+            const modal = document.getElementById('confirmModal');
+            document.getElementById('confirmIcon').textContent = options.icon || '⚠️';
+            document.getElementById('confirmIcon').className = 'ms-modal-icon ' + (options.type || 'warning');
+            document.getElementById('confirmTitle').textContent = options.title || '¿Confirmar?';
+            document.getElementById('confirmMessage').innerHTML = options.message || '';
+
+            const stepsBox = document.getElementById('confirmSteps');
+            const stepsList = document.getElementById('confirmStepsList');
+            if (options.steps && options.steps.length > 0) {
+                stepsBox.style.display = 'block';
+                stepsList.innerHTML = options.steps.map(s => '<li>' + s + '</li>').join('');
+            } else {
+                stepsBox.style.display = 'none';
+            }
+
+            const acceptBtn = document.getElementById('confirmAcceptBtn');
+            acceptBtn.textContent = options.acceptText || 'Aceptar';
+            acceptBtn.className = 'ms-btn ' + (options.acceptClass || 'ms-btn-primary');
+
+            const newBtn = acceptBtn.cloneNode(true);
+            acceptBtn.parentNode.replaceChild(newBtn, acceptBtn);
+            newBtn.addEventListener('click', () => {
+                closeConfirmModal();
+                if (options.onAccept) options.onAccept();
+            });
+
+            modal.classList.add('open');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.remove('open');
+        }
+
+        // ============================================================
+        // 🎨 MODAL INFORMATIVO
+        // ============================================================
+        function showInfo(options) {
+            const modal = document.getElementById('infoModal');
+            document.getElementById('infoIcon').textContent = options.icon || 'ℹ️';
+            document.getElementById('infoIcon').className = 'ms-modal-icon ' + (options.type || 'info');
+            document.getElementById('infoTitle').textContent = options.title || 'Información';
+            document.getElementById('infoMessage').innerHTML = options.message || '';
+
+            const stepsBox = document.getElementById('infoSteps');
+            const stepsList = document.getElementById('infoStepsList');
+            if (options.steps && options.steps.length > 0) {
+                stepsBox.style.display = 'block';
+                stepsList.innerHTML = options.steps.map(s => '<li>' + s + '</li>').join('');
+            } else {
+                stepsBox.style.display = 'none';
+            }
+
+            modal.classList.add('open');
+        }
+
+        function closeInfoModal() {
+            document.getElementById('infoModal').classList.remove('open');
+        }
+
+        // ============================================================
+        // ⌨️ ATAJOS DE TECLADO
+        // ============================================================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeConfirmModal();
+                closeInfoModal();
+            }
+        });
+        document.getElementById('confirmModal').addEventListener('click', (e) => {
+            if (e.target.id === 'confirmModal') closeConfirmModal();
+        });
+        document.getElementById('infoModal').addEventListener('click', (e) => {
+            if (e.target.id === 'infoModal') closeInfoModal();
+        });
+    </script>
+
+    <!-- ============================================================ -->
+    <!-- 🎯 REGRESO INTELIGENTE v2: usa history.back() para evitar     -->
+    <!--    que docente.js dispare su validación de sesión.            -->
+    <!-- ============================================================ -->
+    <script>
+    (function regresoInteligente() {
+        const btn = document.querySelector('.btn-back');
+        if (!btn) return;
+
+        // Remover el href fijo para evitar navegación directa
+        btn.removeAttribute('href');
+        btn.style.cursor = 'pointer';
+
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            // ✅ PRIORIDAD 1: Retroceder en el historial
+            // Esto NO dispara la validación de docente.js
+            // y mantiene la sesión intacta.
+            if (window.history.length > 1) {
+                window.history.back();
+                return;
+            }
+
+            // ⚠️ PRIORIDAD 2 (respaldo): Si no hay historial
+            // (ej: el simulador se abrió en pestaña nueva),
+            // usar el origen guardado en localStorage.
+            try {
+                const origen = localStorage.getItem('mastersys_origen');
+                const destino = (origen === 'docente') ? 'docente.html' : 'estudiante.html';
+                // Usamos replace para no acumular historial
+                window.location.replace(destino);
+            } catch(err) {
+                // Último recurso: ir a estudiante.html
+                window.location.replace('estudiante.html');
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

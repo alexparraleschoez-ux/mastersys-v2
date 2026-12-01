@@ -1,0 +1,237 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunicaciones Digitales - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); min-height: 100vh; padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #e2e8f0; }
+        
+        .mod-selector { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .mod-btn { flex: 1; min-width: 120px; padding: 1rem; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; cursor: pointer; font-weight: 700; transition: all 0.2s; text-align: center; }
+        .mod-btn:hover { border-color: #8b5cf6; }
+        .mod-btn.active { background: #8b5cf6; color: white; border-color: #8b5cf6; }
+        
+        .sim-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        @media (max-width: 900px) { .sim-grid { grid-template-columns: 1fr; } }
+        
+        .scope-container { background: #0f172a; border-radius: 12px; padding: 1.5rem; }
+        .scope-container h3 { color: #10b981; margin-bottom: 1rem; text-align: center; font-family: 'Courier New', monospace; }
+        canvas { width: 100%; height: 200px; display: block; background: #020617; border-radius: 6px; margin-bottom: 1rem; }
+        .scope-label { color: #94a3b8; font-size: 0.85rem; margin-bottom: 0.25rem; display: block; }
+        
+        .controls-box { background: #f8fafc; border-radius: 12px; padding: 1.5rem; }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label { display: block; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .control-group input[type="range"] { width: 100%; height: 6px; border-radius: 3px; background: #cbd5e1; outline: none; -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+        .control-group input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; -moz-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #8b5cf6; cursor: pointer; }
+        .control-value { display: inline-block; background: #8b5cf6; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-weight: 700; font-size: 0.85rem; margin-left: 0.5rem; }
+        
+        .data-stream { background: #1e293b; color: #10b981; padding: 1rem; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 1.2rem; text-align: center; letter-spacing: 4px; margin-bottom: 1rem; }
+        
+        .theory { background: #f8fafc; border-left: 4px solid #1e40af; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.5rem; background: #1e40af; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📡 Comunicaciones Digitales</h1>
+        <div class="meta"><strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 4</div>
+
+        <div class="mod-selector">
+            <button class="mod-btn active" onclick="selectMod('ASK')">📶 ASK (Amplitud)</button>
+            <button class="mod-btn" onclick="selectMod('FSK')">📻 FSK (Frecuencia)</button>
+            <button class="mod-btn" onclick="selectMod('PSK')">🔄 PSK (Fase)</button>
+        </div>
+
+        <div class="sim-grid">
+            <div class="scope-container">
+                <h3>📟 Osciloscopio - Modo: <span id="modName">ASK</span></h3>
+                
+                <span class="scope-label">Señal Baseband (Datos Digitales):</span>
+                <canvas id="basebandCanvas"></canvas>
+                
+                <span class="scope-label">Señal Modulada (Transmitida):</span>
+                <canvas id="modulatedCanvas"></canvas>
+            </div>
+
+            <div class="controls-box">
+                <h3>🎛️ Parámetros de Transmisión</h3>
+                
+                <div class="data-stream" id="dataStream">1 0 1 1 0 0 1 0</div>
+
+                <div class="control-group">
+                    <label>Frecuencia Portadora (Hz)
+                        <span class="control-value" id="freqVal">50 Hz</span>
+                    </label>
+                    <input type="range" id="carrierFreq" min="10" max="100" value="50" oninput="updateParams()">
+                </div>
+
+                <div class="control-group">
+                    <label>Velocidad de Bits (Baudios)
+                        <span class="control-value" id="baudVal">5 bps</span>
+                    </label>
+                    <input type="range" id="baudRate" min="1" max="10" value="5" oninput="updateParams()">
+                </div>
+
+                <div class="control-group">
+                    <label>Amplitud Portadora
+                        <span class="control-value" id="ampVal">80%</span>
+                    </label>
+                    <input type="range" id="amplitude" min="20" max="100" value="80" oninput="updateParams()">
+                </div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Esquemas de Modulación Digital</h3>
+            <ul>
+                <li><strong>ASK (Amplitude Shift Keying):</strong> La amplitud de la portadora cambia según el bit (1 = amplitud alta, 0 = amplitud baja o nula). Simple pero susceptible a ruido.</li>
+                <li><strong>FSK (Frequency Shift Keying):</strong> La frecuencia de la portadora cambia (1 = frecuencia alta, 0 = frecuencia baja). Muy robusto, usado en módems antiguos y Bluetooth básico.</li>
+                <li><strong>PSK (Phase Shift Keying):</strong> La fase de la portadora cambia (1 = 0°, 0 = 180°). Eficiente en ancho de banda, usado en WiFi y 4G/5G.</li>
+            </ul>
+        </div>
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const baseCanvas = document.getElementById('basebandCanvas');
+        const baseCtx = baseCanvas.getContext('2d');
+        const modCanvas = document.getElementById('modulatedCanvas');
+        const modCtx = modCanvas.getContext('2d');
+        
+        let currentMod = 'ASK';
+        let time = 0;
+        let bitStream = [1, 0, 1, 1, 0, 0, 1, 0];
+        let bitIndex = 0;
+        let bitTimer = 0;
+
+        function resizeCanvases() {
+            baseCanvas.width = baseCanvas.offsetWidth;
+            baseCanvas.height = baseCanvas.offsetHeight;
+            modCanvas.width = modCanvas.offsetWidth;
+            modCanvas.height = modCanvas.offsetHeight;
+        }
+        resizeCanvases();
+        window.addEventListener('resize', resizeCanvases);
+
+        function selectMod(mod) {
+            currentMod = mod;
+            document.querySelectorAll('.mod-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('modName').textContent = mod;
+        }
+
+        function updateParams() {
+            document.getElementById('freqVal').textContent = document.getElementById('carrierFreq').value + ' Hz';
+            document.getElementById('baudVal').textContent = document.getElementById('baudRate').value + ' bps';
+            document.getElementById('ampVal').textContent = document.getElementById('amplitude').value + '%';
+        }
+
+        function drawGrid(ctx, w, h) {
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 10; i++) {
+                const x = (i / 10) * w;
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+            }
+            for (let i = 0; i <= 4; i++) {
+                const y = (i / 4) * h;
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+            }
+            ctx.strokeStyle = '#475569';
+            ctx.beginPath(); ctx.moveTo(0, h/2); ctx.lineTo(w, h/2); ctx.stroke();
+        }
+
+        function drawWaveforms() {
+            const w = baseCanvas.width;
+            const h = baseCanvas.height;
+            const freq = parseInt(document.getElementById('carrierFreq').value);
+            const baud = parseInt(document.getElementById('baudRate').value);
+            const amp = parseInt(document.getElementById('amplitude').value) / 100;
+
+            // Actualizar stream de bits
+            bitTimer += 0.016;
+            const bitDuration = 1 / baud;
+            if (bitTimer >= bitDuration) {
+                bitTimer = 0;
+                bitIndex = (bitIndex + 1) % bitStream.length;
+                // Rotar el stream visualmente
+                bitStream.push(bitStream.shift());
+                document.getElementById('dataStream').textContent = bitStream.join(' ');
+            }
+
+            const currentBit = bitStream[0];
+            const bitsToShow = 8;
+            const pixelsPerBit = w / bitsToShow;
+
+            // Dibujar Baseband
+            baseCtx.clearRect(0, 0, w, h);
+            drawGrid(baseCtx, w, h);
+            baseCtx.strokeStyle = '#3b82f6';
+            baseCtx.lineWidth = 3;
+            baseCtx.beginPath();
+            for (let x = 0; x < w; x++) {
+                const bitPos = Math.floor(x / pixelsPerBit);
+                const bit = bitStream[bitPos % bitStream.length];
+                const y = bit === 1 ? h * 0.25 : h * 0.75;
+                if (x === 0) baseCtx.moveTo(x, y);
+                else baseCtx.lineTo(x, y);
+            }
+            baseCtx.stroke();
+
+            // Dibujar Modulada
+            modCtx.clearRect(0, 0, w, h);
+            drawGrid(modCtx, w, h);
+            modCtx.strokeStyle = '#10b981';
+            modCtx.lineWidth = 2;
+            modCtx.shadowColor = '#10b981';
+            modCtx.shadowBlur = 5;
+            modCtx.beginPath();
+
+            for (let x = 0; x < w; x++) {
+                const bitPos = Math.floor(x / pixelsPerBit);
+                const bit = bitStream[bitPos % bitStream.length];
+                const t = (x / w) * 10 + time;
+                
+                let y = h / 2;
+                const maxAmp = (h / 2 - 10) * amp;
+
+                if (currentMod === 'ASK') {
+                    const a = bit === 1 ? maxAmp : maxAmp * 0.1;
+                    y = (h / 2) - a * Math.sin(2 * Math.PI * (freq/10) * t);
+                } else if (currentMod === 'FSK') {
+                    const f = bit === 1 ? (freq/10) * 1.5 : (freq/10) * 0.5;
+                    y = (h / 2) - maxAmp * Math.sin(2 * Math.PI * f * t);
+                } else if (currentMod === 'PSK') {
+                    const phase = bit === 1 ? 0 : Math.PI;
+                    y = (h / 2) - maxAmp * Math.sin(2 * Math.PI * (freq/10) * t + phase);
+                }
+
+                if (x === 0) modCtx.moveTo(x, y);
+                else modCtx.lineTo(x, y);
+            }
+            modCtx.stroke();
+            modCtx.shadowBlur = 0;
+
+            time += 0.05;
+        }
+
+        function animate() {
+            drawWaveforms();
+            requestAnimationFrame(animate);
+        }
+
+        updateParams();
+        animate();
+    </script>
+</body>
+</html>

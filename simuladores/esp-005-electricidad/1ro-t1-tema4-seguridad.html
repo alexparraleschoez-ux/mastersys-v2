@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador: Identificación de Riesgos Eléctricos</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #e67e22; text-align: center; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 20px; }
+        .workshop { position: relative; width: 100%; height: 500px; background: #ecf0f1; border: 3px solid #34495e; border-radius: 10px; margin: 20px 0; overflow: hidden; cursor: crosshair; }
+        .hazard { position: absolute; width: 60px; height: 60px; border-radius: 50%; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+        .hazard:hover { transform: scale(1.2); }
+        .hazard.found { background: #2ecc71 !important; animation: pulse 1s; }
+        .hazard.missed { background: #e74c3c !important; }
+        .score { background: #2c3e50; color: white; padding: 20px; border-radius: 10px; text-align: center; font-size: 24px; margin: 20px 0; }
+        .info { background: #e8f4f8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #3498db; }
+        .reset-btn { padding: 12px 24px; background: #e74c3c; color: white; border: none; border-radius: 25px; cursor: pointer; font-weight: bold; margin: 10px; }
+        .reset-btn:hover { background: #c0392b; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚠️ Simulador: Identificación de Riesgos Eléctricos</h1>
+        <p class="subtitle">Haz clic en los peligros del taller. ¡Encuentra los 8 riesgos!</p>
+
+        <div class="score">
+            Riesgos encontrados: <span id="found">0</span> / 8
+        </div>
+
+        <div class="workshop" id="workshop">
+            <!-- Los riesgos se generan dinámicamente -->
+        </div>
+
+        <div style="text-align: center;">
+            <button class="reset-btn" onclick="resetGame()">🔄 Reiniciar</button>
+        </div>
+
+        <div class="info" id="infoBox">
+            <strong>🎯 Objetivo:</strong> Identifica los 8 riesgos eléctricos en el taller virtual. Haz clic en cada uno para marcarlo como encontrado.
+        </div>
+    </div>
+
+    <script>
+        const hazards = [
+            { x: 50, y: 50, emoji: '💧', name: 'Agua cerca de equipos eléctricos', tip: 'El agua conduce electricidad y puede causar cortocircuitos o electrocución.' },
+            { x: 200, y: 80, emoji: '🔌', name: 'Cable pelado expuesto', tip: 'Los cables sin aislamiento pueden causar descargas eléctricas.' },
+            { x: 400, y: 100, emoji: '🔥', name: 'Sobrecarga en enchufe', tip: 'Conectar demasiados dispositivos en un solo enchufe puede causar incendio.' },
+            { x: 600, y: 60, emoji: '🚫', name: 'Falta de señalización', tip: 'Las áreas de alto voltaje deben tener señalización clara.' },
+            { x: 100, y: 250, emoji: '🧤', name: 'Técnico sin EPP', tip: 'Siempre usar guantes dieléctricos y gafas de seguridad.' },
+            { x: 350, y: 280, emoji: '📱', name: 'Celular cerca de equipo energizado', tip: 'Las distracciones pueden causar accidentes graves.' },
+            { x: 550, y: 300, emoji: '🚪', name: 'Salida de emergencia bloqueada', tip: 'Las salidas deben estar siempre despejadas.' },
+            { x: 700, y: 350, emoji: '⚡', name: 'Panel eléctrico abierto', tip: 'Los paneles eléctricos deben estar cerrados y señalizados.' }
+        ];
+
+        let foundCount = 0;
+        let foundHazards = new Set();
+
+        function init() {
+            const workshop = document.getElementById('workshop');
+            workshop.innerHTML = '';
+            
+            // Fondo del taller
+            workshop.innerHTML = `
+                <div style="position: absolute; top: 20px; left: 20px; font-size: 60px;">🏭</div>
+                <div style="position: absolute; top: 350px; left: 100px; font-size: 50px;">🔧</div>
+                <div style="position: absolute; top: 380px; left: 400px; font-size: 50px;">💻</div>
+                <div style="position: absolute; top: 400px; left: 700px; font-size: 50px;">🔬</div>
+            `;
+
+            hazards.forEach((hazard, index) => {
+                const el = document.createElement('div');
+                el.className = 'hazard';
+                el.style.left = hazard.x + 'px';
+                el.style.top = hazard.y + 'px';
+                el.style.background = '#f39c12';
+                el.textContent = hazard.emoji;
+                el.onclick = () => findHazard(index, el);
+                workshop.appendChild(el);
+            });
+        }
+
+        function findHazard(index, element) {
+            if (foundHazards.has(index)) return;
+            
+            foundHazards.add(index);
+            foundCount++;
+            element.classList.add('found');
+            
+            document.getElementById('found').textContent = foundCount;
+            document.getElementById('infoBox').innerHTML = `<strong>✅ ¡Encontrado!</strong><br><strong>${hazards[index].name}</strong><br>${hazards[index].tip}`;
+
+            if (foundCount === hazards.length) {
+                setTimeout(() => {
+                    alert('🎉 ¡Felicitaciones! Encontraste todos los riesgos eléctricos. ¡Eres un técnico seguro!');
+                }, 500);
+            }
+        }
+
+        function resetGame() {
+            foundCount = 0;
+            foundHazards.clear();
+            document.getElementById('found').textContent = 0;
+            document.getElementById('infoBox').innerHTML = '<strong>🎯 Objetivo:</strong> Identifica los 8 riesgos eléctricos en el taller virtual. Haz clic en cada uno para marcarlo como encontrado.';
+            init();
+        }
+
+        init();
+    </script>
+</body>
+</html>

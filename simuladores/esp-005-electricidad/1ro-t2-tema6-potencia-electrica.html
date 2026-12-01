@@ -1,0 +1,424 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Potencia y Energía Eléctrica - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 768px) { .simulator-grid { grid-template-columns: 1fr; } }
+        .calculator {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .calculator h3 { color: #1e40af; margin-bottom: 1rem; font-size: 1.1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .control-group input[type="number"],
+        .control-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .control-group input[type="number"]:focus,
+        .control-group select:focus {
+            border-color: #1e40af;
+        }
+        .control-value {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+        .results-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .results-box h3 { color: #92400e; margin-bottom: 1rem; }
+        .result-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .result-label { font-size: 0.9rem; color: #64748b; font-weight: 600; }
+        .result-value { font-size: 1.3rem; font-weight: 800; color: #92400e; }
+        .visualization {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 1.5rem;
+            color: white;
+        }
+        .visualization h3 { color: #fbbf24; margin-bottom: 1rem; }
+        .energy-bar {
+            background: #1e293b;
+            border-radius: 6px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .energy-bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .energy-bar-fill {
+            height: 20px;
+            background: linear-gradient(90deg, #10b981 0%, #f59e0b 50%, #ef4444 100%);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        .appliance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        .appliance {
+            background: #1e293b;
+            padding: 0.75rem;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+        .appliance:hover {
+            border-color: #fbbf24;
+            transform: translateY(-2px);
+        }
+        .appliance.active {
+            border-color: #10b981;
+            background: #064e3b;
+        }
+        .appliance-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .appliance-name { font-size: 0.8rem; color: #cbd5e1; }
+        .appliance-watts { font-size: 0.75rem; color: #94a3b8; margin-top: 0.25rem; }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+        .cost-calculator {
+            background: #dbeafe;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .cost-calculator h4 { color: #1e40af; margin-bottom: 0.75rem; font-size: 0.95rem; }
+        .cost-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #bfdbfe;
+            font-size: 0.9rem;
+        }
+        .cost-row:last-child { border-bottom: none; font-weight: 700; color: #1e40af; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💡 Potencia y Energía Eléctrica</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 6
+        </div>
+
+        <div class="simulator-grid">
+            <div class="calculator">
+                <h3>🧮 Calculadora de Potencia</h3>
+
+                <div class="control-group">
+                    <label>Voltaje (V)</label>
+                    <input type="number" id="voltage" value="120" min="1" max="480" step="1">
+                </div>
+
+                <div class="control-group">
+                    <label>Corriente (A)</label>
+                    <input type="number" id="current" value="5" min="0.1" max="100" step="0.1">
+                </div>
+
+                <div class="control-group">
+                    <label>Resistencia (Ω) - opcional</label>
+                    <input type="number" id="resistance" value="0" min="0" max="10000" step="1">
+                </div>
+
+                <div class="control-group">
+                    <label>Horas de uso diario</label>
+                    <input type="number" id="hours" value="8" min="0" max="24" step="0.5">
+                </div>
+
+                <div class="control-group">
+                    <label>Días de uso al mes</label>
+                    <input type="number" id="days" value="30" min="1" max="31" step="1">
+                </div>
+
+                <div class="control-group">
+                    <label>Costo por kWh ($)</label>
+                    <input type="number" id="cost" value="0.15" min="0.01" max="1" step="0.01">
+                </div>
+            </div>
+
+            <div>
+                <div class="results-box">
+                    <h3>📊 Resultados</h3>
+                    <div class="result-item">
+                        <span class="result-label">Potencia (P)</span>
+                        <span class="result-value" id="powerResult">600 W</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Energía diaria</span>
+                        <span class="result-value" id="energyDay">4.80 kWh</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Energía mensual</span>
+                        <span class="result-value" id="energyMonth">144.00 kWh</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Costo mensual</span>
+                        <span class="result-value" id="costResult">$21.60</span>
+                    </div>
+                </div>
+
+                <div class="cost-calculator">
+                    <h4>💰 Desglose de Costos</h4>
+                    <div class="cost-row">
+                        <span>Consumo diario:</span>
+                        <span id="dailyKwh">4.80 kWh</span>
+                    </div>
+                    <div class="cost-row">
+                        <span>Consumo mensual:</span>
+                        <span id="monthlyKwh">144.00 kWh</span>
+                    </div>
+                    <div class="cost-row">
+                        <span>Consumo anual:</span>
+                        <span id="yearlyKwh">1,728.00 kWh</span>
+                    </div>
+                    <div class="cost-row">
+                        <span>Costo anual estimado:</span>
+                        <span id="yearlyCost">$259.20</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="visualization">
+            <h3>🏠 Electrodomésticos Comunes (haz clic para simular)</h3>
+            <div class="appliance-grid" id="applianceGrid">
+                <div class="appliance" data-watts="60" onclick="toggleAppliance(this)">
+                    <div class="appliance-icon">💡</div>
+                    <div class="appliance-name">Bombilla LED</div>
+                    <div class="appliance-watts">60 W</div>
+                </div>
+                <div class="appliance" data-watts="100" onclick="toggleAppliance(this)">
+                    <div class="appliance-icon">📺</div>
+                    <div class="appliance-name">Televisor</div>
+                    <div class="appliance-watts">100 W</div>
+                </div>
+                <div class="appliance" data-watts="1500" onclick="toggleAppliance(this)">
+                    <div class="appliance-icon">🔥</div>
+                    <div class="appliance-name">Cocina eléctrica</div>
+                    <div class="appliance-watts">1500 W</div>
+                </div>
+                <div class="appliance" data-watts="500" onclick="toggleAppliance(this)">
+                    <div class="appliance-icon">❄️</div>
+                    <div class="appliance-name">Refrigerador</div>
+                    <div class="appliance-watts">500 W</div>
+                </div>
+                <div class="appliance" data-watts="2000" onclick="toggleAppliance(this)">
+                    <div class="appliance-icon">🌊</div>
+                    <div class="appliance-name">Lavadora</div>
+                    <div class="appliance-watts">2000 W</div>
+                </div>
+                <div class="appliance" data-watts="1200" onclick="toggleAppliance(this)">
+                    <div class="appliance-icon">💨</div>
+                    <div class="appliance-name">Aire acondicionado</div>
+                    <div class="appliance-watts">1200 W</div>
+                </div>
+                <div class="appliance" data-watts="800" onclick="toggleAppliance(this)">
+                    <div class="appliance-icon">🔌</div>
+                    <div class="appliance-name">Microondas</div>
+                    <div class="appliance-watts">800 W</div>
+                </div>
+                <div class="appliance" data-watts="100" onclick="toggleAppliance(this)">
+                    <div class="appliance-icon">💻</div>
+                    <div class="appliance-name">Computadora</div>
+                    <div class="appliance-watts">100 W</div>
+                </div>
+            </div>
+
+            <div class="energy-bar" style="margin-top: 1.5rem;">
+                <div class="energy-bar-label">
+                    <span>Consumo total de electrodomésticos activos:</span>
+                    <span id="totalApplianceWatts">0 W</span>
+                </div>
+                <div class="energy-bar-fill" id="energyBarFill" style="width: 0%;"></div>
+                <div class="energy-bar-label" style="margin-top: 0.5rem;">
+                    <span>Capacidad típica del medidor:</span>
+                    <span>5000 W (100%)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="theory" style="margin-top: 2rem;">
+            <h3>📚 Conceptos Clave</h3>
+            <ul>
+                <li><strong>Potencia (P):</strong> Rapidez con la que se consume energía. Se mide en Watts (W).</li>
+                <li><strong>Energía (E):</strong> Potencia × Tiempo. Se mide en kilowatt-hora (kWh).</li>
+                <li><strong>1 kWh:</strong> Energía consumida por un aparato de 1000W funcionando durante 1 hora.</li>
+                <li><strong>Factura eléctrica:</strong> Se calcula multiplicando kWh consumidos × tarifa por kWh.</li>
+            </ul>
+            <div class="formula">P = V × I [Watts]</div>
+            <div class="formula">P = I² × R [Watts] (Ley de Joule)</div>
+            <div class="formula">E = P × t [kWh]</div>
+            <div class="formula">Costo = E × tarifa [$]</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const voltageInput = document.getElementById('voltage');
+        const currentInput = document.getElementById('current');
+        const resistanceInput = document.getElementById('resistance');
+        const hoursInput = document.getElementById('hours');
+        const daysInput = document.getElementById('days');
+        const costInput = document.getElementById('cost');
+
+        function calculate() {
+            const V = parseFloat(voltageInput.value) || 0;
+            const I = parseFloat(currentInput.value) || 0;
+            const R = parseFloat(resistanceInput.value) || 0;
+            const hours = parseFloat(hoursInput.value) || 0;
+            const days = parseFloat(daysInput.value) || 0;
+            const costPerKwh = parseFloat(costInput.value) || 0;
+
+            // Calcular potencia usando la fórmula más apropiada
+            let P = 0;
+            if (R > 0) {
+                // Si hay resistencia, usar P = V²/R o P = I²×R
+                if (I > 0) {
+                    P = I * I * R;
+                } else {
+                    P = (V * V) / R;
+                }
+            } else {
+                // Sin resistencia, usar P = V × I
+                P = V * I;
+            }
+
+            const energyDay = (P * hours) / 1000; // kWh
+            const energyMonth = energyDay * days;
+            const energyYear = energyMonth * 12;
+            const costMonth = energyMonth * costPerKwh;
+            const costYear = energyYear * costPerKwh;
+
+            document.getElementById('powerResult').textContent = P.toFixed(0) + ' W';
+            document.getElementById('energyDay').textContent = energyDay.toFixed(2) + ' kWh';
+            document.getElementById('energyMonth').textContent = energyMonth.toFixed(2) + ' kWh';
+            document.getElementById('costResult').textContent = '$' + costMonth.toFixed(2);
+            document.getElementById('dailyKwh').textContent = energyDay.toFixed(2) + ' kWh';
+            document.getElementById('monthlyKwh').textContent = energyMonth.toFixed(2) + ' kWh';
+            document.getElementById('yearlyKwh').textContent = energyYear.toLocaleString('es-EC', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' kWh';
+            document.getElementById('yearlyCost').textContent = '$' + costYear.toFixed(2);
+        }
+
+        [voltageInput, currentInput, resistanceInput, hoursInput, daysInput, costInput].forEach(input => {
+            input.addEventListener('input', calculate);
+        });
+
+        function toggleAppliance(element) {
+            element.classList.toggle('active');
+            updateApplianceTotal();
+        }
+
+        function updateApplianceTotal() {
+            const activeAppliances = document.querySelectorAll('.appliance.active');
+            let totalWatts = 0;
+
+            activeAppliances.forEach(appliance => {
+                totalWatts += parseInt(appliance.dataset.watts);
+            });
+
+            document.getElementById('totalApplianceWatts').textContent = totalWatts + ' W';
+
+            const percentage = Math.min((totalWatts / 5000) * 100, 100);
+            document.getElementById('energyBarFill').style.width = percentage + '%';
+        }
+
+        // Calcular al cargar
+        calculate();
+    </script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador: Duración de Batería</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #27ae60 0%, #229954 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #229954; text-align: center; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 25px; }
+        .calculator { background: #ecf0f1; padding: 30px; border-radius: 10px; margin: 20px 0; }
+        .input-group { margin: 20px 0; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #2c3e50; font-size: 16px; }
+        .input-group input, .input-group select { width: 100%; padding: 12px; border: 2px solid #bdc3c7; border-radius: 8px; font-size: 16px; }
+        .input-group input:focus, .input-group select:focus { border-color: #27ae60; outline: none; }
+        .calculate-btn { width: 100%; padding: 15px; background: #27ae60; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 20px; transition: all 0.3s; }
+        .calculate-btn:hover { background: #229954; transform: translateY(-2px); }
+        .result { background: #2c3e50; color: white; padding: 25px; border-radius: 10px; text-align: center; margin: 20px 0; display: none; }
+        .result.show { display: block; }
+        .result-value { font-size: 48px; font-weight: bold; color: #2ecc71; margin: 15px 0; }
+        .result-detail { font-size: 16px; color: #bdc3c7; }
+        .battery-visual { background: #ecf0f1; padding: 20px; border-radius: 10px; margin: 20px 0; text-align: center; }
+        .battery-icon { font-size: 80px; margin: 10px 0; }
+        .battery-level { width: 100%; height: 30px; background: #bdc3c7; border-radius: 15px; overflow: hidden; margin: 15px 0; }
+        .battery-fill { height: 100%; background: linear-gradient(90deg, #e74c3c, #f39c12, #2ecc71); transition: width 1s; border-radius: 15px; }
+        .examples { background: #e8f8f5; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #27ae60; }
+        .examples h3 { color: #229954; margin-bottom: 15px; }
+        .example-item { background: white; padding: 15px; border-radius: 8px; margin: 10px 0; }
+        .example-item strong { color: #27ae60; }
+        .formula { background: #f8f9fa; padding: 15px; border-radius: 8px; text-align: center; font-family: 'Courier New', monospace; font-size: 20px; margin: 15px 0; border: 2px dashed #27ae60; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔋 Simulador: Calculadora de Duración de Batería</h1>
+        <p class="subtitle">Descubre cuántas horas durará una batería en tu circuito</p>
+
+        <div class="formula">
+            Tiempo (horas) = Capacidad (mAh) ÷ Consumo (mA)
+        </div>
+
+        <div class="calculator">
+            <div class="input-group">
+                <label>1️⃣ Selecciona el tipo de batería:</label>
+                <select id="batteryType" onchange="setBatteryPreset()">
+                    <option value="custom">✏️ Personalizada</option>
+                    <option value="aa">🔋 Pila AA (2500 mAh)</option>
+                    <option value="aaa">🔋 Pila AAA (1000 mAh)</option>
+                    <option value="9v">🔋 Batería 9V (500 mAh)</option>
+                    <option value="liion">🔋 Li-ion 18650 (3000 mAh)</option>
+                    <option value="car">🚗 Batería de carro (50000 mAh)</option>
+                    <option value="phone">📱 Batería de celular (4000 mAh)</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>2️⃣ Capacidad de la batería (mAh):</label>
+                <input type="number" id="capacity" value="2500" min="1" placeholder="Ej: 2500">
+            </div>
+
+            <div class="input-group">
+                <label>3️⃣ Consumo del circuito (mA):</label>
+                <input type="number" id="consumption" value="50" min="0.1" step="0.1" placeholder="Ej: 50">
+            </div>
+
+            <button class="calculate-btn" onclick="calculate()">⚡ Calcular Duración</button>
+        </div>
+
+        <div class="result" id="result">
+            <div class="result-detail">Tu batería durará aproximadamente:</div>
+            <div class="result-value" id="resultValue">0 horas</div>
+            <div class="result-detail" id="resultDetail"></div>
+        </div>
+
+        <div class="battery-visual" id="batteryVisual" style="display:none;">
+            <div class="battery-icon" id="batteryIcon">🔋</div>
+            <div class="battery-level">
+                <div class="battery-fill" id="batteryFill" style="width: 100%;"></div>
+            </div>
+            <p id="batteryLabel" style="font-weight:bold; color:#2c3e50;"></p>
+        </div>
+
+        <div class="examples">
+            <h3>💡 Ejemplos prácticos:</h3>
+            <div class="example-item">
+                <strong>LED parpadeando (20mA)</strong> con pila AA (2500mAh) → 125 horas ≈ 5 días
+            </div>
+            <div class="example-item">
+                <strong>Arduino Uno (50mA)</strong> con batería Li-ion (3000mAh) → 60 horas ≈ 2.5 días
+            </div>
+            <div class="example-item">
+                <strong>Motor DC (300mA)</strong> con batería 9V (500mAh) → 1.6 horas
+            </div>
+            <div class="example-item">
+                <strong>Proyecto IoT con WiFi (150mA)</strong> con power bank (10000mAh) → 66 horas ≈ 2.7 días
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const presets = {
+            aa: 2500,
+            aaa: 1000,
+            '9v': 500,
+            liion: 3000,
+            car: 50000,
+            phone: 4000
+        };
+
+        function setBatteryPreset() {
+            const type = document.getElementById('batteryType').value;
+            if (type !== 'custom') {
+                document.getElementById('capacity').value = presets[type];
+            }
+        }
+
+        function calculate() {
+            const capacity = parseFloat(document.getElementById('capacity').value);
+            const consumption = parseFloat(document.getElementById('consumption').value);
+            const result = document.getElementById('result');
+            const batteryVisual = document.getElementById('batteryVisual');
+
+            if (isNaN(capacity) || isNaN(consumption) || capacity <= 0 || consumption <= 0) {
+                alert('⚠️ Por favor ingresa valores válidos para capacidad y consumo.');
+                return;
+            }
+
+            const hours = capacity / consumption;
+            let displayTime = '';
+            let detail = '';
+
+            if (hours < 1) {
+                const minutes = hours * 60;
+                displayTime = minutes.toFixed(0) + ' minutos';
+                detail = '⚠️ Tu circuito consume demasiada corriente para esta batería.';
+            } else if (hours < 24) {
+                displayTime = hours.toFixed(1) + ' horas';
+                detail = '✅ Duración razonable para un proyecto de corto plazo.';
+            } else if (hours < 168) {
+                const days = hours / 24;
+                displayTime = days.toFixed(1) + ' días';
+                detail = '✅ Excelente duración para proyectos portátiles.';
+            } else {
+                const weeks = hours / 168;
+                displayTime = weeks.toFixed(1) + ' semanas';
+                detail = '🏆 Duración excepcional. Ideal para dispositivos de bajo consumo.';
+            }
+
+            document.getElementById('resultValue').textContent = displayTime;
+            document.getElementById('resultDetail').textContent = detail;
+            result.classList.add('show');
+
+            // Visualización de batería
+            batteryVisual.style.display = 'block';
+            const fill = document.getElementById('batteryFill');
+            const label = document.getElementById('batteryLabel');
+            fill.style.width = '100%';
+            label.textContent = 'Batería cargada: ' + capacity + ' mAh';
+
+            // Animación de descarga
+            let width = 100;
+            const interval = setInterval(() => {
+                width -= 2;
+                fill.style.width = width + '%';
+                if (width <= 0) {
+                    clearInterval(interval);
+                    label.textContent = '🪫 Batería agotada en ' + displayTime;
+                }
+            }, 50);
+        }
+    </script>
+</body>
+</html>

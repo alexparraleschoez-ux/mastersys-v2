@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Rúbricas | MasterSys</title>
+    <link rel="icon" type="image/x-icon" href="MasterSys.ico">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: white; min-height: 100vh; padding: 2rem; }
+        .header { max-width: 1500px; margin: 0 auto 2rem auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .header h1 { color: #f59e0b; font-size: 1.8rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+        .btn-back { padding: 0.75rem 1.5rem; background: #1e40af; color: white; border-radius: 8px; font-weight: 700; transition: background 0.2s; border: none; cursor: pointer; }
+        .btn-back:hover { background: #1e3a8a; }
+        .container { max-width: 1500px; margin: 0 auto; }
+        .tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; border-bottom: 2px solid #334155; flex-wrap: wrap; }
+        .tab { padding: 0.75rem 1.5rem; background: #1e293b; border: none; border-radius: 8px 8px 0 0; color: #94a3b8; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .tab:hover { background: #334155; }
+        .tab.active { background: #f59e0b; color: #0f172a; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .card { background: #1e293b; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; border: 2px solid #334155; }
+        .card h2 { color: #f59e0b; margin-bottom: 1rem; font-size: 1.3rem; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; color: #cbd5e1; font-weight: 600; margin-bottom: 0.5rem; }
+        .form-group .help { color: #64748b; font-size: 0.78rem; font-style: italic; margin-top: 0.35rem; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem; background: #0f172a; border: 2px solid #334155; border-radius: 6px; color: white; font-size: 0.95rem; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #f59e0b; }
+        .form-group select:disabled { opacity: 0.5; cursor: not-allowed; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+        .btn { padding: 0.75rem 1.5rem; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; transition: all 0.2s; font-size: 0.95rem; }
+        .btn-primary { background: #f59e0b; color: #0f172a; }
+        .btn-primary:hover { background: #d97706; }
+        .btn-secondary { background: #334155; color: white; }
+        .btn-secondary:hover { background: #475569; }
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; }
+        .btn-danger { background: #ef4444; color: white; }
+        .btn-danger:hover { background: #dc2626; }
+        .btn-info { background: #06b6d4; color: white; }
+        .btn-info:hover { background: #0891b2; }
+        .btn-word { background: #2b579a; color: white; }
+        .btn-word:hover { background: #1e3f6f; }
+        .btn-restore { background: #8b5cf6; color: white; }
+        .btn-restore:hover { background: #7c3aed; }
+        .rubrica-list { display: grid; gap: 1rem; }
+        .rubrica-item { background: #0f172a; border-radius: 8px; padding: 1rem; border-left: 4px solid #f59e0b; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+        .rubrica-info h3 { color: #f59e0b; margin-bottom: 0.5rem; }
+        .rubrica-info p { color: #94a3b8; font-size: 0.9rem; }
+        .rubrica-info .tag { display: inline-block; background: #334155; color: #e2e8f0; padding: 0.15rem 0.6rem; border-radius: 12px; font-size: 0.72rem; font-weight: 700; margin-right: 0.35rem; margin-bottom: 0.25rem; }
+        .rubrica-info .tag.nivel { background: #1e40af; }
+        .rubrica-info .tag.trim { background: #8b5cf6; }
+        .rubrica-info .tag.uc { background: #065f46; }
+        .rubrica-info .tag.ra { background: #7c2d12; }
+        .rubrica-info .tag.norma { background: #0e7490; }
+        .rubrica-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .criterio-row { display: grid; grid-template-columns: 1.3fr 70px 1fr 1fr 1fr 1fr auto; gap: 0.4rem; margin-bottom: 0.75rem; align-items: center; }
+        .criterio-row input { padding: 0.45rem; background: #0f172a; border: 1px solid #334155; border-radius: 4px; color: white; font-size: 0.75rem; }
+        .criterio-row .pond { text-align: center; font-weight: 700; color: #fbbf24; }
+        .nivel-header { display: grid; grid-template-columns: 1.3fr 70px 1fr 1fr 1fr 1fr auto; gap: 0.4rem; margin-bottom: 0.5rem; font-weight: 700; font-size: 0.75rem; }
+        .nh-crit { color: #f59e0b; } .nh-pond { color: #fbbf24; text-align:center; }
+        .nh-e { color: #10b981; } .nh-b { color: #06b6d4; } .nh-r { color: #f59e0b; } .nh-i { color: #ef4444; }
+        .pond-warning { color: #ef4444; font-weight: 700; font-size: 0.85rem; margin-bottom: 0.75rem; }
+        .pond-ok { color: #10b981; font-weight: 700; font-size: 0.85rem; margin-bottom: 0.75rem; }
+        .evaluacion-student { background: #0f172a; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+        .evaluacion-student h4 { color: #10b981; margin-bottom: 0.5rem; }
+        .evaluacion-student .rango { color: #94a3b8; font-size: 0.78rem; margin-bottom: 0.5rem; }
+        .nota-input { width: 110px !important; text-align: center; font-weight: 700; }
+        .nivel-badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 12px; font-size: 0.75rem; font-weight: 700; margin-left: 0.5rem; }
+        .nb-e { background: rgba(16,185,129,0.15); color: #10b981; } .nb-b { background: rgba(6,182,212,0.15); color: #06b6d4; }
+        .nb-r { background: rgba(245,158,11,0.15); color: #f59e0b; } .nb-i { background: rgba(239,68,68,0.15); color: #ef4444; }
+        .nota-box { padding: 1rem; background: #0f172a; border-radius: 8px; margin-top: 1rem; border: 2px solid #334155; }
+        .nota-valor { font-size: 2rem; font-weight: 800; }
+        .nota-aprobada { color: #10b981; } .nota-reprobada { color: #ef4444; }
+        .estado-badge { display: inline-block; padding: 0.3rem 0.9rem; border-radius: 20px; font-weight: 700; font-size: 0.85rem; }
+        .estado-aprobado { background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid #10b981; }
+        .estado-noaprobado { background: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid #ef4444; }
+        .uc-info-box { background: rgba(245,158,11,0.08); border: 1px solid #f59e0b; border-radius: 8px; padding: 0.85rem 1rem; margin-bottom: 1rem; font-size: 0.85rem; color: #fcd34d; line-height: 1.5; }
+        .uc-info-box strong { color: #fbbf24; }
+        .uc-info-box.ra { border-color: #8b5cf6; background: rgba(139,92,246,0.08); color: #c4b5fd; }
+        .uc-info-box.ra strong { color: #a78bfa; }
+        .uc-info-box.alerta { border-color: #ef4444; background: rgba(239,68,68,0.08); color: #fca5a5; }
+        .uc-info-box.norma { border-color: #0e7490; background: rgba(14,116,144,0.1); color: #a5f3fc; }
+        .ce-list { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 1rem; margin-bottom: 1.25rem; max-height: 320px; overflow-y: auto; }
+        .ce-list h4 { color: #06b6d4; font-size: 0.9rem; margin-bottom: 0.75rem; }
+        .ce-item { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.55rem 0.4rem; border-bottom: 1px dashed #334155; font-size: 0.82rem; color: #cbd5e1; line-height: 1.45; }
+        .ce-item:last-child { border-bottom: none; }
+        .ce-item input[type="checkbox"] { margin-top: 3px; accent-color: #06b6d4; cursor: pointer; flex-shrink: 0; }
+        .ce-item .ce-code { color: #06b6d4; font-weight: 700; margin-right: 0.3rem; }
+        .ce-empty { color: #64748b; font-style: italic; font-size: 0.85rem; padding: 0.5rem 0; }
+        .empty-state { text-align: center; padding: 3rem 1rem; color: #64748b; }
+        .empty-state-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .evaluacion-historial { background: #0f172a; border-radius: 8px; padding: 1rem; margin-bottom: 0.75rem; border-left: 3px solid #10b981; }
+        .evaluacion-historial h4 { color: #10b981; margin-bottom: 0.5rem; }
+        .evaluacion-historial p { color: #cbd5e1; font-size: 0.9rem; margin-bottom: 0.25rem; }
+        .evaluacion-historial .score { color: #f59e0b; font-weight: 700; }
+        .badge-mineduc { display: inline-block; background: #065f46; color: #a7f3d0; padding: 0.2rem 0.7rem; border-radius: 12px; font-size: 0.72rem; font-weight: 700; margin-left: 0.5rem; }
+        .badge-rgloei { display: inline-block; background: #0e7490; color: #cffafe; padding: 0.2rem 0.7rem; border-radius: 12px; font-size: 0.72rem; font-weight: 700; margin-left: 0.5rem; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 99999; padding: 1rem; opacity: 0; transition: opacity 0.25s ease; }
+        .modal-overlay.open { display: flex; opacity: 1; }
+        .modal-box { background: #1e293b; border: 2px solid #334155; border-radius: 16px; max-width: 460px; width: 100%; padding: 2rem; box-shadow: 0 25px 60px rgba(0,0,0,0.6); transform: scale(0.9); transition: transform 0.25s ease; text-align: center; max-height: 88vh; overflow-y: auto; }
+        .modal-overlay.open .modal-box { transform: scale(1); }
+        .modal-icon { width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 1rem auto; }
+        .modal-icon.success { background: rgba(16,185,129,0.15); color: #10b981; }
+        .modal-icon.warning { background: rgba(245,158,11,0.15); color: #f59e0b; }
+        .modal-icon.error { background: rgba(239,68,68,0.15); color: #ef4444; }
+        .modal-icon.info { background: rgba(59,130,246,0.15); color: #3b82f6; }
+        .modal-box h3 { color: white; font-size: 1.3rem; margin-bottom: 0.75rem; }
+        .modal-box p { color: #cbd5e1; line-height: 1.6; font-size: 0.95rem; margin-bottom: 1.5rem; }
+        .modal-box p strong { color: #fbbf24; }
+        .modal-btn { padding: 0.75rem 2rem; border: none; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: all 0.2s; min-width: 120px; }
+        .modal-btn:hover { transform: translateY(-2px); }
+        .modal-btn-success { background: #10b981; color: white; } .modal-btn-success:hover { background: #059669; }
+        .modal-btn-primary { background: #3b82f6; color: white; } .modal-btn-primary:hover { background: #1e40af; }
+        .modal-btn-secondary { background: #334155; color: #e2e8f0; } .modal-btn-secondary:hover { background: #475569; }
+        .modal-btn-danger { background: #ef4444; color: white; } .modal-btn-danger:hover { background: #dc2626; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📋 Sistema de Rúbricas
+            <span class="badge-mineduc">MINEDUC · FIP Soporte Informático</span>
+            <span class="badge-rgloei">Escala 1,00-10,00 · Mín. 7,00 · AM MINEDEC-2026-00082-A</span>
+        </h1>
+        <button class="btn-back" onclick="volverAlPadre()">← Volver al Panel Docente</button>
+    </div>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('crear', this)">➕ Crear Rúbrica</button>
+            <button class="tab" onclick="showTab('listar', this)">📋 Rúbricas Existentes</button>
+            <button class="tab" onclick="showTab('evaluar', this)">✏️ Evaluar Estudiantes</button>
+            <button class="tab" onclick="showTab('historial', this)">📊 Historial de Evaluaciones</button>
+        </div>
+
+        <div id="tab-crear" class="tab-content active">
+            <div class="card">
+                <h2>📝 Crear Nueva Rúbrica</h2>
+                <div class="uc-info-box norma">
+                    <strong>⚖️ Formato oficial MINEDUC:</strong> 4 niveles de desempeño (EXCELENTE 9,00-10,00 · BUENO 7,00-8,99 · REGULAR/SUPL. 4,01-6,99 · INSUFICIENTE 1,00-4,00), ponderaciones que suman 100%, nota final truncada a 2 decimales, mínimo de aprobación 7,00.
+                </div>
+                <div class="form-group">
+                    <label>Módulo (Genérico o de Especialización):</label>
+                    <select id="rubricaModulo" onchange="cargarNiveles()">
+                        <option value="">-- Seleccionar Módulo --</option>
+                    </select>
+                    <p class="help" id="ayudaModulo"></p>
+                </div>
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label>Nivel (según MINEDUC):</label>
+                        <select id="rubricaNivel" onchange="cargarTrimestres()" disabled>
+                            <option value="">-- Seleccione módulo --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Trimestre:</label>
+                        <select id="rubricaTrimestre" onchange="cargarTemas()" disabled>
+                            <option value="">-- Seleccione nivel --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tema:</label>
+                        <select id="rubricaTema" onchange="cargarTema()" disabled>
+                            <option value="">-- Seleccione trimestre --</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="uc-info-box" id="ucInfo" style="display:none;"></div>
+                <div class="uc-info-box ra" id="raInfo" style="display:none;"></div>
+                <div class="uc-info-box alerta" id="alertaInfo" style="display:none;"></div>
+                <div class="form-group">
+                    <label>Criterios de Evaluación (CE) del módulo que cubre este tema:</label>
+                    <div class="ce-list" id="ceList">
+                        <p class="ce-empty">Seleccione módulo, nivel, trimestre y tema para ver los CE oficiales.</p>
+                    </div>
+                    <button class="btn btn-info" onclick="autogenerarCriterios()">🔄 Autogenerar criterios con los 4 niveles oficiales</button>
+                </div>
+                <div class="form-group">
+                    <label>Descripción:</label>
+                    <textarea id="rubricaDescripcion" rows="2" placeholder="Descripción de la rúbrica..."></textarea>
+                </div>
+                <h3 style="color:#f59e0b; margin:1.5rem 0 1rem 0;">Criterios de Evaluación (niveles de desempeño oficiales)</h3>
+                <div class="nivel-header">
+                    <div class="nh-crit">Criterio (CE)</div>
+                    <div class="nh-pond">POND %</div>
+                    <div class="nh-e">EXCELENTE (9,00-10,00)</div>
+                    <div class="nh-b">BUENO (7,00-8,99)</div>
+                    <div class="nh-r">REGULAR/SUPL. (4,01-6,99)</div>
+                    <div class="nh-i">INSUFICIENTE (1,00-4,00)</div>
+                    <div></div>
+                </div>
+                <div id="criteriosContainer"></div>
+                <div id="pondInfo"></div>
+                <button class="btn btn-secondary" onclick="agregarCriterio()">➕ Agregar Criterio Manual</button>
+                <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
+                    <button class="btn btn-primary" onclick="guardarRubrica()">💾 Guardar Rúbrica</button>
+                    <button class="btn btn-word" onclick="descargarActualWord()">📄 Word oficial (horizontal)</button>
+                    <button class="btn btn-secondary" onclick="limpiarFormulario()">🔄 Limpiar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-listar" class="tab-content">
+            <div class="card">
+                <h2>📋 Rúbricas Existentes</h2>
+                <div style="margin-bottom:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+                    <button class="btn btn-info" onclick="descargarBackupCompleto()">📥 Backup Completo (JSON)</button>
+                    <button class="btn btn-restore" onclick="document.getElementById('restoreFile').click()">🔄 Restaurar Todo</button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">📤 Importar Rúbricas</button>
+                    <input type="file" id="importFile" style="display:none" accept=".json" onchange="importarRubricas(event)">
+                    <input type="file" id="restoreFile" style="display:none" accept=".json" onchange="restaurarTodo(event)">
+                </div>
+                <div id="rubricasList" class="rubrica-list"></div>
+            </div>
+        </div>
+
+        <div id="tab-evaluar" class="tab-content">
+            <div class="card">
+                <h2>✏️ Evaluar Estudiante</h2>
+                <div class="form-group">
+                    <label>Seleccionar Rúbrica:</label>
+                    <select id="evalRubrica" onchange="cargarRubricaEvaluacion()"></select>
+                </div>
+                <div class="form-group">
+                    <label>Estudiante:</label>
+                    <input type="text" id="evalEstudiante" placeholder="Nombre completo del estudiante">
+                </div>
+                <div id="evaluacionContainer"></div>
+                <div class="nota-box">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+                        <div>
+                            <div style="font-weight:700; color:#f59e0b; font-size:0.85rem;">NOTA FINAL (truncada a 2 decimales)</div>
+                            <div class="nota-valor" id="notaFinal">— / 10</div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-weight:700; color:#f59e0b; font-size:0.85rem;">ESTADO (mín. 7,00)</div>
+                            <span class="estado-badge estado-noaprobado" id="estadoBadge">Sin evaluar</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-success" onclick="guardarEvaluacion()" style="margin-top:1rem;">✅ Guardar Evaluación</button>
+            </div>
+        </div>
+
+        <div id="tab-historial" class="tab-content">
+            <div class="card">
+                <h2>📊 Historial de Evaluaciones</h2>
+                <div style="margin-bottom:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+                    <button class="btn btn-success" onclick="exportarEvaluacionesExcel()">📥 Exportar a Excel</button>
+                    <button class="btn btn-danger" onclick="limpiarHistorial()">🗑️ Limpiar Historial</button>
+                </div>
+                <div id="historialList"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <div class="modal-icon" id="modalIcon">✅</div>
+            <h3 id="modalTitle">Título</h3>
+            <p id="modalMessage">Mensaje</p>
+            <button class="modal-btn modal-btn-success" id="modalBtn" onclick="cerrarModal()">Aceptar</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalConfirm">
+        <div class="modal-box">
+            <div class="modal-icon warning">⚠️</div>
+            <h3 id="modalConfirmTitle">¿Confirmar?</h3>
+            <p id="modalConfirmMessage">Mensaje</p>
+            <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+                <button class="modal-btn modal-btn-secondary" id="modalConfirmCancel">Cancelar</button>
+                <button class="modal-btn modal-btn-danger" id="modalConfirmOk">Sí, eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="datos-curriculares.js"></script>
+    <script src="datos-temas.js"></script>
+    <script src="datos-niveles-mineduc.js"></script>
+    <script>
+        let rubricas = JSON.parse(localStorage.getItem('rubricas') || '[]');
+        let evaluaciones = JSON.parse(localStorage.getItem('evaluaciones') || '[]');
+        let criterios = [];
+
+        const TRIMESTRES = [{ v: '1', t: 'Trimestre 1' }, { v: '2', t: 'Trimestre 2' }, { v: '3', t: 'Trimestre 3' }];
+        const PERIODOS_LECTIVOS = ['2026-2027', '2027-2028', '2028-2029', '2029-2030', '2030-2031'];
+
+        const LT = '<', SL = '/';
+        function TC(tag) { return LT + SL + tag + '>'; }
+        function abrir(tag, attrs) { return LT + tag + (attrs ? ' ' + attrs : '') + '>'; }
+
+        const NIVELES_OFICIALES = [
+            { nombre: 'EXCELENTE', rango: '9,00 - 10,00', min: 9, max: 10,
+              prefijo: 'Cumple de forma autónoma, precisa y supera lo esperado: ' },
+            { nombre: 'BUENO', rango: '7,00 - 8,99', min: 7, max: 8.99,
+              prefijo: 'Cumple cabalmente con ligeras observaciones: ' },
+            { nombre: 'REGULAR / SUPL.', rango: '4,01 - 6,99', min: 4.01, max: 6.99,
+              prefijo: 'Cumple parcialmente; requiere recordatorio o guía del docente: ' },
+            { nombre: 'INSUFICIENTE', rango: '1,00 - 4,00', min: 1, max: 4,
+              prefijo: 'No logra de forma consistente: ' }
+        ];
+        const NOTA_MINIMA = 7;
+
+        function esc(txt) {
+            return String(txt == null ? '' : txt).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function nivelDeNota(n) {
+            if (n >= 9) return 0; if (n >= 7) return 1; if (n >= 4.01) return 2; return 3;
+        }
+
+        function calcularPonderaciones(n) {
+            if (n <= 0) return [];
+            const base = Math.floor(100 / n / 5) * 5;
+            const arr = Array(n).fill(Math.max(base, 5));
+            let resto = 100 - arr.reduce((a, b) => a + b, 0);
+            let i = 0;
+            while (resto > 0) { arr[i % n] += 5; resto -= 5; i++; }
+            while (resto < 0) { arr[i % n] -= 5; resto += 5; i++; }
+            return arr;
+        }
+
+        function nivelesParaCE(desc) { return NIVELES_OFICIALES.map(n => n.prefijo + desc); }
+
+        function showTab(tabName, btn) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            document.getElementById('tab-' + tabName).classList.add('active');
+            if (tabName === 'listar') renderizarRubricas();
+            if (tabName === 'evaluar') cargarRubricasEnSelect();
+            if (tabName === 'historial') renderizarHistorial();
+        }
+
+        function poblarModulos() {
+            const sel = document.getElementById('rubricaModulo');
+            sel.innerHTML = '<option value="">-- Seleccionar Módulo --</option>';
+            ordenModulos.forEach(k => {
+                if (!datosCurriculares[k]) return;
+                const o = document.createElement('option');
+                o.value = k;
+                const tipo = ['fundamentos-tic', 'pensamiento-computacional', 'etica-digital'].includes(k) ? 'Genérico' : 'Especialización';
+                o.textContent = datosCurriculares[k].nombre + ' (' + tipo + ')';
+                sel.appendChild(o);
+            });
+        }
+
+        function nivelesOficiales(mod) { return (window.nivelesMINEDUC && nivelesMINEDUC[mod]) ? nivelesMINEDUC[mod] : []; }
+        function contarTemas(mod, niv) { return (datosTemas[mod + '-' + niv] || []).length; }
+
+        function cargarNiveles() {
+            const mod = document.getElementById('rubricaModulo').value;
+            const selNivel = document.getElementById('rubricaNivel');
+            const selTrim = document.getElementById('rubricaTrimestre');
+            const selTema = document.getElementById('rubricaTema');
+            const ayuda = document.getElementById('ayudaModulo');
+            selTrim.innerHTML = '<option value="">-- Seleccione nivel --</option>'; selTrim.disabled = true;
+            selTema.innerHTML = '<option value="">-- Seleccione trimestre --</option>'; selTema.disabled = true;
+            resetDetalle();
+            if (!mod) { selNivel.innerHTML = '<option value="">-- Seleccione módulo --</option>'; selNivel.disabled = true; ayuda.textContent = ''; return; }
+            const niveles = nivelesOficiales(mod);
+            const cur = datosCurriculares[mod];
+            ayuda.textContent = cur ? ('UC oficial: ' + cur.uc.codigo + ' · Niveles MINEDUC: ' + niveles.join(', ')) : '';
+            if (niveles.length === 0) { selNivel.innerHTML = '<option value="">⚠️ Sin niveles definidos</option>'; selNivel.disabled = true; return; }
+            selNivel.disabled = false;
+            selNivel.innerHTML = '<option value="">-- Seleccionar Nivel --</option>' +
+                niveles.map(n => '<option value="' + n + '">' + n + ' BTI' + (contarTemas(mod, n) > 0 ? ' · ' + contarTemas(mod, n) + ' temas' : ' · sin temas cargados') + '</option>').join('');
+        }
+
+        function cargarTrimestres() {
+            const mod = document.getElementById('rubricaModulo').value;
+            const niv = document.getElementById('rubricaNivel').value;
+            const selTrim = document.getElementById('rubricaTrimestre');
+            const selTema = document.getElementById('rubricaTema');
+            selTema.innerHTML = '<option value="">-- Seleccione trimestre --</option>'; selTema.disabled = true;
+            resetDetalle();
+            if (!mod || !niv) { selTrim.innerHTML = '<option value="">-- Seleccione nivel --</option>'; selTrim.disabled = true; return; }
+            selTrim.disabled = false;
+            selTrim.innerHTML = '<option value="">-- Seleccionar Trimestre --</option>' + TRIMESTRES.map(t => '<option value="' + t.v + '">' + t.t + '</option>').join('');
+        }
+
+        function temasDelFiltro() {
+            const mod = document.getElementById('rubricaModulo').value;
+            const niv = document.getElementById('rubricaNivel').value;
+            const tr = document.getElementById('rubricaTrimestre').value;
+            if (!mod || !niv || !tr) return [];
+            return (datosTemas[mod + '-' + niv] || []).filter(t => t.id.indexOf('-t' + tr + '-') !== -1);
+        }
+
+        function cargarTemas() {
+            const selTema = document.getElementById('rubricaTema');
+            resetDetalle();
+            const mod = document.getElementById('rubricaModulo').value;
+            const niv = document.getElementById('rubricaNivel').value;
+            const temas = temasDelFiltro();
+            if (temas.length === 0) {
+                const sinClave = !Array.isArray(datosTemas[mod + '-' + niv]);
+                selTema.innerHTML = '<option value="">' + (sinClave ? '⚠️ Este nivel aún no tiene temas cargados' : '⚠️ Sin temas en este trimestre') + '</option>';
+                selTema.disabled = true; return;
+            }
+            selTema.disabled = false;
+            selTema.innerHTML = '<option value="">-- Seleccionar Tema --</option>' +
+                temas.map(t => '<option value="' + t.id + '">' + esc(t.nombre) + '  [' + t.ra + ' · ' + t.ce.length + ' CE]</option>').join('');
+        }
+
+        function getRaData(mod, raCode) { const cur = datosCurriculares[mod]; return (cur && cur.ra && cur.ra[raCode]) ? cur.ra[raCode] : null; }
+        function getCeDesc(mod, raCode, ceCode) { const ra = getRaData(mod, raCode); return (ra && ra.ce && ra.ce[ceCode]) ? ra.ce[ceCode] : null; }
+
+        function resetDetalle() {
+            document.getElementById('ucInfo').style.display = 'none';
+            document.getElementById('raInfo').style.display = 'none';
+            document.getElementById('alertaInfo').style.display = 'none';
+            document.getElementById('ceList').innerHTML = '<p class="ce-empty">Seleccione módulo, nivel, trimestre y tema para ver los CE oficiales.</p>';
+            criterios = []; renderizarCriterios();
+        }
+
+        function cargarTema() {
+            resetDetalle();
+            const mod = document.getElementById('rubricaModulo').value;
+            const temaId = document.getElementById('rubricaTema').value;
+            if (!mod || !temaId) return;
+            const tema = temasDelFiltro().find(t => t.id === temaId);
+            if (!tema) return;
+            const cur = datosCurriculares[mod];
+            if (cur && cur.uc) {
+                const ucBox = document.getElementById('ucInfo');
+                ucBox.style.display = 'block';
+                ucBox.innerHTML = '<strong>🎯 UC ' + cur.uc.codigo + ':</strong> ' + esc(cur.uc.descripcion);
+            }
+            const ra = getRaData(mod, tema.ra);
+            const raBox = document.getElementById('raInfo');
+            if (ra) {
+                raBox.style.display = 'block';
+                raBox.innerHTML = '<strong>📚 RA ' + tema.ra + ':</strong> ' + esc(ra.descripcion);
+            } else {
+                raBox.style.display = 'none';
+                const alerta = document.getElementById('alertaInfo');
+                alerta.style.display = 'block';
+                alerta.innerHTML = '⚠️ <strong>' + tema.ra + '</strong> no está definido en el currículo de <strong>' + (cur ? esc(cur.nombre) : mod) + '</strong>. Revise el mapeo en datos-temas.js.';
+            }
+            const ceList = document.getElementById('ceList');
+            if (!tema.ce || tema.ce.length === 0) { ceList.innerHTML = '<p class="ce-empty">Este tema no tiene CE asignados.</p>'; return; }
+            ceList.innerHTML = '<h4>✅ CE oficiales del módulo que cubre este tema (' + tema.ce.length + '):</h4>' +
+                tema.ce.map(ck => {
+                    const desc = getCeDesc(mod, tema.ra, ck) || 'Descripción pendiente.';
+                    return '<label class="ce-item"><input type="checkbox" value="' + ck + '" data-desc="' + esc(desc) + '" checked><span><span class="ce-code">' + ck + ':</span>' + esc(desc) + '</span></label>';
+                }).join('');
+        }
+
+        function autogenerarCriterios() {
+            const checks = document.querySelectorAll('#ceList input[type="checkbox"]:checked');
+            if (checks.length === 0) { mostrarModal('warning', 'Sin CE seleccionados', 'Marque al menos un CE de la lista.'); return; }
+            const pongs = calcularPonderaciones(checks.length);
+            criterios = [];
+            let i = 0;
+            checks.forEach(chk => {
+                criterios.push({ id: Date.now() + Math.random(), nombre: chk.value, niveles: nivelesParaCE(chk.dataset.desc), pond: pongs[i] });
+                i++;
+            });
+            renderizarCriterios();
+            mostrarModal('success', 'Criterios generados', '<strong>' + criterios.length + ' criterios</strong> con los 4 niveles oficiales y ponderaciones que suman <strong>' + sumaPond() + '%</strong>.');
+        }
+
+        function agregarCriterio() { criterios.push({ id: Date.now(), nombre: '', niveles: ['', '', '', ''], pond: 0 }); renderizarCriterios(); }
+
+        function sumaPond() { return criterios.reduce((a, c) => a + (parseFloat(c.pond) || 0), 0); }
+
+        function renderizarCriterios() {
+            document.getElementById('criteriosContainer').innerHTML = criterios.map((c, idx) =>
+                '<div class="criterio-row">' +
+                '<input type="text" placeholder="CE (ej: CE1.1)" value="' + esc(c.nombre) + '" onchange="upd(' + idx + ',0,this.value)">' +
+                '<input class="pond" type="number" min="0" max="100" value="' + (c.pond || 0) + '" onchange="upd(' + idx + ',1,this.value)">' +
+                NIVELES_OFICIALES.map((n, p) => '<input type="text" placeholder="' + n.nombre + '" value="' + esc(c.niveles[p] || '') + '" onchange="upd(' + idx + ',' + (p + 2) + ',this.value)">').join('') +
+                '<button class="btn btn-danger" style="padding:0.4rem 0.6rem;" onclick="delCrit(' + idx + ')">🗑️</button>' +
+                '</div>'
+            ).join('');
+            const s = sumaPond();
+            document.getElementById('pondInfo').innerHTML = criterios.length > 0
+                ? '<p class="' + (s === 100 ? 'pond-ok' : 'pond-warning') + '">Suma de ponderaciones: ' + s + '% ' + (s === 100 ? '✔' : '— debe sumar 100%') + '</p>'
+                : '';
+        }
+
+        function upd(idx, pos, val) {
+            if (pos === 0) criterios[idx].nombre = val;
+            else if (pos === 1) criterios[idx].pond = parseFloat(val) || 0;
+            else criterios[idx].niveles[pos - 2] = val;
+            renderizarCriterios();
+        }
+        function delCrit(idx) { criterios.splice(idx, 1); renderizarCriterios(); }
+
+        function construirObjetoRubrica() {
+            const mod = document.getElementById('rubricaModulo').value;
+            const niv = document.getElementById('rubricaNivel').value;
+            const tr = document.getElementById('rubricaTrimestre').value;
+            const selTema = document.getElementById('rubricaTema');
+            const temaId = selTema.value;
+            if (!mod) { mostrarModal('warning', 'Falta módulo', 'Seleccione un módulo.'); return null; }
+            if (!niv) { mostrarModal('warning', 'Falta nivel', 'Seleccione el nivel según MINEDUC.'); return null; }
+            if (!tr) { mostrarModal('warning', 'Falta trimestre', 'Seleccione el trimestre.'); return null; }
+            if (!temaId) { mostrarModal('warning', 'Falta tema', 'Seleccione un tema.'); return null; }
+            const checks = document.querySelectorAll('#ceList input[type="checkbox"]:checked');
+            if (criterios.length === 0 && checks.length > 0) autogenerarCriterios();
+            if (criterios.length === 0) { mostrarModal('warning', 'Sin criterios', 'Autogenere o agregue al menos un criterio.'); return null; }
+            if (sumaPond() !== 100) { mostrarModal('warning', 'Ponderaciones inválidas', 'La suma de POND % debe ser exactamente 100% (actual: ' + sumaPond() + '%).'); return null; }
+            const tema = temasDelFiltro().find(t => t.id === temaId);
+            const cur = datosCurriculares[mod];
+            return {
+                id: Date.now(),
+                nombre: tema ? tema.nombre : '',
+                modulo: cur ? cur.nombre : mod,
+                moduloKey: mod,
+                nivel: niv, trimestre: tr, temaId: temaId,
+                uc: cur ? cur.uc.codigo : '—',
+                ucDesc: cur ? cur.uc.descripcion : '',
+                ra: tema ? tema.ra : '—',
+                raDesc: (getRaData(mod, tema ? tema.ra : '') || {}).descripcion || '',
+                ce: Array.from(checks).map(c => c.value),
+                descripcion: document.getElementById('rubricaDescripcion').value,
+                criterios: JSON.parse(JSON.stringify(criterios)),
+                fechaCreacion: new Date().toISOString()
+            };
+        }
+
+        function guardarRubrica() {
+            const r = construirObjetoRubrica();
+            if (!r) return;
+            rubricas.push(r);
+            localStorage.setItem('rubricas', JSON.stringify(rubricas));
+            mostrarModal('success', '✅ Rúbrica guardada', 'La rúbrica <strong>' + esc(r.nombre) + '</strong> (' + r.nivel + ' BTI · T' + r.trimestre + ') con <strong>' + r.criterios.length + ' CE</strong> ya está disponible en "Evaluar Estudiantes".');
+            limpiarFormulario();
+        }
+
+        function limpiarFormulario() {
+            document.getElementById('rubricaModulo').value = '';
+            document.getElementById('rubricaNivel').innerHTML = '<option value="">-- Seleccione módulo --</option>'; document.getElementById('rubricaNivel').disabled = true;
+            document.getElementById('rubricaTrimestre').innerHTML = '<option value="">-- Seleccione nivel --</option>'; document.getElementById('rubricaTrimestre').disabled = true;
+            document.getElementById('rubricaTema').innerHTML = '<option value="">-- Seleccione trimestre --</option>'; document.getElementById('rubricaTema').disabled = true;
+            document.getElementById('rubricaDescripcion').value = '';
+            document.getElementById('ayudaModulo').textContent = '';
+            resetDetalle();
+        }
+
+        function generarWord(r) {
+            const cursoTxt = { '1ero': '1.º', '2do': '2.º', '3ro': '3.º' }[r.nivel] || '___';
+            let h = LT + 'html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
+                abrir('head') + abrir('meta', 'charset="utf-8"') + TC('meta') +
+                abrir('style') +
+                '@page WordSection1 { size: 29.7cm 21cm; margin: 1.2cm 1cm 1.2cm 1cm; mso-page-orientation: landscape; }' +
+                'div.WordSection1 { page: WordSection1; }' +
+                'body { font-family: Calibri, Arial, sans-serif; font-size: 9pt; color: #000; }' +
+                'h1 { font-size: 13pt; text-align: center; color: #1F3864; margin: 0 0 8px 0; }' +
+                'table { border-collapse: collapse; width: 100%; margin-bottom: 6px; }' +
+                'td, th { border: 1px solid #000000; padding: 3px 5px; vertical-align: top; }' +
+                '.lbl { background: #D6E4F0; font-weight: bold; width: 14%; }' +
+                '.val { width: 36%; }' +
+                '.hdr { background: #1F3864; color: #FFF; font-weight: bold; text-align: center; font-size: 8pt; }' +
+                '.desc { font-size: 7.5pt; }' +
+                '.nota { background: #FFF2CC; text-align: center; }' +
+                '.total { background: #D9EAD3; font-weight: bold; }' +
+                '.info { background: #EEF3FA; font-size: 8.5pt; }' +
+                '.firma { border: none; padding-top: 18px; font-size: 8.5pt; }' +
+                TC('style') + TC('head') +
+                abrir('body') + abrir('div', 'class="WordSection1"') +
+                abrir('h1') + 'RÚBRICA DE EVALUACIÓN - BACHILLERATO TÉCNICO' + TC('h1') +
+                abrir('table') +
+                abrir('tr') + abrir('td', 'class="lbl"') + 'FIGURA PROFESIONAL:' + TC('td') + abrir('td', 'class="val"') + 'Informática (Bachillerato Técnico - Ecuador)' + TC('td') + abrir('td', 'class="lbl"') + 'MÓDULO FORMATIVO:' + TC('td') + abrir('td', 'class="val"') + esc(r.modulo) + TC('td') + TC('tr') +
+                abrir('tr') + abrir('td', 'class="lbl"') + 'CURSO / PARALELO:' + TC('td') + abrir('td', 'class="val"') + cursoTxt + ' Año de Bachillerato Técnico — Paralelo: ____' + TC('td') + abrir('td', 'class="lbl"') + 'PERÍODO LECTIVO:' + TC('td') + abrir('td', 'class="val"') + PERIODOS_LECTIVOS[0] + ' (editable)' + TC('td') + TC('tr') +
+                abrir('tr') + abrir('td', 'class="lbl"') + 'TIPO DE EVALUACIÓN:' + TC('td') + abrir('td', 'class="val"') + 'Formativa (70%) / Sumativa (30%)' + TC('td') + abrir('td', 'class="lbl"') + 'ESCALA Y APROBACIÓN:' + TC('td') + abrir('td', 'class="val"') + '1,00 a 10,00 pts (Truncado a 2 decimales | Mín. 7,00)' + TC('td') + TC('tr') +
+                abrir('tr') + abrir('td', 'class="lbl"') + 'ESTUDIANTE / EQUIPO:' + TC('td') + abrir('td', 'class="val"') + '_________________________________' + TC('td') + abrir('td', 'class="lbl"') + 'FECHA DE APLICACIÓN:' + TC('td') + abrir('td', 'class="val"') + '____ / ____ / ______' + TC('td') + TC('tr') +
+                abrir('tr') + abrir('td', 'class="info" colspan="4"') + '<b>UC ' + esc(r.uc) + ':</b> ' + esc(r.ucDesc) + TC('td') + TC('tr') +
+                abrir('tr') + abrir('td', 'class="info" colspan="4"') + '<b>RA (Elemento de Competencia) ' + esc(r.ra) + ':</b> ' + esc(r.raDesc) + (r.descripcion ? ' — <i>' + esc(r.descripcion) + '</i>' : '') + TC('td') + TC('tr') +
+                TC('table') +
+                abrir('table') +
+                abrir('tr') +
+                abrir('th', 'class="hdr" style="width:26%"') + 'CRITERIO DE EVALUACIÓN / REALIZACIÓN (CE)' + TC('th') +
+                abrir('th', 'class="hdr" style="width:7%"') + 'POND. (%)' + TC('th') +
+                abrir('th', 'class="hdr" style="width:17%"') + 'EXCELENTE<br>(9,00 - 10,00)' + TC('th') +
+                abrir('th', 'class="hdr" style="width:17%"') + 'BUENO<br>(7,00 - 8,99)' + TC('th') +
+                abrir('th', 'class="hdr" style="width:17%"') + 'REGULAR / SUPL.<br>(4,01 - 6,99)' + TC('th') +
+                abrir('th', 'class="hdr" style="width:17%"') + 'INSUFICIENTE<br>(1,00 - 4,00)' + TC('th') +
+                abrir('th', 'class="hdr" style="width:8%"') + 'NOTA CE<br>(1,00-10,00)' + TC('th') +
+                abrir('th', 'class="hdr" style="width:8%"') + 'APORTE<br>POND.' + TC('th') +
+                TC('tr');
+            r.criterios.forEach(c => {
+                h += abrir('tr') +
+                    abrir('td', 'class="desc"') + '<b>' + esc(c.nombre) + ':</b> ' + esc((c.niveles[0] || '').replace(NIVELES_OFICIALES[0].prefijo, '')) + TC('td') +
+                    abrir('td', 'style="text-align:center"') + (c.pond || 0) + ' %' + TC('td') +
+                    abrir('td', 'class="desc"') + esc(c.niveles[0]) + TC('td') +
+                    abrir('td', 'class="desc"') + esc(c.niveles[1]) + TC('td') +
+                    abrir('td', 'class="desc"') + esc(c.niveles[2]) + TC('td') +
+                    abrir('td', 'class="desc"') + esc(c.niveles[3]) + TC('td') +
+                    abrir('td', 'class="nota"') + '&nbsp;' + TC('td') +
+                    abrir('td', 'class="nota"') + '&nbsp;' + TC('td') +
+                    TC('tr');
+            });
+            h += abrir('tr') +
+                abrir('td', 'class="total"') + 'TOTAL PONDERACIÓN Y CALIFICACIÓN FINAL (TRUNCADA A 2 DECIMALES)' + TC('td') +
+                abrir('td', 'class="total" style="text-align:center"') + '100 %' + TC('td') +
+                abrir('td', 'class="desc" colspan="4"') + '<i>Nota: ingrese las calificaciones por cada CE en las celdas amarillas (1,00 a 10,00).</i>' + TC('td') +
+                abrir('td', 'class="total"') + 'NOTA FINAL:' + TC('td') +
+                abrir('td', 'class="total"') + '____ / 10' + TC('td') +
+                TC('tr') + TC('table') +
+                abrir('table', 'class="firma"') + abrir('tr') +
+                abrir('td', 'style="width:50%"') + 'Elaborado por (Docente Técnico): ______________________________' + TC('td') +
+                abrir('td', 'style="width:50%"') + 'Revisado por (Coord. Área Técnica / Vicerrectorado): ______________________________' + TC('td') +
+                TC('tr') + TC('table') +
+                TC('div') + TC('body') + TC('html');
+            return h;
+        }
+
+        function descargarActualWord() {
+            const r = construirObjetoRubrica();
+            if (!r) return;
+            const blob = new Blob(['\uFEFF' + generarWord(r)], { type: 'application/msword' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'rubrica_' + r.nombre.replace(/\s+/g, '_') + '.doc';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            URL.revokeObjectURL(a.href);
+            mostrarModal('success', '📄 Word generado', 'El archivo se abre <strong>automáticamente en orientación horizontal (A4 landscape)</strong> en Word, con el formato oficial MINEDUC.');
+        }
+
+        function renderizarRubricas() {
+            const container = document.getElementById('rubricasList');
+            if (rubricas.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📋</div><p>No hay rúbricas creadas aún</p></div>';
+                return;
+            }
+            container.innerHTML = rubricas.map(r =>
+                '<div class="rubrica-item"><div class="rubrica-info"><h3>' + esc(r.nombre) + '</h3>' +
+                '<p><span class="tag">' + esc(r.modulo) + '</span><span class="tag nivel">' + (r.nivel || '—') + ' BTI</span><span class="tag trim">T' + (r.trimestre || '—') + '</span><span class="tag uc">' + r.uc + '</span><span class="tag ra">' + r.ra + '</span><span class="tag norma">4 niveles · 100%</span><span class="tag">' + r.criterios.length + ' CE</span></p>' +
+                '<p style="font-size:0.8rem;">Fecha: ' + new Date(r.fechaCreacion).toLocaleDateString('es-EC') + '</p></div>' +
+                '<div class="rubrica-actions">' +
+                '<button class="btn btn-info" onclick="verRubrica(' + r.id + ')">👁️ Ver</button>' +
+                '<button class="btn btn-word" onclick="descargarWordGuardada(' + r.id + ')">📄 Word</button>' +
+                '<button class="btn btn-danger" onclick="eliminarRubrica(' + r.id + ')">🗑️ Eliminar</button>' +
+                '</div></div>'
+            ).join('');
+        }
+
+        function verRubrica(id) {
+            const r = rubricas.find(x => x.id === id);
+            if (!r) return;
+            let msg = '<strong>' + esc(r.uc) + ':</strong> ' + esc(r.ucDesc || '') + '<br><strong>' + esc(r.ra) + ':</strong> ' + esc(r.raDesc || '') + '<br><br>';
+            msg += r.criterios.map(c => '<strong>' + esc(c.nombre) + ' (' + c.pond + '%)</strong><br>' +
+                NIVELES_OFICIALES.map((n, p) => '· <span style="color:' + (p === 0 ? '#10b981' : p === 1 ? '#06b6d4' : p === 2 ? '#f59e0b' : '#ef4444') + '">' + n.nombre + ':</span> ' + esc(c.niveles[p])).join('<br>') + '<br>').join('<br>');
+            mostrarModal('info', r.nombre, msg);
+        }
+
+        function descargarWordGuardada(id) {
+            const r = rubricas.find(x => x.id === id);
+            if (!r) return;
+            const blob = new Blob(['\uFEFF' + generarWord(r)], { type: 'application/msword' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+            a.download = 'rubrica_' + r.nombre.replace(/\s+/g, '_') + '.doc';
+            a.click(); URL.revokeObjectURL(a.href);
+            mostrarModal('success', '📄 Word generado', 'Abre en <strong>orientación horizontal automática</strong> con el formato oficial MINEDUC.');
+        }
+
+        /* BACKUP COMPLETO: rúbricas + evaluaciones */
+        function descargarBackupCompleto() {
+            if (rubricas.length === 0 && evaluaciones.length === 0) {
+                mostrarModal('warning', 'Nada que respaldar', 'No hay rúbricas ni evaluaciones guardadas.');
+                return;
+            }
+            const backup = {
+                version: '2.0',
+                fecha: new Date().toISOString(),
+                rubricas: rubricas,
+                evaluaciones: evaluaciones
+            };
+            const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'backup_mastersys_completo_' + new Date().toISOString().split('T')[0] + '.json';
+            a.click();
+            URL.revokeObjectURL(a.href);
+            mostrarModal('success', 'Backup completo generado',
+                '<strong>' + rubricas.length + ' rúbricas</strong> y <strong>' + evaluaciones.length + ' evaluaciones</strong> respaldadas.<br>Guarda este archivo en un lugar seguro.');
+        }
+
+        /* RESTAURAR TODO: rúbricas + evaluaciones desde backup completo */
+        function restaurarTodo(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.version === '2.0' && data.rubricas && data.evaluaciones) {
+                        /* Backup completo */
+                        mostrarConfirmacion('¿Restaurar backup completo?',
+                            'Se restaurarán <strong>' + data.rubricas.length + ' rúbricas</strong> y <strong>' + data.evaluaciones.length + ' evaluaciones</strong>.<br>Los datos actuales serán reemplazados.',
+                            'Sí, restaurar',
+                            function () {
+                                rubricas = data.rubricas;
+                                evaluaciones = data.evaluaciones;
+                                localStorage.setItem('rubricas', JSON.stringify(rubricas));
+                                localStorage.setItem('evaluaciones', JSON.stringify(evaluaciones));
+                                renderizarRubricas();
+                                mostrarModal('success', 'Restauración completa',
+                                    '<strong>' + rubricas.length + ' rúbricas</strong> y <strong>' + evaluaciones.length + ' evaluaciones</strong> restauradas correctamente.');
+                            });
+                    } else if (Array.isArray(data)) {
+                        /* Backup antiguo (solo rúbricas) */
+                        mostrarConfirmacion('¿Importar rúbricas?',
+                            'Se importarán <strong>' + data.length + ' rúbricas</strong> (formato antiguo). Las rúbricas actuales se mantendrán.',
+                            'Sí, importar',
+                            function () {
+                                rubricas = rubricas.concat(data);
+                                localStorage.setItem('rubricas', JSON.stringify(rubricas));
+                                renderizarRubricas();
+                                mostrarModal('success', 'Rúbricas importadas', '<strong>' + data.length + '</strong> rúbricas importadas.');
+                            });
+                    } else {
+                        mostrarModal('error', 'Archivo inválido', 'El archivo no contiene un backup válido.');
+                    }
+                } catch (err) {
+                    mostrarModal('error', 'Error', 'No se pudo leer el archivo: ' + err.message);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function importarRubricas(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (Array.isArray(data)) {
+                        rubricas = rubricas.concat(data);
+                        localStorage.setItem('rubricas', JSON.stringify(rubricas));
+                        renderizarRubricas();
+                        mostrarModal('success', 'Importadas', '<strong>' + data.length + '</strong> rúbricas importadas.');
+                    } else {
+                        mostrarModal('error', 'Archivo inválido', 'El JSON no contiene una lista de rúbricas.');
+                    }
+                } catch (err) {
+                    mostrarModal('error', 'Error', 'No se pudo leer: ' + err.message);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function eliminarRubrica(id) {
+            const r = rubricas.find(x => x.id === id);
+            if (!r) return;
+            mostrarConfirmacion('¿Eliminar esta rúbrica?',
+                'Se eliminará <strong>' + esc(r.nombre) + '</strong> permanentemente.<br>Esta acción no se puede deshacer.',
+                'Sí, eliminar',
+                function () {
+                    rubricas = rubricas.filter(x => x.id !== id);
+                    localStorage.setItem('rubricas', JSON.stringify(rubricas));
+                    renderizarRubricas();
+                    mostrarModal('success', 'Eliminada', 'La rúbrica <strong>' + esc(r.nombre) + '</strong> fue eliminada.');
+                });
+        }
+
+        function cargarRubricasEnSelect() {
+            const sel = document.getElementById('evalRubrica');
+            if (rubricas.length === 0) {
+                sel.innerHTML = '<option value="">-- No hay rúbricas creadas --</option>';
+                document.getElementById('evaluacionContainer').innerHTML = '';
+                return;
+            }
+            sel.innerHTML = '<option value="">-- Seleccionar Rúbrica --</option>' +
+                rubricas.map(r => '<option value="' + r.id + '">' + esc(r.nombre) + ' (' + esc(r.modulo) + ' · ' + (r.nivel || '') + ' · T' + (r.trimestre || '') + ')</option>').join('');
+        }
+
+        function cargarRubricaEvaluacion() {
+            const id = parseInt(document.getElementById('evalRubrica').value);
+            const r = rubricas.find(x => x.id === id);
+            const container = document.getElementById('evaluacionContainer');
+            if (!r) { container.innerHTML = ''; return; }
+            container.innerHTML = r.criterios.map((c, idx) =>
+                '<div class="evaluacion-student"><h4>' + (idx + 1) + '. ' + esc(c.nombre) + ' <span style="color:#fbbf24">· POND ' + c.pond + '%</span></h4>' +
+                '<div class="rango">EXCELENTE 9,00-10,00 · BUENO 7,00-8,99 · REGULAR/SUPL. 4,01-6,99 · INSUFICIENTE 1,00-4,00</div>' +
+                '<div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">' +
+                '<label style="font-weight:700; color:#f59e0b;">NOTA CE:</label>' +
+                '<input class="nota-input" type="number" min="1" max="10" step="0.01" id="nota-' + idx + '" oninput="calcularNotaFinal()" placeholder="1.00-10.00">' +
+                '<span id="nivel-' + idx + '"></span>' +
+                '<span style="color:#94a3b8;">Aporte: <strong id="aporte-' + idx + '" style="color:#10b981">0.00</strong></span>' +
+                '</div></div>'
+            ).join('');
+            calcularNotaFinal();
+        }
+
+        function calcularNotaFinal() {
+            const id = parseInt(document.getElementById('evalRubrica').value);
+            const r = rubricas.find(x => x.id === id);
+            if (!r) return;
+            let total = 0, completo = true;
+            r.criterios.forEach((c, idx) => {
+                const inp = document.getElementById('nota-' + idx);
+                const badge = document.getElementById('nivel-' + idx);
+                const ap = document.getElementById('aporte-' + idx);
+                const n = parseFloat(inp.value);
+                if (isNaN(n) || n < 1 || n > 10) { completo = false; badge.textContent = ''; ap.textContent = '0.00'; return; }
+                const ni = nivelDeNota(n);
+                const clases = ['nb-e', 'nb-b', 'nb-r', 'nb-i'];
+                badge.innerHTML = '<span class="nivel-badge ' + clases[ni] + '">' + NIVELES_OFICIALES[ni].nombre + '</span>';
+                const aporte = Math.round(n * (c.pond || 0)) / 100;
+                ap.textContent = aporte.toFixed(2);
+                total += aporte;
+            });
+            const notaFinal = Math.floor(total * 100) / 100;
+            document.getElementById('notaFinal').textContent = completo ? notaFinal.toFixed(2) + ' / 10' : '— / 10';
+            document.getElementById('notaFinal').className = 'nota-valor ' + (notaFinal >= NOTA_MINIMA ? 'nota-aprobada' : 'nota-reprobada');
+            const estado = document.getElementById('estadoBadge');
+            if (!completo) { estado.textContent = 'Evaluación incompleta'; estado.className = 'estado-badge estado-noaprobado'; }
+            else if (notaFinal >= NOTA_MINIMA) { estado.textContent = '✔ Alcanza los aprendizajes (Aprobado)'; estado.className = 'estado-badge estado-aprobado'; }
+            else { estado.textContent = '✘ No alcanza los aprendizajes'; estado.className = 'estado-badge estado-noaprobado'; }
+        }
+
+        function guardarEvaluacion() {
+            const id = parseInt(document.getElementById('evalRubrica').value);
+            const estudiante = document.getElementById('evalEstudiante').value.trim();
+            if (!id || !estudiante) { mostrarModal('warning', 'Datos incompletos', 'Seleccione rúbrica e ingrese el nombre del estudiante.'); return; }
+            const r = rubricas.find(x => x.id === id);
+            let total = 0, completo = true;
+            const notas = [];
+            r.criterios.forEach((c, idx) => {
+                const n = parseFloat(document.getElementById('nota-' + idx).value);
+                if (isNaN(n) || n < 1 || n > 10) { completo = false; notas.push(null); return; }
+                notas.push(n);
+                total += n * (c.pond || 0) / 100;
+            });
+            if (!completo) { mostrarModal('warning', 'Evaluación incompleta', 'Ingrese una nota (1,00-10,00) en CADA criterio.'); return; }
+            const notaFinal = Math.floor(total * 100) / 100;
+            evaluaciones.push({
+                id: Date.now(), rubricaId: id, rubricaNombre: r.nombre, modulo: r.modulo,
+                nivel: r.nivel, trimestre: r.trimestre, uc: r.uc, ra: r.ra,
+                estudiante, notas, notaFinal, aprobado: notaFinal >= NOTA_MINIMA,
+                fecha: new Date().toISOString()
+            });
+            localStorage.setItem('evaluaciones', JSON.stringify(evaluaciones));
+            mostrarModal('success', '✅ Evaluación guardada',
+                '<strong>' + esc(estudiante) + '</strong> — ' + esc(r.nombre) + '<br>Nota final: <strong>' + notaFinal.toFixed(2) + ' / 10</strong> ' +
+                (notaFinal >= NOTA_MINIMA ? '· <span style="color:#10b981;font-weight:700;">Aprobado ✔</span>' : '· <span style="color:#ef4444;font-weight:700;">No alcanza ✘</span>'));
+            document.getElementById('evalEstudiante').value = '';
+            document.getElementById('evaluacionContainer').innerHTML = '';
+            document.getElementById('evalRubrica').value = '';
+        }
+
+        function renderizarHistorial() {
+            const container = document.getElementById('historialList');
+            if (evaluaciones.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📊</div><p>No hay evaluaciones registradas</p></div>';
+                return;
+            }
+            container.innerHTML = evaluaciones.slice().reverse().map(e =>
+                '<div class="evaluacion-historial" style="border-left-color:' + (e.aprobado ? '#10b981' : '#ef4444') + ';">' +
+                '<h4>' + esc(e.estudiante) + ' ' + (e.aprobado ? '<span class="estado-badge estado-aprobado">Aprobado ✔</span>' : '<span class="estado-badge estado-noaprobado">No alcanza ✘</span>') + '</h4>' +
+                '<p><strong>Rúbrica:</strong> ' + esc(e.rubricaNombre) + ' | ' + esc(e.modulo || '—') + ' | ' + (e.nivel || '') + ' T' + (e.trimestre || '') + ' | ' + (e.uc || '') + ' ' + (e.ra || '') + '</p>' +
+                '<p><strong>Notas CE:</strong> ' + (e.notas || []).map(n => n.toFixed(2)).join(' · ') + '</p>' +
+                '<p><strong>NOTA FINAL:</strong> <span class="score">' + e.notaFinal.toFixed(2) + ' / 10</span></p>' +
+                '<p><strong>Fecha:</strong> ' + new Date(e.fecha).toLocaleString('es-EC') + '</p></div>'
+            ).join('');
+        }
+
+        function exportarEvaluacionesExcel() {
+            if (evaluaciones.length === 0) { mostrarModal('warning', 'Nada que exportar', 'No hay evaluaciones.'); return; }
+            let html = abrir('html') + abrir('head') + abrir('meta', 'charset="UTF-8"') + TC('meta') + abrir('style') + 'table{border-collapse:collapse}th{background:#1F3864;color:white;padding:8px;border:1px solid #4472C4}td{padding:6px 8px;border:1px solid #cbd5e1}.ap{color:#059669;font-weight:bold}.na{color:#dc2626;font-weight:bold}' + TC('style') + TC('head') + abrir('body') +
+                abrir('h2') + 'Evaluaciones MasterSys · Escala 1,00-10,00 (mín. 7,00)' + TC('h2') + abrir('table') +
+                abrir('tr') + abrir('th') + 'Estudiante' + TC('th') + abrir('th') + 'Rúbrica' + TC('th') + abrir('th') + 'Módulo' + TC('th') + abrir('th') + 'Nivel' + TC('th') + abrir('th') + 'Trim.' + TC('th') + abrir('th') + 'UC' + TC('th') + abrir('th') + 'RA' + TC('th') + abrir('th') + 'Notas CE' + TC('th') + abrir('th') + 'Nota Final' + TC('th') + abrir('th') + 'Estado' + TC('th') + abrir('th') + 'Fecha' + TC('th') + TC('tr');
+            evaluaciones.forEach(e => {
+                html += abrir('tr') + abrir('td') + esc(e.estudiante) + TC('td') + abrir('td') + esc(e.rubricaNombre) + TC('td') + abrir('td') + esc(e.modulo || '') + TC('td') + abrir('td') + esc(e.nivel || '') + TC('td') + abrir('td') + 'T' + esc(e.trimestre || '') + TC('td') + abrir('td') + esc(e.uc || '') + TC('td') + abrir('td') + esc(e.ra || '') + TC('td') + abrir('td') + (e.notas || []).map(n => n.toFixed(2)).join(' · ') + TC('td') + abrir('td', 'style="text-align:center;font-weight:bold"') + e.notaFinal.toFixed(2) + TC('td') + abrir('td', 'class="' + (e.aprobado ? 'ap' : 'na') + '"') + (e.aprobado ? 'APROBADO' : 'NO ALCANZA') + TC('td') + abrir('td') + new Date(e.fecha).toLocaleString('es-EC') + TC('td') + TC('tr');
+            });
+            html += TC('table') + TC('body') + TC('html');
+            const blob = new Blob(['\uFEFF' + html], { type: 'application/vnd.ms-excel;charset=utf-8' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+            a.download = 'evaluaciones_mastersys_' + new Date().toISOString().split('T')[0] + '.xls';
+            a.click(); URL.revokeObjectURL(a.href);
+            mostrarModal('success', 'Exportado', '<strong>' + evaluaciones.length + '</strong> evaluaciones exportadas.');
+        }
+
+        function limpiarHistorial() {
+            if (evaluaciones.length === 0) { mostrarModal('warning', 'Historial vacío', 'No hay evaluaciones.'); return; }
+            mostrarConfirmacion('¿Eliminar todo el historial?',
+                'Se eliminarán <strong>' + evaluaciones.length + ' evaluaciones</strong> permanentemente.',
+                'Sí, eliminar todo',
+                function () {
+                    evaluaciones = [];
+                    localStorage.setItem('evaluaciones', JSON.stringify(evaluaciones));
+                    renderizarHistorial();
+                    mostrarModal('success', 'Historial limpiado', 'Evaluaciones eliminadas.');
+                });
+        }
+
+        function mostrarModal(tipo, titulo, mensaje) {
+            const iconos = { success: '✅', warning: '⚠️', error: '❌', info: 'ℹ️' };
+            document.getElementById('modalIcon').textContent = iconos[tipo] || 'ℹ️';
+            document.getElementById('modalIcon').className = 'modal-icon ' + tipo;
+            document.getElementById('modalTitle').textContent = titulo;
+            document.getElementById('modalMessage').innerHTML = mensaje;
+            document.getElementById('modalBtn').className = 'modal-btn ' + (tipo === 'success' ? 'modal-btn-success' : 'modal-btn-primary');
+            document.getElementById('modalOverlay').classList.add('open');
+        }
+        function cerrarModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+        let _confirmCallback = null;
+        function mostrarConfirmacion(titulo, mensaje, textoBoton, onConfirm) {
+            _confirmCallback = onConfirm;
+            document.getElementById('modalConfirmTitle').textContent = titulo;
+            document.getElementById('modalConfirmMessage').innerHTML = mensaje;
+            document.getElementById('modalConfirmOk').textContent = textoBoton || 'Sí, eliminar';
+            document.getElementById('modalConfirm').classList.add('open');
+        }
+        function cerrarConfirmacion() { document.getElementById('modalConfirm').classList.remove('open'); _confirmCallback = null; }
+        document.getElementById('modalConfirmOk').addEventListener('click', function () { const cb = _confirmCallback; cerrarConfirmacion(); if (cb) cb(); });
+        document.getElementById('modalConfirmCancel').addEventListener('click', cerrarConfirmacion);
+        document.addEventListener('click', e => { if (e.target.id === 'modalOverlay') cerrarModal(); if (e.target.id === 'modalConfirm') cerrarConfirmacion(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { cerrarModal(); cerrarConfirmacion(); } });
+
+        function volverAlPadre() {
+            try {
+                if (window.parent && typeof window.parent.cambiarVistaDoc === 'function') {
+                    const item = window.parent.document.querySelector('.sidebar-item[onclick*="dashboard-doc"]');
+                    window.parent.cambiarVistaDoc('dashboard-doc', item);
+                    return;
+                }
+            } catch (err) { console.warn('No se pudo acceder al padre:', err); }
+            window.parent.location.href = 'docente.html';
+        }
+
+        poblarModulos();
+    </script>
+</body>
+</html>

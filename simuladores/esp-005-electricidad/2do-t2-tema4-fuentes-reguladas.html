@@ -1,0 +1,473 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuentes de Poder Reguladas - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .stage-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .stage-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 0.75rem;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .stage-btn:hover { border-color: #1e40af; }
+        .stage-btn.active {
+            background: #1e40af;
+            color: white;
+            border-color: #1e40af;
+        }
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) { .simulator-grid { grid-template-columns: 1fr; } }
+        .waveform-display {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .waveform-display h3 { color: #fbbf24; margin-bottom: 1rem; text-align: center; }
+        canvas { width: 100%; height: 300px; display: block; border-radius: 6px; }
+        .controls-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .control-group input[type="range"],
+        .control-group select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+        }
+        .control-group input[type="range"] {
+            height: 6px;
+            border-radius: 3px;
+            background: #cbd5e1;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            padding: 0;
+        }
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+        }
+        .control-group input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+            border: none;
+        }
+        .control-value {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+        .results-box {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .results-box h3 { color: #065f46; margin-bottom: 1rem; }
+        .result-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .result-label { font-size: 0.9rem; color: #64748b; font-weight: 600; }
+        .result-value { font-size: 1.3rem; font-weight: 800; color: #065f46; }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔌 Fuentes de Poder Reguladas</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 4
+        </div>
+
+        <div class="stage-selector">
+            <button class="stage-btn active" onclick="selectStage('ac')">1. AC Entrada</button>
+            <button class="stage-btn" onclick="selectStage('transformer')">2. Transformador</button>
+            <button class="stage-btn" onclick="selectStage('rectifier')">3. Rectificador</button>
+            <button class="stage-btn" onclick="selectStage('filter')">4. Filtro</button>
+            <button class="stage-btn" onclick="selectStage('regulator')">5. Regulador</button>
+        </div>
+
+        <div class="simulator-grid">
+            <div class="waveform-display">
+                <h3>📊 Forma de Onda: <span id="stageName">AC Entrada</span></h3>
+                <canvas id="waveformCanvas"></canvas>
+            </div>
+
+            <div class="controls-box">
+                <h3>🎛️ Parámetros</h3>
+
+                <div class="control-group">
+                    <label>Voltaje AC Entrada (Vrms)
+                        <span class="control-value" id="vacValue">120 V</span>
+                    </label>
+                    <input type="range" id="vac" min="110" max="240" value="120" step="10">
+                </div>
+
+                <div class="control-group">
+                    <label>Relación de Transformación
+                        <span class="control-value" id="ratioValue">10:1</span>
+                    </label>
+                    <input type="range" id="ratio" min="5" max="20" value="10" step="1">
+                </div>
+
+                <div class="control-group">
+                    <label>Tipo de Rectificador</label>
+                    <select id="rectifierType">
+                        <option value="half">Media Onda</option>
+                        <option value="full" selected>Onda Completa (Puente)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Capacitor de Filtro (μF)
+                        <span class="control-value" id="capValue">1000 μF</span>
+                    </label>
+                    <input type="range" id="capacitor" min="100" max="10000" value="1000" step="100">
+                </div>
+
+                <div class="control-group">
+                    <label>Regulador de Salida</label>
+                    <select id="regulator">
+                        <option value="5">LM7805 (5V)</option>
+                        <option value="9">LM7809 (9V)</option>
+                        <option value="12" selected>LM7812 (12V)</option>
+                        <option value="15">LM7815 (15V)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Carga (Ω)
+                        <span class="control-value" id="loadValue">100 Ω</span>
+                    </label>
+                    <input type="range" id="load" min="10" max="1000" value="100" step="10">
+                </div>
+            </div>
+        </div>
+
+        <div class="results-box">
+            <h3>📊 Resultados</h3>
+            <div class="result-item">
+                <span class="result-label">Voltaje Secundario (Vp)</span>
+                <span class="result-value" id="vsecResult">16.97 V</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Voltaje Rectificado (Vdc)</span>
+                <span class="result-value" id="vdcResult">15.27 V</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Ripple (rizado)</span>
+                <span class="result-value" id="rippleResult">0.13 V</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Voltaje de Salida Regulada</span>
+                <span class="result-value" id="voutResult">12.00 V</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Corriente de Carga</span>
+                <span class="result-value" id="ioutResult">120 mA</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Eficiencia</span>
+                <span class="result-value" id="effResult">71%</span>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Etapas de una Fuente Regulada</h3>
+            <ul>
+                <li><strong>Transformador:</strong> Reduce el voltaje AC de la red (120V) a un nivel seguro (12-15V).</li>
+                <li><strong>Rectificador:</strong> Convierte AC a DC pulsante usando diodos (media onda o puente completo).</li>
+                <li><strong>Filtro:</strong> El capacitor suaviza el ripple, almacenando energía entre ciclos.</li>
+                <li><strong>Regulador:</strong> Mantiene el voltaje de salida constante independientemente de la carga.</li>
+                <li><strong>Ripple:</strong> Variación residual del voltaje DC. Menor ripple = mejor filtrado.</li>
+            </ul>
+            <div class="formula">Vp_secundario = Vp_primario / N (relación de transformación)</div>
+            <div class="formula">Vdc (puente) = (2 × Vp) / π ≈ 0.637 × Vp</div>
+            <div class="formula">Vripple = I / (f × C) [f=120Hz para puente completo]</div>
+            <div class="formula">Vout = Vregulador (ej: 12V para LM7812)</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('waveformCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let currentStage = 'ac';
+        let time = 0;
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function selectStage(stage) {
+            currentStage = stage;
+            document.querySelectorAll('.stage-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const stageNames = {
+                'ac': 'AC Entrada',
+                'transformer': 'Secundario del Transformador',
+                'rectifier': 'Salida del Rectificador',
+                'filter': 'Después del Filtro',
+                'regulator': 'Salida Regulada'
+            };
+            document.getElementById('stageName').textContent = stageNames[stage];
+            calculate();
+        }
+
+        function calculate() {
+            const vac = parseInt(document.getElementById('vac').value);
+            const ratio = parseInt(document.getElementById('ratio').value);
+            const rectifierType = document.getElementById('rectifierType').value;
+            const capacitor = parseInt(document.getElementById('capacitor').value);
+            const regulator = parseInt(document.getElementById('regulator').value);
+            const load = parseInt(document.getElementById('load').value);
+
+            document.getElementById('vacValue').textContent = vac + ' V';
+            document.getElementById('ratioValue').textContent = ratio + ':1';
+            document.getElementById('capValue').textContent = capacitor + ' μF';
+            document.getElementById('loadValue').textContent = load + ' Ω';
+
+            // Cálculos
+            const vpPrimario = vac * Math.sqrt(2);
+            const vpSecundario = vpPrimario / ratio;
+            const vdcRectificado = rectifierType === 'full' ? (2 * vpSecundario) / Math.PI : vpSecundario / Math.PI;
+            const iCarga = vdcRectificado / load;
+            const frecuencia = rectifierType === 'full' ? 120 : 60;
+            const vRipple = iCarga / (frecuencia * capacitor * 0.000001);
+            const vSalida = regulator;
+            const iSalida = vSalida / load;
+            const eficiencia = (vSalida * iSalida) / (vac * iCarga * 0.001) * 100;
+
+            document.getElementById('vsecResult').textContent = vpSecundario.toFixed(2) + ' V';
+            document.getElementById('vdcResult').textContent = vdcRectificado.toFixed(2) + ' V';
+            document.getElementById('rippleResult').textContent = vRipple.toFixed(3) + ' V';
+            document.getElementById('voutResult').textContent = vSalida.toFixed(2) + ' V';
+            document.getElementById('ioutResult').textContent = (iSalida * 1000).toFixed(0) + ' mA';
+            document.getElementById('effResult').textContent = Math.min(eficiencia, 100).toFixed(0) + '%';
+        }
+
+        function drawWaveform() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const vac = parseInt(document.getElementById('vac').value);
+            const ratio = parseInt(document.getElementById('ratio').value);
+            const rectifierType = document.getElementById('rectifierType').value;
+            const capacitor = parseInt(document.getElementById('capacitor').value);
+            const regulator = parseInt(document.getElementById('regulator').value);
+            const load = parseInt(document.getElementById('load').value);
+
+            const vpPrimario = vac * Math.sqrt(2);
+            const vpSecundario = vpPrimario / ratio;
+            const vdcRectificado = rectifierType === 'full' ? (2 * vpSecundario) / Math.PI : vpSecundario / Math.PI;
+            const iCarga = vdcRectificado / load;
+            const frecuencia = rectifierType === 'full' ? 120 : 60;
+            const vRipple = iCarga / (frecuencia * capacitor * 0.000001);
+
+            // Fondo
+            ctx.fillStyle = '#020617';
+            ctx.fillRect(0, 0, w, h);
+
+            // Cuadrícula
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 10; i++) {
+                const x = (i / 10) * w;
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, h);
+                ctx.stroke();
+            }
+            for (let i = 0; i <= 6; i++) {
+                const y = (i / 6) * h;
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+                ctx.stroke();
+            }
+
+            // Eje central
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, h/2);
+            ctx.lineTo(w, h/2);
+            ctx.stroke();
+
+            // Dibujar forma de onda según etapa
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 3;
+            ctx.shadowColor = '#10b981';
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+
+            const maxVoltage = vpPrimario;
+            const scaleY = (h / 2 - 20) / maxVoltage;
+
+            for (let x = 0; x < w; x++) {
+                const t = (x / w) * 4 * Math.PI + time;
+                let voltage = 0;
+
+                if (currentStage === 'ac') {
+                    voltage = vpPrimario * Math.sin(t);
+                } else if (currentStage === 'transformer') {
+                    voltage = vpSecundario * Math.sin(t);
+                } else if (currentStage === 'rectifier') {
+                    if (rectifierType === 'full') {
+                        voltage = Math.abs(vpSecundario * Math.sin(t));
+                    } else {
+                        voltage = vpSecundario * Math.sin(t) > 0 ? vpSecundario * Math.sin(t) : 0;
+                    }
+                } else if (currentStage === 'filter') {
+                    const base = vdcRectificado;
+                    const ripple = vRipple * Math.sin(t * 2 * Math.PI * 60 / 1000);
+                    voltage = base + ripple;
+                } else if (currentStage === 'regulator') {
+                    voltage = regulator;
+                }
+
+                const y = (h / 2) - (voltage * scaleY);
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+
+            // Etiquetas
+            ctx.fillStyle = '#10b981';
+            ctx.font = 'bold 12px Courier New';
+            ctx.textAlign = 'left';
+            ctx.fillText('+' + maxVoltage.toFixed(0) + 'V', 10, 20);
+            ctx.fillText('0V', 10, h/2 - 5);
+            ctx.fillText('-' + maxVoltage.toFixed(0) + 'V', 10, h - 10);
+
+            time += 0.05;
+        }
+
+        function animate() {
+            drawWaveform();
+            requestAnimationFrame(animate);
+        }
+
+        // Event listeners
+        ['vac', 'ratio', 'capacitor', 'load'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calculate);
+        });
+        document.getElementById('rectifierType').addEventListener('change', calculate);
+        document.getElementById('regulator').addEventListener('change', calculate);
+
+        calculate();
+        animate();
+    </script>
+</body>
+</html>

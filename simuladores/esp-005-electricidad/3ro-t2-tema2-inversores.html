@@ -1,0 +1,307 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inversores y Convertidores DC-DC/DC-AC - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); min-height: 100vh; padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #e2e8f0; }
+        .topology-selector { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .topology-btn { flex: 1; min-width: 150px; padding: 0.75rem; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 6px; cursor: pointer; font-weight: 700; transition: all 0.2s; }
+        .topology-btn:hover { border-color: #1e40af; }
+        .topology-btn.active { background: #1e40af; color: white; border-color: #1e40af; }
+        .sim-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        @media (max-width: 900px) { .sim-grid { grid-template-columns: 1fr; } }
+        .waveform-display { background: #0f172a; border-radius: 12px; padding: 1.5rem; }
+        .waveform-display h3 { color: #fbbf24; margin-bottom: 1rem; text-align: center; }
+        canvas { width: 100%; height: 300px; display: block; border-radius: 6px; background: #020617; }
+        .controls-box { background: #f8fafc; border-radius: 8px; padding: 1.5rem; }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label { display: block; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .control-group input[type="range"] { width: 100%; height: 6px; border-radius: 3px; background: #cbd5e1; outline: none; -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+        .control-group input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; -moz-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #1e40af; cursor: pointer; }
+        .control-group input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #1e40af; cursor: pointer; border: none; }
+        .control-value { display: inline-block; background: #1e40af; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-weight: 700; font-size: 0.85rem; margin-left: 0.5rem; }
+        .results-box { background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; }
+        .results-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .result-item { background: white; padding: 1rem; border-radius: 6px; margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center; }
+        .result-label { font-size: 0.9rem; color: #64748b; font-weight: 600; }
+        .result-value { font-size: 1.3rem; font-weight: 800; color: #1e40af; font-family: 'Courier New', monospace; }
+        .circuit-diagram { background: #f8fafc; border-radius: 8px; padding: 1rem; margin-top: 1rem; text-align: center; }
+        .circuit-diagram svg { max-width: 100%; height: auto; }
+        .theory { background: #f8fafc; border-left: 4px solid #1e40af; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula { background: #1e293b; color: #e2e8f0; padding: 0.75rem 1rem; border-radius: 6px; font-family: 'Courier New', monospace; margin: 0.5rem 0; font-size: 0.95rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.5rem; background: #1e40af; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; transition: background 0.2s; }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Inversores y Convertidores de Potencia</h1>
+        <div class="meta"><strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 2</div>
+
+        <div class="topology-selector">
+            <button class="topology-btn active" onclick="selectTopology('buck')">⬇️ Buck (Step-Down)</button>
+            <button class="topology-btn" onclick="selectTopology('boost')">⬆️ Boost (Step-Up)</button>
+            <button class="topology-btn" onclick="selectTopology('buckboost')">↕️ Buck-Boost</button>
+            <button class="topology-btn" onclick="selectTopology('inverter')">〰️ Inversor DC-AC</button>
+        </div>
+
+        <div class="sim-grid">
+            <div class="waveform-display">
+                <h3>📊 Formas de Onda - <span id="topoName">Buck Converter</span></h3>
+                <canvas id="waveformCanvas"></canvas>
+                <div class="circuit-diagram" id="circuitDiagram"></div>
+            </div>
+
+            <div class="controls-box">
+                <h3>🎛️ Parámetros</h3>
+                <div class="control-group">
+                    <label>Voltaje de Entrada (Vin)
+                        <span class="control-value" id="vinValue">12 V</span>
+                    </label>
+                    <input type="range" id="vin" min="5" max="48" value="12" step="1">
+                </div>
+                <div class="control-group">
+                    <label>Duty Cycle (D)
+                        <span class="control-value" id="dutyValue">50%</span>
+                    </label>
+                    <input type="range" id="duty" min="10" max="90" value="50" step="5">
+                </div>
+                <div class="control-group">
+                    <label>Frecuencia de Switching (kHz)
+                        <span class="control-value" id="freqValue">50 kHz</span>
+                    </label>
+                    <input type="range" id="freq" min="10" max="200" value="50" step="10">
+                </div>
+                <div class="control-group">
+                    <label>Inductancia (μH)
+                        <span class="control-value" id="indValue">100 μH</span>
+                    </label>
+                    <input type="range" id="inductance" min="10" max="1000" value="100" step="10">
+                </div>
+                <div class="control-group">
+                    <label>Capacitancia (μF)
+                        <span class="control-value" id="capValue">100 μF</span>
+                    </label>
+                    <input type="range" id="capacitance" min="10" max="1000" value="100" step="10">
+                </div>
+            </div>
+        </div>
+
+        <div class="results-box">
+            <h3>📊 Resultados de la Conversión</h3>
+            <div class="result-item">
+                <span class="result-label">Topología</span>
+                <span class="result-value" id="topoResult">Buck</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Voltaje de Salida (Vout)</span>
+                <span class="result-value" id="voutResult">6.0 V</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Corriente de Salida</span>
+                <span class="result-value" id="ioutResult">0.60 A</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Ripple de Voltaje</span>
+                <span class="result-value" id="rippleResult">50 mV</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Eficiencia Estimada</span>
+                <span class="result-value" id="effResult">92%</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Potencia de Salida</span>
+                <span class="result-value" id="poutResult">3.6 W</span>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Topologías de Convertidores</h3>
+            <ul>
+                <li><strong>Buck (Step-Down):</strong> Reduce el voltaje DC. Vout = D × Vin. Usado en reguladores de voltaje, cargadores.</li>
+                <li><strong>Boost (Step-Up):</strong> Aumenta el voltaje DC. Vout = Vin / (1-D). Usado en fuentes de PC, sistemas solares.</li>
+                <li><strong>Buck-Boost:</strong> Puede aumentar o reducir voltaje. Vout = -Vin × D/(1-D). Polaridad invertida.</li>
+                <li><strong>Inversor DC-AC:</strong> Convierte DC a AC senoidal. Usado en UPS, energía solar, variadores de motor.</li>
+                <li><strong>Duty Cycle (D):</strong> Fracción de tiempo que el switch está cerrado (0 a 1).</li>
+            </ul>
+            <div class="formula">Buck: Vout = D × Vin</div>
+            <div class="formula">Boost: Vout = Vin / (1 - D)</div>
+            <div class="formula">Buck-Boost: Vout = -Vin × D / (1 - D)</div>
+            <div class="formula">Inversor: Vout(t) = Vin × sin(2πft) [modulado por PWM]</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('waveformCanvas');
+        const ctx = canvas.getContext('2d');
+        let currentTopology = 'buck';
+        let time = 0;
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function selectTopology(topo) {
+            currentTopology = topo;
+            document.querySelectorAll('.topology-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            const names = { 'buck': 'Buck Converter', 'boost': 'Boost Converter', 'buckboost': 'Buck-Boost', 'inverter': 'Inversor DC-AC' };
+            document.getElementById('topoName').textContent = names[topo];
+            drawCircuitDiagram();
+            calculate();
+        }
+
+        function drawCircuitDiagram() {
+            const diagrams = {
+                buck: '<svg width="300" height="150" viewBox="0 0 300 150"><rect x="20" y="60" width="40" height="30" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/><text x="40" y="80" text-anchor="middle" fill="white" font-size="12">Vin</text><line x1="60" y1="75" x2="100" y2="75" stroke="#64748b" stroke-width="3"/><rect x="100" y="60" width="30" height="30" fill="#f59e0b" stroke="#d97706" stroke-width="2"/><text x="115" y="80" text-anchor="middle" fill="white" font-size="10">SW</text><line x1="130" y1="75" x2="170" y2="75" stroke="#64748b" stroke-width="3"/><circle cx="190" cy="75" r="20" fill="#10b981" stroke="#059669" stroke-width="2"/><text x="190" y="80" text-anchor="middle" fill="white" font-size="10">L</text><line x1="210" y1="75" x2="250" y2="75" stroke="#64748b" stroke-width="3"/><rect x="250" y="60" width="30" height="30" fill="#8b5cf6" stroke="#7c3aed" stroke-width="2"/><text x="265" y="80" text-anchor="middle" fill="white" font-size="10">C</text><line x1="280" y1="75" x2="300" y2="75" stroke="#64748b" stroke-width="3"/><text x="300" y="75" text-anchor="end" fill="#fbbf24" font-size="12">Vout</text></svg>',
+                boost: '<svg width="300" height="150" viewBox="0 0 300 150"><rect x="20" y="60" width="40" height="30" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/><text x="40" y="80" text-anchor="middle" fill="white" font-size="12">Vin</text><line x1="60" y1="75" x2="100" y2="75" stroke="#64748b" stroke-width="3"/><circle cx="120" cy="75" r="20" fill="#10b981" stroke="#059669" stroke-width="2"/><text x="120" y="80" text-anchor="middle" fill="white" font-size="10">L</text><line x1="140" y1="75" x2="180" y2="75" stroke="#64748b" stroke-width="3"/><rect x="180" y="60" width="30" height="30" fill="#f59e0b" stroke="#d97706" stroke-width="2"/><text x="195" y="80" text-anchor="middle" fill="white" font-size="10">SW</text><line x1="210" y1="75" x2="250" y2="75" stroke="#64748b" stroke-width="3"/><rect x="250" y="60" width="30" height="30" fill="#8b5cf6" stroke="#7c3aed" stroke-width="2"/><text x="265" y="80" text-anchor="middle" fill="white" font-size="10">C</text><text x="300" y="75" text-anchor="end" fill="#fbbf24" font-size="12">Vout</text></svg>',
+                buckboost: '<svg width="300" height="150" viewBox="0 0 300 150"><rect x="20" y="60" width="40" height="30" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/><text x="40" y="80" text-anchor="middle" fill="white" font-size="12">Vin</text><line x1="60" y1="75" x2="100" y2="75" stroke="#64748b" stroke-width="3"/><rect x="100" y="60" width="30" height="30" fill="#f59e0b" stroke="#d97706" stroke-width="2"/><text x="115" y="80" text-anchor="middle" fill="white" font-size="10">SW</text><line x1="130" y1="75" x2="170" y2="75" stroke="#64748b" stroke-width="3"/><circle cx="190" cy="75" r="20" fill="#10b981" stroke="#059669" stroke-width="2"/><text x="190" y="80" text-anchor="middle" fill="white" font-size="10">L</text><line x1="210" y1="75" x2="250" y2="75" stroke="#64748b" stroke-width="3"/><rect x="250" y="60" width="30" height="30" fill="#8b5cf6" stroke="#7c3aed" stroke-width="2"/><text x="265" y="80" text-anchor="middle" fill="white" font-size="10">C</text><text x="300" y="75" text-anchor="end" fill="#fbbf24" font-size="12">Vout</text></svg>',
+                inverter: '<svg width="300" height="150" viewBox="0 0 300 150"><rect x="20" y="60" width="40" height="30" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/><text x="40" y="80" text-anchor="middle" fill="white" font-size="12">Vdc</text><line x1="60" y1="75" x2="120" y2="75" stroke="#64748b" stroke-width="3"/><rect x="120" y="50" width="60" height="50" fill="#f59e0b" stroke="#d97706" stroke-width="2"/><text x="150" y="80" text-anchor="middle" fill="white" font-size="10">H-Bridge</text><line x1="180" y1="75" x2="240" y2="75" stroke="#64748b" stroke-width="3"/><circle cx="260" cy="75" r="25" fill="#10b981" stroke="#059669" stroke-width="2"/><text x="260" y="80" text-anchor="middle" fill="white" font-size="10">AC</text><text x="300" y="75" text-anchor="end" fill="#fbbf24" font-size="12">Vout</text></svg>'
+            };
+            document.getElementById('circuitDiagram').innerHTML = diagrams[currentTopology];
+        }
+
+        function calculate() {
+            const vin = parseInt(document.getElementById('vin').value);
+            const duty = parseInt(document.getElementById('duty').value) / 100;
+            const freq = parseInt(document.getElementById('freq').value);
+            const inductance = parseInt(document.getElementById('inductance').value);
+            const capacitance = parseInt(document.getElementById('capacitance').value);
+
+            document.getElementById('vinValue').textContent = vin + ' V';
+            document.getElementById('dutyValue').textContent = Math.round(duty * 100) + '%';
+            document.getElementById('freqValue').textContent = freq + ' kHz';
+            document.getElementById('indValue').textContent = inductance + ' μH';
+            document.getElementById('capValue').textContent = capacitance + ' μF';
+
+            let vout = 0;
+            if (currentTopology === 'buck') {
+                vout = vin * duty;
+            } else if (currentTopology === 'boost') {
+                vout = vin / (1 - duty);
+            } else if (currentTopology === 'buckboost') {
+                vout = -vin * duty / (1 - duty);
+            } else if (currentTopology === 'inverter') {
+                vout = vin * duty;
+            }
+
+            const iout = vout / 10;
+            const ripple = (vin * duty * (1 - duty)) / (freq * 1000 * inductance * 0.000001) * 1000;
+            const efficiency = 92 - (duty * 5);
+            const pout = vout * iout;
+
+            document.getElementById('topoResult').textContent = currentTopology.charAt(0).toUpperCase() + currentTopology.slice(1);
+            document.getElementById('voutResult').textContent = Math.abs(vout).toFixed(1) + ' V';
+            document.getElementById('ioutResult').textContent = iout.toFixed(2) + ' A';
+            document.getElementById('rippleResult').textContent = ripple.toFixed(0) + ' mV';
+            document.getElementById('effResult').textContent = efficiency.toFixed(0) + '%';
+            document.getElementById('poutResult').textContent = pout.toFixed(1) + ' W';
+        }
+
+        function drawWaveform() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const vin = parseInt(document.getElementById('vin').value);
+            const duty = parseInt(document.getElementById('duty').value) / 100;
+
+            ctx.fillStyle = '#020617';
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 10; i++) {
+                const x = (i / 10) * w;
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+            }
+            for (let i = 0; i <= 6; i++) {
+                const y = (i / 6) * h;
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+            }
+
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(0, h/2); ctx.lineTo(w, h/2); ctx.stroke();
+
+            const amplitude = (h / 2 - 20) / (vin / 10);
+
+            if (currentTopology === 'inverter') {
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                for (let x = 0; x < w; x++) {
+                    const t = (x / w) * 4 * Math.PI + time;
+                    const y = (h / 2) - (vin/10) * Math.sin(t) * amplitude * duty;
+                    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            } else {
+                ctx.strokeStyle = '#3b82f6';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                for (let x = 0; x < w; x++) {
+                    const t = (x / w) * 4 * Math.PI + time;
+                    const y = (h / 2) - (vin/10) * Math.sin(t) * amplitude;
+                    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                for (let x = 0; x < w; x++) {
+                    const t = (x / w) * 4 * Math.PI + time;
+                    const phase = t % (2 * Math.PI);
+                    const isOn = phase < (duty * 2 * Math.PI);
+                    const y = (h / 2) - (isOn ? (vin/10) * amplitude : 0);
+                    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            }
+
+            ctx.fillStyle = '#3b82f6';
+            ctx.font = 'bold 12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('─ Entrada', 10, 20);
+            ctx.fillStyle = '#10b981';
+            ctx.fillText('─ Salida', 10, 40);
+
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 14px Arial';
+            ctx.textAlign = 'right';
+            ctx.fillText('D = ' + Math.round(duty * 100) + '%', w - 10, 20);
+
+            time += 0.05;
+        }
+
+        function animate() {
+            drawWaveform();
+            requestAnimationFrame(animate);
+        }
+
+        ['vin', 'duty', 'freq', 'inductance', 'capacitance'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calculate);
+        });
+
+        drawCircuitDiagram();
+        calculate();
+        animate();
+    </script>
+</body>
+</html>

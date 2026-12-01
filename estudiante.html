@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ===== FAVICON ===== -->
+    <link rel="icon" type="image/x-icon" href="MasterSys.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="MasterSys.ico">
+    
+    <title>Estudiante | MasterSys</title>
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/components.css">
+    
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; overflow-x: hidden; }
+
+        /* ===== NAVBAR ===== */
+        .navbar { position: fixed; top: 0; left: 0; right: 0; height: 56px; background: #0f172a; color: white; display: flex; align-items: center; justify-content: space-between; padding: 0 1.25rem; z-index: 1000; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+        .navbar-left, .navbar-right { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+        
+        /* ESTILOS DEL LOGO CENTRAL */
+        .navbar-logo { display: flex; align-items: center; justify-content: center; flex: 1; margin: 0 1rem; }
+        .logo-img { height: 38px; width: auto; max-width: 150px; object-fit: contain; border-radius: 6px; background: white; padding: 3px 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); transition: transform 0.2s ease; }
+        .logo-img:hover { transform: scale(1.05); }
+        
+        .navbar-title { font-size: 1rem; font-weight: 700; color: white; white-space: nowrap; margin: 0; }
+        .user-info { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 600; }
+        .badge-student { background: #0ea5e9; color: white; padding: 0.15rem 0.5rem; border-radius: 12px; font-size: 0.65rem; font-weight: 700; }
+
+        /* ===== LEVEL SELECTOR ===== */
+        .level-selector { position: fixed; top: 56px; left: 0; right: 0; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 0.4rem 1.5rem; height: 42px; z-index: 998; box-shadow: 0 2px 12px rgba(0,0,0,0.2); border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, #1e40af, #14b8a6, #0ea5e9) 1; display: flex; align-items: center; }
+        .level-selector-inner { display: flex; align-items: center; gap: 0.75rem; max-width: 1400px; margin: 0 auto; width: 100%; flex-wrap: nowrap; }
+        .level-selector label { font-weight: 700; color: #e2e8f0; font-size: 0.8rem; white-space: nowrap; display: flex; align-items: center; gap: 0.4rem; }
+        .level-selector select { padding: 0.25rem 1.8rem 0.25rem 0.75rem; border: 1.5px solid rgba(20, 184, 166, 0.4); border-radius: 20px; font-size: 0.8rem; font-weight: 700; cursor: pointer; background: rgba(255,255,255,0.08); color: #5eead4; min-width: 110px; max-width: 140px; height: 30px; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 0.5rem center; background-size: 12px; transition: all 0.2s; }
+        .level-selector select:hover { background-color: rgba(255,255,255,0.15); border-color: #14b8a6; }
+        .level-selector select:focus { outline: none; border-color: #14b8a6; box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2); }
+        .level-selector select option { background: #0f172a; color: #e2e8f0; font-weight: 600; }
+        .nivel-info { color: #94a3b8; font-size: 0.75rem; white-space: nowrap; padding: 0.2rem 0.6rem; background: rgba(255,255,255,0.05); border-radius: 12px; border-left: 3px solid #14b8a6; }
+        .sync-status { margin-left: auto; color: #10b981; font-size: 0.75rem; font-weight: 600; display: flex; align-items: center; gap: 0.4rem; padding: 0.2rem 0.7rem; background: rgba(16, 185, 129, 0.1); border-radius: 12px; border: 1px solid rgba(16, 185, 129, 0.3); white-space: nowrap; flex-shrink: 0; }
+        .sync-status::before { content: ''; width: 8px; height: 8px; background: #10b981; border-radius: 50%; box-shadow: 0 0 8px #10b981; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar { position: fixed; top: 98px; left: 0; width: 230px; height: calc(100vh - 98px); background: white; border-right: 1px solid #e2e8f0; overflow-y: auto; padding: 0.75rem 0; z-index: 997; }
+        .sidebar-section { margin-bottom: 1rem; padding: 0 0.5rem; }
+        .sidebar-title { font-size: 0.65rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.4rem 0.9rem; margin-bottom: 0.3rem; }
+        .sidebar-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.9rem; color: #475569; text-decoration: none; font-weight: 500; font-size: 0.82rem; transition: all 0.2s; border-left: 3px solid transparent; border-radius: 0 6px 6px 0; margin-bottom: 0.2rem; cursor: pointer; }
+        .sidebar-item:hover { background: #f1f5f9; color: #1e293b; }
+        .sidebar-item.active { background: #eff6ff; color: #1e40af; border-left-color: #1e40af; font-weight: 600; }
+        .sidebar-icon { font-size: 0.95rem; flex-shrink: 0; }
+        .sidebar::-webkit-scrollbar { width: 5px; }
+        .sidebar::-webkit-scrollbar-track { background: #f1f5f9; }
+        .sidebar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content { margin-left: 230px; margin-top: 98px; padding: 1.5rem 2rem; min-height: calc(100vh - 98px); width: calc(100% - 230px); }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .card { background: white; border-radius: 10px; padding: 1rem 1.1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+        .grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+
+        /* ===== SIMULADORES ===== */
+        .simulators-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+        .simulator-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: transform 0.2s, box-shadow 0.2s; border: 1px solid #e2e8f0; }
+        .simulator-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+        .simulator-preview { height: 110px; position: relative; }
+        .simulator-type-badge { position: absolute; top: 8px; right: 8px; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.65rem; font-weight: 700; color: white; }
+        .badge-download { background: #f59e0b; }
+        .badge-launch { background: #10b981; }
+        .simulator-info { padding: 0.9rem; }
+        .simulator-name { font-size: 0.92rem; margin-bottom: 0.3rem; color: #1e293b; }
+        .simulator-desc { font-size: 0.78rem; color: #64748b; margin-bottom: 0.6rem; }
+        .simulator-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .btn-sim-action { flex: 1; min-width: 100px; padding: 0.45rem; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.8rem; transition: opacity 0.2s; }
+        .btn-sim-action:hover { opacity: 0.9; }
+        .btn-launch { background: #1e40af; color: white; }
+        .btn-guide { background: #f59e0b; color: white; }
+
+        /* ===== BOTONES ===== */
+        .btn { padding: 0.5rem 1rem; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: all 0.2s; }
+        .btn-primary { background: #1e40af; color: white; }
+        .btn-primary:hover { background: #1e3a8a; }
+        .btn-secondary { background: #e2e8f0; color: #1e293b; }
+        .btn-secondary:hover { background: #cbd5e1; }
+
+        .topic-card { cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; background: white; border-radius: 10px; padding: 1.25rem; border: 1px solid #e2e8f0; border-left: 4px solid #1e40af; margin-bottom: 0.75rem; }
+        .topic-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.1); border-left-color: #14b8a6; }
+        .topic-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem; }
+        .topic-title { font-size: 0.95rem; color: #1e293b; margin: 0; }
+        .topic-meta { font-size: 0.78rem; color: #64748b; }
+
+        /* ===== TRIMESTER TABS ===== */
+        .trimester-tabs { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.75rem; flex-wrap: wrap; }
+        .trimester-tab { padding: 0.5rem 1rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: all 0.2s; }
+
+        /* ===== TEXTOS ===== */
+        .text-muted { color: #64748b; }
+        h1 { color: #1e293b; font-size: 1.4rem; margin: 0 0 0.4rem 0; }
+        h3 { color: #1e293b; font-size: 0.95rem; margin: 0 0 0.4rem 0; }
+        .main-content .card p { font-size: 0.85rem; }
+        #count-activos, #count-bloqueados, #count-modulos-nivel, #count-simuladores-doc, #count-modulos, #count-pendientes, #count-simuladores { font-size: 1.75rem !important; font-weight: 800 !important; line-height: 1.1 !important; margin: 0.25rem 0 !important; }
+
+        /* ===== ANIMACIONES ===== */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.3s ease-out; }
+        .hidden { display: none !important; }
+
+        /* ===== MODAL DE QUIZ ===== */
+        .quiz-modal-overlay { position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; background: rgba(15, 23, 42, 0.85) !important; display: none !important; align-items: center !important; justify-content: center !important; z-index: 99999 !important; padding: 1rem !important; overflow-y: auto !important; }
+        .quiz-modal-overlay.open { display: flex !important; }
+        .quiz-modal { background: white !important; border-radius: 16px !important; max-width: 780px !important; width: 100% !important; max-height: 90vh !important; overflow-y: auto !important; padding: 2rem !important; box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5) !important; position: relative !important; margin: auto !important; }
+        .quiz-modal h2 { color: #1e40af !important; margin-bottom: 0.5rem !important; font-size: 1.4rem !important; padding-right: 90px !important; line-height: 1.3 !important; }
+        .quiz-modal .quiz-question { background: #f8fafc !important; border: 1px solid #e2e8f0 !important; border-radius: 10px !important; padding: 1.25rem !important; margin: 1rem 0 !important; }
+        .quiz-modal .quiz-question > p { font-weight: 700 !important; color: #1e293b !important; margin-bottom: 1rem !important; font-size: 1rem !important; line-height: 1.5 !important; }
+        .quiz-modal .quiz-options { display: flex !important; flex-direction: column !important; gap: 0.5rem !important; }
+        .quiz-modal .quiz-option { display: flex !important; align-items: flex-start !important; gap: 0.75rem !important; padding: 0.85rem 1rem !important; margin: 0 !important; cursor: pointer !important; border-radius: 8px !important; transition: all 0.2s !important; border: 2px solid transparent !important; background: white !important; width: 100% !important; box-sizing: border-box !important; }
+        .quiz-modal .quiz-option:hover { background: #eef2ff !important; border-color: #c7d2fe !important; }
+        .quiz-modal .quiz-option input[type="radio"] { width: 18px !important; height: 18px !important; min-width: 18px !important; min-height: 18px !important; margin: 2px 0 0 0 !important; padding: 0 !important; flex-shrink: 0 !important; cursor: pointer !important; accent-color: #1e40af !important; }
+        .quiz-modal .quiz-option .option-text { flex: 1 !important; color: #334155 !important; font-size: 0.95rem !important; line-height: 1.5 !important; word-break: break-word !important; text-align: left !important; }
+        .quiz-modal .quiz-option.selected { background: #dbeafe !important; border-color: #1e40af !important; }
+        .quiz-result { padding: 1rem !important; border-radius: 10px !important; margin-top: 1rem !important; font-weight: 700 !important; text-align: center !important; }
+        .quiz-result.pass { background: #d1fae5 !important; color: #065f46 !important; }
+        .quiz-result.fail { background: #fee2e2 !important; color: #991b1b !important; }
+        .btn-close-modal { position: absolute !important; top: 1rem !important; right: 1rem !important; background: #ef4444 !important; color: white !important; border: none !important; padding: 0.5rem 1rem !important; border-radius: 8px !important; cursor: pointer !important; font-weight: 700 !important; z-index: 10 !important; }
+        .btn-close-modal:hover { background: #dc2626 !important; }
+        .btn-check-quiz { background: #1e40af !important; color: white !important; border: none !important; padding: 0.75rem 2rem !important; border-radius: 8px !important; cursor: pointer !important; font-weight: 700 !important; font-size: 1rem !important; }
+        .btn-check-quiz:hover { background: #1e3a8a !important; }
+
+        /* ===== BANNER DE EVALUACIÓN DE UNIDAD ===== */
+        .eval-unidad-banner { margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); border-radius: 12px; color: white; box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3); }
+        .eval-unidad-banner h3 { color: white; margin: 0 0 0.5rem 0; font-size: 1.15rem; }
+        .eval-unidad-banner p { color: #dbeafe; margin: 0; font-size: 0.9rem; }
+        .eval-unidad-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+        .btn-eval-unidad { background: white; color: #1e40af; padding: 0.75rem 1.5rem; font-weight: 700; font-size: 0.95rem; border: none; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+        .btn-eval-unidad:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+
+        /* ============================================================ */
+        /* ⏱️ TEMPORIZADOR DE QUIZ (COMPACTO - píldora centrada)        */
+        /* ============================================================ */
+        #quiz-timer-bar {
+            position: sticky;
+            top: 0;
+            margin: 0 auto 1rem auto;
+            width: fit-content;
+            max-width: 92%;
+            padding: 0.45rem 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.85rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            z-index: 15;
+            border-radius: 999px;
+            border: 2px solid transparent;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+            transition: background 0.4s, color 0.4s, border-color 0.4s;
+        }
+        #quiz-timer-bar .timer-icono { font-size: 1.15rem; line-height: 1; }
+        #quiz-timer-bar .timer-texto { white-space: nowrap; }
+        #quiz-timer-bar .timer-numero {
+            background: rgba(255,255,255,0.95);
+            color: #0f172a;
+            padding: 0.2rem 0.7rem;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            font-family: 'Courier New', monospace;
+            min-width: 72px;
+            text-align: center;
+            letter-spacing: 1px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+        }
+        #quiz-timer-bar .timer-progreso {
+            width: 90px;
+            height: 8px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+        }
+        #quiz-timer-bar .timer-progreso-fill {
+            height: 100%;
+            width: 100%;
+            border-radius: 5px;
+            transition: width 1s linear, background 0.4s;
+        }
+        /* Estados de color del timer */
+        #quiz-timer-bar.timer-verde {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: #065f46;
+            border-bottom-color: #10b981;
+        }
+        #quiz-timer-bar.timer-verde .timer-progreso-fill { background: #10b981; }
+        #quiz-timer-bar.timer-amarillo {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: #92400e;
+            border-bottom-color: #f59e0b;
+            animation: timerBlink 1.6s ease-in-out infinite;
+        }
+        #quiz-timer-bar.timer-amarillo .timer-progreso-fill { background: #f59e0b; }
+        #quiz-timer-bar.timer-rojo {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            color: #991b1b;
+            border-bottom-color: #ef4444;
+            animation: timerBlink 0.6s ease-in-out infinite;
+        }
+        #quiz-timer-bar.timer-rojo .timer-progreso-fill { background: #ef4444; }
+        #quiz-timer-bar.timer-terminado {
+            background: #0f172a;
+            color: #fca5a5;
+            border-bottom-color: #ef4444;
+            animation: none;
+        }
+
+        /* Animación propia del timer (NO choca con pulse del sync-status) */
+        @keyframes timerBlink {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(0.85); }
+        }
+
+        /* ===== BOTÓN HAMBURGUESA Y OVERLAY ===== */
+        .btn-hamburguesa { display: none; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; padding: 0.3rem 0.6rem; border-radius: 6px; transition: background 0.2s; }
+        .btn-hamburguesa:hover { background: rgba(255,255,255,0.15); }
+        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 996; }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1100px) {
+            .sidebar { width: 200px; }
+            .main-content { margin-left: 200px; width: calc(100% - 200px); padding: 1.25rem; }
+            .grid-auto { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+        }
+
+        @media (max-width: 768px) {
+            .btn-hamburguesa { display: block; }
+            .navbar-logo { display: none; }
+            .sidebar { transform: translateX(-100%); transition: transform 0.3s ease; z-index: 997; width: 240px; }
+            .sidebar.open { transform: translateX(0); }
+            .sidebar-overlay.show { display: block; }
+            .main-content { margin-left: 0; width: 100%; padding: 1rem; }
+            .navbar { padding: 0 1rem; }
+            .navbar-title { font-size: 0.9rem; }
+            .level-selector { padding: 0.3rem 1rem; height: 38px; }
+            .level-selector-inner { gap: 0.5rem; }
+            .level-selector select { min-width: 100px; font-size: 0.75rem; }
+            .sidebar-item { font-size: 0.78rem; padding: 0.4rem 0.75rem; }
+            .grid-auto { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; }
+            .card { padding: 0.85rem; }
+            h1 { font-size: 1.2rem; }
+            #quiz-timer-bar { padding: 0.7rem 1rem; font-size: 0.9rem; }
+            #quiz-timer-bar .timer-numero { font-size: 1.1rem; min-width: 70px; }
+            #quiz-timer-bar .timer-progreso { width: 80px; }
+        }
+
+        @media (max-width: 480px) {
+            .navbar { padding: 0 0.5rem; }
+            .navbar-title { font-size: 0.8rem; }
+            .user-info { font-size: 0.75rem; }
+            .badge-student { font-size: 0.6rem; }
+            .level-selector { padding: 0.25rem 0.5rem; height: 34px; }
+            .level-selector-inner { gap: 0.4rem; }
+            .level-selector label { font-size: 0.7rem; }
+            .level-selector select { min-width: 90px; font-size: 0.7rem; height: 26px; }
+            .nivel-info { font-size: 0.7rem; padding: 0.15rem 0.5rem; }
+            .main-content { padding: 0.5rem; }
+            h1 { font-size: 1rem; }
+            .sync-status { display: none; }
+            #quiz-timer-bar { flex-wrap: wrap; gap: 0.5rem; }
+            #quiz-timer-bar .timer-progreso { width: 100%; }
+        }
+
+        @media print {
+            .navbar, .sidebar, .level-selector, .btn, .btn-hamburguesa, .sidebar-overlay { display: none !important; }
+            .main-content { margin-left: 0; width: 100%; padding: 0; }
+        }
+
+        .btn-close-modal { z-index: 30 !important; }
+
+    </style>
+    
+    <script>
+        window.onerror = function(msg, url, lineNo) {
+            document.body.innerHTML = `
+                <div style="padding: 2rem; background: #fee2e2; border: 2px solid #ef4444; border-radius: 8px; margin: 2rem; font-family: monospace;">
+                    <h2 style="color: #b91c1c;">⚠️ ERROR CRÍTICO DETECTADO</h2>
+                    <p><strong>Mensaje:</strong> ${msg}</p>
+                    <p><strong>Línea:</strong> ${lineNo}</p>
+                </div>`;
+            return false;
+        };
+    </script>
+</head>
+<body class="bg-main">
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="navbar-left">
+            <button class="btn-hamburguesa" onclick="toggleSidebarEst()">☰</button>
+            <h1 class="navbar-title">MasterSys</h1>
+        </div>
+        
+        <div class="navbar-logo">
+            <img src="assets/img/MasterSys.jpg" alt="MasterSys Logo" class="logo-img">
+        </div>
+        
+        <div class="navbar-right">
+            <span class="user-info">
+                <span id="estudiante-nombre">Estudiante</span>
+                <span class="badge badge-student">BTI</span>
+            </span>
+            <button class="btn btn-secondary" onclick="cerrarSesion()">Salir</button>
+        </div>
+    </nav>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebarEst()"></div>
+
+    <!-- ===== LEVEL SELECTOR ===== -->
+    <div class="level-selector">
+        <div class="level-selector-inner">
+            <label for="nivel-select">📊 Nivel:</label>
+            <select id="nivel-select" onchange="cambiarNivel(this.value)">
+                <option value="1ero">1ero BTI</option>
+                <option value="2do">2do BTI</option>
+                <option value="3ro">3ro BTI</option>
+            </select>
+            <span id="nivel-info" class="nivel-info">Mostrando 1ero BTI</span>
+            <span id="sync-status" class="sync-status">En vivo</span>
+        </div>
+    </div>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar-student">
+        <!-- El contenido se genera dinámicamente desde estudiante.js -->
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+        <div class="container">
+            <section id="view-dashboard" class="view-section animate-fade-in">
+                <h1>¡Bienvenido de nuevo! 👋</h1>
+                <p style="font-size: 0.95rem; margin-bottom: 1.5rem; color: #64748b;">Continúa tu formación técnica en Soporte Informático.</p>
+                <div class="grid-auto">
+                    <div class="card" style="border-left: 3px solid #1e40af;">
+                        <h3>Módulos Activos</h3>
+                        <div style="font-weight: 800; color: #1e40af;" id="count-modulos">-</div>
+                    </div>
+                    <div class="card" style="border-left: 3px solid #f59e0b;">
+                        <h3>Evaluaciones Pendientes</h3>
+                        <div style="font-weight: 800; color: #f59e0b;" id="count-pendientes">-</div>
+                    </div>
+                    <div class="card" style="border-left: 3px solid #0ea5e9;">
+                        <h3>Simuladores Disponibles</h3>
+                        <div style="font-weight: 800; color: #0ea5e9;" id="count-simuladores">-</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-modulos" class="view-section hidden animate-fade-in">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                    <div>
+                        <h1 id="modulo-titulo-vista" style="margin-bottom: 0.2rem;">Mis Módulos de Estudio 📚</h1>
+                        <p id="modulo-desc-vista" class="text-muted" style="margin: 0;">Selecciona un módulo para ver sus unidades y temas.</p>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary" id="btn-actualizar" onclick="actualizarVistaEstudiante()" style="display:none;">🔄 Actualizar</button>
+                        <button class="btn btn-secondary" id="btn-volver-modulos" onclick="volverAModulos()" style="display:none;">← Volver</button>
+                    </div>
+                </div>
+                <div id="modules-container" class="grid-auto"></div>
+            </section>
+
+            <section id="view-tareas" class="view-section hidden animate-fade-in">
+                <h1>📝 Mis Tareas</h1>
+                <p class="text-muted">Revisa las tareas asignadas por tu docente, sus indicaciones y rúbrica de evaluación.</p>
+                <div id="tareas-est-container" style="margin-top: 1.5rem;"></div>
+            </section>
+
+            <section id="view-simuladores" class="view-section hidden animate-fade-in">
+                <h1>Laboratorio de Simuladores 🎮</h1>
+                <p class="text-muted">Practica sin riesgos usando herramientas profesionales.</p>
+                <div style="display: flex; gap: 0.5rem; margin: 1.5rem 0; flex-wrap: wrap;" id="simulador-filtros"></div>
+                <div id="simulators-container" class="simulators-grid"></div>
+            </section>
+            
+            <section id="view-evaluaciones" class="view-section hidden animate-fade-in">
+                <h1>Mis Evaluaciones 📝</h1>
+                <p class="text-muted">Realiza las evaluaciones de los temas que tu docente ha activado.</p>
+                <div class="card" style="margin-top: 1.5rem;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div>
+                            <label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Módulo:</label>
+                            <select id="eval-modulo-est" onchange="renderizarEvaluacionesEst()" style="width: 100%; padding: 0.6rem; border: 2px solid #cbd5e1; border-radius: 6px;"></select>
+                        </div>
+                        <div>
+                            <label style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Trimestre:</label>
+                            <select id="eval-trimestre-est" onchange="renderizarEvaluacionesEst()" style="width: 100%; padding: 0.6rem; border: 2px solid #cbd5e1; border-radius: 6px;"></select>
+                        </div>
+                    </div>
+                    <div id="lista-evaluaciones-est" style="display: grid; gap: 0.75rem;"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ===== SCRIPT EXTERNO ===== -->
+    <script type="module" src="estudiante.js"></script>
+    
+    <!-- ===== SIDEBAR MÓVIL ===== -->
+    <script>
+    window.toggleSidebarEst = function() {
+        const sidebar = document.getElementById('sidebar-student');
+        const overlay = document.getElementById('sidebarOverlay');
+        if (sidebar && overlay) {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+    };
+
+    const originalCambiarVistaEst = window.cambiarVista;
+    window.cambiarVista = function(vistaId, elementoMenu) {
+        if (originalCambiarVistaEst) originalCambiarVistaEst(vistaId, elementoMenu);
+        cerrarSidebarMovil();
+    };
+
+    window.cerrarSidebarMovil = function() {
+        const sidebar = document.getElementById('sidebar-student');
+        const overlay = document.getElementById('sidebarOverlay');
+        if (sidebar && sidebar.classList.contains('open')) {
+            sidebar.classList.remove('open');
+            if (overlay) overlay.classList.remove('show');
+        }
+    };
+
+    document.addEventListener('click', function(e) {
+        const item = e.target.closest('.sidebar-item');
+        if (item && window.innerWidth <= 768) {
+            setTimeout(cerrarSidebarMovil, 100);
+        }
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            const sidebar = document.getElementById('sidebar-student');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar && sidebar.classList.contains('open')) {
+                sidebar.classList.remove('open');
+                if (overlay) overlay.classList.remove('show');
+            }
+        }
+    });
+    </script>
+
+    <!-- 🌐 INYECTOR AUTOMÁTICO DE "SIMULADORES EXTERNOS" -->
+    <script>
+    (function inyectarSimuladoresExternos() {
+        function agregarEnlace() {
+            const sidebar = document.getElementById('sidebar-student');
+            if (!sidebar) return;
+            
+            // Evitar duplicados
+            if (document.getElementById('link-simuladores-externos')) return;
+            
+            // Buscar el item de "Simuladores" para insertar DESPUÉS de él
+            const items = sidebar.querySelectorAll('.sidebar-item');
+            let simuladoresItem = null;
+            
+            items.forEach(item => {
+                const texto = item.textContent.trim();
+                if (texto === 'Simuladores' || (texto.includes('Simuladores') && !texto.includes('Externos'))) {
+                    simuladoresItem = item;
+                }
+            });
+            
+            // Crear el nuevo enlace
+            const nuevoEnlace = document.createElement('a');
+            nuevoEnlace.id = 'link-simuladores-externos';
+            nuevoEnlace.href = 'simuladores-externos.html';
+            nuevoEnlace.className = 'sidebar-item';
+            nuevoEnlace.innerHTML = '<span class="sidebar-icon">🌐</span> Simuladores Externos';
+            
+            // Insertar después de "Simuladores" o al final del sidebar
+            if (simuladoresItem && simuladoresItem.parentNode) {
+                simuladoresItem.parentNode.insertBefore(nuevoEnlace, simuladoresItem.nextSibling);
+            } else {
+                sidebar.appendChild(nuevoEnlace);
+            }
+
+            // Agregar enlace de Pensamiento Computacional
+            const enlacePC = document.createElement('a');
+            enlacePC.id = 'link-pensamiento-computacional';
+            enlacePC.href = 'simuladores-pc.html';
+            enlacePC.className = 'sidebar-item';
+            enlacePC.innerHTML = '<span class="sidebar-icon">🧠</span> Pensamiento Computacional';
+
+            // Insertar después de "Simuladores Externos"
+            const linkExternos = document.getElementById('link-simuladores-externos');
+            if (linkExternos && linkExternos.parentNode) {
+                linkExternos.parentNode.insertBefore(enlacePC, linkExternos.nextSibling);
+            } else {
+                sidebar.appendChild(enlacePC);
+            }
+
+            // Agregar enlace de Fundamentos de las TIC
+            const enlaceTIC = document.createElement('a');
+            enlaceTIC.id = 'link-fundamentos-tic';
+            enlaceTIC.href = 'simuladores-tic.html';
+            enlaceTIC.className = 'sidebar-item';
+            enlaceTIC.innerHTML = '<span class="sidebar-icon">🌐</span> Fundamentos de las TIC';
+
+            // Insertar después de "Pensamiento Computacional"
+            const linkPC = document.getElementById('link-pensamiento-computacional');
+            if (linkPC && linkPC.parentNode) {
+                linkPC.parentNode.insertBefore(enlaceTIC, linkPC.nextSibling);
+            } else {
+                sidebar.appendChild(enlaceTIC);
+            }
+
+            // Agregar enlace de Redes y Conectividad
+            const enlaceRedes = document.createElement('a');
+            enlaceRedes.id = 'link-redes-conectividad';
+            enlaceRedes.href = 'simuladores-redes.html';
+            enlaceRedes.className = 'sidebar-item';
+            enlaceRedes.innerHTML = '<span class="sidebar-icon">🌐</span> Redes y Conectividad';
+
+            // Insertar después de "Fundamentos de las TIC"
+            const linkTIC = document.getElementById('link-fundamentos-tic');
+            if (linkTIC && linkTIC.parentNode) {
+                linkTIC.parentNode.insertBefore(enlaceRedes, linkTIC.nextSibling);
+            } else {
+                sidebar.appendChild(enlaceRedes);
+            }
+
+            // Agregar enlace de Sistemas Operativos y Aplicaciones
+            const enlaceSO = document.createElement('a');
+            enlaceSO.id = 'link-sistemas-operativos';
+            enlaceSO.href = 'simuladores-so.html';
+            enlaceSO.className = 'sidebar-item';
+            enlaceSO.innerHTML = '<span class="sidebar-icon">🖥️</span> Sistemas Operativos';
+
+            // Insertar después de "Redes y Conectividad"
+            const linkRedes = document.getElementById('link-redes-conectividad');
+            if (linkRedes && linkRedes.parentNode) {
+                linkRedes.parentNode.insertBefore(enlaceSO, linkRedes.nextSibling);
+            } else {
+                sidebar.appendChild(enlaceSO);
+            }
+
+            // Agregar enlace de Soporte Técnico Informático
+            const enlaceSTI = document.createElement('a');
+            enlaceSTI.id = 'link-soporte-tecnico';
+            enlaceSTI.href = 'simuladores-sti.html';
+            enlaceSTI.className = 'sidebar-item';
+            enlaceSTI.innerHTML = '<span class="sidebar-icon">🔧</span> Soporte Técnico';
+
+            // Insertar después de "Sistemas Operativos"
+            const linkSO = document.getElementById('link-sistemas-operativos');
+            if (linkSO && linkSO.parentNode) {
+                linkSO.parentNode.insertBefore(enlaceSTI, linkSO.nextSibling);
+            } else {
+                sidebar.appendChild(enlaceSTI);
+            }
+
+            // Agregar enlace de Ética y Ciudadanía Digital
+            const enlaceEtica = document.createElement('a');
+            enlaceEtica.id = 'link-etica-ciudadania';
+            enlaceEtica.href = 'simuladores-etica.html';
+            enlaceEtica.className = 'sidebar-item';
+            enlaceEtica.innerHTML = '<span class="sidebar-icon">🛡️</span> Ética y Ciudadanía Digital';
+
+            // Insertar después de "Soporte Técnico"
+            const linkSTI = document.getElementById('link-soporte-tecnico');
+            if (linkSTI && linkSTI.parentNode) {
+                linkSTI.parentNode.insertBefore(enlaceEtica, linkSTI.nextSibling);
+            } else {
+                sidebar.appendChild(enlaceEtica);
+            }
+        }
+        
+        // Ejecutar cuando el DOM esté listo (con un pequeño retraso para asegurar que estudiante.js terminó)
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => setTimeout(agregarEnlace, 500));
+        } else {
+            setTimeout(agregarEnlace, 500);
+        }
+        
+        // Observar cambios en el sidebar por si estudiante.js lo reconstruye
+        const sidebar = document.getElementById('sidebar-student');
+        if (sidebar && window.MutationObserver) {
+            const observer = new MutationObserver(() => {
+                setTimeout(() => {
+                    if (!document.getElementById('link-simuladores-externos')) {
+                        agregarEnlace();
+                    }
+                }, 100);
+            });
+            observer.observe(sidebar, { childList: true, subtree: true });
+        }
+    })();
+    </script>
+
+    <!-- ============================================================ -->
+    <!-- 🎬 MODAL DE INSTRUCCIONES DE INSTALACIÓN + VIDEO DE YOUTUBE  -->
+    <!-- Intercepta los botones de descarga y muestra guía + video    -->
+    <!-- ============================================================ -->
+    <style>
+        .guide-modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(4px);
+            display: none; align-items: center; justify-content: center;
+            z-index: 100000; padding: 1rem;
+            opacity: 0; transition: opacity 0.25s ease;
+        }
+        .guide-modal-overlay.open { display: flex; opacity: 1; }
+        .guide-modal {
+            background: #1e293b; border: 2px solid #334155;
+            border-radius: 16px; max-width: 720px; width: 100%;
+            max-height: 92vh; overflow-y: auto;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+            transform: scale(0.92); transition: transform 0.25s ease;
+        }
+        .guide-modal-overlay.open .guide-modal { transform: scale(1); }
+        .guide-modal-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 1.25rem; background: #0f172a;
+            border-bottom: 2px solid #334155; position: sticky; top: 0; z-index: 2;
+        }
+        .guide-modal-header h3 { color: #38bdf8; margin: 0; font-size: 1.1rem; }
+        .guide-close {
+            background: #ef4444; color: white; border: none;
+            padding: 0.4rem 0.9rem; border-radius: 6px;
+            font-weight: 700; cursor: pointer; font-size: 0.85rem;
+        }
+        .guide-close:hover { background: #dc2626; }
+        .guide-body { padding: 1.25rem; }
+        /* Video de YouTube en formato horizontal 16:9 (pantalla completa) */
+        .video-wrapper {
+            position: relative; width: 100%;
+            padding-bottom: 56.25%; /* 16:9 */
+            border-radius: 10px; overflow: hidden;
+            background: #000; margin-bottom: 1.25rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+        .video-wrapper iframe {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%; border: none;
+        }
+        .guide-steps {
+            background: #0f172a; border-left: 4px solid #10b981;
+            border-radius: 0 8px 8px 0; padding: 1rem 1.25rem; margin-bottom: 1.25rem;
+        }
+        .guide-steps h4 { color: #10b981; margin: 0 0 0.75rem 0; font-size: 0.95rem; }
+        .guide-steps ol { margin: 0; padding-left: 1.25rem; color: #cbd5e1; font-size: 0.9rem; line-height: 1.8; }
+        .guide-note {
+            background: rgba(245,158,11,0.12); border: 1px solid #f59e0b;
+            color: #fcd34d; padding: 0.75rem 1rem; border-radius: 8px;
+            font-size: 0.85rem; margin-bottom: 1.25rem; line-height: 1.5;
+        }
+        .guide-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        .guide-btn {
+            flex: 1; min-width: 160px; padding: 0.85rem 1rem;
+            border: none; border-radius: 8px; font-weight: 700;
+            font-size: 0.95rem; cursor: pointer; transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        }
+        .guide-btn:hover { transform: translateY(-2px); }
+        .guide-btn-download { background: #f59e0b; color: #0f172a; }
+        .guide-btn-download:hover { background: #d97706; }
+        .guide-btn-secondary { background: #334155; color: #e2e8f0; }
+    </style>
+
+    <div class="guide-modal-overlay" id="guideModal">
+        <div class="guide-modal">
+            <div class="guide-modal-header">
+                <h3 id="guideTitle">🎬 Guía de Instalación</h3>
+                <button class="guide-close" onclick="closeGuide()">✕ Cerrar</button>
+            </div>
+            <div class="guide-body">
+                <div class="video-wrapper" id="videoWrapper"></div>
+                <div class="guide-note" id="guideNote"></div>
+                <div class="guide-steps">
+                    <h4>📋 Pasos para instalar</h4>
+                    <ol id="guideSteps"></ol>
+                </div>
+                <div class="guide-actions">
+                    <button class="guide-btn guide-btn-download" id="guideDownloadBtn">⬇️ Ir a la página de descarga</button>
+                    <button class="guide-btn guide-btn-secondary" onclick="closeGuide()">Volver</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function guiaInstalacionCisco() {
+        // ============================================================
+        // 🗂️ CONFIGURACIÓN POR SIMULADOR (agrega más aquí en el futuro)
+        // ============================================================
+        const guias = {
+            cisco: {
+                titulo: '🎬 Instalación: Cisco IT Essentials + Packet Tracer',
+                videoId: 'ev-JVa_KJpg',
+                // ⬇️ Ruta LOCAL (funciona en localhost). Si publicas en Vercel,
+                //    sube el ZIP a GitHub Releases/Drive y pon aquí esa URL.
+                ruta: 'https://drive.google.com/file/d/1Zmqxgg9k2tJqJ5_JnUlQ0FhVHDicnMpP/view?usp=sharing',
+               nota: '✅ Archivo subido a Google Drive. Descarga gratuita y permanente.',
+                pasos: [
+                    'Haz clic en "Ir a la página de descarga" (se abrirá Google Drive).',
+                    'En Google Drive, haz clic en el botón ⬇️ <strong>Descargar</strong> en la barra superior (izquierda).',
+                    'Si aparece un aviso de "no se puede escanear", haz clic en <strong>Descargar de todos modos</strong>.',
+                    'Extrae el ZIP con 7-Zip o WinRAR en una carpeta de tu PC.',
+                    'Abre la carpeta <strong>Simulador Ensamble PC</strong> y ejecuta <strong>GoogleChromePortable.exe</strong>.',
+                    '¡Listo! Practica el ensamble de PC virtual sin internet.'
+                ]
+            },
+            gns3: {
+                titulo: '🎬 Instalación: GNS3 (Simulador de Redes)',
+                videoId: 'ev-JVa_KJpg',
+                ruta: 'simuladores/esp-003-redes/recursos/gns3-portable.zip',
+                nota: '⚠️ GNS3 requiere VirtualBox para simular routers reales.',
+                pasos: [
+                    'Descarga <strong>gns3-portable.zip</strong>.',
+                    'Instala primero <strong>VirtualBox</strong> desde virtualbox.org.',
+                    'Extrae el ZIP y ejecuta <strong>gns3.exe</strong>.',
+                    'Configura las VMs de routers Cisco desde el asistente.'
+                ]
+            }
+        };
+
+        const modal = document.getElementById('guideModal');
+
+        function openGuide(key) {
+            const g = guias[key];
+            if (!g) return;
+            document.getElementById('guideTitle').innerHTML = g.titulo;
+            document.getElementById('videoWrapper').innerHTML =
+                '<iframe src="https://www.youtube.com/embed/' + g.videoId + '?rel=0" ' +
+                'title="Video de instrucciones" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+                'allowfullscreen loading="lazy"></iframe>';
+            document.getElementById('guideNote').innerHTML = g.nota;
+            document.getElementById('guideSteps').innerHTML =
+                g.pasos.map(p => '<li>' + p + '</li>').join('');
+            const dl = document.getElementById('guideDownloadBtn');
+                dl.onclick = () => {
+                    window.open(g.ruta, '_blank');
+                };
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        window.closeGuide = function() {
+            modal.classList.remove('open');
+            document.getElementById('videoWrapper').innerHTML = ''; // detiene el video
+            document.body.style.overflow = '';
+        };
+
+        // ============================================================
+        // 🎯 INTERCEPTAR los botones de descarga de la vista Simuladores
+        // ============================================================
+        function detectarYVincular() {
+            const vista = document.getElementById('view-simuladores');
+            if (!vista) return;
+            // Buscar tarjetas con badge "DESCARGA"
+            const tarjetas = vista.querySelectorAll('.simulator-card');
+            tarjetas.forEach(card => {
+                const nombre = (card.textContent || '').toLowerCase();
+                const tieneBadge = card.querySelector('.badge-download');
+                if (!tieneBadge) return;
+                // Evitar doble vinculación
+                if (card.dataset.guiaVinculada) return;
+                card.dataset.guiaVinculada = '1';
+
+                let key = null;
+                if (nombre.includes('cisco') || nombre.includes('packet') || nombre.includes('ensamble')) key = 'cisco';
+                else if (nombre.includes('gns3')) key = 'gns3';
+                if (!key) return;
+
+                // Reemplazar TODOS los botones de esa tarjeta (Abrir + descarga)
+                card.querySelectorAll('button').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        openGuide(key);
+                    }, true);
+                });
+            });
+        }
+
+        // Ejecutar con retraso y con MutationObserver (por si la vista se re-renderiza)
+        setTimeout(detectarYVincular, 600);
+        const obs = new MutationObserver(() => setTimeout(detectarYVincular, 300));
+        const target = document.getElementById('view-simuladores');
+        if (target) obs.observe(target, { childList: true, subtree: true });
+
+        // ESC para cerrar
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && modal.classList.contains('open')) closeGuide();
+        });
+        modal.addEventListener('click', e => { if (e.target === modal) closeGuide(); });
+    })();
+    </script>
+
+        <!-- ============================================================ -->
+        <!-- 🎯 REGISTRO DE ORIGEN: cuando el estudiante navega a simuladores -->
+        <!-- ============================================================ -->
+    <script>
+        (function registrarOrigenEstudiante() {
+            const sidebar = document.getElementById('sidebar-estudiante') || document.querySelector('.sidebar');
+            if (!sidebar) return;
+            sidebar.addEventListener('click', function(e) {
+                const a = e.target.closest('a[href^="simuladores-"]');
+                if (a) {
+                    try { localStorage.setItem('mastersys_origen', 'estudiante'); } catch(err) {}
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
+
+</body>
+</html>

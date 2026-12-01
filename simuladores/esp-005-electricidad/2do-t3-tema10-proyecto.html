@@ -1,0 +1,608 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Integrador - Casa Inteligente - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .status-bar {
+            background: #1e293b;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #10b981;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .status-text { font-size: 0.9rem; }
+        .mode-badge {
+            background: #3b82f6;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 1000px) { .main-grid { grid-template-columns: 1fr; } }
+        
+        .house-view {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 1.5rem;
+            color: white;
+        }
+        .house-view h3 { color: #fbbf24; margin-bottom: 1rem; text-align: center; }
+        
+        .house-layout {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        @media (max-width: 768px) { .house-layout { grid-template-columns: 1fr; } }
+        
+        .room {
+            background: #1e293b;
+            border: 2px solid #334155;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .room:hover { border-color: #3b82f6; }
+        .room.active { border-color: #10b981; background: #064e3b; }
+        .room-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .room-name { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.5rem; }
+        .room-temp { font-size: 1.5rem; font-weight: 800; color: #fbbf24; }
+        .room-status { font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem; }
+        
+        .control-panel {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .control-panel h3 { color: #1e40af; margin-bottom: 1rem; }
+        
+        .sensor-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .sensor-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .sensor-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .sensor-label { font-size: 0.8rem; color: #64748b; margin-bottom: 0.25rem; }
+        .sensor-value { font-size: 1.3rem; font-weight: 800; color: #1e40af; }
+        
+        .actuator-controls {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .actuator-controls h4 { color: #1e40af; margin-bottom: 0.75rem; font-size: 0.95rem; }
+        .actuator-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .actuator-item:last-child { border-bottom: none; }
+        .actuator-name { font-weight: 600; color: #1e293b; font-size: 0.9rem; }
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #cbd5e1;
+            transition: .4s;
+            border-radius: 26px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: #10b981; }
+        input:checked + .slider:before { transform: translateX(24px); }
+        
+        .lcd-display {
+            background: #4a7c59;
+            border: 4px solid #2d5016;
+            border-radius: 4px;
+            padding: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            color: #1a3d2e;
+            margin-bottom: 1rem;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
+        }
+        .lcd-line { white-space: nowrap; overflow: hidden; }
+        
+        .event-log {
+            background: #1e293b;
+            color: #10b981;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            height: 150px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+        }
+        .log-entry { margin-bottom: 0.25rem; border-bottom: 1px solid #334155; padding-bottom: 0.25rem; }
+        .log-time { color: #94a3b8; }
+        
+        .mode-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+        .btn {
+            padding: 0.75rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: #1e40af; color: white; }
+        .btn-primary:hover { background: #1e3a8a; }
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; }
+        .btn-warning { background: #f59e0b; color: white; }
+        .btn-warning:hover { background: #d97706; }
+        .btn-danger { background: #ef4444; color: white; }
+        .btn-danger:hover { background: #dc2626; }
+        
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏠 Proyecto Integrador: Casa Inteligente (Smart Home)</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 10
+        </div>
+
+        <div class="status-bar">
+            <div class="status-item">
+                <div class="status-indicator"></div>
+                <span class="status-text">Sistema: <strong id="systemStatus">Activo</strong></span>
+            </div>
+            <div class="status-item">
+                <span class="status-text">🌡️ Temp Promedio: <strong id="avgTemp">24°C</strong></span>
+            </div>
+            <div class="status-item">
+                <span class="status-text">💡 Luces Activas: <strong id="activeLights">0</strong></span>
+            </div>
+            <div class="status-item">
+                <span class="mode-badge" id="modeBadge">Modo: Automático</span>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="house-view">
+                <h3>🏡 Vista de la Casa</h3>
+                
+                <div class="house-layout">
+                    <div class="room" id="room-living" onclick="selectRoom('living')">
+                        <div class="room-icon">🛋️</div>
+                        <div class="room-name">Sala</div>
+                        <div class="room-temp" id="temp-living">24°C</div>
+                        <div class="room-status" id="status-living">Luces: OFF</div>
+                    </div>
+                    <div class="room" id="room-bedroom" onclick="selectRoom('bedroom')">
+                        <div class="room-icon">🛏️</div>
+                        <div class="room-name">Dormitorio</div>
+                        <div class="room-temp" id="temp-bedroom">22°C</div>
+                        <div class="room-status" id="status-bedroom">Luces: OFF</div>
+                    </div>
+                    <div class="room" id="room-kitchen" onclick="selectRoom('kitchen')">
+                        <div class="room-icon">🍳</div>
+                        <div class="room-name">Cocina</div>
+                        <div class="room-temp" id="temp-kitchen">26°C</div>
+                        <div class="room-status" id="status-kitchen">Luces: OFF</div>
+                    </div>
+                    <div class="room" id="room-bathroom" onclick="selectRoom('bathroom')">
+                        <div class="room-icon">🚿</div>
+                        <div class="room-name">Baño</div>
+                        <div class="room-temp" id="temp-bathroom">25°C</div>
+                        <div class="room-status" id="status-bathroom">Luces: OFF</div>
+                    </div>
+                    <div class="room" id="room-office" onclick="selectRoom('office')">
+                        <div class="room-icon">💼</div>
+                        <div class="room-name">Oficina</div>
+                        <div class="room-temp" id="temp-office">23°C</div>
+                        <div class="room-status" id="status-office">Luces: OFF</div>
+                    </div>
+                    <div class="room" id="room-garage" onclick="selectRoom('garage')">
+                        <div class="room-icon">🚗</div>
+                        <div class="room-name">Garaje</div>
+                        <div class="room-temp" id="temp-garage">20°C</div>
+                        <div class="room-status" id="status-garage">Puerta: Cerrada</div>
+                    </div>
+                </div>
+
+                <div class="lcd-display">
+                    <div class="lcd-line" id="lcdLine1">Smart Home v1.0</div>
+                    <div class="lcd-line" id="lcdLine2">Temp: 24°C | Hum: 60%</div>
+                </div>
+
+                <div class="event-log" id="eventLog">
+                    <div class="log-entry"><span class="log-time">[00:00:00]</span> Sistema de Casa Inteligente inicializado.</div>
+                </div>
+            </div>
+
+            <div class="control-panel">
+                <h3>📊 Sensores en Tiempo Real</h3>
+                
+                <div class="sensor-grid">
+                    <div class="sensor-card">
+                        <div class="sensor-icon">🌡️</div>
+                        <div class="sensor-label">Temperatura</div>
+                        <div class="sensor-value" id="sensorTemp">24°C</div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="sensor-icon">💧</div>
+                        <div class="sensor-label">Humedad</div>
+                        <div class="sensor-value" id="sensorHum">60%</div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="sensor-icon">💡</div>
+                        <div class="sensor-label">Luz</div>
+                        <div class="sensor-value" id="sensorLight">450 lux</div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="sensor-icon">🔊</div>
+                        <div class="sensor-label">Ruido</div>
+                        <div class="sensor-value" id="sensorNoise">45 dB</div>
+                    </div>
+                </div>
+
+                <div class="actuator-controls">
+                    <h4>🎛️ Control de Actuadores</h4>
+                    <div class="actuator-item">
+                        <span class="actuator-name">💡 Luz Sala</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="light-living" onchange="toggleActuator('light', 'living')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="actuator-item">
+                        <span class="actuator-name">💡 Luz Dormitorio</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="light-bedroom" onchange="toggleActuator('light', 'bedroom')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="actuator-item">
+                        <span class="actuator-name">❄️ Aire Acondicionado</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="ac-main" onchange="toggleActuator('ac', 'main')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="actuator-item">
+                        <span class="actuator-name">🚪 Puerta Garaje</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="door-garage" onchange="toggleActuator('door', 'garage')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="actuator-item">
+                        <span class="actuator-name">🔒 Sistema Seguridad</span>
+                        <label class="toggle-switch" checked>
+                            <input type="checkbox" id="security-system" onchange="toggleActuator('security', 'main')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mode-buttons">
+                    <button class="btn btn-primary" onclick="setMode('auto')">🤖 Auto</button>
+                    <button class="btn btn-warning" onclick="setMode('manual')">🔧 Manual</button>
+                    <button class="btn btn-success" onclick="setMode('night')">🌙 Noche</button>
+                    <button class="btn btn-danger" onclick="setMode('away')">🏃 Ausente</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Integración de Sistemas en Casa Inteligente</h3>
+            <ul>
+                <li><strong>Microcontrolador Central:</strong> ESP32 o Raspberry Pi que coordina todos los dispositivos.</li>
+                <li><strong>Sensores Distribuidos:</strong> DHT11 (temp/hum), LDR (luz), PIR (movimiento), MQ-2 (gas).</li>
+                <li><strong>Actuadores:</strong> Relés para luces, servos para puertas, motores para HVAC.</li>
+                <li><strong>Comunicación:</strong> WiFi para IoT, I2C para sensores locales, UART para debug.</li>
+                <li><strong>Automatización:</strong> Reglas basadas en tiempo, sensores o comandos de voz.</li>
+                <li><strong>Interfaz:</strong> App móvil, dashboard web, display LCD local, control por voz.</li>
+            </ul>
+            <div class="formula">Arquitectura: Sensores → MCU → Lógica → Actuadores → Cloud</div>
+            <div class="formula">Protocolos: MQTT (IoT), HTTP (API), WebSocket (tiempo real)</div>
+            <div class="formula">Automatización: IF (condición) THEN (acción) [Reglas simples]</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        let currentMode = 'auto';
+        let selectedRoom = null;
+        let systemActive = true;
+        
+        const rooms = {
+            living: { temp: 24, light: false, ac: false },
+            bedroom: { temp: 22, light: false, ac: false },
+            kitchen: { temp: 26, light: false, ac: false },
+            bathroom: { temp: 25, light: false, ac: false },
+            office: { temp: 23, light: false, ac: false },
+            garage: { temp: 20, light: false, door: false }
+        };
+
+        const actuators = {
+            lights: { living: false, bedroom: false, kitchen: false, bathroom: false, office: false, garage: false },
+            ac: { main: false },
+            door: { garage: false },
+            security: { main: true }
+        };
+
+        function selectRoom(room) {
+            selectedRoom = room;
+            document.querySelectorAll('.room').forEach(r => r.classList.remove('active'));
+            document.getElementById('room-' + room).classList.add('active');
+            addLog('📍 Habitación seleccionada: ' + room);
+        }
+
+        function toggleActuator(type, location) {
+            if (type === 'light') {
+                actuators.lights[location] = !actuators.lights[location];
+                const isChecked = actuators.lights[location];
+                rooms[location].light = isChecked;
+                document.getElementById('status-' + location).textContent = 'Luces: ' + (isChecked ? 'ON' : 'OFF');
+                addLog('💡 Luz ' + location + ': ' + (isChecked ? 'ENCENDIDA' : 'APAGADA'));
+            } else if (type === 'ac') {
+                actuators.ac[location] = !actuators.ac[location];
+                addLog('❄️ Aire Acondicionado: ' + (actuators.ac[location] ? 'ENCENDIDO' : 'APAGADO'));
+            } else if (type === 'door') {
+                actuators.door[location] = !actuators.door[location];
+                document.getElementById('status-' + location).textContent = 'Puerta: ' + (actuators.door[location] ? 'Abierta' : 'Cerrada');
+                addLog('🚪 Puerta ' + location + ': ' + (actuators.door[location] ? 'ABIERTA' : 'CERRADA'));
+            } else if (type === 'security') {
+                actuators.security[location] = !actuators.security[location];
+                addLog('🔒 Sistema de Seguridad: ' + (actuators.security[location] ? 'ACTIVADO' : 'DESACTIVADO'));
+            }
+            updateActiveLights();
+        }
+
+        function updateActiveLights() {
+            const count = Object.values(actuators.lights).filter(v => v).length;
+            document.getElementById('activeLights').textContent = count;
+        }
+
+        function setMode(mode) {
+            currentMode = mode;
+            const modeNames = {
+                'auto': 'Automático',
+                'manual': 'Manual',
+                'night': 'Noche',
+                'away': 'Ausente'
+            };
+            document.getElementById('modeBadge').textContent = 'Modo: ' + modeNames[mode];
+            addLog('🔄 Modo cambiado a: ' + modeNames[mode]);
+
+            // Aplicar configuraciones automáticas según modo
+            if (mode === 'night') {
+                // Apagar todas las luces excepto pasillos
+                Object.keys(actuators.lights).forEach(room => {
+                    if (room !== 'garage') {
+                        actuators.lights[room] = false;
+                        document.getElementById('light-' + room).checked = false;
+                        rooms[room].light = false;
+                        document.getElementById('status-' + room).textContent = 'Luces: OFF';
+                    }
+                });
+                // Activar seguridad
+                actuators.security.main = true;
+                document.getElementById('security-system').checked = true;
+                addLog('🌙 Modo Noche: Luces apagadas, seguridad activada');
+            } else if (mode === 'away') {
+                // Apagar todo y activar seguridad máxima
+                Object.keys(actuators.lights).forEach(room => {
+                    actuators.lights[room] = false;
+                    document.getElementById('light-' + room).checked = false;
+                    rooms[room].light = false;
+                    document.getElementById('status-' + room).textContent = 'Luces: OFF';
+                });
+                actuators.ac.main = false;
+                document.getElementById('ac-main').checked = false;
+                actuators.security.main = true;
+                document.getElementById('security-system').checked = true;
+                addLog('🏃 Modo Ausente: Todo apagado, seguridad máxima');
+            }
+            updateActiveLights();
+        }
+
+        function updateSensors() {
+            // Simular fluctuación de sensores
+            const baseTemp = 24;
+            const temp = baseTemp + Math.sin(Date.now() * 0.001) * 2 + (Math.random() - 0.5);
+            const hum = 60 + Math.cos(Date.now() * 0.0005) * 5 + (Math.random() - 0.5) * 2;
+            const light = 450 + Math.sin(Date.now() * 0.002) * 100 + (Math.random() - 0.5) * 50;
+            const noise = 45 + Math.random() * 10;
+
+            document.getElementById('sensorTemp').textContent = temp.toFixed(1) + '°C';
+            document.getElementById('sensorHum').textContent = Math.round(hum) + '%';
+            document.getElementById('sensorLight').textContent = Math.round(light) + ' lux';
+            document.getElementById('sensorNoise').textContent = Math.round(noise) + ' dB';
+            document.getElementById('avgTemp').textContent = temp.toFixed(0) + '°C';
+
+            // Actualizar LCD
+            document.getElementById('lcdLine1').textContent = 'Smart Home v1.0';
+            document.getElementById('lcdLine2').textContent = 'T:' + temp.toFixed(0) + '°C H:' + Math.round(hum) + '%';
+
+            // Actualizar temperaturas de habitaciones
+            Object.keys(rooms).forEach(room => {
+                const roomTemp = temp + (Math.random() - 0.5) * 2;
+                rooms[room].temp = roomTemp;
+                document.getElementById('temp-' + room).textContent = roomTemp.toFixed(0) + '°C';
+            });
+
+            // Lógica automática
+            if (currentMode === 'auto') {
+                autoControl(temp, light);
+            }
+        }
+
+        function autoControl(temp, light) {
+            // Control automático de luces basado en luz ambiental
+            if (light < 300) {
+                // Encender luces en habitaciones ocupadas (simulado)
+                if (!actuators.lights.living && Math.random() > 0.7) {
+                    actuators.lights.living = true;
+                    document.getElementById('light-living').checked = true;
+                    rooms.living.light = true;
+                    document.getElementById('status-living').textContent = 'Luces: ON';
+                    addLog('🤖 Auto: Luz sala encendida (poca luz)');
+                }
+            }
+
+            // Control automático de AC basado en temperatura
+            if (temp > 26 && !actuators.ac.main) {
+                actuators.ac.main = true;
+                document.getElementById('ac-main').checked = true;
+                addLog('🤖 Auto: AC encendido (temp alta)');
+            } else if (temp < 22 && actuators.ac.main) {
+                actuators.ac.main = false;
+                document.getElementById('ac-main').checked = false;
+                addLog('🤖 Auto: AC apagado (temp baja)');
+            }
+
+            updateActiveLights();
+        }
+
+        function addLog(message) {
+            const log = document.getElementById('eventLog');
+            const now = new Date();
+            const time = `[${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}]`;
+            log.innerHTML = `<div class="log-entry"><span class="log-time">${time}</span> ${message}</div>` + log.innerHTML;
+            
+            // Limitar log a 50 entradas
+            const entries = log.querySelectorAll('.log-entry');
+            if (entries.length > 50) {
+                entries[entries.length - 1].remove();
+            }
+        }
+
+        function loop() {
+            if (systemActive) {
+                updateSensors();
+            }
+            setTimeout(loop, 1000);
+        }
+
+        // Inicializar
+        addLog('🟢 Sistema iniciado en modo: ' + currentMode);
+        loop();
+    </script>
+</body>
+</html>

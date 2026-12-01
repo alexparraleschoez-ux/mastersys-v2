@@ -1,0 +1,633 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microcontroladores Avanzados - Arduino Virtual - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .workbench {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) { .workbench { grid-template-columns: 1fr; } }
+        
+        .arduino-board {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 1.5rem;
+            color: white;
+        }
+        .arduino-board h3 { color: #10b981; margin-bottom: 1rem; text-align: center; }
+        
+        .board-visual {
+            background: #1e40af;
+            border-radius: 8px;
+            padding: 1.5rem;
+            position: relative;
+            min-height: 280px;
+            border: 3px solid #1e3a8a;
+        }
+        .board-label {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #10b981;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .chip {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #0f172a;
+            border: 2px solid #475569;
+            border-radius: 4px;
+            padding: 0.75rem 1.5rem;
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            color: #fbbf24;
+            font-size: 0.9rem;
+        }
+        .pins-row {
+            position: absolute;
+            display: flex;
+            gap: 8px;
+        }
+        .pins-top { top: 10px; left: 50%; transform: translateX(-50%); }
+        .pins-bottom { bottom: 10px; left: 50%; transform: translateX(-50%); }
+        .pin {
+            width: 18px;
+            height: 18px;
+            background: #94a3b8;
+            border-radius: 50%;
+            border: 2px solid #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .pin:hover { background: #fbbf24; }
+        .pin.active { background: #10b981; box-shadow: 0 0 10px #10b981; }
+        .pin.output-high { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
+        .pin-label {
+            position: absolute;
+            font-size: 0.65rem;
+            color: #cbd5e1;
+            white-space: nowrap;
+        }
+        .pin-top .pin-label { top: -18px; left: 50%; transform: translateX(-50%); }
+        .pin-bottom .pin-label { bottom: -18px; left: 50%; transform: translateX(-50%); }
+        
+        .external-components {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 2rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .component {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            min-width: 100px;
+            border: 2px solid #334155;
+            transition: all 0.3s;
+        }
+        .component.active { border-color: #10b981; }
+        .component-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .component-name { font-size: 0.8rem; color: #94a3b8; }
+        .component-status { font-size: 0.75rem; color: #10b981; font-weight: 700; margin-top: 0.25rem; }
+        
+        .led-visual {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #475569;
+            margin: 0.5rem auto;
+            transition: all 0.3s;
+        }
+        .led-visual.on {
+            background: #ef4444;
+            box-shadow: 0 0 20px #ef4444;
+        }
+        
+        .code-editor {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .code-editor h3 { color: #1e40af; margin-bottom: 1rem; }
+        .code-textarea {
+            width: 100%;
+            min-height: 220px;
+            padding: 1rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            resize: vertical;
+            outline: none;
+            background: #1e293b;
+            color: #10b981;
+        }
+        .code-textarea:focus { border-color: #1e40af; }
+        .btn-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 0.75rem 1.25rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: #1e40af; color: white; }
+        .btn-primary:hover { background: #1e3a8a; }
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; }
+        .btn-warning { background: #f59e0b; color: white; }
+        .btn-warning:hover { background: #d97706; }
+        .btn-danger { background: #ef4444; color: white; }
+        .btn-danger:hover { background: #dc2626; }
+        
+        .serial-monitor {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            min-height: 120px;
+            max-height: 150px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #10b981;
+            border: 2px solid #334155;
+        }
+        .serial-label {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        .serial-entry { margin-bottom: 0.25rem; }
+        .serial-time { color: #64748b; }
+        
+        .pin-config {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .pin-config h4 { color: #1e40af; margin-bottom: 0.75rem; font-size: 0.95rem; }
+        .pin-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+        }
+        .pin-row label { flex: 1; font-weight: 600; }
+        .pin-row select {
+            padding: 0.25rem 0.5rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+        
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Microcontroladores Avanzados - Arduino Virtual</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 1
+        </div>
+
+        <div class="workbench">
+            <div class="arduino-board">
+                <h3>🔌 Arduino UNO - Placa Virtual</h3>
+                
+                <div class="board-visual">
+                    <div class="board-label">ARDUINO UNO R3</div>
+                    <div class="chip">ATmega328P</div>
+                    
+                    <div class="pins-row pins-top">
+                        <div class="pin pin-top" data-pin="0" onclick="togglePin(0)"><span class="pin-label">D0</span></div>
+                        <div class="pin pin-top" data-pin="1" onclick="togglePin(1)"><span class="pin-label">D1</span></div>
+                        <div class="pin pin-top" data-pin="2" onclick="togglePin(2)"><span class="pin-label">D2</span></div>
+                        <div class="pin pin-top" data-pin="3" onclick="togglePin(3)"><span class="pin-label">D3~</span></div>
+                        <div class="pin pin-top" data-pin="4" onclick="togglePin(4)"><span class="pin-label">D4</span></div>
+                        <div class="pin pin-top" data-pin="5" onclick="togglePin(5)"><span class="pin-label">D5~</span></div>
+                        <div class="pin pin-top" data-pin="6" onclick="togglePin(6)"><span class="pin-label">D6~</span></div>
+                        <div class="pin pin-top" data-pin="7" onclick="togglePin(7)"><span class="pin-label">D7</span></div>
+                        <div class="pin pin-top" data-pin="8" onclick="togglePin(8)"><span class="pin-label">D8</span></div>
+                        <div class="pin pin-top" data-pin="9" onclick="togglePin(9)"><span class="pin-label">D9~</span></div>
+                        <div class="pin pin-top" data-pin="10" onclick="togglePin(10)"><span class="pin-label">D10~</span></div>
+                        <div class="pin pin-top" data-pin="11" onclick="togglePin(11)"><span class="pin-label">D11~</span></div>
+                        <div class="pin pin-top" data-pin="12" onclick="togglePin(12)"><span class="pin-label">D12</span></div>
+                        <div class="pin pin-top" data-pin="13" onclick="togglePin(13)"><span class="pin-label">D13</span></div>
+                    </div>
+                    
+                    <div class="pins-row pins-bottom">
+                        <div class="pin pin-bottom" data-pin="A0" onclick="togglePin('A0')"><span class="pin-label">A0</span></div>
+                        <div class="pin pin-bottom" data-pin="A1" onclick="togglePin('A1')"><span class="pin-label">A1</span></div>
+                        <div class="pin pin-bottom" data-pin="A2" onclick="togglePin('A2')"><span class="pin-label">A2</span></div>
+                        <div class="pin pin-bottom" data-pin="A3" onclick="togglePin('A3')"><span class="pin-label">A3</span></div>
+                        <div class="pin pin-bottom" data-pin="A4" onclick="togglePin('A4')"><span class="pin-label">A4</span></div>
+                        <div class="pin pin-bottom" data-pin="A5" onclick="togglePin('A5')"><span class="pin-label">A5</span></div>
+                    </div>
+                </div>
+
+                <div class="external-components">
+                    <div class="component" id="comp-led">
+                        <div class="led-visual" id="ledVisual"></div>
+                        <div class="component-name">LED</div>
+                        <div class="component-status" id="ledStatus">OFF</div>
+                    </div>
+                    <div class="component" id="comp-button">
+                        <div class="component-icon">🔘</div>
+                        <div class="component-name">Botón</div>
+                        <div class="component-status" id="buttonStatus">Presiona</div>
+                        <button class="btn btn-warning" style="margin-top:0.5rem; padding:0.4rem 0.8rem; font-size:0.8rem;" onclick="pressButton()">Presionar</button>
+                    </div>
+                    <div class="component" id="comp-sensor">
+                        <div class="component-icon">🌡️</div>
+                        <div class="component-name">Sensor TMP</div>
+                        <div class="component-status" id="sensorStatus">25°C</div>
+                        <input type="range" min="0" max="100" value="25" id="sensorSlider" oninput="updateSensor(this.value)" style="width:100%; margin-top:0.5rem;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="code-editor">
+                <h3>💻 Editor de Código Arduino</h3>
+                
+                <textarea class="code-textarea" id="codeEditor" spellcheck="false">// Programa: Control de LED con botón
+// Autor: Estudiante
+
+int ledPin = 13;
+int buttonPin = 2;
+int buttonState = 0;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  pinMode(buttonPin, INPUT);
+  Serial.begin(9600);
+  Serial.println("Programa iniciado");
+}
+
+void loop() {
+  buttonState = digitalRead(buttonPin);
+  
+  if (buttonState == HIGH) {
+    digitalWrite(ledPin, HIGH);
+    Serial.println("LED ENCENDIDO");
+  } else {
+    digitalWrite(ledPin, LOW);
+  }
+  
+  delay(100);
+}</textarea>
+
+                <div class="btn-group">
+                    <button class="btn btn-success" onclick="runCode()">▶️ Ejecutar</button>
+                    <button class="btn btn-danger" onclick="stopCode()">⏹️ Detener</button>
+                    <button class="btn btn-primary" onclick="loadExample(1)">📚 Ej. 1</button>
+                    <button class="btn btn-primary" onclick="loadExample(2)">📚 Ej. 2</button>
+                    <button class="btn btn-primary" onclick="loadExample(3)">📚 Ej. 3</button>
+                </div>
+
+                <div class="serial-monitor">
+                    <div class="serial-label">
+                        <span>📟 Monitor Serial (9600 baud)</span>
+                        <button class="btn btn-danger" style="padding:0.2rem 0.5rem; font-size:0.7rem;" onclick="clearSerial()">Limpiar</button>
+                    </div>
+                    <div id="serialOutput"></div>
+                </div>
+
+                <div class="pin-config">
+                    <h4>⚙️ Configuración de Pines</h4>
+                    <div class="pin-row">
+                        <label>Pin 13 (LED):</label>
+                        <select id="pin13Mode" onchange="updatePinConfig()">
+                            <option value="OUTPUT">OUTPUT</option>
+                            <option value="INPUT">INPUT</option>
+                        </select>
+                    </div>
+                    <div class="pin-row">
+                        <label>Pin 2 (Botón):</label>
+                        <select id="pin2Mode" onchange="updatePinConfig()">
+                            <option value="INPUT" selected>INPUT</option>
+                            <option value="OUTPUT">OUTPUT</option>
+                        </select>
+                    </div>
+                    <div class="pin-row">
+                        <label>Pin A0 (Sensor):</label>
+                        <select id="pinA0Mode" onchange="updatePinConfig()">
+                            <option value="INPUT" selected>INPUT (Analógico)</option>
+                            <option value="OUTPUT">OUTPUT</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Microcontroladores Avanzados</h3>
+            <ul>
+                <li><strong>Arduino UNO:</strong> Basado en ATmega328P, 14 pines digitales (6 PWM), 6 analógicos, 32KB Flash.</li>
+                <li><strong>Pines Digitales:</strong> Leen o escriben HIGH (5V) o LOW (0V). Los marcados con ~ soportan PWM.</li>
+                <li><strong>Pines Analógicos (A0-A5):</strong> Leen voltajes de 0-5V y los convierten a valores 0-1023 (ADC de 10 bits).</li>
+                <li><strong>setup():</strong> Se ejecuta una vez al inicio. Configura pines y comunicaciones.</li>
+                <li><strong>loop():</strong> Se ejecuta infinitamente. Contiene la lógica principal del programa.</li>
+                <li><strong>Serial:</strong> Comunicación UART para depuración y comunicación con PC (9600 baud típico).</li>
+            </ul>
+            <div class="formula">pinMode(pin, OUTPUT/INPUT); // Configurar pin</div>
+            <div class="formula">digitalWrite(pin, HIGH/LOW); // Escribir digital</div>
+            <div class="formula">analogRead(pin); // Leer analógico (0-1023)</div>
+            <div class="formula">analogWrite(pin, 0-255); // PWM en pines ~</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const pinStates = {};
+        const pinModes = {};
+        let isRunning = false;
+        let programInterval = null;
+        let buttonPressed = false;
+        let sensorValue = 25;
+
+        // Inicializar pines
+        for (let i = 0; i <= 13; i++) {
+            pinStates[i] = false;
+            pinModes[i] = 'INPUT';
+        }
+        ['A0','A1','A2','A3','A4','A5'].forEach(p => {
+            pinStates[p] = 0;
+            pinModes[p] = 'INPUT';
+        });
+
+        function togglePin(pin) {
+            if (pinModes[pin] !== 'OUTPUT') {
+                logSerial('⚠️ Pin ' + pin + ' no está configurado como OUTPUT');
+                return;
+            }
+            pinStates[pin] = !pinStates[pin];
+            updatePinVisual(pin);
+            logSerial('Pin ' + pin + ' → ' + (pinStates[pin] ? 'HIGH' : 'LOW'));
+            
+            if (pin === 13) {
+                const led = document.getElementById('ledVisual');
+                const ledStatus = document.getElementById('ledStatus');
+                if (pinStates[pin]) {
+                    led.classList.add('on');
+                    ledStatus.textContent = 'ON';
+                } else {
+                    led.classList.remove('on');
+                    ledStatus.textContent = 'OFF';
+                }
+            }
+        }
+
+        function updatePinVisual(pin) {
+            const pinEl = document.querySelector('.pin[data-pin="' + pin + '"]');
+            if (pinEl) {
+                pinEl.classList.remove('active', 'output-high');
+                if (pinStates[pin]) {
+                    pinEl.classList.add('output-high');
+                } else {
+                    pinEl.classList.add('active');
+                }
+            }
+        }
+
+        function pressButton() {
+            buttonPressed = true;
+            document.getElementById('buttonStatus').textContent = 'PRESIONADO';
+            document.getElementById('comp-button').classList.add('active');
+            logSerial('🔘 Botón presionado (Pin 2 = HIGH)');
+            
+            setTimeout(() => {
+                buttonPressed = false;
+                document.getElementById('buttonStatus').textContent = 'Presiona';
+                document.getElementById('comp-button').classList.remove('active');
+            }, 500);
+        }
+
+        function updateSensor(value) {
+            sensorValue = parseInt(value);
+            document.getElementById('sensorStatus').textContent = sensorValue + '°C';
+            // Mapear 0-100°C a 0-1023 (ADC)
+            pinStates['A0'] = Math.round((sensorValue / 100) * 1023);
+        }
+
+        function updatePinConfig() {
+            pinModes[13] = document.getElementById('pin13Mode').value;
+            pinModes[2] = document.getElementById('pin2Mode').value;
+            pinModes['A0'] = document.getElementById('pinA0Mode').value;
+            logSerial('⚙️ Configuración de pines actualizada');
+        }
+
+        function logSerial(message) {
+            const output = document.getElementById('serialOutput');
+            const time = new Date().toLocaleTimeString();
+            const entry = document.createElement('div');
+            entry.className = 'serial-entry';
+            entry.innerHTML = '<span class="serial-time">[' + time + ']</span> ' + message;
+            output.appendChild(entry);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function clearSerial() {
+            document.getElementById('serialOutput').innerHTML = '';
+        }
+
+        function runCode() {
+            if (isRunning) stopCode();
+            isRunning = true;
+            logSerial('▶️ Compilando código...');
+            
+            setTimeout(() => {
+                logSerial('✅ Código cargado. Ejecutando loop()...');
+                
+                // Simular ejecución del código del editor
+                programInterval = setInterval(() => {
+                    if (!isRunning) return;
+                    
+                    const code = document.getElementById('codeEditor').value;
+                    
+                    // Simular lógica básica del ejemplo 1
+                    if (code.includes('digitalRead(buttonPin)') || code.includes('digitalRead(2)')) {
+                        const buttonState = buttonPressed ? 1 : 0;
+                        if (buttonState === 1 && pinModes[13] === 'OUTPUT') {
+                            pinStates[13] = true;
+                            updatePinVisual(13);
+                            document.getElementById('ledVisual').classList.add('on');
+                            document.getElementById('ledStatus').textContent = 'ON';
+                        } else if (pinModes[13] === 'OUTPUT') {
+                            pinStates[13] = false;
+                            updatePinVisual(13);
+                            document.getElementById('ledVisual').classList.remove('on');
+                            document.getElementById('ledStatus').textContent = 'OFF';
+                        }
+                    }
+                    
+                    // Simular lectura de sensor
+                    if (code.includes('analogRead') && pinModes['A0'] === 'INPUT') {
+                        const adcValue = pinStates['A0'];
+                        // Solo loguear cada 10 ciclos para no saturar
+                        if (Math.random() < 0.1) {
+                            logSerial('📊 Sensor A0: ' + adcValue + ' (' + sensorValue + '°C)');
+                        }
+                    }
+                }, 200);
+            }, 500);
+        }
+
+        function stopCode() {
+            isRunning = false;
+            if (programInterval) {
+                clearInterval(programInterval);
+                programInterval = null;
+            }
+            logSerial('⏹️ Programa detenido');
+        }
+
+        const examples = {
+            1: `// Ejemplo 1: LED con botón
+int ledPin = 13;
+int buttonPin = 2;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  pinMode(buttonPin, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  if (digitalRead(buttonPin) == HIGH) {
+    digitalWrite(ledPin, HIGH);
+  } else {
+    digitalWrite(ledPin, LOW);
+  }
+  delay(100);
+}`,
+            2: `// Ejemplo 2: Lectura de sensor
+int sensorPin = A0;
+int ledPin = 13;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int value = analogRead(sensorPin);
+  Serial.println("Sensor: " + String(value));
+  
+  if (value > 512) {
+    digitalWrite(ledPin, HIGH);
+  } else {
+    digitalWrite(ledPin, LOW);
+  }
+  delay(500);
+}`,
+            3: `// Ejemplo 3: PWM (fading LED)
+int ledPin = 9;
+int brightness = 0;
+int fadeAmount = 5;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  analogWrite(ledPin, brightness);
+  brightness = brightness + fadeAmount;
+  
+  if (brightness <= 0 || brightness >= 255) {
+    fadeAmount = -fadeAmount;
+  }
+  delay(30);
+}`
+        };
+
+        function loadExample(num) {
+            document.getElementById('codeEditor').value = examples[num];
+            logSerial('📚 Ejemplo ' + num + ' cargado');
+        }
+
+        // Inicializar
+        logSerial('🟢 Sistema listo. Configura pines y carga código.');
+    </script>
+</body>
+</html>

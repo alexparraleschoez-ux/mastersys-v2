@@ -1,0 +1,451 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducción a Microcontroladores - Arduino Virtual - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .arduino-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 768px) { .arduino-container { grid-template-columns: 1fr; } }
+        .arduino-board {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 2rem;
+            color: white;
+            position: relative;
+        }
+        .board-title {
+            text-align: center;
+            color: #10b981;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+        .arduino-visual {
+            background: #1e40af;
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+            position: relative;
+        }
+        .arduino-label {
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: #10b981;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .led-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .led {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #475569;
+            border: 4px solid #334155;
+            transition: all 0.3s;
+        }
+        .led.on {
+            background: #10b981;
+            border-color: #059669;
+            box-shadow: 0 0 30px #10b981, 0 0 60px #10b981;
+        }
+        .led-label {
+            text-align: center;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+        .pin-label {
+            position: absolute;
+            font-size: 0.75rem;
+            color: #fbbf24;
+            font-weight: 700;
+        }
+        .code-editor {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .code-editor h3 { color: #1e40af; margin-bottom: 1rem; }
+        .code-textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 1rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            resize: vertical;
+            outline: none;
+        }
+        .code-textarea:focus { border-color: #1e40af; }
+        .btn-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary { background: #1e40af; color: white; }
+        .btn-primary:hover { background: #1e3a8a; }
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; }
+        .btn-secondary { background: #64748b; color: white; }
+        .btn-secondary:hover { background: #475569; }
+        .btn-warning { background: #f59e0b; color: white; }
+        .btn-warning:hover { background: #d97706; }
+        .status-display {
+            background: #1e293b;
+            color: #10b981;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            min-height: 60px;
+        }
+        .status-label {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .controls-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem;
+            background: white;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+        }
+        .control-label { font-weight: 600; color: #1e293b; }
+        .control-value {
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Introducción a Microcontroladores - Arduino Virtual</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 6
+        </div>
+
+        <div class="arduino-container">
+            <div class="arduino-board">
+                <div class="board-title">🔌 Arduino UNO Virtual</div>
+
+                <div class="arduino-visual">
+                    <div class="arduino-label">ARDUINO UNO</div>
+
+                    <div class="led-container">
+                        <div>
+                            <div class="led" id="led13"></div>
+                            <div class="led-label">LED Pin 13</div>
+                        </div>
+                        <div>
+                            <div class="led" id="led12"></div>
+                            <div class="led-label">LED Pin 12</div>
+                        </div>
+                        <div>
+                            <div class="led" id="led11"></div>
+                            <div class="led-label">LED Pin 11</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="status-display">
+                    <div class="status-label">📟 Monitor Serial:</div>
+                    <div id="serialMonitor">Sistema listo. Esperando código...</div>
+                </div>
+            </div>
+
+            <div class="code-editor">
+                <h3>💻 Editor de Código Arduino</h3>
+
+                <textarea class="code-textarea" id="codeEditor" spellcheck="false">// Programa: Parpadeo de LED
+// Autor: Estudiante
+
+void setup() {
+  pinMode(13, OUTPUT);
+  Serial.begin(9600);
+  Serial.println("Programa iniciado");
+}
+
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(1000);
+  digitalWrite(13, LOW);
+  delay(1000);
+}</textarea>
+
+                <div class="btn-group">
+                    <button class="btn btn-success" onclick="runCode()">▶️ Ejecutar</button>
+                    <button class="btn btn-warning" onclick="stopCode()">⏹️ Detener</button>
+                    <button class="btn btn-secondary" onclick="loadExample(1)">📚 Ejemplo 1</button>
+                    <button class="btn btn-secondary" onclick="loadExample(2)">📚 Ejemplo 2</button>
+                    <button class="btn btn-secondary" onclick="loadExample(3)">📚 Ejemplo 3</button>
+                </div>
+
+                <div class="controls-box" style="margin-top: 1rem;">
+                    <h3>⚙️ Configuración</h3>
+                    <div class="control-item">
+                        <span class="control-label">Velocidad de parpadeo:</span>
+                        <span class="control-value" id="speedValue">1000 ms</span>
+                    </div>
+                    <input type="range" id="speedControl" min="100" max="2000" value="1000" step="100" style="width: 100%; margin-top: 0.5rem;" oninput="updateSpeed()">
+                </div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 ¿Qué es un Microcontrolador?</h3>
+            <ul>
+                <li><strong>Definición:</strong> Circuito integrado que contiene un procesador, memoria y periféricos en un solo chip.</li>
+                <li><strong>Arduino UNO:</strong> Microcontrolador ATmega328P con 14 pines digitales y 6 analógicos.</li>
+                <li><strong>setup():</strong> Función que se ejecuta una vez al inicio. Configura pines y comunicaciones.</li>
+                <li><strong>loop():</strong> Función que se ejecuta repetidamente. Contiene la lógica principal.</li>
+                <li><strong>digitalWrite(pin, valor):</strong> Escribe HIGH (5V) o LOW (0V) en un pin digital.</li>
+                <li><strong>delay(ms):</strong> Pausa el programa por milisegundos.</li>
+            </ul>
+            <div class="formula">pinMode(pin, OUTPUT); // Configurar pin como salida</div>
+            <div class="formula">digitalWrite(pin, HIGH); // Encender LED</div>
+            <div class="formula">digitalWrite(pin, LOW); // Apagar LED</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        let isRunning = false;
+        let animationInterval = null;
+        let blinkSpeed = 1000;
+        let currentLed = 13;
+
+        const examples = {
+            1: `// Ejemplo 1: Parpadeo simple
+void setup() {
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(1000);
+  digitalWrite(13, LOW);
+  delay(1000);
+}`,
+            2: `// Ejemplo 2: Secuencia de LEDs
+void setup() {
+  pinMode(11, OUTPUT);
+  pinMode(12, OUTPUT);
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(11, HIGH);
+  delay(500);
+  digitalWrite(11, LOW);
+  digitalWrite(12, HIGH);
+  delay(500);
+  digitalWrite(12, LOW);
+  digitalWrite(13, HIGH);
+  delay(500);
+  digitalWrite(13, LOW);
+}`,
+            3: `// Ejemplo 3: Todos los LEDs juntos
+void setup() {
+  pinMode(11, OUTPUT);
+  pinMode(12, OUTPUT);
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(11, HIGH);
+  digitalWrite(12, HIGH);
+  digitalWrite(13, HIGH);
+  delay(1000);
+  digitalWrite(11, LOW);
+  digitalWrite(12, LOW);
+  digitalWrite(13, LOW);
+  delay(1000);
+}`
+        };
+
+        function updateSpeed() {
+            blinkSpeed = parseInt(document.getElementById('speedControl').value);
+            document.getElementById('speedValue').textContent = blinkSpeed + ' ms';
+        }
+
+        function setLed(pin, state) {
+            const led = document.getElementById('led' + pin);
+            if (led) {
+                if (state) {
+                    led.classList.add('on');
+                } else {
+                    led.classList.remove('on');
+                }
+            }
+        }
+
+        function logSerial(message) {
+            const monitor = document.getElementById('serialMonitor');
+            const timestamp = new Date().toLocaleTimeString();
+            monitor.textContent = '[' + timestamp + '] ' + message;
+        }
+
+        function runCode() {
+            if (isRunning) {
+                stopCode();
+            }
+
+            const code = document.getElementById('codeEditor').value;
+            isRunning = true;
+
+            logSerial('Compilando código...');
+
+            setTimeout(() => {
+                logSerial('Código cargado. Ejecutando...');
+
+                // Simular ejecución básica
+                if (code.includes('pinMode(13, OUTPUT)')) {
+                    currentLed = 13;
+                    startBlinking(13);
+                } else if (code.includes('pinMode(11, OUTPUT)') && code.includes('pinMode(12, OUTPUT)')) {
+                    startSequence();
+                }
+            }, 500);
+        }
+
+        function startBlinking(pin) {
+            let state = false;
+            animationInterval = setInterval(() => {
+                state = !state;
+                setLed(pin, state);
+                logSerial('LED ' + pin + ': ' + (state ? 'HIGH' : 'LOW'));
+            }, blinkSpeed);
+        }
+
+        function startSequence() {
+            let currentPin = 11;
+            animationInterval = setInterval(() => {
+                setLed(11, false);
+                setLed(12, false);
+                setLed(13, false);
+
+                setLed(currentPin, true);
+                logSerial('LED ' + currentPin + ': HIGH');
+
+                currentPin++;
+                if (currentPin > 13) currentPin = 11;
+            }, blinkSpeed / 2);
+        }
+
+        function stopCode() {
+            isRunning = false;
+            if (animationInterval) {
+                clearInterval(animationInterval);
+                animationInterval = null;
+            }
+            setLed(11, false);
+            setLed(12, false);
+            setLed(13, false);
+            logSerial('Programa detenido.');
+        }
+
+        function loadExample(num) {
+            document.getElementById('codeEditor').value = examples[num];
+            logSerial('Ejemplo ' + num + ' cargado.');
+        }
+
+        // Inicializar
+        logSerial('Sistema listo. Esperando código...');
+    </script>
+</body>
+</html>

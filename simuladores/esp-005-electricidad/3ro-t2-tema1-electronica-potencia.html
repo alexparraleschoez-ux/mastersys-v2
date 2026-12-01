@@ -1,0 +1,271 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electrónica de Potencia - Control TRIAC - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); min-height: 100vh; padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #e2e8f0; }
+        .sim-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        @media (max-width: 900px) { .sim-grid { grid-template-columns: 1fr; } }
+        .waveform-display { background: #0f172a; border-radius: 12px; padding: 1.5rem; }
+        .waveform-display h3 { color: #fbbf24; margin-bottom: 1rem; text-align: center; }
+        canvas { width: 100%; height: 300px; display: block; border-radius: 6px; background: #020617; }
+        .controls-box { background: #f8fafc; border-radius: 8px; padding: 1.5rem; }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label { display: block; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .control-group input[type="range"] { width: 100%; height: 6px; border-radius: 3px; background: #cbd5e1; outline: none; -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+        .control-group input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; -moz-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #1e40af; cursor: pointer; }
+        .control-group input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #1e40af; cursor: pointer; border: none; }
+        .control-value { display: inline-block; background: #1e40af; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-weight: 700; font-size: 0.85rem; margin-left: 0.5rem; }
+        .results-box { background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; }
+        .results-box h3 { color: #991b1b; margin-bottom: 1rem; }
+        .result-item { background: white; padding: 1rem; border-radius: 6px; margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center; }
+        .result-label { font-size: 0.9rem; color: #64748b; font-weight: 600; }
+        .result-value { font-size: 1.3rem; font-weight: 800; color: #991b1b; font-family: 'Courier New', monospace; }
+        .load-visual { background: #1e293b; border-radius: 8px; padding: 1rem; margin-top: 1rem; text-align: center; }
+        .load-visual h4 { color: #fbbf24; margin-bottom: 0.5rem; }
+        .lamp { width: 80px; height: 80px; border-radius: 50%; background: #475569; margin: 1rem auto; transition: all 0.3s; border: 4px solid #334155; }
+        .lamp.on { background: #fbbf24; box-shadow: 0 0 30px #fbbf24; border-color: #f59e0b; }
+        .theory { background: #f8fafc; border-left: 4px solid #1e40af; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula { background: #1e293b; color: #e2e8f0; padding: 0.75rem 1rem; border-radius: 6px; font-family: 'Courier New', monospace; margin: 0.5rem 0; font-size: 0.95rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.5rem; background: #1e40af; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; transition: background 0.2s; }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ Electrónica de Potencia - Control con TRIAC</h1>
+        <div class="meta"><strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 1</div>
+
+        <div class="sim-grid">
+            <div class="waveform-display">
+                <h3>📊 Onda de Salida con Control de Fase</h3>
+                <canvas id="waveformCanvas"></canvas>
+                <div class="load-visual">
+                    <h4>💡 Carga (Lámpara)</h4>
+                    <div class="lamp" id="loadLamp"></div>
+                    <div style="color: #94a3b8; font-size: 0.9rem;">Brillo: <span id="brightnessValue">0%</span></div>
+                </div>
+            </div>
+
+            <div class="controls-box">
+                <h3>🎛️ Control del TRIAC</h3>
+                <div class="control-group">
+                    <label>Ángulo de Disparo (α)
+                        <span class="control-value" id="angleValue">90°</span>
+                    </label>
+                    <input type="range" id="firingAngle" min="0" max="180" value="90" step="5">
+                </div>
+                <div class="control-group">
+                    <label>Voltaje de Entrada (Vrms)
+                        <span class="control-value" id="voltageValue">120 V</span>
+                    </label>
+                    <input type="range" id="inputVoltage" min="110" max="240" value="120" step="10">
+                </div>
+                <div class="control-group">
+                    <label>Frecuencia (Hz)
+                        <span class="control-value" id="freqValue">60 Hz</span>
+                    </label>
+                    <input type="range" id="frequency" min="50" max="60" value="60" step="10">
+                </div>
+                <div class="control-group">
+                    <label>Resistencia de Carga (Ω)
+                        <span class="control-value" id="loadValue">100 Ω</span>
+                    </label>
+                    <input type="range" id="loadResistance" min="10" max="500" value="100" step="10">
+                </div>
+            </div>
+        </div>
+
+        <div class="results-box">
+            <h3>📊 Parámetros de Potencia</h3>
+            <div class="result-item">
+                <span class="result-label">Voltaje RMS de Salida</span>
+                <span class="result-value" id="voutRms">84.85 V</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Potencia Entregada</span>
+                <span class="result-value" id="powerOut">72.0 W</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Corriente RMS</span>
+                <span class="result-value" id="currentRms">0.85 A</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Factor de Potencia</span>
+                <span class="result-value" id="powerFactor">0.71</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Eficiencia de Control</span>
+                <span class="result-value" id="efficiency">50%</span>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Control de Fase con TRIAC</h3>
+            <ul>
+                <li><strong>TRIAC:</strong> Dispositivo semiconductor bidireccional que controla corriente AC. Similar a dos SCR en antiparalelo.</li>
+                <li><strong>Ángulo de disparo (α):</strong> Punto en el ciclo AC donde el TRIAC se activa. Controla la potencia entregada.</li>
+                <li><strong>Control de fase:</strong> Recorta la onda senoidal, permitiendo solo una porción del ciclo a la carga.</li>
+                <li><strong>Aplicaciones:</strong> Dimmers de luz, control de velocidad de motores AC, calentadores, soldadores.</li>
+                <li><strong>Ventajas:</strong> Control continuo de potencia, alta eficiencia, respuesta rápida.</li>
+            </ul>
+            <div class="formula">Vout_rms = Vin × √[(1/π) × (π - α + sin(2α)/2)]</div>
+            <div class="formula">P = Vout_rms² / R [Potencia en la carga]</div>
+            <div class="formula">α = 0° → Potencia máxima | α = 180° → Potencia cero</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('waveformCanvas');
+        const ctx = canvas.getContext('2d');
+        let time = 0;
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function calculate() {
+            const alpha = parseInt(document.getElementById('firingAngle').value);
+            const vin = parseInt(document.getElementById('inputVoltage').value);
+            const freq = parseInt(document.getElementById('frequency').value);
+            const rLoad = parseInt(document.getElementById('loadResistance').value);
+
+            document.getElementById('angleValue').textContent = alpha + '°';
+            document.getElementById('voltageValue').textContent = vin + ' V';
+            document.getElementById('freqValue').textContent = freq + ' Hz';
+            document.getElementById('loadValue').textContent = rLoad + ' Ω';
+
+            const alphaRad = (alpha * Math.PI) / 180;
+            const voutRms = vin * Math.sqrt((1/Math.PI) * (Math.PI - alphaRad + Math.sin(2*alphaRad)/2));
+            const power = (voutRms * voutRms) / rLoad;
+            const current = voutRms / rLoad;
+            const powerFactor = voutRms / vin;
+            const efficiency = ((Math.PI - alphaRad) / Math.PI) * 100;
+
+            document.getElementById('voutRms').textContent = voutRms.toFixed(2) + ' V';
+            document.getElementById('powerOut').textContent = power.toFixed(1) + ' W';
+            document.getElementById('currentRms').textContent = current.toFixed(2) + ' A';
+            document.getElementById('powerFactor').textContent = powerFactor.toFixed(2);
+            document.getElementById('efficiency').textContent = efficiency.toFixed(0) + '%';
+
+            const brightness = Math.round(efficiency);
+            document.getElementById('brightnessValue').textContent = brightness + '%';
+            const lamp = document.getElementById('loadLamp');
+            if (brightness > 10) {
+                lamp.classList.add('on');
+                lamp.style.opacity = brightness / 100;
+            } else {
+                lamp.classList.remove('on');
+                lamp.style.opacity = 0.3;
+            }
+        }
+
+        function drawWaveform() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const alpha = parseInt(document.getElementById('firingAngle').value);
+            const vin = parseInt(document.getElementById('inputVoltage').value);
+
+            ctx.fillStyle = '#020617';
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 10; i++) {
+                const x = (i / 10) * w;
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+            }
+            for (let i = 0; i <= 6; i++) {
+                const y = (i / 6) * h;
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+            }
+
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(0, h/2); ctx.lineTo(w, h/2); ctx.stroke();
+
+            const alphaRad = (alpha * Math.PI) / 180;
+            const amplitude = (h / 2 - 20) / (vin / 100);
+
+            // Onda de entrada (completa)
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            for (let x = 0; x < w; x++) {
+                const t = (x / w) * 4 * Math.PI + time;
+                const y = (h / 2) - (vin/100) * Math.sin(t) * amplitude;
+                if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Onda de salida (recortada)
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 3;
+            ctx.shadowColor = '#ef4444';
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            let drawing = false;
+            for (let x = 0; x < w; x++) {
+                const t = (x / w) * 4 * Math.PI + time;
+                const phase = t % (2 * Math.PI);
+                const shouldDraw = (phase >= alphaRad && phase <= Math.PI) || (phase >= (Math.PI + alphaRad) && phase <= 2*Math.PI);
+                
+                if (shouldDraw) {
+                    const y = (h / 2) - (vin/100) * Math.sin(t) * amplitude;
+                    if (!drawing) { ctx.moveTo(x, y); drawing = true; }
+                    else ctx.lineTo(x, y);
+                } else {
+                    if (drawing) { ctx.lineTo(x, h/2); drawing = false; }
+                }
+            }
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+
+            ctx.fillStyle = '#3b82f6';
+            ctx.font = 'bold 12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('--- Entrada (completa)', 10, 20);
+            ctx.fillStyle = '#ef4444';
+            ctx.fillText('— Salida (recortada)', 10, 40);
+
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 14px Arial';
+            ctx.textAlign = 'right';
+            ctx.fillText('α = ' + alpha + '°', w - 10, 20);
+
+            time += 0.05;
+        }
+
+        function animate() {
+            drawWaveform();
+            requestAnimationFrame(animate);
+        }
+
+        ['firingAngle', 'inputVoltage', 'frequency', 'loadResistance'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calculate);
+        });
+
+        calculate();
+        animate();
+    </script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modulación de Señales AM/FM - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .mode-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .mode-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 0.75rem;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .mode-btn:hover { border-color: #1e40af; }
+        .mode-btn.active {
+            background: #1e40af;
+            color: white;
+            border-color: #1e40af;
+        }
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) { .simulator-grid { grid-template-columns: 1fr; } }
+        .oscilloscope {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 4px solid #334155;
+        }
+        .oscilloscope h3 { color: #10b981; margin-bottom: 1rem; text-align: center; font-family: 'Courier New', monospace; }
+        canvas { width: 100%; height: 300px; display: block; border-radius: 6px; background: #020617; }
+        .controls-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .control-group input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #cbd5e1;
+            outline: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+        }
+        .control-group input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+            border: none;
+        }
+        .control-value {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+        .results-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .results-box h3 { color: #92400e; margin-bottom: 1rem; }
+        .result-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .result-label { font-size: 0.9rem; color: #64748b; font-weight: 600; }
+        .result-value { font-size: 1.3rem; font-weight: 800; color: #92400e; font-family: 'Courier New', monospace; }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📻 Modulación de Señales AM/FM</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 7
+        </div>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" onclick="selectMode('AM')">📡 AM (Amplitud)</button>
+            <button class="mode-btn" onclick="selectMode('FM')">📻 FM (Frecuencia)</button>
+            <button class="mode-btn" onclick="selectMode('both')">📊 Comparación</button>
+        </div>
+
+        <div class="simulator-grid">
+            <div class="oscilloscope">
+                <h3>📟 OSCILOSCOPIO - Modo: <span id="modeDisplay">AM</span></h3>
+                <canvas id="scopeCanvas"></canvas>
+            </div>
+
+            <div class="controls-box">
+                <h3>🎛️ Parámetros</h3>
+
+                <div class="control-group">
+                    <label>Frecuencia Portadora (fc)
+                        <span class="control-value" id="fcValue">1000 Hz</span>
+                    </label>
+                    <input type="range" id="fc" min="100" max="5000" value="1000" step="100">
+                </div>
+
+                <div class="control-group">
+                    <label>Frecuencia Moduladora (fm)
+                        <span class="control-value" id="fmValue">100 Hz</span>
+                    </label>
+                    <input type="range" id="fm" min="10" max="500" value="100" step="10">
+                </div>
+
+                <div class="control-group">
+                    <label>Índice de Modulación (m)
+                        <span class="control-value" id="mValue">0.5</span>
+                    </label>
+                    <input type="range" id="modIndex" min="0" max="1" value="0.5" step="0.1">
+                </div>
+
+                <div class="control-group">
+                    <label>Amplitud Portadora (Vc)
+                        <span class="control-value" id="vcValue">5 V</span>
+                    </label>
+                    <input type="range" id="vc" min="1" max="10" value="5" step="1">
+                </div>
+
+                <div class="control-group">
+                    <label>Desviación FM (Δf)
+                        <span class="control-value" id="dfValue">500 Hz</span>
+                    </label>
+                    <input type="range" id="df" min="100" max="2000" value="500" step="100">
+                </div>
+            </div>
+        </div>
+
+        <div class="results-box">
+            <h3>📊 Parámetros de la Señal Modulada</h3>
+            <div class="result-item">
+                <span class="result-label">Tipo de Modulación</span>
+                <span class="result-value" id="modType">AM</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Frecuencia Portadora</span>
+                <span class="result-value" id="carrierFreq">1000 Hz</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Frecuencia Moduladora</span>
+                <span class="result-value" id="modFreq">100 Hz</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Ancho de Banda</span>
+                <span class="result-value" id="bandwidth">200 Hz</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Potencia Total</span>
+                <span class="result-value" id="totalPower">15.6 W</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Eficiencia de Modulación</span>
+                <span class="result-value" id="modEfficiency">11.1%</span>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Tipos de Modulación</h3>
+            <ul>
+                <li><strong>AM (Amplitud Modulada):</strong> La amplitud de la portadora varía según la señal moduladora. Usada en radio AM (530-1700 kHz).</li>
+                <li><strong>FM (Frecuencia Modulada):</strong> La frecuencia de la portadora varía según la señal moduladora. Usada en radio FM (88-108 MHz).</li>
+                <li><strong>Índice de modulación (m):</strong> Relación entre amplitud moduladora y portadora. m=1 es modulación 100%.</li>
+                <li><strong>Ancho de banda AM:</strong> BW = 2 × fm (bandas laterales superior e inferior).</li>
+                <li><strong>Ancho de banda FM:</strong> BW ≈ 2(Δf + fm) según regla de Carson.</li>
+            </ul>
+            <div class="formula">AM: s(t) = Vc[1 + m·cos(2πfm·t)]·cos(2πfc·t)</div>
+            <div class="formula">FM: s(t) = Vc·cos(2πfc·t + β·sin(2πfm·t))</div>
+            <div class="formula">β = Δf/fm (índice de modulación FM)</div>
+            <div class="formula">P_total = Pc(1 + m²/2) para AM</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('scopeCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let currentMode = 'AM';
+        let time = 0;
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function selectMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('modeDisplay').textContent = mode;
+            calculate();
+        }
+
+        function calculate() {
+            const fc = parseInt(document.getElementById('fc').value);
+            const fm = parseInt(document.getElementById('fm').value);
+            const m = parseFloat(document.getElementById('modIndex').value);
+            const vc = parseInt(document.getElementById('vc').value);
+            const df = parseInt(document.getElementById('df').value);
+
+            document.getElementById('fcValue').textContent = fc + ' Hz';
+            document.getElementById('fmValue').textContent = fm + ' Hz';
+            document.getElementById('mValue').textContent = m.toFixed(1);
+            document.getElementById('vcValue').textContent = vc + ' V';
+            document.getElementById('dfValue').textContent = df + ' Hz';
+
+            const beta = df / fm;
+            const bandwidth = currentMode === 'AM' ? 2 * fm : 2 * (df + fm);
+            const pc = (vc * vc) / 2;
+            const pTotal = currentMode === 'AM' ? pc * (1 + (m * m) / 2) : pc;
+            const efficiency = currentMode === 'AM' ? ((m * m) / (2 + m * m)) * 100 : 0;
+
+            document.getElementById('modType').textContent = currentMode;
+            document.getElementById('carrierFreq').textContent = fc + ' Hz';
+            document.getElementById('modFreq').textContent = fm + ' Hz';
+            document.getElementById('bandwidth').textContent = bandwidth + ' Hz';
+            document.getElementById('totalPower').textContent = pTotal.toFixed(1) + ' W';
+            document.getElementById('modEfficiency').textContent = efficiency.toFixed(1) + '%';
+        }
+
+        function drawOscilloscope() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const fc = parseInt(document.getElementById('fc').value);
+            const fm = parseInt(document.getElementById('fm').value);
+            const m = parseFloat(document.getElementById('modIndex').value);
+            const vc = parseInt(document.getElementById('vc').value);
+            const df = parseInt(document.getElementById('df').value);
+
+            // Fondo
+            ctx.fillStyle = '#020617';
+            ctx.fillRect(0, 0, w, h);
+
+            // Cuadrícula
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 10; i++) {
+                const x = (i / 10) * w;
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, h);
+                ctx.stroke();
+            }
+            for (let i = 0; i <= 6; i++) {
+                const y = (i / 6) * h;
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+                ctx.stroke();
+            }
+
+            // Eje central
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, h/2);
+            ctx.lineTo(w, h/2);
+            ctx.stroke();
+
+            const beta = df / fm;
+            const maxAmp = vc * (1 + m);
+            const scaleY = (h / 2 - 20) / maxAmp;
+
+            if (currentMode === 'AM' || currentMode === 'both') {
+                // Onda AM
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 2;
+                ctx.shadowColor = '#10b981';
+                ctx.shadowBlur = 5;
+                ctx.beginPath();
+
+                for (let x = 0; x < w; x++) {
+                    const t = (x / w) * 4 * Math.PI + time;
+                    const envelope = 1 + m * Math.cos(2 * Math.PI * (fm/fc) * t);
+                    const carrier = Math.cos(2 * Math.PI * t);
+                    const amplitude = vc * envelope * carrier;
+                    const y = (h / 2) - (amplitude * scaleY);
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+
+                // Envolvente
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 1;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                for (let x = 0; x < w; x++) {
+                    const t = (x / w) * 4 * Math.PI + time;
+                    const envelope = vc * (1 + m * Math.cos(2 * Math.PI * (fm/fc) * t));
+                    const y = (h / 2) - (envelope * scaleY);
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                ctx.beginPath();
+                for (let x = 0; x < w; x++) {
+                    const t = (x / w) * 4 * Math.PI + time;
+                    const envelope = -vc * (1 + m * Math.cos(2 * Math.PI * (fm/fc) * t));
+                    const y = (h / 2) - (envelope * scaleY);
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+
+            if (currentMode === 'FM' || currentMode === 'both') {
+                // Onda FM
+                ctx.strokeStyle = '#3b82f6';
+                ctx.lineWidth = 2;
+                ctx.shadowColor = '#3b82f6';
+                ctx.shadowBlur = 5;
+                ctx.beginPath();
+
+                const freqRatio = currentMode === 'both' ? 0.5 : 1;
+                for (let x = 0; x < w; x++) {
+                    const t = (x / w) * 4 * Math.PI + time;
+                    const phase = 2 * Math.PI * t + beta * Math.sin(2 * Math.PI * (fm/fc) * t);
+                    const amplitude = vc * Math.cos(phase) * freqRatio;
+                    const y = (h / 2) - (amplitude * scaleY);
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+            }
+
+            // Leyenda
+            ctx.font = 'bold 12px Arial';
+            ctx.textAlign = 'left';
+            if (currentMode === 'AM' || currentMode === 'both') {
+                ctx.fillStyle = '#10b981';
+                ctx.fillText('■ AM Signal', 10, 20);
+                ctx.fillStyle = '#fbbf24';
+                ctx.fillText('--- Envelope', 10, 40);
+            }
+            if (currentMode === 'FM' || currentMode === 'both') {
+                ctx.fillStyle = '#3b82f6';
+                ctx.fillText('■ FM Signal', 10, currentMode === 'both' ? 60 : 20);
+            }
+
+            // Info de frecuencia
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '11px Courier New';
+            ctx.textAlign = 'right';
+            ctx.fillText('fc=' + fc + 'Hz fm=' + fm + 'Hz m=' + m.toFixed(1), w - 10, 20);
+
+            time += 0.03;
+        }
+
+        function animate() {
+            drawOscilloscope();
+            requestAnimationFrame(animate);
+        }
+
+        // Event listeners
+        ['fc', 'fm', 'modIndex', 'vc', 'df'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calculate);
+        });
+
+        calculate();
+        animate();
+    </script>
+</body>
+</html>

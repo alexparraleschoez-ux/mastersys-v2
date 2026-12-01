@@ -1,0 +1,523 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer 555 - Circuitos Integrados Analógicos - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .mode-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .mode-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 0.75rem;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .mode-btn:hover { border-color: #1e40af; }
+        .mode-btn.active {
+            background: #1e40af;
+            color: white;
+            border-color: #1e40af;
+        }
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) { .simulator-grid { grid-template-columns: 1fr; } }
+        .ic-visual {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 2rem;
+            color: white;
+            text-align: center;
+        }
+        .ic-visual h3 { color: #fbbf24; margin-bottom: 1.5rem; }
+        .ic-chip {
+            background: #1e293b;
+            border: 3px solid #475569;
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 300px;
+            position: relative;
+        }
+        .ic-label {
+            color: #fbbf24;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .ic-pins {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+        }
+        .pin {
+            background: #334155;
+            padding: 0.5rem;
+            border-radius: 4px;
+            border-left: 3px solid #10b981;
+        }
+        .pin-number {
+            color: #10b981;
+            font-weight: 700;
+        }
+        .output-led {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #ef4444;
+            margin: 2rem auto;
+            border: 4px solid #dc2626;
+            transition: all 0.1s;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+        }
+        .output-led.on {
+            background: #10b981;
+            border-color: #059669;
+            box-shadow: 0 0 40px rgba(16, 185, 129, 0.8);
+        }
+        .controls-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .control-group input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #cbd5e1;
+            outline: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+        }
+        .control-group input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+            border: none;
+        }
+        .control-value {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+        .results-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .results-box h3 { color: #92400e; margin-bottom: 1rem; }
+        .result-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .result-label { font-size: 0.9rem; color: #64748b; font-weight: 600; }
+        .result-value { font-size: 1.3rem; font-weight: 800; color: #92400e; font-family: 'Courier New', monospace; }
+        .waveform-display {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .waveform-display h4 { color: #fbbf24; margin-bottom: 0.5rem; }
+        canvas.waveform { width: 100%; height: 150px; display: block; }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔲 Timer 555 - Circuitos Integrados Analógicos</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 5
+        </div>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" onclick="selectMode('astable')">⏱️ Astable (Oscilador)</button>
+            <button class="mode-btn" onclick="selectMode('monostable')">⏲️ Monoestable (Temporizador)</button>
+        </div>
+
+        <div class="simulator-grid">
+            <div class="ic-visual">
+                <h3>🔌 IC 555 Timer</h3>
+                
+                <div class="ic-chip">
+                    <div class="ic-label">NE555</div>
+                    <div class="ic-pins">
+                        <div class="pin"><span class="pin-number">1</span> GND</div>
+                        <div class="pin"><span class="pin-number">8</span> VCC</div>
+                        <div class="pin"><span class="pin-number">2</span> Trigger</div>
+                        <div class="pin"><span class="pin-number">7</span> Discharge</div>
+                        <div class="pin"><span class="pin-number">3</span> Output</div>
+                        <div class="pin"><span class="pin-number">6</span> Threshold</div>
+                        <div class="pin"><span class="pin-number">4</span> Reset</div>
+                        <div class="pin"><span class="pin-number">5</span> Control</div>
+                    </div>
+                </div>
+
+                <div class="output-led" id="outputLed"></div>
+                <div style="color: #94a3b8; font-size: 0.9rem;">Salida (Pin 3)</div>
+
+                <div class="waveform-display">
+                    <h4>📉 Forma de Onda de Salida</h4>
+                    <canvas id="waveformCanvas" class="waveform"></canvas>
+                </div>
+            </div>
+
+            <div class="controls-box">
+                <h3>🎛️ Componentes Externos</h3>
+
+                <div class="control-group">
+                    <label>Resistencia R1 (kΩ)
+                        <span class="control-value" id="r1Value">10 kΩ</span>
+                    </label>
+                    <input type="range" id="r1" min="1" max="100" value="10" step="1">
+                </div>
+
+                <div class="control-group" id="r2Group">
+                    <label>Resistencia R2 (kΩ)
+                        <span class="control-value" id="r2Value">10 kΩ</span>
+                    </label>
+                    <input type="range" id="r2" min="1" max="100" value="10" step="1">
+                </div>
+
+                <div class="control-group">
+                    <label>Capacitor C (μF)
+                        <span class="control-value" id="cValue">10 μF</span>
+                    </label>
+                    <input type="range" id="capacitor" min="1" max="100" value="10" step="1">
+                </div>
+
+                <div class="control-group" id="triggerGroup" style="display: none;">
+                    <label>Pulso de Trigger (ms)
+                        <span class="control-value" id="triggerValue">100 ms</span>
+                    </label>
+                    <input type="range" id="triggerPulse" min="10" max="1000" value="100" step="10">
+                </div>
+
+                <div class="control-group">
+                    <label>Voltaje de Alimentación (V)
+                        <span class="control-value" id="vccValue">9 V</span>
+                    </label>
+                    <input type="range" id="vcc" min="4.5" max="15" value="9" step="0.5">
+                </div>
+            </div>
+        </div>
+
+        <div class="results-box">
+            <h3>📊 Parámetros Calculados</h3>
+            <div class="result-item">
+                <span class="result-label">Modo de Operación</span>
+                <span class="result-value" id="modeResult">Astable</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Período (T)</span>
+                <span class="result-value" id="periodResult">1.39 ms</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Frecuencia (f)</span>
+                <span class="result-value" id="freqResult">720 Hz</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Duty Cycle (D)</span>
+                <span class="result-value" id="dutyResult">66.7%</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Tiempo HIGH (t1)</span>
+                <span class="result-value" id="tHighResult">0.92 ms</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Tiempo LOW (t2)</span>
+                <span class="result-value" id="tLowResult">0.46 ms</span>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Modos de Operación del 555</h3>
+            <ul>
+                <li><strong>Astable:</strong> Genera una onda cuadrada continua. Usado en clocks, LEDs parpadeantes, tonos de audio.</li>
+                <li><strong>Monoestable:</strong> Genera un pulso de duración fija al recibir un trigger. Usado en temporizadores, debouncing.</li>
+                <li><strong>Biestable:</strong> Funciona como flip-flop (no implementado en este simulador).</li>
+                <li><strong>Pines clave:</strong> Pin 3 (Salida), Pin 7 (Descarga del capacitor), Pin 6 (Umbral 2/3 Vcc).</li>
+            </ul>
+            <div class="formula">Astable: f = 1.44 / ((R1 + 2×R2) × C)</div>
+            <div class="formula">Astable: Duty Cycle = (R1 + R2) / (R1 + 2×R2) × 100%</div>
+            <div class="formula">Monoestable: T = 1.1 × R × C</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const waveformCanvas = document.getElementById('waveformCanvas');
+        const waveformCtx = waveformCanvas.getContext('2d');
+
+        let currentMode = 'astable';
+        let ledState = false;
+        let lastToggle = 0;
+        let waveformData = [];
+
+        function resizeCanvas() {
+            waveformCanvas.width = waveformCanvas.offsetWidth;
+            waveformCanvas.height = waveformCanvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function selectMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const r2Group = document.getElementById('r2Group');
+            const triggerGroup = document.getElementById('triggerGroup');
+
+            if (mode === 'astable') {
+                r2Group.style.display = 'block';
+                triggerGroup.style.display = 'none';
+            } else {
+                r2Group.style.display = 'none';
+                triggerGroup.style.display = 'block';
+            }
+
+            document.getElementById('modeResult').textContent = mode === 'astable' ? 'Astable' : 'Monoestable';
+            calculate();
+        }
+
+        function calculate() {
+            const r1 = parseInt(document.getElementById('r1').value);
+            const r2 = parseInt(document.getElementById('r2').value);
+            const c = parseInt(document.getElementById('capacitor').value);
+            const triggerPulse = parseInt(document.getElementById('triggerPulse').value);
+            const vcc = parseFloat(document.getElementById('vcc').value);
+
+            document.getElementById('r1Value').textContent = r1 + ' kΩ';
+            document.getElementById('r2Value').textContent = r2 + ' kΩ';
+            document.getElementById('cValue').textContent = c + ' μF';
+            document.getElementById('triggerValue').textContent = triggerPulse + ' ms';
+            document.getElementById('vccValue').textContent = vcc + ' V';
+
+            let period, frequency, dutyCycle, tHigh, tLow;
+
+            if (currentMode === 'astable') {
+                const r1Ohms = r1 * 1000;
+                const r2Ohms = r2 * 1000;
+                const cFarads = c * 0.000001;
+
+                tHigh = 0.693 * (r1Ohms + r2Ohms) * cFarads;
+                tLow = 0.693 * r2Ohms * cFarads;
+                period = tHigh + tLow;
+                frequency = 1 / period;
+                dutyCycle = (tHigh / period) * 100;
+            } else {
+                const r1Ohms = r1 * 1000;
+                const cFarads = c * 0.000001;
+                period = 1.1 * r1Ohms * cFarads;
+                frequency = 1 / period;
+                dutyCycle = (triggerPulse / 1000) / period * 100;
+                tHigh = period;
+                tLow = 0;
+            }
+
+            document.getElementById('periodResult').textContent = (period * 1000).toFixed(2) + ' ms';
+            document.getElementById('freqResult').textContent = frequency.toFixed(0) + ' Hz';
+            document.getElementById('dutyResult').textContent = dutyCycle.toFixed(1) + '%';
+            document.getElementById('tHighResult').textContent = (tHigh * 1000).toFixed(2) + ' ms';
+            document.getElementById('tLowResult').textContent = (tLow * 1000).toFixed(2) + ' ms';
+        }
+
+        function updateLED(timestamp) {
+            const r1 = parseInt(document.getElementById('r1').value);
+            const r2 = parseInt(document.getElementById('r2').value);
+            const c = parseInt(document.getElementById('capacitor').value);
+
+            if (currentMode === 'astable') {
+                const r1Ohms = r1 * 1000;
+                const r2Ohms = r2 * 1000;
+                const cFarads = c * 0.000001;
+                const tHigh = 0.693 * (r1Ohms + r2Ohms) * cFarads * 1000;
+                const tLow = 0.693 * r2Ohms * cFarads * 1000;
+                const period = tHigh + tLow;
+
+                const elapsed = timestamp - lastToggle;
+                if (ledState && elapsed > tHigh) {
+                    ledState = false;
+                    lastToggle = timestamp;
+                } else if (!ledState && elapsed > tLow) {
+                    ledState = true;
+                    lastToggle = timestamp;
+                }
+            } else {
+                const r1Ohms = r1 * 1000;
+                const cFarads = c * 0.000001;
+                const period = 1.1 * r1Ohms * cFarads * 1000;
+
+                const elapsed = timestamp - lastToggle;
+                if (elapsed > period) {
+                    ledState = !ledState;
+                    lastToggle = timestamp;
+                }
+            }
+
+            const led = document.getElementById('outputLed');
+            led.classList.toggle('on', ledState);
+
+            // Guardar dato para waveform
+            waveformData.push(ledState ? 1 : 0);
+            if (waveformData.length > 200) waveformData.shift();
+        }
+
+        function drawWaveform() {
+            const w = waveformCanvas.width;
+            const h = waveformCanvas.height;
+            waveformCtx.clearRect(0, 0, w, h);
+
+            waveformCtx.fillStyle = '#020617';
+            waveformCtx.fillRect(0, 0, w, h);
+
+            // Cuadrícula
+            waveformCtx.strokeStyle = '#1e293b';
+            waveformCtx.lineWidth = 1;
+            for (let i = 0; i <= 10; i++) {
+                const x = (i / 10) * w;
+                waveformCtx.beginPath();
+                waveformCtx.moveTo(x, 0);
+                waveformCtx.lineTo(x, h);
+                waveformCtx.stroke();
+            }
+
+            // Onda
+            waveformCtx.strokeStyle = '#10b981';
+            waveformCtx.lineWidth = 2;
+            waveformCtx.beginPath();
+
+            for (let i = 0; i < waveformData.length; i++) {
+                const x = (i / 200) * w;
+                const y = waveformData[i] ? h * 0.2 : h * 0.8;
+                if (i === 0) waveformCtx.moveTo(x, y);
+                else waveformCtx.lineTo(x, y);
+            }
+            waveformCtx.stroke();
+
+            // Etiquetas
+            waveformCtx.fillStyle = '#10b981';
+            waveformCtx.font = 'bold 12px Courier New';
+            waveformCtx.textAlign = 'left';
+            waveformCtx.fillText('HIGH', 10, h * 0.25);
+            waveformCtx.fillText('LOW', 10, h * 0.85);
+        }
+
+        function animate(timestamp) {
+            if (!lastToggle) lastToggle = timestamp;
+            updateLED(timestamp);
+            drawWaveform();
+            requestAnimationFrame(animate);
+        }
+
+        // Event listeners
+        ['r1', 'r2', 'capacitor', 'triggerPulse', 'vcc'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calculate);
+        });
+
+        calculate();
+        requestAnimationFrame(animate);
+    </script>
+</body>
+</html>

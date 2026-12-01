@@ -1,0 +1,500 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puesta a Tierra - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #cfd9df 0%, #e2ebf0 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) { .simulator-grid { grid-template-columns: 1fr; } }
+        .canvas-container {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        canvas { width: 100%; height: 400px; display: block; border-radius: 6px; }
+        .controls {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .controls h3 { color: #1e40af; margin-bottom: 1rem; font-size: 1.1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .control-group input[type="range"],
+        .control-group select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+        .control-group input[type="range"] {
+            height: 6px;
+            border-radius: 3px;
+            background: #cbd5e1;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+        }
+        .control-group input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+            border: none;
+        }
+        .control-value {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+        .results-box {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .results-box h3 { color: #065f46; margin-bottom: 1rem; }
+        .result-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .result-label { font-size: 0.9rem; color: #64748b; font-weight: 600; }
+        .result-value { font-size: 1.3rem; font-weight: 800; color: #065f46; }
+        .status-indicator {
+            padding: 0.75rem;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 700;
+            margin-top: 1rem;
+        }
+        .status-good { background: #d1fae5; color: #065f46; border: 2px solid #10b981; }
+        .status-warning { background: #fef3c7; color: #92400e; border: 2px solid #f59e0b; }
+        .status-danger { background: #fee2e2; color: #991b1b; border: 2px solid #ef4444; }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+        .btn-measure {
+            width: 100%;
+            padding: 0.75rem;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+        .btn-measure:hover { background: #059669; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ Sistema de Puesta a Tierra</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 9
+        </div>
+
+        <div class="simulator-grid">
+            <div class="canvas-container">
+                <canvas id="groundCanvas"></canvas>
+            </div>
+
+            <div class="controls">
+                <h3>🎛️ Parámetros del Sistema</h3>
+
+                <div class="control-group">
+                    <label>Tipo de Suelo
+                        <span class="control-value" id="soilValue">Arcilla</span>
+                    </label>
+                    <select id="soilType">
+                        <option value="100">Arena seca (1000 Ω·m)</option>
+                        <option value="500">Arena húmeda (500 Ω·m)</option>
+                        <option value="100" selected>Arcilla (100 Ω·m)</option>
+                        <option value="50">Arcilla húmeda (50 Ω·m)</option>
+                        <option value="20">Tierra negra (20 Ω·m)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Longitud de Varilla (m)
+                        <span class="control-value" id="rodLengthValue">2.4 m</span>
+                    </label>
+                    <input type="range" id="rodLength" min="1" max="6" value="2.4" step="0.3">
+                </div>
+
+                <div class="control-group">
+                    <label>Diámetro de Varilla (cm)
+                        <span class="control-value" id="rodDiameterValue">1.6 cm</span>
+                    </label>
+                    <input type="range" id="rodDiameter" min="0.5" max="5" value="1.6" step="0.1">
+                </div>
+
+                <div class="control-group">
+                    <label>Número de Varillas
+                        <span class="control-value" id="numRodsValue">1</span>
+                    </label>
+                    <input type="range" id="numRods" min="1" max="10" value="1" step="1">
+                </div>
+
+                <div class="control-group">
+                    <label>Distancia entre Varillas (m)
+                        <span class="control-value" id="rodSpacingValue">3 m</span>
+                    </label>
+                    <input type="range" id="rodSpacing" min="1" max="10" value="3" step="0.5">
+                </div>
+
+                <button class="btn-measure" onclick="measureResistance()">
+                    🔍 Medir Resistencia
+                </button>
+            </div>
+        </div>
+
+        <div class="results-box">
+            <h3>📊 Resultados de Medición</h3>
+            <div class="result-item">
+                <span class="result-label">Resistividad del Suelo (ρ)</span>
+                <span class="result-value" id="resistivityResult">100 Ω·m</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Resistencia de una Varilla</span>
+                <span class="result-value" id="singleRodResult">45.2 Ω</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Resistencia Total del Sistema</span>
+                <span class="result-value" id="totalResistanceResult">45.2 Ω</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Valor Recomendado (NEC)</span>
+                <span class="result-value">&lt; 25 Ω</span>
+            </div>
+            <div id="statusIndicator" class="status-indicator status-good">
+                ✅ Sistema dentro de norma
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Fundamentos de Puesta a Tierra</h3>
+            <ul>
+                <li><strong>Objetivo:</strong> Proporcionar un camino seguro para corrientes de falla hacia tierra.</li>
+                <li><strong>Resistividad del suelo (ρ):</strong> Depende del tipo de terreno y humedad.</li>
+                <li><strong>Varilla Copperweld:</strong> Acero recubierto de cobre, la más usada en instalaciones.</li>
+                <li><strong>Sistema múltiple:</strong> Varias varillas conectadas reducen la resistencia total.</li>
+                <li><strong>Norma NEC:</strong> Requiere resistencia menor a 25 Ω para instalaciones residenciales.</li>
+            </ul>
+            <div class="formula">R = (ρ / 2πL) × ln(4L/d) [Fórmula de Dwight]</div>
+            <div class="formula">R_total = R_varilla / √n (aproximado para n varillas)</div>
+            <div class="formula">Donde: ρ = resistividad, L = longitud, d = diámetro, n = número de varillas</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('groundCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        let soilResistivity = 100;
+        let rodLength = 2.4;
+        let rodDiameter = 0.016;
+        let numRods = 1;
+        let rodSpacing = 3;
+        let measuring = false;
+        let measurementProgress = 0;
+
+        document.getElementById('soilType').addEventListener('change', (e) => {
+            soilResistivity = parseFloat(e.target.value);
+            const soilNames = {
+                1000: 'Arena seca',
+                500: 'Arena húmeda',
+                100: 'Arcilla',
+                50: 'Arcilla húmeda',
+                20: 'Tierra negra'
+            };
+            document.getElementById('soilValue').textContent = soilNames[soilResistivity] || 'Personalizado';
+            calculateResistance();
+        });
+
+        document.getElementById('rodLength').addEventListener('input', (e) => {
+            rodLength = parseFloat(e.target.value);
+            document.getElementById('rodLengthValue').textContent = rodLength.toFixed(1) + ' m';
+            calculateResistance();
+        });
+
+        document.getElementById('rodDiameter').addEventListener('input', (e) => {
+            rodDiameter = parseFloat(e.target.value) / 100;
+            document.getElementById('rodDiameterValue').textContent = (rodDiameter * 100).toFixed(1) + ' cm';
+            calculateResistance();
+        });
+
+        document.getElementById('numRods').addEventListener('input', (e) => {
+            numRods = parseInt(e.target.value);
+            document.getElementById('numRodsValue').textContent = numRods;
+            calculateResistance();
+        });
+
+        document.getElementById('rodSpacing').addEventListener('input', (e) => {
+            rodSpacing = parseFloat(e.target.value);
+            document.getElementById('rodSpacingValue').textContent = rodSpacing.toFixed(1) + ' m';
+            calculateResistance();
+        });
+
+        function calculateResistance() {
+            const L = rodLength;
+            const d = rodDiameter;
+            const rho = soilResistivity;
+
+            const singleRodResistance = (rho / (2 * Math.PI * L)) * Math.log((4 * L) / d);
+            const totalResistance = singleRodResistance / Math.sqrt(numRods);
+
+            document.getElementById('resistivityResult').textContent = rho + ' Ω·m';
+            document.getElementById('singleRodResult').textContent = singleRodResistance.toFixed(1) + ' Ω';
+            document.getElementById('totalResistanceResult').textContent = totalResistance.toFixed(1) + ' Ω';
+
+            const statusIndicator = document.getElementById('statusIndicator');
+            if (totalResistance < 25) {
+                statusIndicator.className = 'status-indicator status-good';
+                statusIndicator.textContent = '✅ Sistema dentro de norma (< 25 Ω)';
+            } else if (totalResistance < 50) {
+                statusIndicator.className = 'status-indicator status-warning';
+                statusIndicator.textContent = '⚠️ Resistencia alta - considerar más varillas';
+            } else {
+                statusIndicator.className = 'status-indicator status-danger';
+                statusIndicator.textContent = '❌ Fuera de norma - mejorar sistema';
+            }
+        }
+
+        function measureResistance() {
+            measuring = true;
+            measurementProgress = 0;
+            const btn = document.querySelector('.btn-measure');
+            btn.textContent = '⏳ Midiendo...';
+            btn.disabled = true;
+
+            const interval = setInterval(() => {
+                measurementProgress += 0.02;
+                if (measurementProgress >= 1) {
+                    clearInterval(interval);
+                    measuring = false;
+                    btn.textContent = '🔍 Medir Resistencia';
+                    btn.disabled = false;
+                    calculateResistance();
+                }
+            }, 50);
+        }
+
+        function drawGround() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const groundLevel = canvas.height * 0.4;
+            const centerX = canvas.width / 2;
+
+            // Cielo
+            const skyGradient = ctx.createLinearGradient(0, 0, 0, groundLevel);
+            skyGradient.addColorStop(0, '#87ceeb');
+            skyGradient.addColorStop(1, '#e0f6ff');
+            ctx.fillStyle = skyGradient;
+            ctx.fillRect(0, 0, canvas.width, groundLevel);
+
+            // Tierra
+            const groundGradient = ctx.createLinearGradient(0, groundLevel, 0, canvas.height);
+            groundGradient.addColorStop(0, '#8b6f47');
+            groundGradient.addColorStop(0.3, '#6b5437');
+            groundGradient.addColorStop(1, '#4a3728');
+            ctx.fillStyle = groundGradient;
+            ctx.fillRect(0, groundLevel, canvas.width, canvas.height - groundLevel);
+
+            // Línea de superficie
+            ctx.strokeStyle = '#5d4e37';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(0, groundLevel);
+            ctx.lineTo(canvas.width, groundLevel);
+            ctx.stroke();
+
+            // Casa (símbolo)
+            ctx.fillStyle = '#f5f5dc';
+            ctx.fillRect(centerX - 80, groundLevel - 100, 160, 100);
+            ctx.fillStyle = '#8b4513';
+            ctx.beginPath();
+            ctx.moveTo(centerX - 90, groundLevel - 100);
+            ctx.lineTo(centerX, groundLevel - 150);
+            ctx.lineTo(centerX + 90, groundLevel - 100);
+            ctx.closePath();
+            ctx.fill();
+
+            // Cable de tierra
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 4;
+            ctx.setLineDash([10, 5]);
+            ctx.beginPath();
+            ctx.moveTo(centerX, groundLevel - 50);
+            ctx.lineTo(centerX, groundLevel + 20);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Varillas de tierra
+            const rodPixelLength = rodLength * 40;
+            const rodWidth = 8;
+            const startX = centerX - ((numRods - 1) * rodSpacing * 20) / 2;
+
+            for (let i = 0; i < numRods; i++) {
+                const rodX = startX + i * rodSpacing * 20;
+
+                // Varilla
+                const rodGradient = ctx.createLinearGradient(rodX - rodWidth/2, groundLevel, rodX + rodWidth/2, groundLevel);
+                rodGradient.addColorStop(0, '#b87333');
+                rodGradient.addColorStop(0.5, '#da8a4a');
+                rodGradient.addColorStop(1, '#8b5a2b');
+                ctx.fillStyle = rodGradient;
+                ctx.fillRect(rodX - rodWidth/2, groundLevel, rodWidth, rodPixelLength);
+
+                // Cabeza de varilla
+                ctx.fillStyle = '#cd7f32';
+                ctx.fillRect(rodX - rodWidth, groundLevel - 5, rodWidth * 2, 10);
+
+                // Efecto de medición
+                if (measuring) {
+                    const pulseRadius = 30 + measurementProgress * 50;
+                    const pulseAlpha = 1 - measurementProgress;
+                    ctx.strokeStyle = `rgba(16, 185, 129, ${pulseAlpha})`;
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.arc(rodX, groundLevel + rodPixelLength/2, pulseRadius, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+            }
+
+            // Símbolo de tierra
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 3;
+            const symbolY = groundLevel + rodPixelLength + 30;
+            for (let i = 0; i < 3; i++) {
+                const symbolWidth = 40 - i * 10;
+                ctx.beginPath();
+                ctx.moveTo(centerX - symbolWidth/2, symbolY + i * 10);
+                ctx.lineTo(centerX + symbolWidth/2, symbolY + i * 10);
+                ctx.stroke();
+            }
+
+            // Etiquetas
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 14px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('VARILLA DE TIERRA', centerX, groundLevel + rodPixelLength + 60);
+            ctx.fillText(rodLength.toFixed(1) + ' m de longitud', centerX, groundLevel + rodPixelLength + 80);
+
+            ctx.fillStyle = '#10b981';
+            ctx.fillText('SÍMBOLO DE TIERRA', centerX, symbolY + 50);
+
+            // Información del suelo
+            ctx.fillStyle = '#6b5437';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('Tipo de suelo: ' + document.getElementById('soilValue').textContent, 20, canvas.height - 20);
+            ctx.fillText('Resistividad: ' + soilResistivity + ' Ω·m', 20, canvas.height - 5);
+        }
+
+        function animate() {
+            drawGround();
+            requestAnimationFrame(animate);
+        }
+
+        calculateResistance();
+        animate();
+    </script>
+</body>
+</html>

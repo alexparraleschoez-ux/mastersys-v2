@@ -1,0 +1,557 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amplificadores Operacionales - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .config-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .config-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 0.75rem;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .config-btn:hover { border-color: #1e40af; }
+        .config-btn.active {
+            background: #1e40af;
+            color: white;
+            border-color: #1e40af;
+        }
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) { .simulator-grid { grid-template-columns: 1fr; } }
+        .circuit-visual {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 2rem;
+            color: white;
+        }
+        .circuit-visual h3 { color: #fbbf24; margin-bottom: 1rem; text-align: center; }
+        canvas { width: 100%; height: 300px; display: block; border-radius: 6px; }
+        .controls-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .control-group input[type="range"],
+        .control-group input[type="number"] {
+            width: 100%;
+            padding: 0.5rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+        }
+        .control-group input[type="range"] {
+            height: 6px;
+            border-radius: 3px;
+            background: #cbd5e1;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            padding: 0;
+        }
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+        }
+        .control-group input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+            border: none;
+        }
+        .control-value {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+        .results-box {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .results-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .result-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .result-label { font-size: 0.9rem; color: #64748b; font-weight: 600; }
+        .result-value { font-size: 1.3rem; font-weight: 800; color: #1e40af; }
+        .waveform-display {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .waveform-display h4 { color: #fbbf24; margin-bottom: 0.5rem; }
+        canvas.waveform { width: 100%; height: 150px; display: block; }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📈 Amplificadores Operacionales</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 1
+        </div>
+
+        <div class="config-selector">
+            <button class="config-btn active" onclick="selectConfig('inverting')">Inversor</button>
+            <button class="config-btn" onclick="selectConfig('noninverting')">No Inversor</button>
+            <button class="config-btn" onclick="selectConfig('follower')">Seguidor</button>
+        </div>
+
+        <div class="simulator-grid">
+            <div class="circuit-visual">
+                <h3>🔌 Circuito: <span id="configName">Inversor</span></h3>
+                <canvas id="circuitCanvas"></canvas>
+            </div>
+
+            <div class="controls-box">
+                <h3>🎛️ Parámetros</h3>
+
+                <div class="control-group">
+                    <label>Resistencia R1 (kΩ)
+                        <span class="control-value" id="r1Value">10 kΩ</span>
+                    </label>
+                    <input type="range" id="r1" min="1" max="100" value="10" step="1">
+                </div>
+
+                <div class="control-group" id="r2Group">
+                    <label>Resistencia R2 (kΩ)
+                        <span class="control-value" id="r2Value">100 kΩ</span>
+                    </label>
+                    <input type="range" id="r2" min="1" max="1000" value="100" step="10">
+                </div>
+
+                <div class="control-group">
+                    <label>Voltaje de Entrada (mV)
+                        <span class="control-value" id="vinValue">100 mV</span>
+                    </label>
+                    <input type="range" id="vin" min="-500" max="500" value="100" step="10">
+                </div>
+
+                <div class="control-group">
+                    <label>Voltaje de Alimentación (±V)
+                        <span class="control-value" id="vccValue">15 V</span>
+                    </label>
+                    <input type="range" id="vcc" min="5" max="18" value="15" step="1">
+                </div>
+            </div>
+        </div>
+
+        <div class="results-box">
+            <h3>📊 Resultados</h3>
+            <div class="result-item">
+                <span class="result-label">Ganancia (Av)</span>
+                <span class="result-value" id="gainResult">-10</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Voltaje de Salida (Vout)</span>
+                <span class="result-value" id="voutResult">-1.00 V</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Corriente de Entrada</span>
+                <span class="result-value" id="iinResult">10.0 μA</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Estado</span>
+                <span class="result-value" id="statusResult" style="color: #10b981;">✓ Lineal</span>
+            </div>
+        </div>
+
+        <div class="waveform-display">
+            <h4>📉 Formas de Onda (Entrada vs Salida)</h4>
+            <canvas id="waveformCanvas" class="waveform"></canvas>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Configuraciones del Op-Amp</h3>
+            <ul>
+                <li><strong>Inversor:</strong> La señal de salida está desfasada 180° respecto a la entrada. Ganancia = -R2/R1.</li>
+                <li><strong>No Inversor:</strong> La salida está en fase con la entrada. Ganancia = 1 + (R2/R1).</li>
+                <li><strong>Seguidor de Voltaje:</strong> Ganancia = 1. La salida replica exactamente la entrada (buffer).</li>
+                <li><strong>Saturación:</strong> Si |Vout| > Vcc, el op-amp satura y la salida se limita a ±Vcc.</li>
+            </ul>
+            <div class="formula">Inversor: Av = -R2/R1</div>
+            <div class="formula">No Inversor: Av = 1 + (R2/R1)</div>
+            <div class="formula">Seguidor: Av = 1, Vout = Vin</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const circuitCanvas = document.getElementById('circuitCanvas');
+        const circuitCtx = circuitCanvas.getContext('2d');
+        const waveformCanvas = document.getElementById('waveformCanvas');
+        const waveformCtx = waveformCanvas.getContext('2d');
+
+        let currentConfig = 'inverting';
+        let time = 0;
+
+        function resizeCanvases() {
+            circuitCanvas.width = circuitCanvas.offsetWidth;
+            circuitCanvas.height = circuitCanvas.offsetHeight;
+            waveformCanvas.width = waveformCanvas.offsetWidth;
+            waveformCanvas.height = waveformCanvas.offsetHeight;
+        }
+        resizeCanvases();
+        window.addEventListener('resize', resizeCanvases);
+
+        function selectConfig(config) {
+            currentConfig = config;
+            document.querySelectorAll('.config-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const names = {
+                'inverting': 'Inversor',
+                'noninverting': 'No Inversor',
+                'follower': 'Seguidor'
+            };
+            document.getElementById('configName').textContent = names[config];
+
+            // Ocultar R2 en modo seguidor
+            const r2Group = document.getElementById('r2Group');
+            if (config === 'follower') {
+                r2Group.style.display = 'none';
+            } else {
+                r2Group.style.display = 'block';
+            }
+
+            calculate();
+        }
+
+        function calculate() {
+            const r1 = parseInt(document.getElementById('r1').value);
+            const r2 = parseInt(document.getElementById('r2').value);
+            const vin = parseInt(document.getElementById('vin').value);
+            const vcc = parseInt(document.getElementById('vcc').value);
+
+            document.getElementById('r1Value').textContent = r1 + ' kΩ';
+            document.getElementById('r2Value').textContent = r2 + ' kΩ';
+            document.getElementById('vinValue').textContent = vin + ' mV';
+            document.getElementById('vccValue').textContent = vcc + ' V';
+
+            let gain = 0;
+            if (currentConfig === 'inverting') {
+                gain = -(r2 / r1);
+            } else if (currentConfig === 'noninverting') {
+                gain = 1 + (r2 / r1);
+            } else {
+                gain = 1;
+            }
+
+            const vinVolts = vin / 1000;
+            let vout = gain * vinVolts;
+            const isSaturated = Math.abs(vout) > vcc;
+            if (isSaturated) {
+                vout = vout > 0 ? vcc : -vcc;
+            }
+
+            const iin = (vinVolts / (r1 * 1000)) * 1000000; // en μA
+
+            document.getElementById('gainResult').textContent = gain.toFixed(2);
+            document.getElementById('voutResult').textContent = vout.toFixed(2) + ' V';
+            document.getElementById('iinResult').textContent = iin.toFixed(2) + ' μA';
+
+            const statusEl = document.getElementById('statusResult');
+            if (isSaturated) {
+                statusEl.textContent = '⚠ Saturado';
+                statusEl.style.color = '#ef4444';
+            } else {
+                statusEl.textContent = '✓ Lineal';
+                statusEl.style.color = '#10b981';
+            }
+        }
+
+        function drawCircuit() {
+            const ctx = circuitCtx;
+            const w = circuitCanvas.width;
+            const h = circuitCanvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const cx = w / 2;
+            const cy = h / 2;
+
+            // Triángulo del Op-Amp
+            ctx.fillStyle = '#1e293b';
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(cx - 80, cy - 60);
+            ctx.lineTo(cx - 80, cy + 60);
+            ctx.lineTo(cx + 80, cy);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Etiquetas + y -
+            ctx.fillStyle = '#10b981';
+            ctx.font = 'bold 20px Arial';
+            ctx.fillText('+', cx - 70, cy + 20);
+            ctx.fillStyle = '#ef4444';
+            ctx.fillText('-', cx - 70, cy - 10);
+
+            // Líneas de entrada
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(20, cy - 30);
+            ctx.lineTo(cx - 80, cy - 30);
+            ctx.moveTo(20, cy + 30);
+            ctx.lineTo(cx - 80, cy + 30);
+            ctx.stroke();
+
+            // Línea de salida
+            ctx.beginPath();
+            ctx.moveTo(cx + 80, cy);
+            ctx.lineTo(w - 20, cy);
+            ctx.stroke();
+
+            // Etiquetas
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 14px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('Vin', 25, cy - 40);
+            ctx.fillText('Vout', w - 70, cy - 10);
+
+            // Resistencias (solo si no es seguidor)
+            if (currentConfig !== 'follower') {
+                const r1 = parseInt(document.getElementById('r1').value);
+                const r2 = parseInt(document.getElementById('r2').value);
+
+                // R1 en entrada
+                ctx.strokeStyle = '#3b82f6';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                for (let i = 0; i < 6; i++) {
+                    const x = 60 + i * 15;
+                    const y = cy - 30 + (i % 2 === 0 ? -10 : 10);
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                ctx.fillStyle = '#3b82f6';
+                ctx.fillText('R1=' + r1 + 'k', 50, cy - 50);
+
+                // R2 en feedback
+                ctx.strokeStyle = '#10b981';
+                ctx.beginPath();
+                for (let i = 0; i < 6; i++) {
+                    const x = cx + 20 + i * 15;
+                    const y = cy - 80 + (i % 2 === 0 ? -10 : 10);
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                ctx.fillStyle = '#10b981';
+                ctx.fillText('R2=' + r2 + 'k', cx + 30, cy - 100);
+
+                // Línea de feedback
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                ctx.moveTo(w - 40, cy);
+                ctx.lineTo(w - 40, cy - 80);
+                ctx.lineTo(cx + 80, cy - 80);
+                ctx.lineTo(cx - 80, cy - 30);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+
+            // Alimentación
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - 60);
+            ctx.lineTo(cx, cy - 100);
+            ctx.moveTo(cx, cy + 60);
+            ctx.lineTo(cx, cy + 100);
+            ctx.stroke();
+            ctx.fillStyle = '#f59e0b';
+            ctx.fillText('+Vcc', cx + 10, cy - 100);
+            ctx.fillText('-Vcc', cx + 10, cy + 110);
+        }
+
+        function drawWaveform() {
+            const ctx = waveformCtx;
+            const w = waveformCanvas.width;
+            const h = waveformCanvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const vin = parseInt(document.getElementById('vin').value);
+            const vcc = parseInt(document.getElementById('vcc').value);
+            const r1 = parseInt(document.getElementById('r1').value);
+            const r2 = parseInt(document.getElementById('r2').value);
+
+            let gain = 0;
+            if (currentConfig === 'inverting') gain = -(r2 / r1);
+            else if (currentConfig === 'noninverting') gain = 1 + (r2 / r1);
+            else gain = 1;
+
+            const vinVolts = vin / 1000;
+            let vout = gain * vinVolts;
+            if (Math.abs(vout) > vcc) vout = vout > 0 ? vcc : -vcc;
+
+            const midY = h / 2;
+            const amplitude = Math.min(Math.abs(vinVolts) * 30, 50);
+            const outAmplitude = Math.min(Math.abs(vout) * 30, h/2 - 10);
+
+            // Eje central
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(0, midY);
+            ctx.lineTo(w, midY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Onda de entrada (azul)
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (let x = 0; x < w; x++) {
+                const y = midY - amplitude * Math.sin((x / w) * Math.PI * 4 + time);
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            // Onda de salida (verde/rojo según fase)
+            ctx.strokeStyle = currentConfig === 'inverting' ? '#ef4444' : '#10b981';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (let x = 0; x < w; x++) {
+                const phase = currentConfig === 'inverting' ? Math.PI : 0;
+                const y = midY - outAmplitude * Math.sin((x / w) * Math.PI * 4 + time + phase);
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            // Leyenda
+            ctx.fillStyle = '#3b82f6';
+            ctx.font = 'bold 12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('─ Entrada (Vin)', 10, 20);
+            ctx.fillStyle = currentConfig === 'inverting' ? '#ef4444' : '#10b981';
+            ctx.fillText('─ Salida (Vout)', 10, 40);
+
+            time += 0.05;
+        }
+
+        function animate() {
+            drawCircuit();
+            drawWaveform();
+            requestAnimationFrame(animate);
+        }
+
+        // Event listeners
+        ['r1', 'r2', 'vin', 'vcc'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calculate);
+        });
+
+        calculate();
+        animate();
+    </script>
+</body>
+</html>

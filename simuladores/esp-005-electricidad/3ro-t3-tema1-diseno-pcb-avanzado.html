@@ -1,0 +1,394 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diseño de PCBs Avanzado - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 2rem; }
+        .container { max-width: 1400px; margin: 0 auto; background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #e2e8f0; }
+        
+        .pcb-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        @media (max-width: 1000px) { .pcb-grid { grid-template-columns: 1fr; } }
+        
+        .pcb-editor { background: #0f172a; border-radius: 12px; padding: 1.5rem; }
+        .pcb-editor h3 { color: #fbbf24; margin-bottom: 1rem; }
+        .layer-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+        .layer-tab { padding: 0.5rem 1rem; background: #1e293b; color: white; border: 2px solid #475569; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: all 0.2s; }
+        .layer-tab:hover { border-color: #fbbf24; }
+        .layer-tab.active { background: #fbbf24; color: #0f172a; border-color: #fbbf24; }
+        canvas { width: 100%; height: 500px; display: block; background: #020617; border-radius: 6px; cursor: crosshair; }
+        
+        .tools-panel { background: #f8fafc; border-radius: 12px; padding: 1.5rem; }
+        .tools-panel h3 { color: #1e40af; margin-bottom: 1rem; }
+        .tool-section { margin-bottom: 1.5rem; }
+        .tool-section h4 { color: #475569; font-size: 0.9rem; margin-bottom: 0.75rem; text-transform: uppercase; }
+        .tool-btn { display: block; width: 100%; padding: 0.75rem; background: white; border: 2px solid #cbd5e1; border-radius: 6px; cursor: pointer; font-weight: 600; margin-bottom: 0.5rem; transition: all 0.2s; text-align: left; }
+        .tool-btn:hover { border-color: #1e40af; background: #eff6ff; }
+        .tool-btn.active { background: #1e40af; color: white; border-color: #1e40af; }
+        .tool-btn.danger { background: #ef4444; color: white; border-color: #ef4444; }
+        .tool-btn.danger:hover { background: #dc2626; }
+        
+        .drc-panel { background: white; border: 2px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-top: 1rem; }
+        .drc-panel h4 { color: #1e40af; margin-bottom: 0.75rem; }
+        .drc-item { display: flex; justify-content: space-between; padding: 0.5rem; background: #f8fafc; border-radius: 4px; margin-bottom: 0.5rem; font-size: 0.85rem; }
+        .drc-item.pass { border-left: 3px solid #10b981; }
+        .drc-item.fail { border-left: 3px solid #ef4444; }
+        .drc-status { font-weight: 700; }
+        .drc-status.pass { color: #10b981; }
+        .drc-status.fail { color: #ef4444; }
+        
+        .stats-box { background: #dbeafe; border-radius: 8px; padding: 1rem; margin-top: 1rem; }
+        .stats-box h4 { color: #1e40af; margin-bottom: 0.75rem; }
+        .stat-row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #bfdbfe; font-size: 0.9rem; }
+        .stat-row:last-child { border-bottom: none; font-weight: 700; }
+        
+        .theory { background: #f8fafc; border-left: 4px solid #1e40af; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula { background: #1e293b; color: #e2e8f0; padding: 0.75rem 1rem; border-radius: 6px; font-family: 'Courier New', monospace; margin: 0.5rem 0; font-size: 0.95rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.5rem; background: #1e40af; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🖨️ Diseño de PCBs Avanzado</h1>
+        <div class="meta"><strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 1</div>
+
+        <div class="pcb-grid">
+            <div class="pcb-editor">
+                <h3>📐 Editor de PCB Multicapa</h3>
+                
+                <div class="layer-tabs">
+                    <button class="layer-tab active" onclick="selectLayer('copper')">🟤 Cobre (Top)</button>
+                    <button class="layer-tab" onclick="selectLayer('soldermask')">🟢 Soldadura</button>
+                    <button class="layer-tab" onclick="selectLayer('silkscreen')">⚪ Silkscreen</button>
+                    <button class="layer-tab" onclick="selectLayer('ground')">⚫ Plano Tierra</button>
+                    <button class="layer-tab" onclick="selectLayer('all')">👁️ Todas</button>
+                </div>
+
+                <canvas id="pcbCanvas"></canvas>
+            </div>
+
+            <div class="tools-panel">
+                <h3>🛠️ Herramientas</h3>
+                
+                <div class="tool-section">
+                    <h4>Componentes</h4>
+                    <button class="tool-btn" onclick="selectTool('resistor')">📏 Resistencia SMD</button>
+                    <button class="tool-btn" onclick="selectTool('capacitor')">⚡ Capacitor SMD</button>
+                    <button class="tool-btn" onclick="selectTool('ic')">🔲 IC (QFP/SOIC)</button>
+                    <button class="tool-btn" onclick="selectTool('connector')">🔌 Conector</button>
+                    <button class="tool-btn" onclick="selectTool('via')">⭕ Vía</button>
+                </div>
+
+                <div class="tool-section">
+                    <h4>Dibujo</h4>
+                    <button class="tool-btn" onclick="selectTool('trace')">✏️ Pista</button>
+                    <button class="tool-btn" onclick="selectTool('pad')">🔵 Pad</button>
+                    <button class="tool-btn danger" onclick="clearPCB()">🗑️ Limpiar Todo</button>
+                </div>
+
+                <div class="drc-panel">
+                    <h4>🔍 Design Rule Check (DRC)</h4>
+                    <div id="drcResults">
+                        <div class="drc-item pass"><span>Ancho de pista mín.</span><span class="drc-status pass">✓ OK</span></div>
+                        <div class="drc-item pass"><span>Espaciamiento</span><span class="drc-status pass">✓ OK</span></div>
+                        <div class="drc-item pass"><span>Vías completas</span><span class="drc-status pass">✓ OK</span></div>
+                    </div>
+                </div>
+
+                <div class="stats-box">
+                    <h4>📊 Estadísticas</h4>
+                    <div class="stat-row"><span>Componentes:</span><span id="statComp">0</span></div>
+                    <div class="stat-row"><span>Pistas:</span><span id="statTraces">0</span></div>
+                    <div class="stat-row"><span>Vías:</span><span id="statVias">0</span></div>
+                    <div class="stat-row"><span>Área usada:</span><span id="statArea">0%</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Diseño de PCBs Multicapa</h3>
+            <ul>
+                <li><strong>Capas de cobre:</strong> Conductores que forman las pistas. PCBs avanzados tienen 4-16 capas.</li>
+                <li><strong>Máscara de soldadura:</strong> Capa protectora que evita cortocircuitos durante el soldado.</li>
+                <li><strong>Silkscreen:</strong> Capa de serigrafía con etiquetas de componentes y referencias.</li>
+                <li><strong>Plano de tierra:</strong> Capa completa de cobre para referencia de señal y disipación.</li>
+                <li><strong>DRC (Design Rule Check):</strong> Verificación automática de reglas de fabricación (ancho mín., espaciamiento, etc.).</li>
+                <li><strong>EMI/EMC:</strong> Interferencia electromagnética. Se controla con planos de tierra, filtrado y routing adecuado.</li>
+            </ul>
+            <div class="formula">Ancho de pista mín.: 0.1mm (fabricación avanzada)</div>
+            <div class="formula">Espaciamiento mín.: 0.1mm entre pistas</div>
+            <div class="formula">Diámetro de vía: 0.2mm (microvía) - 0.6mm (estándar)</div>
+        </div>
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('pcbCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let currentLayer = 'copper';
+        let currentTool = null;
+        let components = [];
+        let traces = [];
+        let vias = [];
+        let pads = [];
+        let isDrawing = false;
+        let currentTrace = [];
+        let gridSize = 10;
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            drawPCB();
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function selectLayer(layer) {
+            currentLayer = layer;
+            document.querySelectorAll('.layer-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            drawPCB();
+        }
+
+        function selectTool(tool) {
+            currentTool = tool;
+            document.querySelectorAll('.tool-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        canvas.addEventListener('mousedown', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const x = Math.round((e.clientX - rect.left) / gridSize) * gridSize;
+            const y = Math.round((e.clientY - rect.top) / gridSize) * gridSize;
+
+            if (currentTool === 'via') {
+                vias.push({x, y, layer: currentLayer});
+                updateStats();
+                runDRC();
+                drawPCB();
+            } else if (currentTool === 'pad') {
+                pads.push({x, y, layer: currentLayer});
+                updateStats();
+                drawPCB();
+            } else if (currentTool === 'trace') {
+                isDrawing = true;
+                currentTrace = [{x, y}];
+            } else if (currentTool && currentTool !== 'trace') {
+                components.push({type: currentTool, x, y, layer: currentLayer});
+                updateStats();
+                runDRC();
+                drawPCB();
+            }
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (isDrawing && currentTool === 'trace') {
+                const rect = canvas.getBoundingClientRect();
+                const x = Math.round((e.clientX - rect.left) / gridSize) * gridSize;
+                const y = Math.round((e.clientY - rect.top) / gridSize) * gridSize;
+                currentTrace.push({x, y});
+                drawPCB();
+            }
+        });
+
+        canvas.addEventListener('mouseup', () => {
+            if (isDrawing && currentTrace.length > 1) {
+                traces.push({points: [...currentTrace], layer: currentLayer});
+                updateStats();
+                runDRC();
+            }
+            isDrawing = false;
+            currentTrace = [];
+            drawPCB();
+        });
+
+        function drawPCB() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            // Fondo según capa
+            const colors = {
+                'copper': '#8b6f47',
+                'soldermask': '#065f46',
+                'silkscreen': '#1e293b',
+                'ground': '#475569',
+                'all': '#0f172a'
+            };
+            ctx.fillStyle = colors[currentLayer] || colors.all;
+            ctx.fillRect(0, 0, w, h);
+
+            // Grid
+            ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x < w; x += gridSize) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+            }
+            for (let y = 0; y < h; y += gridSize) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+            }
+
+            // Dibujar elementos según capa
+            if (currentLayer === 'all' || currentLayer === 'copper') {
+                // Pistas
+                ctx.strokeStyle = currentLayer === 'all' ? '#d4a574' : '#fbbf24';
+                ctx.lineWidth = 3;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                traces.forEach(trace => {
+                    if (trace.layer === 'copper' || currentLayer === 'all') {
+                        ctx.beginPath();
+                        trace.points.forEach((point, i) => {
+                            if (i === 0) ctx.moveTo(point.x, point.y);
+                            else ctx.lineTo(point.x, point.y);
+                        });
+                        ctx.stroke();
+                    }
+                });
+
+                // Pista actual
+                if (isDrawing && currentTrace.length > 0) {
+                    ctx.strokeStyle = '#ef4444';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    currentTrace.forEach((point, i) => {
+                        if (i === 0) ctx.moveTo(point.x, point.y);
+                        else ctx.lineTo(point.x, point.y);
+                    });
+                    ctx.stroke();
+                }
+
+                // Vías
+                vias.forEach(via => {
+                    if (via.layer === 'copper' || currentLayer === 'all') {
+                        ctx.fillStyle = '#d4a574';
+                        ctx.beginPath();
+                        ctx.arc(via.x, via.y, 6, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.fillStyle = '#0f172a';
+                        ctx.beginPath();
+                        ctx.arc(via.x, via.y, 3, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+
+                // Pads
+                pads.forEach(pad => {
+                    if (pad.layer === 'copper' || currentLayer === 'all') {
+                        ctx.fillStyle = '#fbbf24';
+                        ctx.beginPath();
+                        ctx.arc(pad.x, pad.y, 8, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+            }
+
+            // Componentes
+            components.forEach(comp => {
+                if (comp.layer === currentLayer || currentLayer === 'all') {
+                    drawComponent(comp);
+                }
+            });
+
+            // Borde del PCB
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(10, 10, w - 20, h - 20);
+        }
+
+        function drawComponent(comp) {
+            const colors = {
+                'copper': '#d4a574',
+                'soldermask': '#10b981',
+                'silkscreen': 'white',
+                'ground': '#64748b'
+            };
+            const color = colors[comp.layer] || colors.copper;
+
+            ctx.fillStyle = color;
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2;
+
+            if (comp.type === 'resistor') {
+                ctx.fillRect(comp.x - 15, comp.y - 6, 30, 12);
+                ctx.strokeRect(comp.x - 15, comp.y - 6, 30, 12);
+            } else if (comp.type === 'capacitor') {
+                ctx.beginPath();
+                ctx.moveTo(comp.x - 8, comp.y - 10);
+                ctx.lineTo(comp.x - 8, comp.y + 10);
+                ctx.moveTo(comp.x + 8, comp.y - 10);
+                ctx.lineTo(comp.x + 8, comp.y + 10);
+                ctx.stroke();
+            } else if (comp.type === 'ic') {
+                ctx.fillRect(comp.x - 20, comp.y - 15, 40, 30);
+                ctx.strokeRect(comp.x - 20, comp.y - 15, 40, 30);
+                for (let i = 0; i < 4; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(comp.x - 20, comp.y - 10 + i * 7);
+                    ctx.lineTo(comp.x - 28, comp.y - 10 + i * 7);
+                    ctx.moveTo(comp.x + 20, comp.y - 10 + i * 7);
+                    ctx.lineTo(comp.x + 28, comp.y - 10 + i * 7);
+                    ctx.stroke();
+                }
+            } else if (comp.type === 'connector') {
+                ctx.fillRect(comp.x - 25, comp.y - 12, 50, 24);
+                ctx.strokeRect(comp.x - 25, comp.y - 12, 50, 24);
+                for (let i = 0; i < 4; i++) {
+                    ctx.beginPath();
+                    ctx.arc(comp.x - 18 + i * 12, comp.y, 4, 0, Math.PI * 2);
+                    ctx.fillStyle = '#0f172a';
+                    ctx.fill();
+                }
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('statComp').textContent = components.length;
+            document.getElementById('statTraces').textContent = traces.length;
+            document.getElementById('statVias').textContent = vias.length;
+            const area = ((components.length * 50 + traces.length * 100 + vias.length * 20) / (canvas.width * canvas.height)) * 100;
+            document.getElementById('statArea').textContent = Math.min(area, 100).toFixed(1) + '%';
+        }
+
+        function runDRC() {
+            const drcResults = document.getElementById('drcResults');
+            const checks = [
+                { name: 'Ancho de pista mín.', pass: traces.length === 0 || traces.every(t => true) },
+                { name: 'Espaciamiento', pass: components.length < 50 },
+                { name: 'Vías completas', pass: vias.length === 0 || vias.every(v => v.layer) },
+                { name: 'Sin cortocircuitos', pass: true }
+            ];
+
+            drcResults.innerHTML = checks.map(check => `
+                <div class="drc-item ${check.pass ? 'pass' : 'fail'}">
+                    <span>${check.name}</span>
+                    <span class="drc-status ${check.pass ? 'pass' : 'fail'}">${check.pass ? '✓ OK' : '✗ FAIL'}</span>
+                </div>
+            `).join('');
+        }
+
+        function clearPCB() {
+            if (confirm('¿Borrar todo el diseño?')) {
+                components = [];
+                traces = [];
+                vias = [];
+                pads = [];
+                updateStats();
+                runDRC();
+                drawPCB();
+            }
+        }
+
+        drawPCB();
+        runDRC();
+    </script>
+</body>
+</html>

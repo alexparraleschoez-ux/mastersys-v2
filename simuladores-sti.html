@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soporte Técnico Informático | MasterSys</title>
+    <link rel="icon" type="image/x-icon" href="MasterSys.ico">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a;
+            color: white;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .header {
+            max-width: 1400px;
+            margin: 0 auto 2rem auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .header h1 {
+            color: #f59e0b;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-back {
+            padding: 0.75rem 1.5rem;
+            background: #b45309;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #92400e; }
+
+        .module-info {
+            max-width: 1400px;
+            margin: 0 auto 2rem auto;
+            background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .module-icon { font-size: 3rem; }
+        .module-details h2 { color: white; font-size: 1.4rem; margin-bottom: 0.5rem; }
+        .module-details p { color: #fef3c7; font-size: 0.95rem; }
+        .module-badge {
+            margin-left: auto;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .simulators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .sim-card {
+            background: #1e293b;
+            border: 2px solid #334155;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        .sim-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #f59e0b, #ef4444);
+        }
+        .sim-card:hover {
+            transform: translateY(-5px);
+            border-color: #f59e0b;
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.2);
+        }
+        .sim-card.featured {
+            border-color: #f59e0b;
+            background: linear-gradient(135deg, #1e293b 0%, #78350f 100%);
+        }
+        .sim-card.featured::before {
+            background: linear-gradient(90deg, #fbbf24, #ef4444);
+            height: 5px;
+        }
+
+        .sim-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        .sim-icon { font-size: 2rem; }
+        .sim-title { font-size: 1.2rem; font-weight: 700; color: #fbbf24; }
+        .sim-card.featured .sim-title { color: #fbbf24; }
+
+        .sim-badges {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .badge {
+            padding: 0.25rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+        .badge-module { background: #b45309; color: white; }
+        .badge-topic { background: #dc2626; color: white; }
+        .badge-download { background: #ef4444; color: white; }
+        .badge-portable { background: #10b981; color: white; }
+        .badge-web { background: #3b82f6; color: white; }
+        .badge-usb { background: #8b5cf6; color: white; }
+        .badge-featured { background: #fbbf24; color: #0f172a; }
+
+        .sim-description {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .sim-skills {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+        .sim-skills h4 {
+            color: #10b981;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .sim-skills ul { list-style: none; padding: 0; }
+        .sim-skills li {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            padding: 0.2rem 0;
+            padding-left: 1rem;
+            position: relative;
+        }
+        .sim-skills li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #f59e0b;
+        }
+
+        .sim-requirements {
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 3px solid #f59e0b;
+            border-radius: 0 8px 8px 0;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.25rem;
+            font-size: 0.85rem;
+            color: #fcd34d;
+            line-height: 1.5;
+        }
+        .sim-requirements strong { color: #fbbf24; }
+        .sim-requirements.info {
+            background: rgba(16, 185, 129, 0.1);
+            border-left-color: #10b981;
+            color: #6ee7b7;
+        }
+        .sim-requirements.info strong { color: #10b981; }
+
+        .btn-open {
+            width: 100%;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: white;
+        }
+        .btn-open:hover { transform: scale(1.02); }
+        .btn-open.download { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+        .btn-open.download:hover { box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4); }
+        .btn-open.portable { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .btn-open.portable:hover { box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4); }
+        .btn-open.web { background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%); }
+        .btn-open.web:hover { box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4); }
+        .btn-open.usb { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); }
+        .btn-open.usb:hover { box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4); }
+        .btn-open.featured { background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%); }
+        .btn-open.featured:hover { box-shadow: 0 5px 15px rgba(245, 158, 11, 0.4); }
+
+        /* ============================================================ */
+        /* 🎬 MODAL DE GUÍA (Packet Tracer) */
+        /* ============================================================ */
+        .guide-modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(4px);
+            display: none; align-items: center; justify-content: center;
+            z-index: 100001; padding: 1rem;
+            opacity: 0; transition: opacity 0.25s ease;
+        }
+        .guide-modal-overlay.open { display: flex; opacity: 1; }
+        .guide-modal {
+            background: #1e293b; border: 2px solid #334155;
+            border-radius: 16px; max-width: 720px; width: 100%;
+            max-height: 92vh; overflow-y: auto;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+            transform: scale(0.92); transition: transform 0.25s ease;
+        }
+        .guide-modal-overlay.open .guide-modal { transform: scale(1); }
+        .guide-modal-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 1.25rem; background: #0f172a;
+            border-bottom: 2px solid #334155; position: sticky; top: 0; z-index: 2;
+        }
+        .guide-modal-header h3 { color: #f59e0b; margin: 0; font-size: 1.1rem; }
+        .guide-close {
+            background: #ef4444; color: white; border: none;
+            padding: 0.4rem 0.9rem; border-radius: 6px;
+            font-weight: 700; cursor: pointer; font-size: 0.85rem;
+        }
+        .guide-close:hover { background: #dc2626; }
+        .guide-body { padding: 1.25rem; }
+        .guide-steps {
+            background: #0f172a; border-left: 4px solid #f59e0b;
+            border-radius: 0 8px 8px 0; padding: 1rem 1.25rem; margin-bottom: 1.25rem;
+        }
+        .guide-steps h4 { color: #f59e0b; margin: 0 0 0.75rem 0; font-size: 0.95rem; }
+        .guide-steps ol { margin: 0; padding-left: 1.25rem; color: #cbd5e1; font-size: 0.9rem; line-height: 1.8; }
+        .guide-steps ol li strong { color: #fbbf24; }
+        .guide-note {
+            background: rgba(245, 158, 11, 0.12); border: 1px solid #f59e0b;
+            color: #fcd34d; padding: 0.75rem 1rem; border-radius: 8px;
+            font-size: 0.85rem; margin-bottom: 1.25rem; line-height: 1.5;
+        }
+        .guide-note.important {
+            background: rgba(239, 68, 68, 0.12); border-color: #ef4444;
+            color: #fca5a5;
+        }
+        .guide-note.success {
+            background: rgba(16, 185, 129, 0.12); border-color: #10b981;
+            color: #6ee7b7;
+        }
+        .guide-actions { display: flex; flex-direction: column; gap: 0.75rem; }
+        .guide-btn {
+            width: 100%; padding: 0.85rem 1rem;
+            border: none; border-radius: 8px; font-weight: 700;
+            font-size: 0.95rem; cursor: pointer; transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        }
+        .guide-btn:hover { transform: translateY(-2px); }
+        .guide-btn-primary { background: #f59e0b; color: #0f172a; }
+        .guide-btn-primary:hover { background: #d97706; }
+        .guide-btn-drive { background: #10b981; color: white; }
+        .guide-btn-drive:hover { background: #059669; }
+        .guide-btn-secondary { background: #334155; color: #e2e8f0; }
+        .guide-btn-secondary:hover { background: #475569; }
+
+        /* ============================================================ */
+        /* 🎨 MODALES DE CONFIRMACIÓN / INFO */
+        /* ============================================================ */
+        .ms-modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(4px);
+            display: none; align-items: center; justify-content: center;
+            z-index: 99999; padding: 1rem;
+            opacity: 0; transition: opacity 0.25s ease;
+        }
+        .ms-modal-overlay.open { display: flex; opacity: 1; }
+        .ms-modal {
+            background: #1e293b; border: 2px solid #334155;
+            border-radius: 16px; max-width: 520px; width: 100%;
+            padding: 2rem; box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+            transform: scale(0.9); transition: transform 0.25s ease;
+            max-height: 90vh; overflow-y: auto;
+        }
+        .ms-modal-overlay.open .ms-modal { transform: scale(1); }
+        .ms-modal-icon {
+            width: 64px; height: 64px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; margin: 0 auto 1rem auto;
+        }
+        .ms-modal-icon.warning { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+        .ms-modal-icon.info { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+        .ms-modal-icon.success { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+        .ms-modal h3 { color: white; font-size: 1.3rem; text-align: center; margin-bottom: 0.75rem; }
+        .ms-modal p { color: #cbd5e1; text-align: center; line-height: 1.6; font-size: 0.95rem; margin-bottom: 1.25rem; }
+        .ms-modal p strong { color: #fbbf24; }
+        .ms-modal-steps {
+            background: #0f172a;
+            border-left: 3px solid #f59e0b;
+            border-radius: 0 8px 8px 0;
+            padding: 0.85rem 1.1rem;
+            margin-bottom: 1.25rem;
+            text-align: left;
+        }
+        .ms-modal-steps h4 { color: #f59e0b; font-size: 0.85rem; margin-bottom: 0.5rem; }
+        .ms-modal-steps ol { margin: 0; padding-left: 1.25rem; color: #cbd5e1; font-size: 0.85rem; line-height: 1.7; }
+        .ms-modal-steps ol li strong { color: #fbbf24; }
+        .ms-modal-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+        .ms-btn {
+            padding: 0.75rem 1.5rem; border: none; border-radius: 8px;
+            font-weight: 700; font-size: 0.95rem; cursor: pointer;
+            transition: all 0.2s; min-width: 130px;
+        }
+        .ms-btn:hover { transform: translateY(-2px); }
+        .ms-btn-primary { background: #f59e0b; color: #0f172a; }
+        .ms-btn-primary:hover { background: #d97706; }
+        .ms-btn-secondary { background: #334155; color: #e2e8f0; }
+        .ms-btn-secondary:hover { background: #475569; }
+
+        .theory {
+            background: #1e293b;
+            border-left: 4px solid #f59e0b;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 3rem auto 0 auto;
+            max-width: 1400px;
+        }
+        .theory h3 { color: #f59e0b; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #cbd5e1; }
+        .theory li { margin-bottom: 0.5rem; }
+
+        /* ============================================================ */
+        /* 🎯 BADGES DE COMPETENCIAS CURRICULARES (RA/CE) */
+        /* ============================================================ */
+        .competencias-badges {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .badge-ra {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .badge-ce {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .badge-uc {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔧 Soporte Técnico Informático</h1>
+        <a href="estudiante.html" class="btn-back">← Volver a MasterSys</a>
+    </div>
+
+    <div class="module-info">
+        <div class="module-icon">🛠️</div>
+        <div class="module-details">
+            <h2>Módulo: Soporte Técnico Informático</h2>
+            <p>Herramientas profesionales de diagnóstico, reparación y mantenimiento de equipos. <strong>100% gratuitas.</strong></p>
+        </div>
+        <div class="module-badge">7 Simuladores</div>
+    </div>
+
+    <div class="simulators-grid">
+        <!-- 1. CISCO PACKET TRACER (FEATURED) -->
+        <div class="sim-card featured">
+            <div class="sim-header">
+                <span class="sim-icon">🌐</span>
+                <span class="sim-title">Cisco Packet Tracer</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Soporte Técnico</span>
+                <span class="badge badge-topic">Diagnóstico de Redes</span>
+                <span class="badge badge-featured">⭐ OFICIAL CISCO</span>
+                <span class="badge badge-download">GRATIS</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC4</span>
+                <span class="badge-ra">📚 RA2</span>
+                <span class="badge-ce">✓ CE2.1</span>
+                <span class="badge-ce">✓ CE2.2</span>
+                <span class="badge-ce">✓ CE2.3</span>
+                <span class="badge-ce">✓ CE2.4</span>
+            </div>
+            
+            <p class="sim-description">Herramienta oficial de Cisco para diagnosticar y reparar fallas de red. Simula routers, switches y servidores para practicar soporte técnico en infraestructura de red.</p>
+            <div class="sim-requirements">
+                ⚠️ <strong>Requisito:</strong> Para descargarlo legalmente debes <strong>inscribirte gratis</strong> en Cisco Networking Academy.
+            </div>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Diagnóstico de fallas de red</li>
+                    <li>Configuración de routers y switches</li>
+                    <li>Pruebas de conectividad (ping, tracert)</li>
+                    <li>Simulación de escenarios de soporte</li>
+                </ul>
+            </div>
+            <button class="btn-open featured" onclick="openGuide('packettracer')">📋 Ver Guía de Inscripción y Descarga</button>
+        </div>
+
+        <!-- 2. GNS3 -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">🔧</span>
+                <span class="sim-title">GNS3</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Soporte Técnico</span>
+                <span class="badge badge-topic">Emulador de Redes</span>
+                <span class="badge badge-download">GRATIS</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC4</span>
+                <span class="badge-ra">📚 RA2</span>
+                <span class="badge-ce">✓ CE2.1</span>
+                <span class="badge-ce">✓ CE2.2</span>
+                <span class="badge-ce">✓ CE2.3</span>
+            </div>
+            
+            <p class="sim-description">Emulador de redes avanzado con imágenes reales de equipos Cisco. Ideal para laboratorios de soporte técnico complejos y certificaciones CCNA/CCNP.</p>
+            <div class="sim-requirements">
+                ⚠️ <strong>Requisito:</strong> Requiere <strong>VirtualBox</strong> instalado previamente.
+            </div>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Emulación de equipos reales</li>
+                    <li>Laboratorios avanzados</li>
+                    <li>Preparación para certificaciones</li>
+                </ul>
+            </div>
+            <button class="btn-open download" onclick="openExternalSimulator('https://www.gns3.com/software/download', 'GNS3')">⬇️ Descargar GNS3</button>
+        </div>
+
+        <!-- 3. ENSIMU PC LAB -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">🧪</span>
+                <span class="sim-title">Ensimu PC Lab</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Soporte Técnico</span>
+                <span class="badge badge-topic">Laboratorio Virtual</span>
+                <span class="badge badge-web">WEB</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC4</span>
+                <span class="badge-ra">📚 RA1</span>
+                <span class="badge-ce">✓ CE1.1</span>
+                <span class="badge-ce">✓ CE1.2</span>
+            </div>
+            
+            <p class="sim-description">Laboratorio virtual en el navegador para practicar ensamble, diagnóstico y reparación de PCs sin necesidad de instalar nada. Funciona directamente en línea.</p>
+            <div class="sim-requirements info">
+                ℹ️ <strong>Ventaja:</strong> No requiere instalación. Funciona en cualquier navegador moderno.
+            </div>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Ensamble virtual de PCs</li>
+                    <li>Identificación de componentes</li>
+                    <li>Prácticas de mantenimiento</li>
+                </ul>
+            </div>
+            <button class="btn-open web" onclick="openExternalSimulator('https://www.ensimu.com/', 'Ensimu PC Lab')">🌐 Abrir Ensimu</button>
+        </div>
+
+        <!-- 4. CPU-Z / GPU-Z -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">🔍</span>
+                <span class="sim-title">CPU-Z / GPU-Z</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Soporte Técnico</span>
+                <span class="badge badge-topic">Diagnóstico de Hardware</span>
+                <span class="badge badge-portable">PORTABLE</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC4</span>
+                <span class="badge-ra">📚 RA1</span>
+                <span class="badge-ce">✓ CE1.1</span>
+                <span class="badge-ce">✓ CE1.2</span>
+            </div>
+            
+            <p class="sim-description">Herramientas portátiles esenciales para identificar procesadores, memoria, tarjetas gráficas y temperaturas. No requieren instalación, solo ejecutar el .exe.</p>
+            <div class="sim-requirements info">
+                ℹ️ <strong>Ventaja:</strong> Son <strong>portables</strong>. Llévalos en una USB y diagnostica cualquier PC sin instalar nada.
+            </div>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Identificar CPU, RAM, GPU</li>
+                    <li>Monitorear temperaturas</li>
+                    <li>Verificar velocidades de reloj</li>
+                    <li>Detectar componentes falsos</li>
+                </ul>
+            </div>
+            <button class="btn-open portable" onclick="openExternalSimulator('https://www.cpuid.com/softwares/cpu-z.html', 'CPU-Z')">🔍 Descargar CPU-Z</button>
+            <button class="btn-open portable" style="margin-top: 0.5rem;" onclick="openExternalSimulator('https://www.techpowerup.com/gpuz/', 'GPU-Z')">🎮 Descargar GPU-Z</button>
+        </div>
+
+        <!-- 5. CRYSTALDISKINFO -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">💽</span>
+                <span class="sim-title">CrystalDiskInfo</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Soporte Técnico</span>
+                <span class="badge badge-topic">Diagnóstico de Discos</span>
+                <span class="badge badge-portable">PORTABLE</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC4</span>
+                <span class="badge-ra">📚 RA1</span>
+                <span class="badge-ce">✓ CE1.1</span>
+                <span class="badge-ce">✓ CE1.2</span>
+            </div>
+            
+            <p class="sim-description">Monitorea la salud de discos duros y SSD mediante datos SMART. Detecta fallos inminentes antes de que pierdas información. Indispensable para soporte.</p>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Leer datos SMART del disco</li>
+                    <li>Detectar sectores defectuosos</li>
+                    <li>Monitorear temperatura</li>
+                    <li>Alertar sobre fallos inminentes</li>
+                </ul>
+            </div>
+            <button class="btn-open portable" onclick="openExternalSimulator('https://crystalmark.info/en/software/crystaldiskinfo/', 'CrystalDiskInfo')">💽 Descargar CrystalDiskInfo</button>
+        </div>
+
+        <!-- 6. MEMTEST86 -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">🧠</span>
+                <span class="sim-title">MemTest86</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Soporte Técnico</span>
+                <span class="badge badge-topic">Diagnóstico de RAM</span>
+                <span class="badge badge-usb">USB BOOT</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC4</span>
+                <span class="badge-ra">📚 RA1</span>
+                <span class="badge-ce">✓ CE1.1</span>
+                <span class="badge-ce">✓ CE1.2</span>
+            </div>
+            
+            <p class="sim-description">Estándar de la industria para probar la memoria RAM. Se instala en un USB booteable y analiza la RAM fuera del sistema operativo, detectando errores que Windows no ve.</p>
+            <div class="sim-requirements">
+                ⚠️ <strong>Requisito:</strong> Necesitas una <strong>USB booteable</strong> (el programa crea el USB automáticamente).
+            </div>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Pruebas exhaustivas de RAM</li>
+                    <li>Detectar módulos defectuosos</li>
+                    <li>Diagnosticar pantallazos azules</li>
+                    <li>Validar estabilidad del sistema</li>
+                </ul>
+            </div>
+            <button class="btn-open usb" onclick="openExternalSimulator('https://www.memtest86.com/download.htm', 'MemTest86')">🧠 Descargar MemTest86</button>
+        </div>
+
+        <!-- 7. HIREN'S BOOTCD -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">🚑</span>
+                <span class="sim-title">Hiren's BootCD PE</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Soporte Técnico</span>
+                <span class="badge badge-topic">Recuperación de Datos</span>
+                <span class="badge badge-usb">ISO / USB</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC4</span>
+                <span class="badge-ra">📚 RA2</span>
+                <span class="badge-ce">✓ CE2.1</span>
+                <span class="badge-ce">✓ CE2.2</span>
+                <span class="badge-ce">✓ CE2.4</span>
+            </div>
+            
+            <p class="sim-description">El kit de rescate definitivo. Un Windows PE en USB con +100 herramientas: recuperación de datos, antivirus, particionado, reseteo de contraseñas y diagnóstico.</p>
+            <div class="sim-requirements">
+                ⚠️ <strong>Requisito:</strong> Debes grabar la <strong>ISO en una USB</strong> con Rufus (disponible en el módulo de Sistemas Operativos).
+            </div>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Recuperar archivos borrados</li>
+                    <li>Reseteo de contraseñas Windows</li>
+                    <li>Análisis antivirus sin SO</li>
+                    <li>Clonado y particionado de discos</li>
+                </ul>
+            </div>
+            <button class="btn-open usb" onclick="openExternalSimulator('https://www.hirensbootcd.org/download/', 'Hiren\'s BootCD PE')">🚑 Descargar Hiren's BootCD</button>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 🎬 MODAL DE GUÍA (Packet Tracer) -->
+    <!-- ============================================================ -->
+    <div class="guide-modal-overlay" id="guideModal">
+        <div class="guide-modal">
+            <div class="guide-modal-header">
+                <h3 id="guideTitle">🎓 Guía de Inscripción y Descarga</h3>
+                <button class="guide-close" onclick="closeGuide()">✕ Cerrar</button>
+            </div>
+            <div class="guide-body">
+                <div class="guide-note important" id="guideNoteImportant"></div>
+                <div class="guide-steps">
+                    <h4>📋 Pasos para inscribirte y descargar</h4>
+                    <ol id="guideSteps"></ol>
+                </div>
+                <div class="guide-note success" id="guideNote"></div>
+                <div class="guide-actions">
+                    <button class="guide-btn guide-btn-primary" id="guidePrimaryBtn">🎓 Paso 1: Inscribirme en Cisco NetAcad (Oficial)</button>
+                    <button class="guide-btn guide-btn-drive" id="guideDriveBtn">⬇️ Paso 2: Descargar Instalador (Drive del Docente)</button>
+                    <button class="guide-btn guide-btn-secondary" onclick="closeGuide()">Volver</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 🎨 MODAL DE CONFIRMACIÓN -->
+    <!-- ============================================================ -->
+    <div class="ms-modal-overlay" id="confirmModal">
+        <div class="ms-modal">
+            <div class="ms-modal-icon warning" id="confirmIcon">⚠️</div>
+            <h3 id="confirmTitle">¿Confirmar acción?</h3>
+            <p id="confirmMessage">Mensaje</p>
+            <div class="ms-modal-steps" id="confirmSteps" style="display:none;">
+                <h4>📋 Pasos recomendados</h4>
+                <ol id="confirmStepsList"></ol>
+            </div>
+            <div class="ms-modal-actions">
+                <button class="ms-btn ms-btn-secondary" onclick="closeConfirmModal()">Cancelar</button>
+                <button class="ms-btn ms-btn-primary" id="confirmAcceptBtn">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 🎨 MODAL INFORMATIVO -->
+    <!-- ============================================================ -->
+    <div class="ms-modal-overlay" id="infoModal">
+        <div class="ms-modal">
+            <div class="ms-modal-icon info" id="infoIcon">ℹ️</div>
+            <h3 id="infoTitle">Información</h3>
+            <p id="infoMessage">Mensaje</p>
+            <div class="ms-modal-steps" id="infoSteps" style="display:none;">
+                <h4>📋 Pasos</h4>
+                <ol id="infoStepsList"></ol>
+            </div>
+            <div class="ms-modal-actions">
+                <button class="ms-btn ms-btn-primary" onclick="closeInfoModal()">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="theory">
+        <h3>📚 El rol del técnico de soporte</h3>
+        <ul>
+            <li><strong>Diagnóstico:</strong> Herramientas como CPU-Z, GPU-Z, CrystalDiskInfo y MemTest86 permiten identificar fallas de hardware de forma precisa y profesional.</li>
+            <li><strong>Recuperación:</strong> Hiren's BootCD es el "kit de rescate" que todo técnico debe llevar en su USB para emergencias.</li>
+            <li><strong>Redes:</strong> Packet Tracer y GNS3 son esenciales para diagnosticar fallas de conectividad en entornos corporativos.</li>
+            <li><strong>Herramientas portables:</strong> La mayoría de estas apps no requieren instalación, lo que las hace perfectas para llevar en una USB de técnico.</li>
+            <li><strong>100% Gratuito:</strong> Todas las herramientas listadas en este módulo son completamente gratuitas y de uso profesional.</li>
+        </ul>
+    </div>
+
+    <script>
+        // ============================================================
+        // 📚 CONFIGURACIÓN DE GUÍAS
+        // ============================================================
+        const guias = {
+            packettracer: {
+                titulo: '🎓 Inscripción y Descarga: Cisco Packet Tracer',
+                rutaInscripcion: 'https://www.netacad.com/courses/packet-tracer',
+                rutaDrive: 'https://drive.google.com/file/d/1XMOOD-mqguUIkwgAaqpt8P9V3T8sAdXq/view?usp=sharing',
+                notaImportante: '⚠️ <strong>IMPORTANTE:</strong> Packet Tracer es una herramienta oficial de Cisco. Para descargarla legalmente y de forma gratuita, es <strong>obligatorio</strong> inscribirse primero en el curso "Introducción a Cisco Packet Tracer" en la plataforma Cisco Networking Academy (NetAcad).',
+                pasos: [
+                    '<strong>Paso 1:</strong> Haz clic en el botón <strong>"🎓 Paso 1: Inscribirme en Cisco NetAcad"</strong> para crear tu cuenta oficial gratuita (recomendado para obtener el certificado).',
+                    '<strong>Paso 2:</strong> Si ya tienes tu cuenta o prefieres descargar directamente, haz clic en el botón <strong>"⬇️ Paso 2: Descargar Instalador (Drive del Docente)"</strong>.',
+                    'Descarga el archivo desde Google Drive.',
+                    'Extrae el archivo (si es .zip) con 7-Zip o WinRAR.',
+                    'Ejecuta el instalador de Packet Tracer y sigue las instrucciones en pantalla.',
+                    '<strong>💡 Consejo:</strong> Guarda tu usuario y contraseña de NetAcad, los necesitarás para futuras actualizaciones y certificaciones.'
+                ],
+                nota: '✅ El curso de inscripción es <strong>100% gratuito</strong> y oficial de Cisco. El enlace de Drive es un recurso de respaldo proporcionado por tu docente para facilitar la descarga del instalador.'
+            }
+        };
+
+        // ============================================================
+        // 🎬 MODAL DE GUÍA
+        // ============================================================
+        function openGuide(key) {
+            const g = guias[key];
+            if (!g) return;
+            document.getElementById('guideTitle').innerHTML = g.titulo;
+            document.getElementById('guideNoteImportant').innerHTML = g.notaImportante;
+            document.getElementById('guideSteps').innerHTML = g.pasos.map(p => '<li>' + p + '</li>').join('');
+            document.getElementById('guideNote').innerHTML = g.nota;
+
+            const primaryBtn = document.getElementById('guidePrimaryBtn');
+            primaryBtn.onclick = () => {
+                window.open(g.rutaInscripcion, '_blank', 'noopener,noreferrer');
+            };
+
+            const driveBtn = document.getElementById('guideDriveBtn');
+            driveBtn.onclick = () => {
+                window.open(g.rutaDrive, '_blank', 'noopener,noreferrer');
+            };
+
+            document.getElementById('guideModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeGuide() {
+            document.getElementById('guideModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // ============================================================
+        // 🌐 SIMULADORES EXTERNOS (descarga / web / portable)
+        // ============================================================
+        function openExternalSimulator(url, name) {
+            showConfirm({
+                icon: '⬇️',
+                type: 'info',
+                title: 'Obtener ' + name,
+                message: 'Se abrirá la <strong>página oficial de descarga</strong> de ' + name + ' en una nueva pestaña.<br><br>Selecciona la versión correspondiente a tu sistema operativo.',
+                steps: [
+                    'En la página oficial, busca el botón de <strong>descarga</strong>.',
+                    'Selecciona tu sistema operativo (Windows 64-bit recomendado).',
+                    'Guarda el archivo en tu PC.',
+                    'Si es portable, solo ejecuta el .exe. Si es instalador, sigue las instrucciones.',
+                    '¡Listo! Ya puedes usar la herramienta.'
+                ],
+                acceptText: '⬇️ Ir a la descarga',
+                acceptClass: 'ms-btn-primary',
+                onAccept: () => {
+                    const win = window.open(url, '_blank', 'noopener,noreferrer');
+                    if (!win) {
+                        showInfo({
+                            icon: '🚫',
+                            type: 'warning',
+                            title: 'Bloqueado por el navegador',
+                            message: 'Tu navegador bloqueó la apertura de la nueva pestaña.<br><br>Permite las ventanas emergentes para este sitio y vuelve a intentarlo.<br><br>O copia manualmente este enlace:<br><strong>' + url + '</strong>'
+                        });
+                    } else {
+                        showInfo({
+                            icon: '✅',
+                            type: 'success',
+                            title: '¡Abierto exitosamente!',
+                            message: 'Se abrió la página de <strong>' + name + '</strong> en una nueva pestaña.<br><br>Sigue los pasos indicados para completar la descarga.'
+                        });
+                    }
+                }
+            });
+        }
+
+        // ============================================================
+        // 🎨 MODAL DE CONFIRMACIÓN
+        // ============================================================
+        function showConfirm(options) {
+            const modal = document.getElementById('confirmModal');
+            document.getElementById('confirmIcon').textContent = options.icon || '⚠️';
+            document.getElementById('confirmIcon').className = 'ms-modal-icon ' + (options.type || 'warning');
+            document.getElementById('confirmTitle').textContent = options.title || '¿Confirmar?';
+            document.getElementById('confirmMessage').innerHTML = options.message || '';
+
+            const stepsBox = document.getElementById('confirmSteps');
+            const stepsList = document.getElementById('confirmStepsList');
+            if (options.steps && options.steps.length > 0) {
+                stepsBox.style.display = 'block';
+                stepsList.innerHTML = options.steps.map(s => '<li>' + s + '</li>').join('');
+            } else {
+                stepsBox.style.display = 'none';
+            }
+
+            const acceptBtn = document.getElementById('confirmAcceptBtn');
+            acceptBtn.textContent = options.acceptText || 'Aceptar';
+            acceptBtn.className = 'ms-btn ' + (options.acceptClass || 'ms-btn-primary');
+
+            const newBtn = acceptBtn.cloneNode(true);
+            acceptBtn.parentNode.replaceChild(newBtn, acceptBtn);
+            newBtn.addEventListener('click', () => {
+                closeConfirmModal();
+                if (options.onAccept) options.onAccept();
+            });
+
+            modal.classList.add('open');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.remove('open');
+        }
+
+        // ============================================================
+        // 🎨 MODAL INFORMATIVO
+        // ============================================================
+        function showInfo(options) {
+            const modal = document.getElementById('infoModal');
+            document.getElementById('infoIcon').textContent = options.icon || 'ℹ️';
+            document.getElementById('infoIcon').className = 'ms-modal-icon ' + (options.type || 'info');
+            document.getElementById('infoTitle').textContent = options.title || 'Información';
+            document.getElementById('infoMessage').innerHTML = options.message || '';
+
+            const stepsBox = document.getElementById('infoSteps');
+            const stepsList = document.getElementById('infoStepsList');
+            if (options.steps && options.steps.length > 0) {
+                stepsBox.style.display = 'block';
+                stepsList.innerHTML = options.steps.map(s => '<li>' + s + '</li>').join('');
+            } else {
+                stepsBox.style.display = 'none';
+            }
+
+            modal.classList.add('open');
+        }
+
+        function closeInfoModal() {
+            document.getElementById('infoModal').classList.remove('open');
+        }
+
+        // ============================================================
+        // ⌨️ ATAJOS DE TECLADO
+        // ============================================================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (document.getElementById('guideModal').classList.contains('open')) {
+                    closeGuide();
+                    return;
+                }
+                closeConfirmModal();
+                closeInfoModal();
+            }
+        });
+        document.getElementById('guideModal').addEventListener('click', (e) => {
+            if (e.target.id === 'guideModal') closeGuide();
+        });
+        document.getElementById('confirmModal').addEventListener('click', (e) => {
+            if (e.target.id === 'confirmModal') closeConfirmModal();
+        });
+        document.getElementById('infoModal').addEventListener('click', (e) => {
+            if (e.target.id === 'infoModal') closeInfoModal();
+        });
+    </script>
+
+    <!-- ============================================================ -->
+    <!-- 🎯 REGRESO INTELIGENTE v2: usa history.back() para evitar     -->
+    <!--    que docente.js dispare su validación de sesión.            -->
+    <!-- ============================================================ -->
+    <script>
+    (function regresoInteligente() {
+        const btn = document.querySelector('.btn-back');
+        if (!btn) return;
+
+        // Remover el href fijo para evitar navegación directa
+        btn.removeAttribute('href');
+        btn.style.cursor = 'pointer';
+
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            // ✅ PRIORIDAD 1: Retroceder en el historial
+            // Esto NO dispara la validación de docente.js
+            // y mantiene la sesión intacta.
+            if (window.history.length > 1) {
+                window.history.back();
+                return;
+            }
+
+            // ⚠️ PRIORIDAD 2 (respaldo): Si no hay historial
+            // (ej: el simulador se abrió en pestaña nueva),
+            // usar el origen guardado en localStorage.
+            try {
+                const origen = localStorage.getItem('mastersys_origen');
+                const destino = (origen === 'docente') ? 'docente.html' : 'estudiante.html';
+                // Usamos replace para no acumular historial
+                window.location.replace(destino);
+            } catch(err) {
+                // Último recurso: ir a estudiante.html
+                window.location.replace('estudiante.html');
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

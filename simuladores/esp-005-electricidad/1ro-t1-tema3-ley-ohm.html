@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador: Ley de Ohm</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #c0392b; text-align: center; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 25px; }
+        .formula { background: #2c3e50; color: white; padding: 25px; border-radius: 10px; text-align: center; font-size: 32px; font-weight: bold; margin: 20px 0; font-family: 'Courier New', monospace; }
+        .calculator { background: #ecf0f1; padding: 25px; border-radius: 10px; margin: 20px 0; }
+        .input-group { margin: 15px 0; }
+        .input-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #2c3e50; }
+        .input-group input { width: 100%; padding: 12px; border: 2px solid #bdc3c7; border-radius: 8px; font-size: 16px; }
+        .input-group input:focus { border-color: #e74c3c; outline: none; }
+        .input-group input:disabled { background: #f8f9fa; }
+        .calculate-btn { width: 100%; padding: 15px; background: #e74c3c; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 15px; transition: all 0.3s; }
+        .calculate-btn:hover { background: #c0392b; transform: translateY(-2px); }
+        .result { background: #2ecc71; color: white; padding: 20px; border-radius: 10px; text-align: center; font-size: 24px; margin: 20px 0; display: none; }
+        .result.show { display: block; }
+        .triangle { text-align: center; margin: 20px 0; font-size: 24px; font-family: 'Courier New', monospace; background: #f8f9fa; padding: 20px; border-radius: 10px; }
+        .examples { background: #fff3cd; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #f39c12; }
+        .examples h3 { color: #856404; margin-bottom: 10px; }
+        .examples ul { margin-left: 20px; color: #856404; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📐 Simulador: Ley de Ohm</h1>
+        <p class="subtitle">Calcula Voltaje, Corriente o Resistencia</p>
+
+        <div class="formula">V = I × R</div>
+
+        <div class="triangle">
+            <pre>
+        V
+       / \
+      I   R
+            </pre>
+            <p style="font-size: 14px; color: #7f8c8d;">Tapa el valor que quieres calcular</p>
+        </div>
+
+        <div class="calculator">
+            <h3 style="margin-bottom: 15px; color: #2c3e50;">🧮 Calculadora</h3>
+            
+            <div class="input-group">
+                <label>⚡ Voltaje (V) - Deja en blanco para calcular</label>
+                <input type="number" id="voltage" step="0.1" placeholder="Ej: 9">
+            </div>
+
+            <div class="input-group">
+                <label>🔌 Corriente (A) - Deja en blanco para calcular</label>
+                <input type="number" id="current" step="0.001" placeholder="Ej: 0.02 (20mA)">
+            </div>
+
+            <div class="input-group">
+                <label>Ω Resistencia (Ω) - Deja en blanco para calcular</label>
+                <input type="number" id="resistance" step="1" placeholder="Ej: 330">
+            </div>
+
+            <button class="calculate-btn" onclick="calculate()">🔍 Calcular</button>
+
+            <div class="result" id="result"></div>
+        </div>
+
+        <div class="examples">
+            <h3>💡 Ejemplos prácticos:</h3>
+            <ul>
+                <li><strong>LED con batería 9V:</strong> I = 20mA, V_LED = 2V → R = (9-2)/0.02 = 350Ω → usa 330Ω</li>
+                <li><strong>Resistencia 1kΩ con 5V:</strong> I = V/R = 5/1000 = 0.005A = 5mA</li>
+                <li><strong>Batería 12V con corriente 2A:</strong> R = V/I = 12/2 = 6Ω</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function calculate() {
+            const v = parseFloat(document.getElementById('voltage').value);
+            const i = parseFloat(document.getElementById('current').value);
+            const r = parseFloat(document.getElementById('resistance').value);
+            const result = document.getElementById('result');
+
+            let calculated = null;
+            let formula = '';
+
+            if (isNaN(v) && !isNaN(i) && !isNaN(r)) {
+                calculated = i * r;
+                formula = `V = I × R = ${i} × ${r} = ${calculated.toFixed(2)} V`;
+                document.getElementById('voltage').value = calculated.toFixed(2);
+            } else if (!isNaN(v) && isNaN(i) && !isNaN(r)) {
+                calculated = v / r;
+                formula = `I = V ÷ R = ${v} ÷ ${r} = ${calculated.toFixed(4)} A (${(calculated * 1000).toFixed(2)} mA)`;
+                document.getElementById('current').value = calculated.toFixed(4);
+            } else if (!isNaN(v) && !isNaN(i) && isNaN(r)) {
+                calculated = v / i;
+                formula = `R = V ÷ I = ${v} ÷ ${i} = ${calculated.toFixed(2)} Ω`;
+                document.getElementById('resistance').value = calculated.toFixed(2);
+            } else {
+                result.textContent = '⚠️ Deja exactamente UN campo en blanco para calcular';
+                result.classList.add('show');
+                result.style.background = '#e74c3c';
+                return;
+            }
+
+            result.innerHTML = `<strong>✅ Resultado:</strong><br>${formula}`;
+            result.classList.add('show');
+            result.style.background = '#2ecc71';
+        }
+    </script>
+</body>
+</html>

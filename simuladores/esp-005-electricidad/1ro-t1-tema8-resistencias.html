@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador: Código de Colores de Resistencias</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #e67e22 0%, #d35400 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #d35400; text-align: center; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 25px; }
+        .resistor-display { background: #ecf0f1; padding: 30px; border-radius: 10px; margin: 20px 0; text-align: center; }
+        .resistor { display: inline-block; position: relative; width: 300px; height: 80px; background: linear-gradient(180deg, #d4a574 0%, #c4956a 50%, #b8855a 100%); border-radius: 40px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .resistor::before, .resistor::after { content: ''; position: absolute; top: 50%; transform: translateY(-50%); width: 30px; height: 8px; background: #95a5a6; }
+        .resistor::before { left: -30px; }
+        .resistor::after { right: -30px; }
+        .band { position: absolute; top: 0; width: 20px; height: 100%; cursor: pointer; transition: all 0.3s; }
+        .band:hover { opacity: 0.8; transform: scaleY(1.1); }
+        .band-1 { left: 60px; }
+        .band-2 { left: 110px; }
+        .band-3 { left: 160px; }
+        .band-4 { left: 220px; }
+        .color-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 8px; margin: 20px 0; }
+        .color-btn { padding: 10px; border: 2px solid #bdc3c7; border-radius: 8px; cursor: pointer; transition: all 0.3s; text-align: center; font-weight: bold; }
+        .color-btn:hover { transform: translateY(-2px); box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+        .color-btn.selected { border-color: #e67e22; border-width: 3px; }
+        .result { background: #2c3e50; color: white; padding: 20px; border-radius: 10px; text-align: center; font-size: 24px; margin: 20px 0; font-family: 'Courier New', monospace; }
+        .mode-selector { display: flex; gap: 10px; justify-content: center; margin: 20px 0; flex-wrap: wrap; }
+        .mode-btn { padding: 10px 20px; border: 2px solid #e67e22; background: white; color: #e67e22; border-radius: 20px; cursor: pointer; font-weight: bold; }
+        .mode-btn.active { background: #e67e22; color: white; }
+        .quiz-mode { background: #fff3cd; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #f39c12; display: none; }
+        .quiz-mode.show { display: block; }
+        .quiz-question { font-size: 18px; font-weight: bold; margin: 15px 0; color: #856404; }
+        .quiz-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 15px 0; }
+        .quiz-btn { padding: 12px; background: white; border: 2px solid #f39c12; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .quiz-btn:hover { background: #f39c12; color: white; }
+        .quiz-btn.correct { background: #2ecc71; color: white; border-color: #27ae60; }
+        .quiz-btn.incorrect { background: #e74c3c; color: white; border-color: #c0392b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Simulador: Código de Colores de Resistencias</h1>
+        <p class="subtitle">Aprende a leer el valor de resistencias por sus bandas de color</p>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" onclick="setMode('calculator', this)">🧮 Calculadora</button>
+            <button class="mode-btn" onclick="setMode('quiz', this)">🎯 Modo Práctica</button>
+        </div>
+
+        <div id="calculatorMode">
+            <div class="resistor-display">
+                <h3>Resistencia de 4 Bandas</h3>
+                <div class="resistor">
+                    <div class="band band-1" id="band1" style="background: #8B4513;"></div>
+                    <div class="band band-2" id="band2" style="background: #000;"></div>
+                    <div class="band band-3" id="band3" style="background: #f00;"></div>
+                    <div class="band band-4" id="band4" style="background: #FFD700;"></div>
+                </div>
+                <p style="margin-top: 30px; font-size: 14px; color: #7f8c8d;">Haz clic en cada banda para cambiar su color</p>
+            </div>
+
+            <div class="color-selector" id="colorSelector"></div>
+
+            <div class="result" id="result">
+                Valor: 1kΩ ±5%
+            </div>
+        </div>
+
+        <div class="quiz-mode" id="quizMode">
+            <h3 style="color: #856404; margin-bottom: 15px;">🎯 Modo Práctica</h3>
+            <div class="quiz-question" id="quizQuestion"></div>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div id="quizFeedback" style="margin-top: 15px; font-weight: bold;"></div>
+            <button class="mode-btn" onclick="generateQuiz()" style="margin-top: 15px;">🔄 Nueva Pregunta</button>
+        </div>
+    </div>
+
+    <script>
+        const colors = [
+            { name: 'Negro', value: 0, hex: '#000000', text: 'white' },
+            { name: 'Marrón', value: 1, hex: '#8B4513', text: 'white' },
+            { name: 'Rojo', value: 2, hex: '#FF0000', text: 'white' },
+            { name: 'Naranja', value: 3, hex: '#FFA500', text: 'black' },
+            { name: 'Amarillo', value: 4, hex: '#FFFF00', text: 'black' },
+            { name: 'Verde', value: 5, hex: '#008000', text: 'white' },
+            { name: 'Azul', value: 6, hex: '#0000FF', text: 'white' },
+            { name: 'Violeta', value: 7, hex: '#8B008B', text: 'white' },
+            { name: 'Gris', value: 8, hex: '#808080', text: 'white' },
+            { name: 'Blanco', value: 9, hex: '#FFFFFF', text: 'black' },
+            { name: 'Dorado', value: -1, hex: '#FFD700', text: 'black', tolerance: 5 },
+            { name: 'Plateado', value: -2, hex: '#C0C0C0', text: 'black', tolerance: 10 }
+        ];
+
+        let selectedBand = 1;
+        let bands = [1, 0, 2, -1]; // Marrón, Negro, Rojo, Dorado
+
+        function initColorSelector() {
+            const selector = document.getElementById('colorSelector');
+            colors.forEach((color, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'color-btn';
+                btn.style.background = color.hex;
+                btn.style.color = color.text;
+                btn.textContent = color.name;
+                btn.onclick = () => selectColor(idx);
+                selector.appendChild(btn);
+            });
+        }
+
+        function selectColor(idx) {
+            bands[selectedBand - 1] = colors[idx].value;
+            updateResistor();
+        }
+
+        function updateResistor() {
+            for (let i = 1; i <= 4; i++) {
+                const colorIdx = colors.findIndex(c => c.value === bands[i-1] || (c.tolerance && bands[i-1] === -1 && i === 4));
+                const band = document.getElementById(`band${i}`);
+                if (i === 4 && bands[3] === -1) {
+                    band.style.background = '#FFD700';
+                } else {
+                    band.style.background = colors.find(c => c.value === bands[i-1]).hex;
+                }
+            }
+
+            const value = (bands[0] * 10 + bands[1]) * Math.pow(10, bands[2]);
+            const tolerance = bands[3] === -1 ? 5 : 10;
+            
+            let displayValue;
+            if (value >= 1000000) displayValue = (value / 1000000) + 'MΩ';
+            else if (value >= 1000) displayValue = (value / 1000) + 'kΩ';
+            else displayValue = value + 'Ω';
+
+            document.getElementById('result').textContent = `Valor: ${displayValue} ±${tolerance}%`;
+        }
+
+        function setMode(mode, btn) {
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            if (mode === 'calculator') {
+                document.getElementById('calculatorMode').style.display = 'block';
+                document.getElementById('quizMode').classList.remove('show');
+            } else {
+                document.getElementById('calculatorMode').style.display = 'none';
+                document.getElementById('quizMode').classList.add('show');
+                generateQuiz();
+            }
+        }
+
+        function generateQuiz() {
+            const b1 = Math.floor(Math.random() * 10);
+            const b2 = Math.floor(Math.random() * 10);
+            const b3 = Math.floor(Math.random() * 8);
+            const correctValue = (b1 * 10 + b2) * Math.pow(10, b3);
+            
+            let displayValue;
+            if (correctValue >= 1000000) displayValue = (correctValue / 1000000) + 'MΩ';
+            else if (correctValue >= 1000) displayValue = (correctValue / 1000) + 'kΩ';
+            else displayValue = correctValue + 'Ω';
+
+            document.getElementById('quizQuestion').textContent = 
+                `¿Cuál es el valor de una resistencia con bandas: ${colors[b1].name}-${colors[b2].name}-${colors[b3].name}-Dorado?`;
+
+            const options = [displayValue];
+            while (options.length < 4) {
+                const randomVal = (Math.floor(Math.random() * 10) * 10 + Math.floor(Math.random() * 10)) * Math.pow(10, Math.floor(Math.random() * 8));
+                let opt;
+                if (randomVal >= 1000000) opt = (randomVal / 1000000) + 'MΩ';
+                else if (randomVal >= 1000) opt = (randomVal / 1000) + 'kΩ';
+                else opt = randomVal + 'Ω';
+                if (!options.includes(opt)) options.push(opt);
+            }
+
+            options.sort(() => Math.random() - 0.5);
+
+            const optionsDiv = document.getElementById('quizOptions');
+            optionsDiv.innerHTML = '';
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-btn';
+                btn.textContent = opt;
+                btn.onclick = () => checkAnswer(btn, opt, displayValue);
+                optionsDiv.appendChild(btn);
+            });
+
+            document.getElementById('quizFeedback').textContent = '';
+        }
+
+        function checkAnswer(btn, selected, correct) {
+            document.querySelectorAll('.quiz-btn').forEach(b => b.disabled = true);
+            
+            if (selected === correct) {
+                btn.classList.add('correct');
+                document.getElementById('quizFeedback').innerHTML = '<span style="color: #27ae60;">✅ ¡Correcto!</span>';
+            } else {
+                btn.classList.add('incorrect');
+                document.getElementById('quizFeedback').innerHTML = `<span style="color: #c0392b;">❌ Incorrecto. La respuesta correcta es ${correct}</span>`;
+            }
+        }
+
+        initColorSelector();
+        updateResistor();
+    </script>
+</body>
+</html>

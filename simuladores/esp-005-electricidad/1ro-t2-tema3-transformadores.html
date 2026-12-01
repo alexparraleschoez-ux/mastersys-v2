@@ -1,0 +1,421 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transformadores Básicos - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) { .simulator-grid { grid-template-columns: 1fr; } }
+        .canvas-container {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 1rem;
+            position: relative;
+        }
+        canvas { width: 100%; height: 400px; display: block; border-radius: 6px; }
+        .controls {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .controls h3 { color: #1e40af; margin-bottom: 1rem; font-size: 1.1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .control-group input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #cbd5e1;
+            outline: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+        }
+        .control-group input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+            border: none;
+        }
+        .control-value {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+        .results-box {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .results-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+        .result-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .result-label { font-size: 0.8rem; color: #64748b; margin-bottom: 0.5rem; }
+        .result-value { font-size: 1.5rem; font-weight: 800; color: #1e40af; }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+        .type-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .type-btn {
+            flex: 1;
+            padding: 0.6rem;
+            border: 2px solid #cbd5e1;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .type-btn.active {
+            background: #1e40af;
+            color: white;
+            border-color: #1e40af;
+        }
+        .type-btn:hover { border-color: #1e40af; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Transformadores Básicos</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 3
+        </div>
+
+        <div class="simulator-grid">
+            <div class="canvas-container">
+                <canvas id="transformerCanvas"></canvas>
+            </div>
+
+            <div class="controls">
+                <h3>🎛️ Controles</h3>
+
+                <div class="control-group">
+                    <label>Voltaje Primario (V1)
+                        <span class="control-value" id="v1Value">120 V</span>
+                    </label>
+                    <input type="range" id="v1" min="10" max="240" value="120" step="10">
+                </div>
+
+                <div class="control-group">
+                    <label>Espiras Primario (N1)
+                        <span class="control-value" id="n1Value">100</span>
+                    </label>
+                    <input type="range" id="n1" min="10" max="500" value="100" step="10">
+                </div>
+
+                <div class="control-group">
+                    <label>Espiras Secundario (N2)
+                        <span class="control-value" id="n2Value">200</span>
+                    </label>
+                    <input type="range" id="n2" min="10" max="500" value="200" step="10">
+                </div>
+
+                <div class="control-group">
+                    <label>Tipo de Transformador</label>
+                    <div class="type-selector">
+                        <button class="type-btn active" onclick="setTipo('elevador')">Elevador</button>
+                        <button class="type-btn" onclick="setTipo('reductor')">Reductor</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-box">
+            <h3>📊 Cálculos en Tiempo Real</h3>
+            <div class="results-grid">
+                <div class="result-item">
+                    <div class="result-label">Voltaje Secundario (V2)</div>
+                    <div class="result-value" id="v2Result">240 V</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">Relación de Vueltas</div>
+                    <div class="result-value" id="ratioResult">1:2</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">Corriente Secundario</div>
+                    <div class="result-value" id="i2Result">0.50 A</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">Potencia</div>
+                    <div class="result-value" id="powerResult">60 W</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Principio de Funcionamiento</h3>
+            <ul>
+                <li><strong>Transformador:</strong> Dispositivo que transfiere energía entre circuitos mediante inducción electromagnética.</li>
+                <li><strong>Elevador:</strong> N2 > N1 → Aumenta el voltaje, reduce la corriente.</li>
+                <li><strong>Reductor:</strong> N2 < N1 → Reduce el voltaje, aumenta la corriente.</li>
+                <li><strong>Conservación de energía:</strong> P1 ≈ P2 (V1×I1 = V2×I2).</li>
+            </ul>
+            <div class="formula">V2/V1 = N2/N1 (Relación de transformación)</div>
+            <div class="formula">I2 = I1 × (N1/N2)</div>
+            <div class="formula">P = V × I (Potencia eléctrica)</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('transformerCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        let v1 = 120, n1 = 100, n2 = 200;
+        let tipo = 'elevador';
+        let time = 0;
+        let fluxIntensity = 0;
+
+        document.getElementById('v1').addEventListener('input', (e) => {
+            v1 = parseFloat(e.target.value);
+            document.getElementById('v1Value').textContent = v1 + ' V';
+            updateCalculations();
+        });
+
+        document.getElementById('n1').addEventListener('input', (e) => {
+            n1 = parseFloat(e.target.value);
+            document.getElementById('n1Value').textContent = n1;
+            updateCalculations();
+        });
+
+        document.getElementById('n2').addEventListener('input', (e) => {
+            n2 = parseFloat(e.target.value);
+            document.getElementById('n2Value').textContent = n2;
+            updateCalculations();
+        });
+
+        function setTipo(t) {
+            tipo = t;
+            document.querySelectorAll('.type-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            if (tipo === 'elevador') {
+                n2 = n1 * 2;
+            } else {
+                n2 = n1 / 2;
+            }
+            document.getElementById('n2').value = n2;
+            document.getElementById('n2Value').textContent = Math.round(n2);
+            updateCalculations();
+        }
+
+        function updateCalculations() {
+            const v2 = v1 * (n2 / n1);
+            const i1 = 1; // Corriente primaria de referencia
+            const i2 = i1 * (n1 / n2);
+            const power = v1 * i1;
+            const ratio = n1 / n2;
+
+            document.getElementById('v2Result').textContent = v2.toFixed(1) + ' V';
+            document.getElementById('ratioResult').textContent = '1:' + (n2/n1).toFixed(1);
+            document.getElementById('i2Result').textContent = i2.toFixed(2) + ' A';
+            document.getElementById('powerResult').textContent = power.toFixed(0) + ' W';
+
+            fluxIntensity = (v1 / 240) * (n1 / 500);
+        }
+
+        function drawCore(x, y, width, height) {
+            // Núcleo de hierro (forma de C)
+            ctx.fillStyle = '#64748b';
+            ctx.fillRect(x, y, width, height);
+
+            // Brillo metálico
+            const gradient = ctx.createLinearGradient(x, y, x + width, y);
+            gradient.addColorStop(0, '#94a3b8');
+            gradient.addColorStop(0.5, '#cbd5e1');
+            gradient.addColorStop(1, '#64748b');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(x + 5, y + 5, width - 10, height - 10);
+        }
+
+        function drawCoil(x, y, width, height, turns, color, label) {
+            const numVisualCoils = Math.min(turns / 20, 15);
+            const coilWidth = width / numVisualCoils;
+
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 4;
+
+            for (let i = 0; i < numVisualCoils; i++) {
+                ctx.beginPath();
+                ctx.ellipse(x + i * coilWidth + coilWidth / 2, y + height / 2, coilWidth / 2, height / 2 - 5, 0, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            ctx.fillStyle = color;
+            ctx.font = 'bold 14px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText(label, x + width / 2, y - 10);
+            ctx.font = '12px Arial';
+            ctx.fillText(turns + ' espiras', x + width / 2, y + height + 20);
+        }
+
+        function drawFluxLines(x, y, width, height, intensity) {
+            const numLines = Math.floor(intensity * 20) + 3;
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 2;
+            ctx.globalAlpha = 0.5 + Math.sin(time * 3) * 0.3;
+
+            for (let i = 0; i < numLines; i++) {
+                const offset = (i / numLines) * height;
+                ctx.beginPath();
+                ctx.moveTo(x, y + offset);
+                ctx.lineTo(x + width, y + offset);
+                ctx.stroke();
+            }
+
+            ctx.globalAlpha = 1;
+        }
+
+        function drawScene() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const coreX = canvas.width / 2 - 80;
+            const coreY = 100;
+            const coreWidth = 160;
+            const coreHeight = 200;
+
+            const primaryX = coreX - 120;
+            const secondaryX = coreX + coreWidth + 20;
+            const coilWidth = 100;
+            const coilHeight = 160;
+
+            // Dibujar núcleo
+            drawCore(coreX, coreY, coreWidth, coreHeight);
+
+            // Líneas de flujo magnético
+            drawFluxLines(coreX + 10, coreY + 20, coreWidth - 20, coreHeight - 40, fluxIntensity);
+
+            // Bobina primaria
+            drawCoil(primaryX, coreY + 20, coilWidth, coilHeight, n1, '#ef4444', 'PRIMARIO');
+
+            // Bobina secundaria
+            drawCoil(secondaryX, coreY + 20, coilWidth, coilHeight, n2, '#3b82f6', 'SECUNDARIO');
+
+            // Etiquetas de voltaje
+            ctx.fillStyle = '#ef4444';
+            ctx.font = 'bold 16px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('V1 = ' + v1 + ' V', primaryX + coilWidth / 2, coreY - 20);
+
+            ctx.fillStyle = '#3b82f6';
+            ctx.fillText('V2 = ' + (v1 * n2 / n1).toFixed(1) + ' V', secondaryX + coilWidth / 2, coreY - 20);
+
+            // Indicador de tipo
+            ctx.fillStyle = tipo === 'elevador' ? '#10b981' : '#f59e0b';
+            ctx.font = 'bold 18px Arial';
+            ctx.fillText(tipo === 'elevador' ? '⬆️ ELEVADOR' : '⬇️ REDUCTOR', canvas.width / 2, 60);
+
+            time += 0.016;
+        }
+
+        function animate() {
+            drawScene();
+            requestAnimationFrame(animate);
+        }
+
+        updateCalculations();
+        animate();
+    </script>
+</body>
+</html>

@@ -1,0 +1,558 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas Embebidos - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .system-diagram {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            min-height: 500px;
+        }
+        .system-diagram h3 { color: #fbbf24; margin-bottom: 1.5rem; text-align: center; }
+        
+        .block {
+            position: absolute;
+            background: #1e293b;
+            border: 3px solid #475569;
+            border-radius: 8px;
+            padding: 1rem;
+            color: white;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 140px;
+        }
+        .block:hover {
+            border-color: #fbbf24;
+            transform: scale(1.05);
+            z-index: 10;
+        }
+        .block.active {
+            border-color: #10b981;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+        }
+        .block-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .block-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.25rem; }
+        .block-desc { font-size: 0.75rem; color: #94a3b8; }
+        
+        .block-sensor { top: 50px; left: 50px; }
+        .block-adc { top: 50px; left: 280px; }
+        .block-mcu { top: 200px; left: 220px; background: #1e40af; border-color: #3b82f6; min-width: 200px; }
+        .block-memory { top: 50px; right: 280px; }
+        .block-comm { top: 50px; right: 50px; }
+        .block-dac { bottom: 50px; left: 280px; }
+        .block-actuator { bottom: 50px; left: 50px; }
+        .block-power { bottom: 50px; right: 280px; }
+        .block-display { bottom: 50px; right: 50px; }
+        
+        .connection {
+            position: absolute;
+            background: #475569;
+            z-index: 1;
+        }
+        .connection.active {
+            background: #10b981;
+            box-shadow: 0 0 10px #10b981;
+        }
+        .connection-h { height: 4px; }
+        .connection-v { width: 4px; }
+        
+        .data-flow {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #fbbf24;
+            border-radius: 50%;
+            z-index: 5;
+            transition: all 0.5s linear;
+        }
+        
+        .info-panel {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            min-height: 150px;
+            border-left: 4px solid #1e40af;
+        }
+        .info-panel h3 { color: #1e40af; margin-bottom: 1rem; }
+        .info-content { color: #475569; line-height: 1.6; }
+        .info-content strong { color: #1e293b; }
+        
+        .controls-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .control-item {
+            flex: 1;
+            min-width: 200px;
+        }
+        .control-item label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .control-item input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #cbd5e1;
+            outline: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        .control-item input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+        }
+        .control-item input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+            border: none;
+        }
+        .control-value {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-right: 0.5rem;
+        }
+        .btn-primary { background: #1e40af; color: white; }
+        .btn-primary:hover { background: #1e3a8a; }
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; }
+        
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .spec-card {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1rem;
+            border-left: 4px solid #1e40af;
+        }
+        .spec-card h4 { color: #1e40af; margin-bottom: 0.5rem; font-size: 0.95rem; }
+        .spec-card p { color: #475569; font-size: 0.85rem; line-height: 1.5; }
+        .spec-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1e40af;
+            margin-top: 0.5rem;
+        }
+        
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💻 Sistemas Embebidos</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 2
+        </div>
+
+        <div class="system-diagram" id="systemDiagram">
+            <h3>🔧 Arquitectura de un Sistema Embebido (haz clic en cada bloque)</h3>
+            
+            <!-- Conexiones -->
+            <div class="connection connection-h" style="top: 110px; left: 190px; width: 90px;" id="conn1"></div>
+            <div class="connection connection-h" style="top: 110px; left: 420px; width: 80px;" id="conn2"></div>
+            <div class="connection connection-h" style="top: 110px; right: 190px; width: 90px;" id="conn3"></div>
+            <div class="connection connection-h" style="top: 110px; right: 420px; width: 80px;" id="conn4"></div>
+            <div class="connection connection-v" style="top: 130px; left: 330px; height: 70px;" id="conn5"></div>
+            <div class="connection connection-v" style="top: 130px; right: 330px; height: 70px;" id="conn6"></div>
+            <div class="connection connection-v" style="bottom: 130px; left: 330px; height: 70px;" id="conn7"></div>
+            <div class="connection connection-v" style="bottom: 130px; right: 330px; height: 70px;" id="conn8"></div>
+            <div class="connection connection-h" style="bottom: 110px; left: 190px; width: 90px;" id="conn9"></div>
+            <div class="connection connection-h" style="bottom: 110px; left: 420px; width: 80px;" id="conn10"></div>
+            <div class="connection connection-h" style="bottom: 110px; right: 190px; width: 90px;" id="conn11"></div>
+            <div class="connection connection-h" style="bottom: 110px; right: 420px; width: 80px;" id="conn12"></div>
+            
+            <!-- Bloques -->
+            <div class="block block-sensor" onclick="showBlockInfo('sensor')">
+                <div class="block-icon">🌡️</div>
+                <div class="block-title">Sensores</div>
+                <div class="block-desc">Temp, luz, presión</div>
+            </div>
+            
+            <div class="block block-adc" onclick="showBlockInfo('adc')">
+                <div class="block-icon">🔄</div>
+                <div class="block-title">ADC</div>
+                <div class="block-desc">Análogo a Digital</div>
+            </div>
+            
+            <div class="block block-mcu" onclick="showBlockInfo('mcu')">
+                <div class="block-icon">🧠</div>
+                <div class="block-title">Microcontrolador</div>
+                <div class="block-desc">CPU + Memoria + Periféricos</div>
+            </div>
+            
+            <div class="block block-memory" onclick="showBlockInfo('memory')">
+                <div class="block-icon">💾</div>
+                <div class="block-title">Memoria</div>
+                <div class="block-desc">Flash + RAM + EEPROM</div>
+            </div>
+            
+            <div class="block block-comm" onclick="showBlockInfo('comm')">
+                <div class="block-icon">📡</div>
+                <div class="block-title">Comunicación</div>
+                <div class="block-desc">UART, SPI, I2C, WiFi</div>
+            </div>
+            
+            <div class="block block-dac" onclick="showBlockInfo('dac')">
+                <div class="block-icon">🔁</div>
+                <div class="block-title">DAC / PWM</div>
+                <div class="block-desc">Digital a Análogo</div>
+            </div>
+            
+            <div class="block block-actuator" onclick="showBlockInfo('actuator')">
+                <div class="block-icon">⚙️</div>
+                <div class="block-title">Actuadores</div>
+                <div class="block-desc">Motores, relés, LEDs</div>
+            </div>
+            
+            <div class="block block-power" onclick="showBlockInfo('power')">
+                <div class="block-icon">🔋</div>
+                <div class="block-title">Alimentación</div>
+                <div class="block-desc">Reguladores, baterías</div>
+            </div>
+            
+            <div class="block block-display" onclick="showBlockInfo('display')">
+                <div class="block-icon">📟</div>
+                <div class="block-title">Display / HMI</div>
+                <div class="block-desc">LCD, OLED, táctil</div>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <h3>📋 Información del Bloque: <span id="infoTitle">Sistema Embebido</span></h3>
+            <div class="info-content" id="infoContent">
+                Haz clic en cualquier bloque del diagrama para ver información detallada sobre su función, características y ejemplos de uso en sistemas embebidos reales.
+            </div>
+        </div>
+
+        <div class="controls-box">
+            <h3>🎛️ Simulación de Flujo de Datos</h3>
+            <div class="control-row">
+                <div class="control-item">
+                    <label>Valor del Sensor (Temperatura)
+                        <span class="control-value" id="sensorVal">25°C</span>
+                    </label>
+                    <input type="range" id="sensorInput" min="0" max="100" value="25" oninput="updateSensor()">
+                </div>
+                <div class="control-item">
+                    <label>Frecuencia de Muestreo
+                        <span class="control-value" id="sampleVal">100 Hz</span>
+                    </label>
+                    <input type="range" id="sampleRate" min="10" max="1000" value="100" step="10" oninput="updateSampleRate()">
+                </div>
+            </div>
+            <div class="control-row">
+                <button class="btn btn-success" onclick="startDataFlow()">▶️ Iniciar Flujo de Datos</button>
+                <button class="btn btn-primary" onclick="stopDataFlow()">⏸️ Detener</button>
+                <button class="btn btn-warning" onclick="simulateInterrupt()">⚡ Simular Interrupción</button>
+            </div>
+        </div>
+
+        <div class="specs-grid">
+            <div class="spec-card">
+                <h4>🧠 CPU</h4>
+                <p>Procesador de 8/16/32 bits</p>
+                <div class="spec-value" id="specCpu">8-bit AVR</div>
+            </div>
+            <div class="spec-card">
+                <h4>⚡ Clock</h4>
+                <p>Frecuencia de operación</p>
+                <div class="spec-value" id="specClock">16 MHz</div>
+            </div>
+            <div class="spec-card">
+                <h4>💾 Flash</h4>
+                <p>Memoria de programa</p>
+                <div class="spec-value" id="specFlash">32 KB</div>
+            </div>
+            <div class="spec-card">
+                <h4>🔧 GPIO</h4>
+                <p>Pines de propósito general</p>
+                <div class="spec-value" id="specGpio">20 pines</div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 ¿Qué es un Sistema Embebido?</h3>
+            <ul>
+                <li><strong>Definición:</strong> Sistema de computación diseñado para una función específica dentro de un sistema mecánico o electrónico más grande.</li>
+                <li><strong>Características:</strong> Tiempo real, bajo consumo, recursos limitados, alta confiabilidad.</li>
+                <li><strong>Componentes:</strong> Microcontrolador (CPU+Memoria+Periféricos), sensores, actuadores, interfaz de comunicación.</li>
+                <li><strong>Aplicaciones:</strong> Electrodomésticos, automóviles, dispositivos médicos, IoT, robótica, drones.</li>
+                <li><strong>Arquitecturas comunes:</strong> Harvard (separación memoria programa/datos) vs Von Neumann.</li>
+                <li><strong>Lenguajes:</strong> C/C++ (80% del mercado), Rust (emergente), MicroPython (prototipado).</li>
+            </ul>
+            <div class="formula">Ciclo de ejecución: Fetch → Decode → Execute → Writeback</div>
+            <div class="formula">Interrupciones: permiten respuesta en tiempo real a eventos externos</div>
+            <div class="formula">RTOS: Sistema Operativo de Tiempo Real para tareas concurrentes</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const blockInfo = {
+            sensor: {
+                title: 'Sensores y Transductores',
+                content: '<strong>Función:</strong> Convierten magnitudes físicas (temperatura, luz, presión, humedad) en señales eléctricas analógicas o digitales.<br><br><strong>Tipos comunes:</strong><br>• Termistores (NTC/PTC) - temperatura<br>• LDR - intensidad de luz<br>• Piezoeléctricos - presión/vibración<br>• Acelerómetros - movimiento<br>• GPS - posicionamiento<br><br><strong>Características clave:</strong> Rango, resolución, precisión, tiempo de respuesta, linealidad.',
+                specs: { cpu: '8-bit AVR', clock: '16 MHz', flash: '32 KB', gpio: '20 pines' }
+            },
+            adc: {
+                title: 'Convertidor Analógico a Digital (ADC)',
+                content: '<strong>Función:</strong> Convierte señales analógicas continuas (0-5V) en valores digitales discretos que el microcontrolador puede procesar.<br><br><strong>Resolución típica:</strong> 10 bits (0-1023) en Arduino, 12 bits (0-4095) en STM32, 16 bits en aplicaciones de alta precisión.<br><br><strong>Parámetros:</strong> Frecuencia de muestreo (Nyquist: fs ≥ 2×fmax), tiempo de conversión, error de cuantización.<br><br><strong>Fórmula:</strong> Valor digital = (Vin / Vref) × (2^n - 1)',
+                specs: { cpu: '8-bit AVR', clock: '16 MHz', flash: '32 KB', gpio: '20 pines' }
+            },
+            mcu: {
+                title: 'Microcontrolador (MCU)',
+                content: '<strong>Función:</strong> Es el "cerebro" del sistema embebido. Contiene CPU, memoria (Flash, RAM, EEPROM) y periféricos (timers, ADC, UART, SPI, I2C, PWM) en un solo chip.<br><br><strong>Arquitecturas populares:</strong><br>• AVR (Arduino) - 8 bits, fácil de usar<br>• ARM Cortex-M (STM32, ESP32) - 32 bits, alto rendimiento<br>• PIC (Microchip) - industrial<br>• RISC-V - emergente, open-source<br><br><strong>Ciclo de instrucción:</strong> Fetch → Decode → Execute → Writeback. Típicamente 1-4 ciclos por instrucción.',
+                specs: { cpu: '32-bit ARM', clock: '240 MHz', flash: '4 MB', gpio: '34 pines' }
+            },
+            memory: {
+                title: 'Memoria (Flash, RAM, EEPROM)',
+                content: '<strong>Tipos de memoria en sistemas embebidos:</strong><br><br>• <strong>Flash:</strong> Almacena el programa. No volátil. Típicamente 32KB-4MB. Ciclos de escritura limitados (~10,000).<br>• <strong>RAM (SRAM):</strong> Memoria de trabajo volátil. Rápida. Típicamente 2KB-512KB. Se pierde al apagar.<br>• <strong>EEPROM:</strong> Almacena datos de configuración. No volátil. Ciclos de escritura altos (~1,000,000). Lenta.<br><br><strong>Memoria externa:</strong> SD cards, Flash SPI, FRAM para grandes volúmenes de datos.',
+                specs: { cpu: '8-bit AVR', clock: '16 MHz', flash: '32 KB', gpio: '20 pines' }
+            },
+            comm: {
+                title: 'Comunicación (UART, SPI, I2C, WiFi)',
+                content: '<strong>Protocolos de comunicación:</strong><br><br>• <strong>UART:</strong> Asíncrono, punto a punto, simple. Usado para Serial/Bluetooth. Velocidad: 9600-115200 baud.<br>• <strong>SPI:</strong> Síncrono, maestro-esclavo, rápido (hasta 50 MHz). 4 hilos: MOSI, MISO, SCK, SS.<br>• <strong>I2C:</strong> Síncrono, multi-maestro, 2 hilos (SDA, SCL). Hasta 127 dispositivos. 100-400 kHz.<br>• <strong>WiFi/Bluetooth:</strong> Comunicación inalámbrica. ESP32, nRF24L01.<br>• <strong>LoRa, Zigbee:</strong> IoT de largo alcance y bajo consumo.',
+                specs: { cpu: '32-bit ARM', clock: '240 MHz', flash: '4 MB', gpio: '34 pines' }
+            },
+            dac: {
+                title: 'DAC / PWM (Digital a Analógico)',
+                content: '<strong>Función:</strong> Convierte valores digitales en señales analógicas continuas para controlar actuadores o generar señales.<br><br><strong>DAC real:</strong> Resolución de 8-16 bits. Salida de voltaje proporcional al valor digital.<br><br><strong>PWM (simulación de DAC):</strong> Más común en microcontroladores económicos. Varía el ciclo de trabajo (duty cycle) para simular voltaje analógico.<br><br><strong>Fórmula PWM:</strong> Vpromedio = Vcc × (Duty Cycle / 100)<br><br><strong>Aplicaciones:</strong> Control de motores, brillo de LEDs, generación de audio.',
+                specs: { cpu: '8-bit AVR', clock: '16 MHz', flash: '32 KB', gpio: '20 pines' }
+            },
+            actuator: {
+                title: 'Actuadores (Motores, Relés, LEDs)',
+                content: '<strong>Función:</strong> Convierten señales eléctricas en acción física (movimiento, luz, sonido, calor).<br><br><strong>Tipos:</strong><br>• <strong>Motores DC:</strong> Control de velocidad con PWM, dirección con puente H.<br>• <strong>Servomotores:</strong> Posición angular precisa (0-180°).<br>• <strong>Motores paso a paso:</strong> Movimiento preciso por pasos.<br>• <strong>Relés:</strong> Switch electromecánico para altas potencias.<br>• <strong>Transistores/MOSFETs:</strong> Switch electrónico rápido.<br>• <strong>LEDs, buzzers, displays:</strong> Indicadores visuales/sonoros.',
+                specs: { cpu: '8-bit AVR', clock: '16 MHz', flash: '32 KB', gpio: '20 pines' }
+            },
+            power: {
+                title: 'Sistema de Alimentación',
+                content: '<strong>Función:</strong> Proporciona energía estable y regulada al sistema embebido.<br><br><strong>Fuentes comunes:</strong><br>• Baterías (Li-ion 3.7V, LiPo, AA/AAA)<br>• USB (5V)<br>• Adaptadores AC/DC (12V, 24V)<br>• Paneles solares + batería<br><br><strong>Reguladores:</strong><br>• Lineales (LM7805, LM317): simples, disipan calor<br>• Conmutados (buck, boost): eficientes (>90%)<br><br><strong>Gestión de energía:</strong> Modos sleep, deep sleep, wake-on-interrupt para bajo consumo en IoT.',
+                specs: { cpu: '8-bit AVR', clock: '16 MHz', flash: '32 KB', gpio: '20 pines' }
+            },
+            display: {
+                title: 'Display / Interfaz Humano-Máquina (HMI)',
+                content: '<strong>Función:</strong> Muestra información al usuario y permite interacción con el sistema.<br><br><strong>Tipos de display:</strong><br>• <strong>LED 7 segmentos:</strong> Números simples, bajo consumo<br>• <strong>LCD 16x2, 20x4:</strong> Texto, económico<br>• <strong>OLED:</strong> Alto contraste, bajo consumo, gráficos<br>• <strong>TFT LCD:</strong> Color, táctil, alta resolución<br>• <strong>e-Ink:</strong> Bajo consumo, lectura al sol<br><br><strong>Interfaces de entrada:</strong> Botones, encoders rotativos, teclados matriciales, pantallas táctiles, voz.',
+                specs: { cpu: '32-bit ARM', clock: '240 MHz', flash: '4 MB', gpio: '34 pines' }
+            }
+        };
+
+        let dataFlowInterval = null;
+        let currentBlock = null;
+
+        function showBlockInfo(blockId) {
+            // Quitar active de todos los bloques
+            document.querySelectorAll('.block').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.connection').forEach(c => c.classList.remove('active'));
+            
+            // Activar bloque seleccionado
+            const block = document.querySelector('.block-' + blockId);
+            if (block) block.classList.add('active');
+            
+            // Activar conexiones relacionadas
+            const connections = {
+                sensor: ['conn1', 'conn5'],
+                adc: ['conn1', 'conn2', 'conn5', 'conn7'],
+                mcu: ['conn2', 'conn3', 'conn5', 'conn6', 'conn7', 'conn8'],
+                memory: ['conn3', 'conn6'],
+                comm: ['conn4', 'conn6'],
+                dac: ['conn7', 'conn9', 'conn10'],
+                actuator: ['conn9'],
+                power: ['conn10', 'conn11'],
+                display: ['conn11', 'conn12']
+            };
+            
+            if (connections[blockId]) {
+                connections[blockId].forEach(connId => {
+                    const conn = document.getElementById(connId);
+                    if (conn) conn.classList.add('active');
+                });
+            }
+            
+            // Mostrar información
+            const info = blockInfo[blockId];
+            document.getElementById('infoTitle').textContent = info.title;
+            document.getElementById('infoContent').innerHTML = info.content;
+            
+            // Actualizar specs
+            document.getElementById('specCpu').textContent = info.specs.cpu;
+            document.getElementById('specClock').textContent = info.specs.clock;
+            document.getElementById('specFlash').textContent = info.specs.flash;
+            document.getElementById('specGpio').textContent = info.specs.gpio;
+            
+            currentBlock = blockId;
+        }
+
+        function updateSensor() {
+            const val = document.getElementById('sensorInput').value;
+            document.getElementById('sensorVal').textContent = val + '°C';
+        }
+
+        function updateSampleRate() {
+            const val = document.getElementById('sampleRate').value;
+            document.getElementById('sampleVal').textContent = val + ' Hz';
+        }
+
+        function startDataFlow() {
+            if (dataFlowInterval) return;
+            
+            logSerial('▶️ Iniciando flujo de datos...');
+            
+            dataFlowInterval = setInterval(() => {
+                const sensorVal = document.getElementById('sensorInput').value;
+                const adcValue = Math.round((sensorVal / 100) * 1023);
+                const processedValue = adcValue * 0.5; // Simulación de procesamiento
+                
+                logSerial('📊 Sensor: ' + sensorVal + '°C → ADC: ' + adcValue + ' → MCU: ' + processedValue.toFixed(0));
+                
+                // Animar bloques en secuencia
+                animateBlockSequence(['sensor', 'adc', 'mcu', 'dac', 'actuator']);
+            }, 1000);
+        }
+
+        function stopDataFlow() {
+            if (dataFlowInterval) {
+                clearInterval(dataFlowInterval);
+                dataFlowInterval = null;
+                logSerial('⏸️ Flujo de datos detenido');
+            }
+        }
+
+        function animateBlockSequence(blocks) {
+            let index = 0;
+            const interval = setInterval(() => {
+                document.querySelectorAll('.block').forEach(b => b.classList.remove('active'));
+                if (index < blocks.length) {
+                    const block = document.querySelector('.block-' + blocks[index]);
+                    if (block) block.classList.add('active');
+                    index++;
+                } else {
+                    clearInterval(interval);
+                }
+            }, 200);
+        }
+
+        function simulateInterrupt() {
+            logSerial('⚡ INTERRUPCIÓN EXTERNA detectada en Pin 2');
+            logSerial('🔄 Contexto guardado, ejecutando ISR...');
+            
+            setTimeout(() => {
+                logSerial('✅ ISR completada, retornando al programa principal');
+            }, 500);
+            
+            // Flash del MCU
+            const mcu = document.querySelector('.block-mcu');
+            mcu.style.background = '#fbbf24';
+            setTimeout(() => {
+                mcu.style.background = '#1e40af';
+            }, 300);
+        }
+
+        function logSerial(message) {
+            console.log(message);
+        }
+
+        // Inicializar
+        showBlockInfo('mcu');
+    </script>
+</body>
+</html>

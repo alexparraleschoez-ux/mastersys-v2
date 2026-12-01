@@ -1,0 +1,278 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrumentación Electrónica - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); min-height: 100vh; padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #e2e8f0; }
+        
+        .sensor-selector { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .sensor-btn { flex: 1; min-width: 150px; padding: 1rem; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; cursor: pointer; font-weight: 700; transition: all 0.2s; text-align: center; }
+        .sensor-btn:hover { border-color: #1e40af; }
+        .sensor-btn.active { background: #1e40af; color: white; border-color: #1e40af; }
+        .sensor-btn .sensor-icon { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+        .sensor-btn .sensor-name { display: block; font-size: 0.9rem; }
+        
+        .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        @media (max-width: 900px) { .sim-grid { grid-template-columns: 1fr; } }
+        
+        .sensor-visual { background: #0f172a; border-radius: 12px; padding: 2rem; color: white; text-align: center; }
+        .sensor-visual h3 { color: #fbbf24; margin-bottom: 1.5rem; }
+        .gauge-container { position: relative; width: 250px; height: 250px; margin: 2rem auto; }
+        .gauge-bg { fill: none; stroke: #334155; stroke-width: 20; }
+        .gauge-fill { fill: none; stroke: #10b981; stroke-width: 20; stroke-linecap: round; transition: stroke-dashoffset 0.5s; }
+        .gauge-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+        .gauge-value { font-size: 3rem; font-weight: 800; color: #10b981; }
+        .gauge-unit { font-size: 1.2rem; color: #94a3b8; }
+        
+        .signal-chain { background: #1e293b; border-radius: 8px; padding: 1rem; margin-top: 1rem; }
+        .signal-chain h4 { color: #fbbf24; margin-bottom: 0.75rem; font-size: 0.9rem; }
+        .chain-blocks { display: flex; justify-content: space-around; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+        .chain-block { background: #334155; padding: 0.75rem; border-radius: 6px; text-align: center; min-width: 80px; }
+        .chain-block .block-icon { font-size: 1.5rem; margin-bottom: 0.25rem; }
+        .chain-block .block-label { font-size: 0.75rem; color: #94a3b8; }
+        .chain-block .block-value { font-size: 0.9rem; font-weight: 700; color: #10b981; }
+        .chain-arrow { color: #64748b; font-size: 1.5rem; }
+        
+        .controls-box { background: #f8fafc; border-radius: 12px; padding: 1.5rem; }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label { display: block; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .control-group input[type="range"] { width: 100%; height: 6px; border-radius: 3px; background: #cbd5e1; outline: none; -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+        .control-group input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; -moz-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #1e40af; cursor: pointer; }
+        .control-value { display: inline-block; background: #1e40af; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-weight: 700; font-size: 0.85rem; margin-left: 0.5rem; }
+        
+        .calibration-panel { background: #dbeafe; border-radius: 8px; padding: 1rem; margin-top: 1rem; }
+        .calibration-panel h4 { color: #1e40af; margin-bottom: 0.75rem; }
+        .cal-row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #bfdbfe; font-size: 0.9rem; }
+        .cal-row:last-child { border-bottom: none; font-weight: 700; }
+        .cal-label { color: #64748b; }
+        .cal-value { color: #1e40af; font-weight: 700; }
+        
+        .theory { background: #f8fafc; border-left: 4px solid #1e40af; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula { background: #1e293b; color: #e2e8f0; padding: 0.75rem 1rem; border-radius: 6px; font-family: 'Courier New', monospace; margin: 0.5rem 0; font-size: 0.95rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.5rem; background: #1e40af; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📡 Instrumentación Electrónica</h1>
+        <div class="meta"><strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 3</div>
+
+        <div class="sensor-selector">
+            <button class="sensor-btn active" onclick="selectSensor('current')">
+                <span class="sensor-icon">⚡</span>
+                <span class="sensor-name">4-20 mA</span>
+            </button>
+            <button class="sensor-btn" onclick="selectSensor('thermocouple')">
+                <span class="sensor-icon">🌡️</span>
+                <span class="sensor-name">Termopar</span>
+            </button>
+            <button class="sensor-btn" onclick="selectSensor('strain')">
+                <span class="sensor-icon">📏</span>
+                <span class="sensor-name">Strain Gauge</span>
+            </button>
+            <button class="sensor-btn" onclick="selectSensor('pressure')">
+                <span class="sensor-icon">🔵</span>
+                <span class="sensor-name">Presión</span>
+            </button>
+        </div>
+
+        <div class="sim-grid">
+            <div class="sensor-visual">
+                <h3>📊 Lectura del Sensor: <span id="sensorName">4-20 mA</span></h3>
+                
+                <div class="gauge-container">
+                    <svg width="250" height="250" viewBox="0 0 250 250">
+                        <circle class="gauge-bg" cx="125" cy="125" r="100" transform="rotate(-90 125 125)" stroke-dasharray="628" stroke-dashoffset="157"/>
+                        <circle class="gauge-fill" id="gaugeFill" cx="125" cy="125" r="100" transform="rotate(-90 125 125)" stroke-dasharray="628" stroke-dashoffset="471"/>
+                    </svg>
+                    <div class="gauge-text">
+                        <div class="gauge-value" id="gaugeValue">12.0</div>
+                        <div class="gauge-unit" id="gaugeUnit">mA</div>
+                    </div>
+                </div>
+
+                <div class="signal-chain">
+                    <h4>🔗 Cadena de Señal</h4>
+                    <div class="chain-blocks">
+                        <div class="chain-block">
+                            <div class="block-icon">📡</div>
+                            <div class="block-label">Sensor</div>
+                            <div class="block-value" id="chainSensor">12 mA</div>
+                        </div>
+                        <div class="chain-arrow">→</div>
+                        <div class="chain-block">
+                            <div class="block-icon">⚙️</div>
+                            <div class="block-label">Acondicionador</div>
+                            <div class="block-value" id="chainConditioner">2.5 V</div>
+                        </div>
+                        <div class="chain-arrow">→</div>
+                        <div class="chain-block">
+                            <div class="block-icon">🔢</div>
+                            <div class="block-label">ADC</div>
+                            <div class="block-value" id="chainADC">512</div>
+                        </div>
+                        <div class="chain-arrow">→</div>
+                        <div class="chain-block">
+                            <div class="block-icon">💻</div>
+                            <div class="block-label">PLC/SCADA</div>
+                            <div class="block-value" id="chainPLC">60%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-box">
+                <h3>🎛️ Simulación del Proceso</h3>
+                
+                <div class="control-group">
+                    <label>Variable del Proceso
+                        <span class="control-value" id="processValue">60%</span>
+                    </label>
+                    <input type="range" id="processInput" min="0" max="100" value="60" oninput="updateSensor()">
+                </div>
+
+                <div class="control-group">
+                    <label>Rango Mínimo del Sensor
+                        <span class="control-value" id="rangeMin">0</span>
+                    </label>
+                    <input type="range" id="sensorMin" min="0" max="50" value="0" oninput="updateSensor()">
+                </div>
+
+                <div class="control-group">
+                    <label>Rango Máximo del Sensor
+                        <span class="control-value" id="rangeMax">100</span>
+                    </label>
+                    <input type="range" id="sensorMax" min="50" max="200" value="100" oninput="updateSensor()">
+                </div>
+
+                <div class="control-group">
+                    <label>Ruido de Señal
+                        <span class="control-value" id="noiseValue">0%</span>
+                    </label>
+                    <input type="range" id="noise" min="0" max="20" value="0" oninput="updateSensor()">
+                </div>
+
+                <div class="calibration-panel">
+                    <h4>🔧 Calibración</h4>
+                    <div class="cal-row">
+                        <span class="cal-label">Señal a 0%:</span>
+                        <span class="cal-value" id="calZero">4.00 mA</span>
+                    </div>
+                    <div class="cal-row">
+                        <span class="cal-label">Señal a 100%:</span>
+                        <span class="cal-value" id="calSpan">20.00 mA</span>
+                    </div>
+                    <div class="cal-row">
+                        <span class="cal-label">Resolución ADC:</span>
+                        <span class="cal-value" id="calResolution">12 bits</span>
+                    </div>
+                    <div class="cal-row">
+                        <span class="cal-label">Error de líneaalidad:</span>
+                        <span class="cal-value" id="calLinearity">±0.1%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Sensores Industriales y Acondicionamiento</h3>
+            <ul>
+                <li><strong>4-20 mA:</strong> Estándar industrial. 4mA = 0%, 20mA = 100%. Inmune a ruido, permite detección de falla de cable (0mA = abierto).</li>
+                <li><strong>Termopares:</strong> Generan voltaje por efecto Seebeck. Tipos K, J, T, E. Requieren compensación de unión fría.</li>
+                <li><strong>Strain Gauges:</strong> Cambian resistencia con la deformación. Usados en celdas de carga y presión. Requieren puente de Wheatstone.</li>
+                <li><strong>Acondicionamiento:</strong> Amplificación, filtrado, linealización y conversión A/D para preparar la señal del sensor.</li>
+                <li><strong>Calibración:</strong> Ajuste de cero y span para asegurar precisión. Típicamente ±0.1% a ±1% de error.</li>
+            </ul>
+            <div class="formula">4-20mA: I = 4 + (16 × valor%) [mA]</div>
+            <div class="formula">Termopar K: V = 41 μV/°C (aprox)</div>
+            <div class="formula">Strain Gauge: ΔR/R = GF × ε [Factor de calibre × deformación]</div>
+        </div>
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        let currentSensor = 'current';
+        let processValue = 60;
+
+        const sensorConfig = {
+            current: { name: '4-20 mA', unit: 'mA', min: 4, max: 20, zero: 4, span: 16 },
+            thermocouple: { name: 'Termopar Tipo K', unit: '°C', min: 0, max: 1000, zero: 0, span: 41 },
+            strain: { name: 'Strain Gauge', unit: 'με', min: -1000, max: 1000, zero: 0, span: 2 },
+            pressure: { name: 'Presión', unit: 'bar', min: 0, max: 10, zero: 0, span: 1 }
+        };
+
+        function selectSensor(sensor) {
+            currentSensor = sensor;
+            document.querySelectorAll('.sensor-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.closest('.sensor-btn').classList.add('active');
+            document.getElementById('sensorName').textContent = sensorConfig[sensor].name;
+            document.getElementById('gaugeUnit').textContent = sensorConfig[sensor].unit;
+            updateSensor();
+        }
+
+        function updateSensor() {
+            processValue = parseInt(document.getElementById('processInput').value);
+            const sensorMin = parseInt(document.getElementById('sensorMin').value);
+            const sensorMax = parseInt(document.getElementById('sensorMax').value);
+            const noise = parseInt(document.getElementById('noise').value);
+
+            document.getElementById('processValue').textContent = processValue + '%';
+            document.getElementById('rangeMin').textContent = sensorMin;
+            document.getElementById('rangeMax').textContent = sensorMax;
+            document.getElementById('noiseValue').textContent = noise + '%';
+
+            const config = sensorConfig[currentSensor];
+            const normalizedValue = (processValue / 100) * (sensorMax - sensorMin) + sensorMin;
+            
+            let sensorOutput;
+            if (currentSensor === 'current') {
+                sensorOutput = config.zero + (config.span * processValue / 100);
+            } else if (currentSensor === 'thermocouple') {
+                sensorOutput = normalizedValue;
+            } else if (currentSensor === 'strain') {
+                sensorOutput = (normalizedValue - 500) * 2;
+            } else {
+                sensorOutput = normalizedValue / 10;
+            }
+
+            // Añadir ruido
+            const noiseValue = (Math.random() - 0.5) * 2 * noise * sensorOutput / 100;
+            sensorOutput += noiseValue;
+
+            // Actualizar gauge
+            const gaugePercent = processValue / 100;
+            const circumference = 2 * Math.PI * 100;
+            const offset = circumference - (gaugePercent * circumference * 0.75);
+            document.getElementById('gaugeFill').style.strokeDashoffset = offset;
+            document.getElementById('gaugeValue').textContent = sensorOutput.toFixed(1);
+
+            // Actualizar cadena de señal
+            document.getElementById('chainSensor').textContent = sensorOutput.toFixed(2) + ' ' + config.unit;
+            
+            const conditionedVoltage = (sensorOutput / config.max) * 5;
+            document.getElementById('chainConditioner').textContent = conditionedVoltage.toFixed(2) + ' V';
+            
+            const adcValue = Math.round((sensorOutput / config.max) * 4095);
+            document.getElementById('chainADC').textContent = adcValue;
+            
+            document.getElementById('chainPLC').textContent = processValue + '%';
+
+            // Actualizar calibración
+            document.getElementById('calZero').textContent = config.zero.toFixed(2) + ' ' + config.unit;
+            document.getElementById('calSpan').textContent = (config.zero + config.span).toFixed(2) + ' ' + config.unit;
+        }
+
+        updateSensor();
+    </script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducción a Electrónica Digital - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .converter-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 768px) { .converter-grid { grid-template-columns: 1fr; } }
+        .converter-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .converter-box h3 { color: #1e40af; margin-bottom: 1rem; font-size: 1.1rem; }
+        .input-group { margin-bottom: 1.25rem; }
+        .input-group label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .input-group input[type="number"],
+        .input-group input[type="text"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .input-group input:focus { border-color: #1e40af; }
+        .led-display {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .led {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid #475569;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        .led.on {
+            background: #10b981;
+            border-color: #059669;
+            color: white;
+            box-shadow: 0 0 15px #10b981;
+        }
+        .led.off {
+            background: #ef4444;
+            border-color: #dc2626;
+            color: white;
+        }
+        .bit-label {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+        .results-box {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .results-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .result-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .result-label { font-size: 0.9rem; color: #64748b; font-weight: 600; }
+        .result-value { font-size: 1.3rem; font-weight: 800; color: #1e40af; font-family: 'Courier New', monospace; }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+        .info-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1rem;
+        }
+        .info-box p { color: #92400e; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔢 Introducción a Electrónica Digital</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 1
+        </div>
+
+        <div class="info-box">
+            <p>💡 <strong>Concepto clave:</strong> Los sistemas digitales usan solo dos estados: 0 (apagado/bajo voltaje) y 1 (encendido/alto voltaje). Este es el sistema binario, base de toda la computación moderna.</p>
+        </div>
+
+        <div class="converter-grid">
+            <div class="converter-box">
+                <h3>🔢 Conversor de Bases Numéricas</h3>
+
+                <div class="input-group">
+                    <label>Ingresa un número decimal (0-255):</label>
+                    <input type="number" id="decimalInput" min="0" max="255" value="42" oninput="convertFromDecimal()">
+                </div>
+
+                <div class="input-group">
+                    <label>Ingresa un número binario (8 bits):</label>
+                    <input type="text" id="binaryInput" maxlength="8" placeholder="Ej: 10101010" oninput="convertFromBinary()">
+                </div>
+
+                <div class="input-group">
+                    <label>Ingresa un número hexadecimal:</label>
+                    <input type="text" id="hexInput" maxlength="2" placeholder="Ej: 2A" oninput="convertFromHex()">
+                </div>
+            </div>
+
+            <div class="converter-box">
+                <h3>💡 Visualización de Bits (8 LEDs)</h3>
+                <div class="led-display" id="ledDisplay">
+                    <div>
+                        <div class="led off" id="led7">0</div>
+                        <div class="bit-label">Bit 7<br>(128)</div>
+                    </div>
+                    <div>
+                        <div class="led off" id="led6">0</div>
+                        <div class="bit-label">Bit 6<br>(64)</div>
+                    </div>
+                    <div>
+                        <div class="led off" id="led5">0</div>
+                        <div class="bit-label">Bit 5<br>(32)</div>
+                    </div>
+                    <div>
+                        <div class="led off" id="led4">0</div>
+                        <div class="bit-label">Bit 4<br>(16)</div>
+                    </div>
+                    <div>
+                        <div class="led off" id="led3">0</div>
+                        <div class="bit-label">Bit 3<br>(8)</div>
+                    </div>
+                    <div>
+                        <div class="led off" id="led2">0</div>
+                        <div class="bit-label">Bit 2<br>(4)</div>
+                    </div>
+                    <div>
+                        <div class="led off" id="led1">0</div>
+                        <div class="bit-label">Bit 1<br>(2)</div>
+                    </div>
+                    <div>
+                        <div class="led off" id="led0">0</div>
+                        <div class="bit-label">Bit 0<br>(1)</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1.5rem; text-align: center;">
+                    <button onclick="randomNumber()" style="padding: 0.75rem 1.5rem; background: #10b981; color: white; border: none; border-radius: 6px; font-weight: 700; cursor: pointer;">🎲 Número Aleatorio</button>
+                    <button onclick="clearAll()" style="padding: 0.75rem 1.5rem; background: #ef4444; color: white; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; margin-left: 0.5rem;">🗑️ Limpiar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-box">
+            <h3>📊 Resultados de la Conversión</h3>
+            <div class="result-item">
+                <span class="result-label">Decimal (Base 10):</span>
+                <span class="result-value" id="decimalResult">42</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Binario (Base 2):</span>
+                <span class="result-value" id="binaryResult">00101010</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Hexadecimal (Base 16):</span>
+                <span class="result-value" id="hexResult">2A</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Octal (Base 8):</span>
+                <span class="result-value" id="octalResult">52</span>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Sistemas de Numeración en Electrónica Digital</h3>
+            <ul>
+                <li><strong>Decimal (Base 10):</strong> Usa dígitos 0-9. Es el sistema que usamos diariamente.</li>
+                <li><strong>Binario (Base 2):</strong> Usa solo 0 y 1. Es el lenguaje de las computadoras.</li>
+                <li><strong>Hexadecimal (Base 16):</strong> Usa 0-9 y A-F. Facilita la lectura de números binarios largos.</li>
+                <li><strong>Octal (Base 8):</strong> Usa dígitos 0-7. Usado en algunos sistemas antiguos.</li>
+                <li><strong>Bit:</strong> La unidad mínima de información (0 o 1).</li>
+                <li><strong>Byte:</strong> Grupo de 8 bits (puede representar 0-255 en decimal).</li>
+            </ul>
+            <div class="formula">Decimal a Binario: Dividir entre 2 repetidamente</div>
+            <div class="formula">Binario a Decimal: Σ(bit × 2^posición)</div>
+            <div class="formula">4 bits = 1 dígito hexadecimal (nibble)</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        function decimalToBinary(dec) {
+            return dec.toString(2).padStart(8, '0');
+        }
+
+        function decimalToHex(dec) {
+            return dec.toString(16).toUpperCase().padStart(2, '0');
+        }
+
+        function decimalToOctal(dec) {
+            return dec.toString(8);
+        }
+
+        function binaryToDecimal(bin) {
+            return parseInt(bin, 2);
+        }
+
+        function hexToDecimal(hex) {
+            return parseInt(hex, 16);
+        }
+
+        function updateLEDs(binaryStr) {
+            for (let i = 0; i < 8; i++) {
+                const led = document.getElementById('led' + i);
+                const bit = binaryStr[7 - i];
+                led.textContent = bit;
+                if (bit === '1') {
+                    led.classList.remove('off');
+                    led.classList.add('on');
+                } else {
+                    led.classList.remove('on');
+                    led.classList.add('off');
+                }
+            }
+        }
+
+        function updateResults(dec, bin, hex, oct) {
+            document.getElementById('decimalResult').textContent = dec;
+            document.getElementById('binaryResult').textContent = bin;
+            document.getElementById('hexResult').textContent = hex;
+            document.getElementById('octalResult').textContent = oct;
+            updateLEDs(bin);
+        }
+
+        function convertFromDecimal() {
+            const dec = parseInt(document.getElementById('decimalInput').value);
+            if (isNaN(dec) || dec < 0 || dec > 255) {
+                document.getElementById('binaryInput').value = '';
+                document.getElementById('hexInput').value = '';
+                updateResults('-', '-', '-', '-');
+                return;
+            }
+
+            const bin = decimalToBinary(dec);
+            const hex = decimalToHex(dec);
+            const oct = decimalToOctal(dec);
+
+            document.getElementById('binaryInput').value = bin;
+            document.getElementById('hexInput').value = hex;
+
+            updateResults(dec, bin, hex, oct);
+        }
+
+        function convertFromBinary() {
+            const bin = document.getElementById('binaryInput').value;
+            if (!/^[01]{1,8}$/.test(bin)) {
+                document.getElementById('decimalInput').value = '';
+                document.getElementById('hexInput').value = '';
+                updateResults('-', '-', '-', '-');
+                return;
+            }
+
+            const paddedBin = bin.padStart(8, '0');
+            const dec = binaryToDecimal(paddedBin);
+            const hex = decimalToHex(dec);
+            const oct = decimalToOctal(dec);
+
+            document.getElementById('decimalInput').value = dec;
+            document.getElementById('hexInput').value = hex;
+
+            updateResults(dec, paddedBin, hex, oct);
+        }
+
+        function convertFromHex() {
+            const hex = document.getElementById('hexInput').value.toUpperCase();
+            if (!/^[0-9A-F]{1,2}$/.test(hex)) {
+                document.getElementById('decimalInput').value = '';
+                document.getElementById('binaryInput').value = '';
+                updateResults('-', '-', '-', '-');
+                return;
+            }
+
+            const dec = hexToDecimal(hex);
+            const bin = decimalToBinary(dec);
+            const oct = decimalToOctal(dec);
+
+            document.getElementById('decimalInput').value = dec;
+            document.getElementById('binaryInput').value = bin;
+
+            updateResults(dec, bin, hex, oct);
+        }
+
+        function randomNumber() {
+            const dec = Math.floor(Math.random() * 256);
+            document.getElementById('decimalInput').value = dec;
+            convertFromDecimal();
+        }
+
+        function clearAll() {
+            document.getElementById('decimalInput').value = '';
+            document.getElementById('binaryInput').value = '';
+            document.getElementById('hexInput').value = '';
+            updateResults('-', '-', '-', '-');
+        }
+
+        // Inicializar con el valor por defecto
+        convertFromDecimal();
+    </script>
+</body>
+</html>

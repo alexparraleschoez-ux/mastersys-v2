@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pensamiento Computacional | MasterSys</title>
+    <link rel="icon" type="image/x-icon" href="MasterSys.ico">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a;
+            color: white;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .header {
+            max-width: 1400px;
+            margin: 0 auto 2rem auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .header h1 {
+            color: #38bdf8;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-back {
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+
+        .module-info {
+            max-width: 1400px;
+            margin: 0 auto 2rem auto;
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .module-icon { font-size: 3rem; }
+        .module-details h2 { color: white; font-size: 1.4rem; margin-bottom: 0.5rem; }
+        .module-details p { color: #dbeafe; font-size: 0.95rem; }
+        .module-badge {
+            margin-left: auto;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .simulators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .sim-card {
+            background: #1e293b;
+            border: 2px solid #334155;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        .sim-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #38bdf8, #8b5cf6);
+        }
+        .sim-card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.2);
+        }
+
+        .sim-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        .sim-icon { font-size: 2rem; }
+        .sim-title { font-size: 1.2rem; font-weight: 700; color: #38bdf8; }
+
+        .sim-badges {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .badge {
+            padding: 0.25rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+        .badge-module { background: #1e40af; color: white; }
+        .badge-topic { background: #8b5cf6; color: white; }
+        .badge-embed { background: #10b981; color: white; }
+        .badge-external { background: #f59e0b; color: white; }
+
+        .sim-description {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .sim-skills {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+        .sim-skills h4 {
+            color: #10b981;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .sim-skills ul { list-style: none; padding: 0; }
+        .sim-skills li {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            padding: 0.2rem 0;
+            padding-left: 1rem;
+            position: relative;
+        }
+        .sim-skills li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #38bdf8;
+        }
+
+        .btn-open {
+            width: 100%;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: white;
+        }
+        .btn-open:hover { transform: scale(1.02); }
+        .btn-open.embed { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .btn-open.embed:hover { box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4); }
+        .btn-open.external { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        .btn-open.external:hover { box-shadow: 0 5px 15px rgba(245, 158, 11, 0.4); }
+
+        /* ============================================================ */
+        /* 🖥️ MODAL DE VISOR DE SIMULADOR */
+        /* ============================================================ */
+        .simulator-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 99998;
+            padding: 1rem;
+        }
+        .simulator-modal.active { display: flex; }
+        .simulator-modal-inner {
+            background: #1e293b;
+            border-radius: 12px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 2px solid #334155;
+        }
+        .simulator-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.85rem 1.25rem;
+            background: #0f172a;
+            border-bottom: 2px solid #334155;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .simulator-modal-header h3 {
+            color: #38bdf8;
+            margin: 0;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .simulator-modal-header .live-dot {
+            width: 8px; height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: livePulse 1.5s infinite;
+        }
+        @keyframes livePulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+        .simulator-modal-actions { display: flex; gap: 0.5rem; }
+        .simulator-modal-actions button {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .sim-btn-fs { background: #334155; color: white; }
+        .sim-btn-fs:hover { background: #475569; }
+        .sim-btn-close { background: #ef4444; color: white; }
+        .sim-btn-close:hover { background: #dc2626; }
+        #simulatorFrameContainer {
+            flex: 1;
+            background: white;
+            position: relative;
+        }
+        #simulatorFrameContainer iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+        .frame-loading {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: #0f172a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            color: #38bdf8;
+            font-weight: 700;
+        }
+        .spinner {
+            width: 40px; height: 40px;
+            border: 4px solid #334155;
+            border-top-color: #38bdf8;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ============================================================ */
+        /* 🎨 MODAL DE CONFIRMACIÓN / INFO */
+        /* ============================================================ */
+        .ms-modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            padding: 1rem;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .ms-modal-overlay.open { display: flex; opacity: 1; }
+        .ms-modal {
+            background: #1e293b;
+            border: 2px solid #334155;
+            border-radius: 16px;
+            max-width: 480px;
+            width: 100%;
+            padding: 2rem;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+            transform: scale(0.9);
+            transition: transform 0.25s ease;
+        }
+        .ms-modal-overlay.open .ms-modal { transform: scale(1); }
+        .ms-modal-icon {
+            width: 64px; height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem auto;
+        }
+        .ms-modal-icon.warning { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+        .ms-modal-icon.info { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
+        .ms-modal-icon.success { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+        .ms-modal h3 { color: white; font-size: 1.3rem; text-align: center; margin-bottom: 0.75rem; }
+        .ms-modal p { color: #cbd5e1; text-align: center; line-height: 1.6; font-size: 0.95rem; margin-bottom: 1.5rem; }
+        .ms-modal p strong { color: #fbbf24; }
+        .ms-modal-actions { display: flex; gap: 0.75rem; justify-content: center; }
+        .ms-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 120px;
+        }
+        .ms-btn:hover { transform: translateY(-2px); }
+        .ms-btn-primary { background: #1e40af; color: white; }
+        .ms-btn-primary:hover { background: #1e3a8a; }
+        .ms-btn-danger { background: #ef4444; color: white; }
+        .ms-btn-danger:hover { background: #dc2626; }
+        .ms-btn-secondary { background: #334155; color: #e2e8f0; }
+        .ms-btn-secondary:hover { background: #475569; }
+        .ms-btn-success { background: #10b981; color: white; }
+        .ms-btn-success:hover { background: #059669; }
+
+        .theory {
+            background: #1e293b;
+            border-left: 4px solid #38bdf8;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 3rem auto 0 auto;
+            max-width: 1400px;
+        }
+        .theory h3 { color: #38bdf8; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #cbd5e1; }
+        .theory li { margin-bottom: 0.5rem; }
+
+        /* ============================================================ */
+        /* 🎯 BADGES DE COMPETENCIAS CURRICULARES (RA/CE) */
+        /* ============================================================ */
+        .competencias-badges {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .badge-ra {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .badge-ce {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .badge-uc {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🧠 Pensamiento Computacional</h1>
+        <a href="estudiante.html" class="btn-back">← Volver a MasterSys</a>
+    </div>
+
+    <div class="module-info">
+        <div class="module-icon">💻</div>
+        <div class="module-details">
+            <h2>Módulo: Pensamiento Computacional</h2>
+            <p>Aprende a resolver problemas mediante la lógica, algoritmos y programación. Desde bloques visuales hasta código real.</p>
+        </div>
+        <div class="module-badge">7 Simuladores</div>
+    </div>
+
+    <div class="simulators-grid">
+        <!-- 1. SCRATCH (EXTERNAL - no permite iframe) -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">🐱</span>
+                <span class="sim-title">Scratch</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Pensamiento Computacional</span>
+                <span class="badge badge-topic">Programación Visual</span>
+                <span class="badge badge-external">PESTAÑA NUEVA</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC2</span>
+                <span class="badge-ra">📚 RA3</span>
+                <span class="badge-ce">✓ CE3.1</span>
+                <span class="badge-ce">✓ CE3.4</span>
+                <span class="badge-ce">✓ CE3.5</span>
+            </div>
+            
+            <p class="sim-description">Plataforma del MIT para aprender programación mediante bloques visuales. Crea historias, juegos y animaciones.</p>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Programación por bloques</li>
+                    <li>Lógica y secuencias</li>
+                    <li>Creación de juegos</li>
+                    <li>Pensamiento creativo</li>
+                </ul>
+            </div>
+            <button class="btn-open external" onclick="openExternalSimulator('https://scratch.mit.edu/projects/editor/', 'Scratch')">🚀 Abrir en Pestaña Nueva</button>
+        </div>
+
+        <!-- 2. CODE.ORG (EXTERNAL) -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">👨‍💻</span>
+                <span class="sim-title">Code.org</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Pensamiento Computacional</span>
+                <span class="badge badge-topic">Fundamentos de Código</span>
+                <span class="badge badge-external">PESTAÑA NUEVA</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC2</span>
+                <span class="badge-ra">📚 RA2</span>
+                <span class="badge-ce">✓ CE2.1</span>
+                <span class="badge-ce">✓ CE2.2</span>
+                <span class="badge-ce">✓ CE2.3</span>
+            </div>
+            
+            <p class="sim-description">Cursos interactivos de programación para todos los niveles. Desde principiantes hasta avanzados.</p>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Fundamentos de programación</li>
+                    <li>Resolución de problemas</li>
+                    <li>Algoritmos básicos</li>
+                    <li>Cursos guiados</li>
+                </ul>
+            </div>
+            <button class="btn-open external" onclick="openExternalSimulator('https://studio.code.org/', 'Code.org')">🚀 Abrir en Pestaña Nueva</button>
+        </div>
+
+        <!-- 3. REPL.IT (EXTERNAL) -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">⚡</span>
+                <span class="sim-title">Replit</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Pensamiento Computacional</span>
+                <span class="badge badge-topic">IDE Multi-lenguaje</span>
+                <span class="badge badge-external">PESTAÑA NUEVA</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC2</span>
+                <span class="badge-ra">📚 RA3</span>
+                <span class="badge-ce">✓ CE3.1</span>
+                <span class="badge-ce">✓ CE3.2</span>
+                <span class="badge-ce">✓ CE3.3</span>
+                <span class="badge-ce">✓ CE3.4</span>
+            </div>
+            
+            <p class="sim-description">Entorno de desarrollo integrado en el navegador. Soporta Python, JavaScript, C++, Java y más.</p>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Programación en Python</li>
+                    <li>Desarrollo web</li>
+                    <li>Colaboración en tiempo real</li>
+                    <li>Proyectos reales</li>
+                </ul>
+            </div>
+            <button class="btn-open external" onclick="openExternalSimulator('https://replit.com/languages/python3', 'Replit')">🚀 Abrir en Pestaña Nueva</button>
+        </div>
+
+        <!-- 4. JSFIDDLE (EMBED - SÍ funciona) -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">🎨</span>
+                <span class="sim-title">JSFiddle</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Pensamiento Computacional</span>
+                <span class="badge badge-topic">Desarrollo Web</span>
+                <span class="badge badge-embed">EMBED</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC2</span>
+                <span class="badge-ra">📚 RA4</span>
+                <span class="badge-ce">✓ CE4.1</span>
+                <span class="badge-ce">✓ CE4.2</span>
+                <span class="badge-ce">✓ CE4.3</span>
+            </div>
+            
+            <p class="sim-description">Laboratorio online para probar código HTML, CSS y JavaScript en tiempo real.</p>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>HTML y CSS</li>
+                    <li>JavaScript</li>
+                    <li>Pruebas rápidas de código</li>
+                    <li>Compartir ejemplos</li>
+                </ul>
+            </div>
+            <button class="btn-open embed" onclick="openSimulator('https://jsfiddle.net/', 'JSFiddle - Laboratorio Web')">🚀 Iniciar Simulador</button>
+        </div>
+
+        <!-- 5. CODEPEN (EXTERNAL) -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">🖌️</span>
+                <span class="sim-title">CodePen</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Pensamiento Computacional</span>
+                <span class="badge badge-topic">Diseño Front-end</span>
+                <span class="badge badge-external">PESTAÑA NUEVA</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC2</span>
+                <span class="badge-ra">📚 RA4</span>
+                <span class="badge-ce">✓ CE4.1</span>
+                <span class="badge-ce">✓ CE4.2</span>
+                <span class="badge-ce">✓ CE4.4</span>
+            </div>
+            
+            <p class="sim-description">Comunidad de desarrolladores front-end. Crea y comparte diseños web creativos.</p>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Diseño web creativo</li>
+                    <li>Animaciones CSS</li>
+                    <li>JavaScript avanzado</li>
+                    <li>Inspiración de la comunidad</li>
+                </ul>
+            </div>
+            <button class="btn-open external" onclick="openExternalSimulator('https://codepen.io/pen/', 'CodePen')">🚀 Abrir en Pestaña Nueva</button>
+        </div>
+
+        <!-- 6. BLOCKLY GAMES (EMBED - SÍ funciona) -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">🧩</span>
+                <span class="sim-title">Blockly Games</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Pensamiento Computacional</span>
+                <span class="badge badge-topic">Lógica y Algoritmos</span>
+                <span class="badge badge-embed">EMBED</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC2</span>
+                <span class="badge-ra">📚 RA2</span>
+                <span class="badge-ce">✓ CE2.1</span>
+                <span class="badge-ce">✓ CE2.2</span>
+                <span class="badge-ce">✓ CE2.4</span>
+            </div>
+            
+            <p class="sim-description">Juegos educativos de Google para aprender programación mediante bloques visuales.</p>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Lógica de programación</li>
+                    <li>Bucles y condiciones</li>
+                    <li>Funciones</li>
+                    <li>Resolución de puzzles</li>
+                </ul>
+            </div>
+            <button class="btn-open embed" onclick="openSimulator('https://blockly.games/', 'Blockly Games - Juegos de Lógica')">🚀 Iniciar Simulador</button>
+        </div>
+
+        <!-- 7. CODECOMBAT (reemplaza a Lightbot - EXTERNAL) -->
+        <div class="sim-card">
+            <div class="sim-header">
+                <span class="sim-icon">⚔️</span>
+                <span class="sim-title">CodeCombat</span>
+            </div>
+            <div class="sim-badges">
+                <span class="badge badge-module">Pensamiento Computacional</span>
+                <span class="badge badge-topic">Pensamiento Algorítmico</span>
+                <span class="badge badge-external">PESTAÑA NUEVA</span>
+            </div>
+            
+            <!-- 🎯 NUEVO: Badges de competencias curriculares -->
+            <div class="competencias-badges">
+                <span class="badge-uc">🎯 UC2</span>
+                <span class="badge-ra">📚 RA3</span>
+                <span class="badge-ce">✓ CE3.1</span>
+                <span class="badge-ce">✓ CE3.4</span>
+            </div>
+            
+            <p class="sim-description">Juego de RPG donde aprendes Python y JavaScript mientras luchas contra enemigos con código real.</p>
+            <div class="sim-skills">
+                <h4>🎯 Habilidades:</h4>
+                <ul>
+                    <li>Programación en Python/JS</li>
+                    <li>Lógica de programación</li>
+                    <li>Resolución de problemas</li>
+                    <li>Aprendizaje gamificado</li>
+                </ul>
+            </div>
+            <button class="btn-open external" onclick="openExternalSimulator('https://codecombat.com/play', 'CodeCombat')">🚀 Abrir en Pestaña Nueva</button>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 🖥️ VISOR DE SIMULADOR (iframe embebido) -->
+    <!-- ============================================================ -->
+    <div class="simulator-modal" id="simulatorModal">
+        <div class="simulator-modal-inner">
+            <div class="simulator-modal-header">
+                <h3><span class="live-dot"></span> <span id="modalTitle">Simulador</span></h3>
+                <div class="simulator-modal-actions">
+                    <button class="sim-btn-fs" onclick="toggleFullscreen()">⛶ Pantalla Completa</button>
+                    <button class="sim-btn-close" onclick="requestCloseSimulator()">✕ Cerrar</button>
+                </div>
+            </div>
+            <div id="simulatorFrameContainer"></div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 🎨 MODAL DE CONFIRMACIÓN -->
+    <!-- ============================================================ -->
+    <div class="ms-modal-overlay" id="confirmModal">
+        <div class="ms-modal">
+            <div class="ms-modal-icon warning" id="confirmIcon">⚠️</div>
+            <h3 id="confirmTitle">¿Confirmar acción?</h3>
+            <p id="confirmMessage">Mensaje</p>
+            <div class="ms-modal-actions">
+                <button class="ms-btn ms-btn-secondary" onclick="closeConfirmModal()">Cancelar</button>
+                <button class="ms-btn ms-btn-primary" id="confirmAcceptBtn">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 🎨 MODAL INFORMATIVO (para abrir en pestaña nueva) -->
+    <!-- ============================================================ -->
+    <div class="ms-modal-overlay" id="infoModal">
+        <div class="ms-modal">
+            <div class="ms-modal-icon info" id="infoIcon">ℹ️</div>
+            <h3 id="infoTitle">Información</h3>
+            <p id="infoMessage">Mensaje</p>
+            <div class="ms-modal-actions">
+                <button class="ms-btn ms-btn-primary" onclick="closeInfoModal()">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="theory">
+        <h3>📚 ¿Qué es el Pensamiento Computacional?</h3>
+        <ul>
+            <li><strong>Descomposición:</strong> Dividir problemas complejos en partes más pequeñas y manejables.</li>
+            <li><strong>Reconocimiento de patrones:</strong> Identificar similitudes y tendencias en los datos.</li>
+            <li><strong>Abstracción:</strong> Enfocarse en la información importante, ignorando detalles irrelevantes.</li>
+            <li><strong>Diseño de algoritmos:</strong> Crear pasos claros y ordenados para resolver un problema.</li>
+            <li><strong>Estos simuladores</strong> te ayudarán a desarrollar estas habilidades de forma práctica y divertida.</li>
+        </ul>
+    </div>
+
+    <script>
+        // ============================================================
+        // 🖥️ VISOR DE SIMULADOR (EMBED - dentro del modal)
+        // ============================================================
+        let currentIframe = null;
+
+        function openSimulator(url, title) {
+            const modal = document.getElementById('simulatorModal');
+            const container = document.getElementById('simulatorFrameContainer');
+            const titleEl = document.getElementById('modalTitle');
+
+            titleEl.textContent = title;
+
+            if (currentIframe) {
+                showConfirm({
+                    icon: '🔄',
+                    type: 'warning',
+                    title: 'Ya hay un simulador abierto',
+                    message: '¿Deseas cerrar el simulador actual y abrir <strong>' + title + '</strong>?',
+                    acceptText: 'Abrir nuevo',
+                    acceptClass: 'ms-btn-primary',
+                    onAccept: () => {
+                        destroyCurrentIframe();
+                        createNewIframe(url);
+                        modal.classList.add('active');
+                    }
+                });
+                return;
+            }
+
+            createNewIframe(url);
+            modal.classList.add('active');
+        }
+
+        function createNewIframe(url) {
+            const container = document.getElementById('simulatorFrameContainer');
+
+            const loader = document.createElement('div');
+            loader.className = 'frame-loading';
+            loader.innerHTML = '<div class="spinner"></div><span>Cargando simulador...</span>';
+            container.appendChild(loader);
+
+            const iframe = document.createElement('iframe');
+            iframe.src = url;
+            iframe.allow = 'fullscreen; autoplay; clipboard-write';
+            iframe.setAttribute('allowfullscreen', 'true');
+            iframe.addEventListener('load', () => {
+                if (loader.parentNode) loader.remove();
+            });
+
+            container.appendChild(iframe);
+            currentIframe = iframe;
+        }
+
+        function destroyCurrentIframe() {
+            if (currentIframe && currentIframe.parentNode) {
+                currentIframe.parentNode.removeChild(currentIframe);
+            }
+            currentIframe = null;
+            const container = document.getElementById('simulatorFrameContainer');
+            container.innerHTML = '';
+        }
+
+        function requestCloseSimulator() {
+            showConfirm({
+                icon: '🚪',
+                type: 'warning',
+                title: '¿Cerrar el simulador?',
+                message: 'Se cerrará el simulador actual. ¿Deseas continuar?',
+                acceptText: 'Sí, cerrar',
+                acceptClass: 'ms-btn-danger',
+                onAccept: () => {
+                    closeSimulator();
+                }
+            });
+        }
+
+        function closeSimulator() {
+            const modal = document.getElementById('simulatorModal');
+            modal.classList.remove('active');
+            if (document.fullscreenElement) {
+                document.exitFullscreen().catch(() => {});
+            }
+        }
+
+        function toggleFullscreen() {
+            const modal = document.getElementById('simulatorModal');
+            if (!document.fullscreenElement) {
+                if (modal.requestFullscreen) {
+                    modal.requestFullscreen().catch(() => {});
+                }
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // ============================================================
+        // 🌐 SIMULADORES EXTERNOS (abrir en pestaña nueva con modal)
+        // ============================================================
+        function openExternalSimulator(url, name) {
+            showConfirm({
+                icon: '🌐',
+                type: 'info',
+                title: 'Abrir ' + name,
+                message: '<strong>' + name + '</strong> no permite ser embebido dentro de la plataforma por políticas de seguridad de su servidor.<br><br>Se abrirá en una <strong>nueva pestaña</strong> de tu navegador. Recuerda crear una cuenta gratuita si es necesario.',
+                acceptText: '🚀 Abrir ahora',
+                acceptClass: 'ms-btn-primary',
+                onAccept: () => {
+                    const win = window.open(url, '_blank', 'noopener,noreferrer');
+                    if (!win) {
+                        showInfo({
+                            icon: '🚫',
+                            type: 'warning',
+                            title: 'Bloqueado por el navegador',
+                            message: 'Tu navegador bloqueó la apertura de la nueva pestaña.<br><br>Permite las ventanas emergentes para este sitio y vuelve a intentarlo.'
+                        });
+                    } else {
+                        showInfo({
+                            icon: '✅',
+                            type: 'success',
+                            title: 'Abierto exitosamente',
+                            message: '<strong>' + name + '</strong> se abrió en una nueva pestaña.<br><br>Recuerda crear una cuenta gratuita para guardar tu progreso.'
+                        });
+                    }
+                }
+            });
+        }
+
+        // ============================================================
+        // 🎨 MODAL DE CONFIRMACIÓN
+        // ============================================================
+        function showConfirm(options) {
+            const modal = document.getElementById('confirmModal');
+            const icon = document.getElementById('confirmIcon');
+            const title = document.getElementById('confirmTitle');
+            const msg = document.getElementById('confirmMessage');
+            const acceptBtn = document.getElementById('confirmAcceptBtn');
+
+            icon.textContent = options.icon || '⚠️';
+            icon.className = 'ms-modal-icon ' + (options.type || 'warning');
+            title.textContent = options.title || '¿Confirmar?';
+            msg.innerHTML = options.message || '';
+            acceptBtn.textContent = options.acceptText || 'Aceptar';
+            acceptBtn.className = 'ms-btn ' + (options.acceptClass || 'ms-btn-primary');
+
+            const newBtn = acceptBtn.cloneNode(true);
+            acceptBtn.parentNode.replaceChild(newBtn, acceptBtn);
+            newBtn.addEventListener('click', () => {
+                closeConfirmModal();
+                if (options.onAccept) options.onAccept();
+            });
+
+            modal.classList.add('open');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.remove('open');
+        }
+
+        // ============================================================
+        // 🎨 MODAL INFORMATIVO
+        // ============================================================
+        function showInfo(options) {
+            const modal = document.getElementById('infoModal');
+            const icon = document.getElementById('infoIcon');
+            const title = document.getElementById('infoTitle');
+            const msg = document.getElementById('infoMessage');
+
+            icon.textContent = options.icon || 'ℹ️';
+            icon.className = 'ms-modal-icon ' + (options.type || 'info');
+            title.textContent = options.title || 'Información';
+            msg.innerHTML = options.message || '';
+
+            modal.classList.add('open');
+        }
+
+        function closeInfoModal() {
+            document.getElementById('infoModal').classList.remove('open');
+        }
+
+        // ============================================================
+        // ⌨️ ATAJOS DE TECLADO
+        // ============================================================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const simModal = document.getElementById('simulatorModal');
+                if (simModal.classList.contains('active')) {
+                    requestCloseSimulator();
+                    return;
+                }
+                closeConfirmModal();
+                closeInfoModal();
+            }
+        });
+
+        document.getElementById('confirmModal').addEventListener('click', (e) => {
+            if (e.target.id === 'confirmModal') closeConfirmModal();
+        });
+        document.getElementById('infoModal').addEventListener('click', (e) => {
+            if (e.target.id === 'infoModal') closeInfoModal();
+        });
+    </script>
+
+    <!-- ============================================================ -->
+    <!-- 🎯 REGRESO INTELIGENTE v2: usa history.back() para evitar     -->
+    <!--    que docente.js dispare su validación de sesión.            -->
+    <!-- ============================================================ -->
+    <script>
+    (function regresoInteligente() {
+        const btn = document.querySelector('.btn-back');
+        if (!btn) return;
+
+        // Remover el href fijo para evitar navegación directa
+        btn.removeAttribute('href');
+        btn.style.cursor = 'pointer';
+
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            // ✅ PRIORIDAD 1: Retroceder en el historial
+            // Esto NO dispara la validación de docente.js
+            // y mantiene la sesión intacta.
+            if (window.history.length > 1) {
+                window.history.back();
+                return;
+            }
+
+            // ⚠️ PRIORIDAD 2 (respaldo): Si no hay historial
+            // (ej: el simulador se abrió en pestaña nueva),
+            // usar el origen guardado en localStorage.
+            try {
+                const origen = localStorage.getItem('mastersys_origen');
+                const destino = (origen === 'docente') ? 'docente.html' : 'estudiante.html';
+                // Usamos replace para no acumular historial
+                window.location.replace(destino);
+            } catch(err) {
+                // Último recurso: ir a estudiante.html
+                window.location.replace('estudiante.html');
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

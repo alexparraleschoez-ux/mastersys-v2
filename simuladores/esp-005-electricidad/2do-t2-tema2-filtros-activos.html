@@ -1,0 +1,472 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filtros Activos - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .filter-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 0.75rem;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .filter-btn:hover { border-color: #1e40af; }
+        .filter-btn.active {
+            background: #1e40af;
+            color: white;
+            border-color: #1e40af;
+        }
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) { .simulator-grid { grid-template-columns: 1fr; } }
+        .bode-plot {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .bode-plot h3 { color: #fbbf24; margin-bottom: 1rem; text-align: center; }
+        canvas { width: 100%; height: 350px; display: block; border-radius: 6px; }
+        .controls-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .control-group input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #cbd5e1;
+            outline: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+        }
+        .control-group input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+            border: none;
+        }
+        .control-value {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+        .results-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .results-box h3 { color: #92400e; margin-bottom: 1rem; }
+        .result-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .result-label { font-size: 0.9rem; color: #64748b; font-weight: 600; }
+        .result-value { font-size: 1.3rem; font-weight: 800; color: #92400e; }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎛️ Filtros Activos</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 2
+        </div>
+
+        <div class="filter-selector">
+            <button class="filter-btn active" onclick="selectFilter('lowpass')">Pasa-Bajo</button>
+            <button class="filter-btn" onclick="selectFilter('highpass')">Pasa-Alto</button>
+            <button class="filter-btn" onclick="selectFilter('bandpass')">Pasa-Banda</button>
+        </div>
+
+        <div class="simulator-grid">
+            <div class="bode-plot">
+                <h3>📊 Diagrama de Bode (Respuesta en Frecuencia)</h3>
+                <canvas id="bodeCanvas"></canvas>
+            </div>
+
+            <div class="controls-box">
+                <h3>🎛️ Parámetros</h3>
+
+                <div class="control-group">
+                    <label>Frecuencia de Corte (Hz)
+                        <span class="control-value" id="fcValue">1000 Hz</span>
+                    </label>
+                    <input type="range" id="fc" min="10" max="10000" value="1000" step="10">
+                </div>
+
+                <div class="control-group" id="fLowGroup">
+                    <label>Frecuencia Baja (Hz) - Pasa Banda
+                        <span class="control-value" id="fLowValue">100 Hz</span>
+                    </label>
+                    <input type="range" id="fLow" min="10" max="5000" value="100" step="10">
+                </div>
+
+                <div class="control-group" id="fHighGroup">
+                    <label>Frecuencia Alta (Hz) - Pasa Banda
+                        <span class="control-value" id="fHighValue">5000 Hz</span>
+                    </label>
+                    <input type="range" id="fHigh" min="100" max="20000" value="5000" step="100">
+                </div>
+
+                <div class="control-group">
+                    <label>Factor de Calidad (Q)
+                        <span class="control-value" id="qValue">0.707</span>
+                    </label>
+                    <input type="range" id="qFactor" min="0.1" max="5" value="0.707" step="0.1">
+                </div>
+
+                <div class="control-group">
+                    <label>Ganancia en Banda (dB)
+                        <span class="control-value" id="gainValue">0 dB</span>
+                    </label>
+                    <input type="range" id="gain" min="-20" max="40" value="0" step="1">
+                </div>
+            </div>
+        </div>
+
+        <div class="results-box">
+            <h3>📊 Características del Filtro</h3>
+            <div class="result-item">
+                <span class="result-label">Tipo de Filtro</span>
+                <span class="result-value" id="filterType">Pasa-Bajo</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Frecuencia de Corte</span>
+                <span class="result-value" id="cutoffFreq">1000 Hz</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Ancho de Banda</span>
+                <span class="result-value" id="bandwidth">-</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Atenuación a 10×fc</span>
+                <span class="result-value" id="attenuation">-20 dB</span>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Tipos de Filtros Activos</h3>
+            <ul>
+                <li><strong>Pasa-Bajo:</strong> Permite el paso de frecuencias bajas, atenúa las altas. Usado en audio para eliminar ruido agudo.</li>
+                <li><strong>Pasa-Alto:</strong> Permite el paso de frecuencias altas, atenúa las bajas. Usado para eliminar DC y低频.</li>
+                <li><strong>Pasa-Banda:</strong> Permite un rango específico de frecuencias. Usado en comunicaciones y ecualizadores.</li>
+                <li><strong>Op-Amp en filtros:</strong> Proporciona ganancia y baja impedancia de salida sin cargar el circuito RC.</li>
+            </ul>
+            <div class="formula">fc = 1 / (2π × R × C) [Frecuencia de corte]</div>
+            <div class="formula">Q = fc / BW [Factor de calidad]</div>
+            <div class="formula">Atenuación 1er orden: -20 dB/década</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('bodeCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let currentFilter = 'lowpass';
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function selectFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const fLowGroup = document.getElementById('fLowGroup');
+            const fHighGroup = document.getElementById('fHighGroup');
+
+            if (filter === 'bandpass') {
+                fLowGroup.style.display = 'block';
+                fHighGroup.style.display = 'block';
+            } else {
+                fLowGroup.style.display = 'none';
+                fHighGroup.style.display = 'none';
+            }
+
+            calculate();
+        }
+
+        function calculate() {
+            const fc = parseInt(document.getElementById('fc').value);
+            const fLow = parseInt(document.getElementById('fLow').value);
+            const fHigh = parseInt(document.getElementById('fHigh').value);
+            const q = parseFloat(document.getElementById('qFactor').value);
+            const gain = parseInt(document.getElementById('gain').value);
+
+            document.getElementById('fcValue').textContent = fc + ' Hz';
+            document.getElementById('fLowValue').textContent = fLow + ' Hz';
+            document.getElementById('fHighValue').textContent = fHigh + ' Hz';
+            document.getElementById('qValue').textContent = q.toFixed(3);
+            document.getElementById('gainValue').textContent = gain + ' dB';
+
+            const filterNames = {
+                'lowpass': 'Pasa-Bajo',
+                'highpass': 'Pasa-Alto',
+                'bandpass': 'Pasa-Banda'
+            };
+            document.getElementById('filterType').textContent = filterNames[currentFilter];
+            document.getElementById('cutoffFreq').textContent = fc + ' Hz';
+
+            if (currentFilter === 'bandpass') {
+                const bw = fHigh - fLow;
+                document.getElementById('bandwidth').textContent = bw + ' Hz';
+            } else {
+                document.getElementById('bandwidth').textContent = '-';
+            }
+
+            const atten = gain - 20;
+            document.getElementById('attenuation').textContent = atten + ' dB';
+        }
+
+        function getMagnitude(f, fc, fLow, fHigh, q, filter) {
+            const w = 2 * Math.PI * f;
+            const wc = 2 * Math.PI * fc;
+
+            if (filter === 'lowpass') {
+                return 1 / Math.sqrt(1 + Math.pow(w / wc, 2));
+            } else if (filter === 'highpass') {
+                return (w / wc) / Math.sqrt(1 + Math.pow(w / wc, 2));
+            } else {
+                const w0 = 2 * Math.PI * Math.sqrt(fLow * fHigh);
+                const bw = 2 * Math.PI * (fHigh - fLow);
+                return (w * bw / q) / Math.sqrt(Math.pow(w0*w0 - w*w, 2) + Math.pow(w * bw / q, 2));
+            }
+        }
+
+        function drawBodePlot() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const fc = parseInt(document.getElementById('fc').value);
+            const fLow = parseInt(document.getElementById('fLow').value);
+            const fHigh = parseInt(document.getElementById('fHigh').value);
+            const q = parseFloat(document.getElementById('qFactor').value);
+            const gain = parseInt(document.getElementById('gain').value);
+
+            const fMin = 10;
+            const fMax = 20000;
+            const magMax = 2;
+            const magMin = 0.01;
+
+            // Fondo
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, 0, w, h);
+
+            // Cuadrícula
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            for (let i = 1; i <= 5; i++) {
+                const y = (i / 6) * h;
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+                ctx.stroke();
+            }
+
+            // Ejes
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(40, 10);
+            ctx.lineTo(40, h - 30);
+            ctx.lineTo(w - 10, h - 30);
+            ctx.stroke();
+
+            // Etiquetas eje Y (dB)
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '10px Arial';
+            ctx.textAlign = 'right';
+            for (let db = 20; db >= -40; db -= 20) {
+                const y = 10 + ((20 - db) / 60) * (h - 40);
+                ctx.fillText(db + ' dB', 35, y + 3);
+            }
+
+            // Etiquetas eje X (frecuencia log)
+            ctx.textAlign = 'center';
+            const freqs = [10, 100, 1000, 10000];
+            freqs.forEach(f => {
+                const x = 40 + (Math.log10(f / fMin) / Math.log10(fMax / fMin)) * (w - 50);
+                ctx.fillText(f >= 1000 ? (f/1000) + 'k' : f, x, h - 15);
+            });
+
+            // Línea de 0 dB
+            ctx.strokeStyle = '#475569';
+            ctx.setLineDash([5, 5]);
+            const y0db = 10 + ((20 - 0) / 60) * (h - 40);
+            ctx.beginPath();
+            ctx.moveTo(40, y0db);
+            ctx.lineTo(w - 10, y0db);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Curva de respuesta
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+
+            for (let px = 0; px < w - 50; px++) {
+                const logF = Math.log10(fMin) + (px / (w - 50)) * Math.log10(fMax / fMin);
+                const f = Math.pow(10, logF);
+                let mag = getMagnitude(f, fc, fLow, fHigh, q, currentFilter);
+                mag *= Math.pow(10, gain / 20);
+
+                const db = 20 * Math.log10(Math.max(mag, 0.0001));
+                const y = 10 + ((20 - db) / 60) * (h - 40);
+
+                if (px === 0) ctx.moveTo(40 + px, y);
+                else ctx.lineTo(40 + px, y);
+            }
+            ctx.stroke();
+
+            // Marcar frecuencia de corte
+            const fcX = 40 + (Math.log10(fc / fMin) / Math.log10(fMax / fMin)) * (w - 50);
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([3, 3]);
+            ctx.beginPath();
+            ctx.moveTo(fcX, 10);
+            ctx.lineTo(fcX, h - 30);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 11px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('fc=' + fc + 'Hz', fcX, h - 35);
+
+            // Título
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 14px Arial';
+            ctx.textAlign = 'left';
+            const titles = {
+                'lowpass': 'FILTRO PASA-BAJO',
+                'highpass': 'FILTRO PASA-ALTO',
+                'bandpass': 'FILTRO PASA-BANDA'
+            };
+            ctx.fillText(titles[currentFilter], 50, 30);
+        }
+
+        function animate() {
+            drawBodePlot();
+            requestAnimationFrame(animate);
+        }
+
+        // Event listeners
+        ['fc', 'fLow', 'fHigh', 'qFactor', 'gain'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calculate);
+        });
+
+        calculate();
+        animate();
+    </script>
+</body>
+</html>

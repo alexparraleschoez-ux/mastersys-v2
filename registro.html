@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ===== FAVICON ===== -->
+    <link rel="icon" type="image/x-icon" href="MasterSys.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="MasterSys.ico">
+    <title>Registro de Estudiante | MasterSys</title>
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <style>
+        .registro-container {
+            max-width: 520px; width: 100%; margin: 2rem auto;
+            padding: 2.5rem; background: white; border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .registro-header { text-align: center; margin-bottom: 2rem; }
+        .registro-header h1 { color: #1e40af; font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .registro-header p { color: #64748b; font-size: 0.95rem; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-group label { display: block; font-weight: 700; color: #1e293b; margin-bottom: 0.4rem; font-size: 0.85rem; }
+        .form-group label .required { color: #ef4444; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 0.75rem 1rem; border: 2px solid #cbd5e1;
+            border-radius: 8px; font-size: 0.95rem; outline: none;
+            transition: border-color 0.2s; box-sizing: border-box;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: #1e40af; box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+        }
+        .form-group input.error, .form-group select.error { border-color: #ef4444; }
+        .form-group .error-msg { color: #ef4444; font-size: 0.8rem; margin-top: 0.3rem; display: none; }
+        .form-group .error-msg.show { display: block; }
+        .btn-registrar {
+            width: 100%; padding: 0.95rem;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white; border: none; border-radius: 10px;
+            font-size: 1.05rem; font-weight: 700; cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .btn-registrar:hover:not(:disabled) { transform: translateY(-2px); }
+        .btn-registrar:disabled { opacity: 0.6; cursor: not-allowed; }
+        .mensaje {
+            margin-top: 1rem; padding: 0.85rem; border-radius: 8px;
+            font-size: 0.9rem; font-weight: 600; display: none; text-align: center;
+        }
+        .mensaje.show { display: block; }
+        .mensaje.success { background: #d1fae5; color: #065f46; border: 1px solid #10b981; }
+        .mensaje.error { background: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
+        .mensaje.loading { background: #dbeafe; color: #1e40af; border: 1px solid #3b82f6; }
+        .link-login { text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: #64748b; }
+        .link-login a { color: #1e40af; font-weight: 700; text-decoration: none; }
+        .spinner {
+            display: inline-block; width: 16px; height: 16px;
+            border: 2px solid #fff; border-top-color: transparent;
+            border-radius: 50%; animation: spin 0.8s linear infinite;
+            vertical-align: middle; margin-right: 8px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        #hidden_iframe { display: none; }
+    </style>
+</head>
+<body class="bg-main">
+
+    <main style="min-height: calc(100vh - 70px); padding: 2rem;">
+        <div class="registro-container animate-fade-in">
+            <div class="registro-header">
+                <!-- ===== LOGO REGISTRO (tamaño controlado, inline para no depender de CSS externo) ===== -->
+                <div style="display:flex; justify-content:center; margin-bottom:0.75rem;">
+                    <img src="assets/img/MasterSys.jpg" alt="MasterSys Logo" style="height:90px; width:auto; max-width:160px; object-fit:contain; border-radius:8px; background:white;">
+                </div>
+                <h1>Registro de Estudiante</h1>
+                <p>Completa tus datos para acceder a la plataforma</p>
+            </div>
+
+            <form id="formRegistro" action="" method="POST" target="hidden_iframe">
+                <div class="form-row">
+                    <div class="form-group full">
+                        <label>Apellidos <span class="required">*</span></label>
+                        <input type="text" id="apellidos" name="apellidos" placeholder="Ej: Pérez García" required>
+                        <div class="error-msg" id="err-apellidos">Ingresa tus apellidos</div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group full">
+                        <label>Nombres <span class="required">*</span></label>
+                        <input type="text" id="nombres" name="nombres" placeholder="Ej: Juan Carlos" required>
+                        <div class="error-msg" id="err-nombres">Ingresa tus nombres</div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Cédula <span class="required">*</span></label>
+                        <input type="text" id="cedula" name="cedula" placeholder="Ej: 0926710923" maxlength="13" required>
+                        <div class="error-msg" id="err-cedula">La cédula debe tener entre 7 y 13 dígitos numéricos</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Sexo <span class="required">*</span></label>
+                        <select id="sexo" name="sexo" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="Masculino">Masculino</option>
+                            <option value="Femenino">Femenino</option>
+                        </select>
+                        <div class="error-msg" id="err-sexo">Selecciona una opción</div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group full">
+                        <label>Correo Electrónico <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="tucorreo@gmail.com" required>
+                        <div class="error-msg" id="err-email">Correo inválido</div>
+                    </div>
+                </div>
+
+                <!-- ✅ Campo Nivel -->
+                <div class="form-row">
+                    <div class="form-group full">
+                        <label>Año de Bachillerato <span class="required">*</span></label>
+                        <select id="nivel" name="nivel" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="1ero">1ero BTI</option>
+                            <option value="2do">2do BTI</option>
+                            <option value="3ro">3ro BTI</option>
+                        </select>
+                        <div class="error-msg" id="err-nivel">Selecciona tu año de bachillerato</div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-registrar" id="btnEnviar">
+                    📝 Registrarme
+                </button>
+
+                <div class="mensaje" id="mensaje"></div>
+            </form>
+
+            <iframe name="hidden_iframe" id="hidden_iframe" onload="if(submitted) procesarRespuesta();"></iframe>
+
+            <div class="link-login">
+                ¿Ya tienes cuenta? <a href="index.html">Inicia sesión aquí</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyHqAjNBRR7tTAD0u9S2cEOfCZE72T-dc3ExhzbLspfWtwI2pDkFI9J8hEYs6dSi00hFQ/exec';
+
+        document.getElementById('formRegistro').action = GOOGLE_SCRIPT_URL;
+
+        let submitted = false;
+        let submitTime = 0;
+
+        function validarEmail(email) {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!regex.test(email)) return false;
+            const dominio = email.split('@')[1].toLowerCase();
+            return dominio.includes('gmail') || dominio.includes('outlook') ||
+                   dominio.includes('hotmail') || dominio.includes('live');
+        }
+
+        function validarCedula(cedula) {
+            if (cedula.length < 7 || cedula.length > 13) return false;
+            if (!/^\d+$/.test(cedula)) return false;
+            return true;
+        }
+
+        function procesarRespuesta() {
+            const tiempoTranscurrido = Date.now() - submitTime;
+            if (tiempoTranscurrido < 2000) {
+                console.log('Esperando respuesta...');
+                return;
+            }
+
+            submitted = false;
+            const btn = document.getElementById('btnEnviar');
+            const msg = document.getElementById('mensaje');
+            const cedula = document.getElementById('cedula').value.trim();
+            const nombres = document.getElementById('nombres').value.trim();
+            const apellidos = document.getElementById('apellidos').value.trim();
+            const nivel = document.getElementById('nivel').value;
+
+            msg.className = 'mensaje show success';
+            msg.innerHTML = '✅ <strong>¡Registro exitoso!</strong><br>Tu usuario es tu cédula: <strong>' + cedula + '</strong><br>Nivel asignado: <strong>' + nivel + ' BTI</strong><br><br>Ya puedes <a href="index.html" style="color:#065f46; font-weight:700;">iniciar sesión aquí</a>';
+            btn.innerHTML = '✅ Registrado';
+            btn.disabled = true;
+
+            localStorage.setItem('estudiante_pendiente', JSON.stringify({
+                cedula: cedula, nombre: nombres + ' ' + apellidos, nivel: nivel
+            }));
+
+            setTimeout(() => {
+                document.getElementById('formRegistro').reset();
+                btn.disabled = false;
+                btn.innerHTML = '📝 Registrarme';
+            }, 3000);
+        }
+
+        document.getElementById('formRegistro').addEventListener('submit', function(e) {
+            document.querySelectorAll('.error-msg').forEach(el => el.classList.remove('show'));
+            document.querySelectorAll('input, select').forEach(el => el.classList.remove('error'));
+
+            const apellidos = document.getElementById('apellidos').value.trim();
+            const nombres = document.getElementById('nombres').value.trim();
+            const cedula = document.getElementById('cedula').value.trim();
+            const sexo = document.getElementById('sexo').value;
+            const email = document.getElementById('email').value.trim();
+            const nivel = document.getElementById('nivel').value;
+
+            let hayError = false;
+            if (apellidos.length < 3) { document.getElementById('err-apellidos').classList.add('show'); document.getElementById('apellidos').classList.add('error'); hayError = true; }
+            if (nombres.length < 3) { document.getElementById('err-nombres').classList.add('show'); document.getElementById('nombres').classList.add('error'); hayError = true; }
+            if (!validarCedula(cedula)) { document.getElementById('err-cedula').classList.add('show'); document.getElementById('cedula').classList.add('error'); hayError = true; }
+            if (!sexo) { document.getElementById('err-sexo').classList.add('show'); document.getElementById('sexo').classList.add('error'); hayError = true; }
+            if (!validarEmail(email)) { document.getElementById('err-email').classList.add('show'); document.getElementById('email').classList.add('error'); hayError = true; }
+            if (!nivel) { document.getElementById('err-nivel').classList.add('show'); document.getElementById('nivel').classList.add('error'); hayError = true; }
+
+            if (hayError) {
+                e.preventDefault();
+                return false;
+            }
+
+            const btn = document.getElementById('btnEnviar');
+            const msg = document.getElementById('mensaje');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Enviando...';
+            msg.className = 'mensaje show loading';
+            msg.textContent = '⏳ Enviando datos a Google Sheets...';
+
+            submitted = true;
+            submitTime = Date.now();
+
+            return true;
+        });
+
+        document.getElementById('cedula').addEventListener('input', function() {
+            this.value = this.value.replace(/\D/g, '');
+        });
+    </script>
+</body>
+</html>

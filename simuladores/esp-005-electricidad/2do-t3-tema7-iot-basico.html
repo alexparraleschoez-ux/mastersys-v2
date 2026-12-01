@@ -1,0 +1,213 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internet de las Cosas (IoT) - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); min-height: 100vh; padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #e2e8f0; }
+        
+        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .stat-card { background: #f8fafc; border-radius: 8px; padding: 1.5rem; border-left: 4px solid #1e40af; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .stat-card h4 { color: #64748b; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .stat-value { font-size: 2rem; font-weight: 800; color: #1e293b; }
+        .stat-unit { font-size: 1rem; color: #64748b; }
+        .stat-card.temp { border-left-color: #ef4444; }
+        .stat-card.hum { border-left-color: #3b82f6; }
+        .stat-card.light { border-left-color: #f59e0b; }
+        .stat-card.status { border-left-color: #10b981; }
+
+        .main-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
+
+        .chart-container { background: #0f172a; border-radius: 12px; padding: 1.5rem; color: white; }
+        .chart-container h3 { color: #10b981; margin-bottom: 1rem; }
+        canvas { width: 100%; height: 250px; display: block; background: #020617; border-radius: 6px; }
+
+        .controls-panel { background: #f8fafc; border-radius: 12px; padding: 1.5rem; }
+        .controls-panel h3 { color: #1e40af; margin-bottom: 1rem; }
+        .device-control { background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        .device-info { font-weight: 600; color: #1e293b; }
+        .device-status { font-size: 0.85rem; color: #64748b; }
+        .toggle-switch { position: relative; width: 50px; height: 26px; }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .4s; border-radius: 26px; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: #10b981; }
+        input:checked + .slider:before { transform: translateX(24px); }
+
+        .cloud-log { background: #1e293b; color: #10b981; padding: 1rem; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 0.85rem; height: 150px; overflow-y: auto; margin-top: 1rem; }
+        .log-entry { margin-bottom: 0.25rem; border-bottom: 1px solid #334155; padding-bottom: 0.25rem; }
+        .log-time { color: #94a3b8; }
+
+        .theory { background: #f8fafc; border-left: 4px solid #1e40af; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.5rem; background: #1e40af; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌐 Internet de las Cosas (IoT)</h1>
+        <div class="meta"><strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 7</div>
+
+        <div class="dashboard-grid">
+            <div class="stat-card temp">
+                <h4>🌡️ Temperatura</h4>
+                <div class="stat-value" id="valTemp">24.5<span class="stat-unit">°C</span></div>
+            </div>
+            <div class="stat-card hum">
+                <h4>💧 Humedad</h4>
+                <div class="stat-value" id="valHum">60<span class="stat-unit">%</span></div>
+            </div>
+            <div class="stat-card light">
+                <h4>💡 Luz Ambiental</h4>
+                <div class="stat-value" id="valLight">450<span class="stat-unit">lux</span></div>
+            </div>
+            <div class="stat-card status">
+                <h4>☁️ Estado Nube</h4>
+                <div class="stat-value" style="font-size: 1.2rem; color: #10b981;">🟢 Conectado</div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="chart-container">
+                <h3>📈 Historial de Temperatura (Tiempo Real)</h3>
+                <canvas id="iotChart"></canvas>
+            </div>
+            <div class="controls-panel">
+                <h3>🎛️ Control de Actuadores</h3>
+                <div class="device-control">
+                    <div>
+                        <div class="device-info">Ventilador (GPIO 4)</div>
+                        <div class="device-status" id="statusFan">Apagado</div>
+                    </div>
+                    <label class="toggle-switch"><input type="checkbox" id="toggleFan" onchange="toggleDevice('Fan')"><span class="slider"></span></label>
+                </div>
+                <div class="device-control">
+                    <div>
+                        <div class="device-info">Luz Principal (GPIO 5)</div>
+                        <div class="device-status" id="statusLight">Apagado</div>
+                    </div>
+                    <label class="toggle-switch"><input type="checkbox" id="toggleLight" onchange="toggleDevice('Light')"><span class="slider"></span></label>
+                </div>
+                <div class="device-control">
+                    <div>
+                        <div class="device-info">Bomba de Agua (GPIO 12)</div>
+                        <div class="device-status" id="statusPump">Apagado</div>
+                    </div>
+                    <label class="toggle-switch"><input type="checkbox" id="togglePump" onchange="toggleDevice('Pump')"><span class="slider"></span></label>
+                </div>
+            </div>
+        </div>
+
+        <div class="cloud-log" id="cloudLog">
+            <div class="log-entry"><span class="log-time">[00:00:00]</span> Sistema IoT inicializado. Esperando datos...</div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Arquitectura IoT</h3>
+            <ul>
+                <li><strong>Capa de Percepción:</strong> Sensores (DHT11, LDR) y Actuadores (Relés, Motores).</li>
+                <li><strong>Capa de Red:</strong> Microcontrolador con WiFi (ESP32/ESP8266) que envía datos por MQTT o HTTP.</li>
+                <li><strong>Capa de Nube:</strong> Servidor (AWS, Firebase, ThingSpeak) que almacena y procesa datos.</li>
+                <li><strong>Capa de Aplicación:</strong> Dashboard web o app móvil para visualizar y controlar.</li>
+            </ul>
+        </div>
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('iotChart');
+        const ctx = canvas.getContext('2d');
+        let tempHistory = Array(50).fill(24);
+        let timeStep = 0;
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function toggleDevice(device) {
+            const isChecked = document.getElementById('toggle' + device).checked;
+            const statusEl = document.getElementById('status' + device);
+            statusEl.textContent = isChecked ? 'Encendido' : 'Apagado';
+            statusEl.style.color = isChecked ? '#10b981' : '#64748b';
+            addLog(`☁️ Comando enviado: ${device} → ${isChecked ? 'ON' : 'OFF'}`);
+        }
+
+        function addLog(msg) {
+            const log = document.getElementById('cloudLog');
+            const now = new Date();
+            const time = `[${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}]`;
+            log.innerHTML = `<div class="log-entry"><span class="log-time">${time}</span> ${msg}</div>` + log.innerHTML;
+        }
+
+        function updateSensors() {
+            // Simular fluctuación de sensores
+            let temp = 24 + Math.sin(timeStep * 0.1) * 2 + (Math.random() - 0.5);
+            let hum = 60 + Math.cos(timeStep * 0.05) * 5 + (Math.random() - 0.5) * 2;
+            let light = 450 + Math.sin(timeStep * 0.2) * 100 + (Math.random() - 0.5) * 50;
+
+            document.getElementById('valTemp').innerHTML = temp.toFixed(1) + '<span class="stat-unit">°C</span>';
+            document.getElementById('valHum').innerHTML = Math.round(hum) + '<span class="stat-unit">%</span>';
+            document.getElementById('valLight').innerHTML = Math.round(light) + '<span class="stat-unit">lux</span>';
+
+            tempHistory.push(temp);
+            if (tempHistory.length > 50) tempHistory.shift();
+            timeStep++;
+
+            if (timeStep % 10 === 0) {
+                addLog(`📡 Datos subidos: T=${temp.toFixed(1)}°C, H=${Math.round(hum)}%`);
+            }
+        }
+
+        function drawChart() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            // Grid
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            for(let i=0; i<=5; i++) {
+                let y = (i/5)*h;
+                ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke();
+            }
+
+            // Line
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            const minT = 20, maxT = 30;
+            for(let i=0; i<tempHistory.length; i++) {
+                let x = (i / (tempHistory.length - 1)) * w;
+                let y = h - ((tempHistory[i] - minT) / (maxT - minT)) * h;
+                if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+            }
+            ctx.stroke();
+
+            // Fill
+            ctx.lineTo(w, h);
+            ctx.lineTo(0, h);
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.1)';
+            ctx.fill();
+        }
+
+        function loop() {
+            updateSensors();
+            drawChart();
+            requestAnimationFrame(loop);
+        }
+        loop();
+    </script>
+</body>
+</html>

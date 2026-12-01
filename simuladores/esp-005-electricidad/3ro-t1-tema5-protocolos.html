@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador: Protocolos I2C/SPI</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; }
+        canvas { border: 1px solid #ccc; background: #000; width: 100%; }
+        .controls { margin: 20px 0; text-align: center; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📡 Visualizador de Protocolos I2C y SPI</h1>
+        <canvas id="protoCanvas" width="760" height="300"></canvas>
+        <div class="controls">
+            <button onclick="simulateI2C()">Simular I2C</button>
+            <button onclick="simulateSPI()">Simular SPI</button>
+        </div>
+        <p id="status">Selecciona un protocolo para simular.</p>
+    </div>
+    <script>
+        const canvas = document.getElementById('protoCanvas');
+        const ctx = canvas.getContext('2d');
+        let animationId;
+        let time = 0;
+        let protocol = '';
+
+        function drawGrid() {
+            ctx.strokeStyle = '#333';
+            for (let i = 0; i < canvas.width; i += 50) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height); ctx.stroke(); }
+            for (let i = 0; i < canvas.height; i += 50) { ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(canvas.width, i); ctx.stroke(); }
+        }
+
+        function simulateI2C() {
+            protocol = 'I2C';
+            document.getElementById('status').textContent = 'Simulando I2C: SDA (datos) y SCL (reloj)';
+            if (animationId) cancelAnimationFrame(animationId);
+            animate();
+        }
+
+        function simulateSPI() {
+            protocol = 'SPI';
+            document.getElementById('status').textContent = 'Simulando SPI: MOSI, MISO, SCK, SS';
+            if (animationId) cancelAnimationFrame(animationId);
+            animate();
+        }
+
+        function animate() {
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            drawGrid();
+            time += 0.1;
+
+            if (protocol === 'I2C') {
+                // SCL (Clock)
+                ctx.strokeStyle = '#00ff00';
+                ctx.beginPath();
+                for (let x = 0; x < canvas.width; x++) {
+                    const y = 100 + (Math.sin(x * 0.1 + time) > 0 ? -30 : 30);
+                    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                ctx.fillStyle = '#00ff00';
+                ctx.fillText('SCL (Clock)', 10, 80);
+
+                // SDA (Data - changes on low clock)
+                ctx.strokeStyle = '#ff0000';
+                ctx.beginPath();
+                let data = 0;
+                for (let x = 0; x < canvas.width; x++) {
+                    if (Math.sin(x * 0.1 + time) < 0 && x % 50 === 0) data = Math.random() > 0.5 ? 1 : 0;
+                    const y = 200 + (data ? -30 : 30);
+                    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                ctx.fillStyle = '#ff0000';
+                ctx.fillText('SDA (Data)', 10, 180);
+            } else if (protocol === 'SPI') {
+                // SCK
+                ctx.strokeStyle = '#ffff00';
+                ctx.beginPath();
+                for (let x = 0; x < canvas.width; x++) {
+                    const y = 50 + (Math.sin(x * 0.2 + time) > 0 ? -20 : 20);
+                    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                ctx.fillStyle = '#ffff00';
+                ctx.fillText('SCK', 10, 40);
+
+                // MOSI
+                ctx.strokeStyle = '#00ffff';
+                ctx.beginPath();
+                let mosi = 0;
+                for (let x = 0; x < canvas.width; x++) {
+                    if (x % 40 === 0) mosi = Math.random() > 0.5 ? 1 : 0;
+                    const y = 120 + (mosi ? -20 : 20);
+                    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                ctx.fillStyle = '#00ffff';
+                ctx.fillText('MOSI', 10, 110);
+
+                // SS (Chip Select - active low)
+                ctx.strokeStyle = '#ff00ff';
+                ctx.beginPath();
+                const ss = Math.sin(time * 0.5) > 0 ? 1 : 0;
+                const y = 200 + (ss ? -20 : 20);
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+                ctx.fillStyle = '#ff00ff';
+                ctx.fillText('SS (Chip Select)', 10, 190);
+            }
+
+            animationId = requestAnimationFrame(animate);
+        }
+
+        drawGrid();
+    </script>
+</body>
+</html>

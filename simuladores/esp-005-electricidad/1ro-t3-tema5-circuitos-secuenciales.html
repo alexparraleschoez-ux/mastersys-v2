@@ -1,0 +1,459 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circuitos Secuenciales - Flip-flop RS - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .flipflop-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 768px) { .flipflop-container { grid-template-columns: 1fr; } }
+        .circuit-diagram {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 2rem;
+            color: white;
+            position: relative;
+        }
+        .circuit-title {
+            text-align: center;
+            color: #fbbf24;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+        .flipflop-box {
+            background: #1e293b;
+            border: 3px solid #fbbf24;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .flipflop-label {
+            color: #fbbf24;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .io-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+        }
+        .inputs-side, .outputs-side {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .io-label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        .io-value {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            border: 4px solid;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .io-value.zero {
+            background: #ef4444;
+            border-color: #dc2626;
+            color: white;
+        }
+        .io-value.one {
+            background: #10b981;
+            border-color: #059669;
+            color: white;
+            box-shadow: 0 0 20px #10b981;
+        }
+        .clock-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #f59e0b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.2s;
+        }
+        .clock-btn:hover { background: #d97706; transform: scale(1.05); }
+        .clock-btn:active { transform: scale(0.95); }
+        .controls-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .state-display {
+            background: #1e293b;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .state-label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        .state-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #10b981;
+        }
+        .truth-table {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .truth-table h4 { color: #1e40af; margin-bottom: 0.75rem; }
+        .truth-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .truth-table th,
+        .truth-table td {
+            padding: 0.5rem;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        .truth-table th {
+            background: #1e40af;
+            color: white;
+            font-weight: 700;
+        }
+        .truth-table tr.active-row {
+            background: #fef3c7;
+            font-weight: 700;
+        }
+        .history-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .history-box h4 { color: #1e40af; margin-bottom: 0.75rem; }
+        .history-item {
+            padding: 0.5rem;
+            background: white;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            border-left: 3px solid #1e40af;
+        }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+        .warning-box {
+            background: #fee2e2;
+            border-left: 4px solid #ef4444;
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        .warning-box.show { display: block; }
+        .warning-box p { color: #991b1b; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Circuitos Secuenciales - Flip-flop RS</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 5
+        </div>
+
+        <div class="warning-box" id="warningBox">
+            <p>⚠️ Estado prohibido: S=1 y R=1 simultáneamente. Esto causa un estado inestable en el flip-flop RS.</p>
+        </div>
+
+        <div class="flipflop-container">
+            <div class="circuit-diagram">
+                <div class="circuit-title">⚡ Diagrama del Flip-flop RS</div>
+
+                <div class="flipflop-box">
+                    <div class="flipflop-label">FLIP-FLOP RS</div>
+                    <div style="color: #94a3b8; font-size: 0.9rem;">Con Reloj (CLK)</div>
+                </div>
+
+                <div class="io-container">
+                    <div class="inputs-side">
+                        <div>
+                            <div class="io-label">Entrada S (Set)</div>
+                            <div class="io-value zero" id="inputS" onclick="toggleInput('S')">0</div>
+                        </div>
+                        <div>
+                            <div class="io-label">Entrada R (Reset)</div>
+                            <div class="io-value zero" id="inputR" onclick="toggleInput('R')">0</div>
+                        </div>
+                    </div>
+
+                    <div class="outputs-side">
+                        <div>
+                            <div class="io-label">Salida Q</div>
+                            <div class="io-value zero" id="outputQ">0</div>
+                        </div>
+                        <div>
+                            <div class="io-label">Salida Q' (complemento)</div>
+                            <div class="io-value one" id="outputQnot">1</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="clock-btn" onclick="triggerClock()">
+                    ⏱️ Activar Reloj (CLK)
+                </button>
+            </div>
+
+            <div class="controls-box">
+                <h3>🎛️ Estado Actual</h3>
+
+                <div class="state-display">
+                    <div class="state-label">Salida Q (estado almacenado)</div>
+                    <div class="state-value" id="stateDisplay">0</div>
+                </div>
+
+                <div class="truth-table">
+                    <h4>📋 Tabla de Verdad del Flip-flop RS</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>CLK</th>
+                                <th>S</th>
+                                <th>R</th>
+                                <th>Q (siguiente)</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="truthTableBody">
+                            <tr>
+                                <td>↑</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>Q (sin cambio)</td>
+                                <td>Mantener</td>
+                            </tr>
+                            <tr>
+                                <td>↑</td>
+                                <td>0</td>
+                                <td>1</td>
+                                <td>0</td>
+                                <td>Reset</td>
+                            </tr>
+                            <tr>
+                                <td>↑</td>
+                                <td>1</td>
+                                <td>0</td>
+                                <td>1</td>
+                                <td>Set</td>
+                            </tr>
+                            <tr>
+                                <td>↑</td>
+                                <td>1</td>
+                                <td>1</td>
+                                <td>?</td>
+                                <td>Prohibido</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="history-box">
+                    <h4>📜 Historial de Operaciones</h4>
+                    <div id="historyList">
+                        <div class="history-item">Sistema inicializado. Q = 0</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" onclick="clearHistory()" style="width: 100%; margin-top: 1rem;">
+                    🗑️ Limpiar Historial
+                </button>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Circuitos Secuenciales vs Combinacionales</h3>
+            <ul>
+                <li><strong>Circuitos Secuenciales:</strong> La salida depende de las entradas actuales Y del estado anterior (tienen memoria).</li>
+                <li><strong>Flip-flop RS:</strong> Elemento básico de memoria. Puede almacenar 1 bit de información.</li>
+                <li><strong>Set (S):</strong> Cuando S=1 y CLK activa, Q se pone en 1.</li>
+                <li><strong>Reset (R):</strong> Cuando R=1 y CLK activa, Q se pone en 0.</li>
+                <li><strong>Reloj (CLK):</strong> Señal de sincronización. El flip-flop solo cambia en el flanco de subida.</li>
+                <li><strong>Estado prohibido:</strong> S=1 y R=1 simultáneamente causa indeterminación.</li>
+            </ul>
+            <div class="formula">Q(next) = S + R'·Q (cuando S·R = 0)</div>
+            <div class="formula">Q'(next) = complemento de Q(next)</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        let inputS = 0;
+        let inputR = 0;
+        let outputQ = 0;
+        let history = [];
+
+        function toggleInput(input) {
+            if (input === 'S') {
+                inputS = inputS ? 0 : 1;
+                const el = document.getElementById('inputS');
+                el.textContent = inputS;
+                el.className = 'io-value ' + (inputS ? 'one' : 'zero');
+            } else {
+                inputR = inputR ? 0 : 1;
+                const el = document.getElementById('inputR');
+                el.textContent = inputR;
+                el.className = 'io-value ' + (inputR ? 'one' : 'zero');
+            }
+
+            // Verificar estado prohibido
+            const warningBox = document.getElementById('warningBox');
+            if (inputS === 1 && inputR === 1) {
+                warningBox.classList.add('show');
+            } else {
+                warningBox.classList.remove('show');
+            }
+
+            updateTruthTableHighlight();
+        }
+
+        function triggerClock() {
+            const oldQ = outputQ;
+
+            // Verificar estado prohibido
+            if (inputS === 1 && inputR === 1) {
+                addToHistory('⚠️ CLK activado con S=1, R=1 - Estado prohibido');
+                return;
+            }
+
+            // Aplicar lógica del flip-flop RS
+            if (inputS === 1 && inputR === 0) {
+                outputQ = 1; // Set
+                addToHistory('CLK ↑ | S=1, R=0 → Q: ' + oldQ + ' → 1 (SET)');
+            } else if (inputS === 0 && inputR === 1) {
+                outputQ = 0; // Reset
+                addToHistory('CLK ↑ | S=0, R=1 → Q: ' + oldQ + ' → 0 (RESET)');
+            } else {
+                addToHistory('CLK ↑ | S=0, R=0 → Q: ' + oldQ + ' → ' + outputQ + ' (MANTENER)');
+            }
+
+            // Actualizar visualización
+            const qEl = document.getElementById('outputQ');
+            const qnotEl = document.getElementById('outputQnot');
+            qEl.textContent = outputQ;
+            qEl.className = 'io-value ' + (outputQ ? 'one' : 'zero');
+            qnotEl.textContent = outputQ ? 0 : 1;
+            qnotEl.className = 'io-value ' + (outputQ ? 'zero' : 'one');
+
+            document.getElementById('stateDisplay').textContent = outputQ;
+
+            // Animación
+            qEl.style.animation = 'pulse 0.5s';
+            setTimeout(() => { qEl.style.animation = ''; }, 500);
+        }
+
+        function updateTruthTableHighlight() {
+            const rows = document.querySelectorAll('#truthTableBody tr');
+            rows.forEach(row => row.classList.remove('active-row'));
+
+            // Encontrar la fila correspondiente
+            const rowIndex = (inputS * 2) + inputR;
+            if (rows[rowIndex]) {
+                rows[rowIndex].classList.add('active-row');
+            }
+        }
+
+        function addToHistory(message) {
+            const timestamp = new Date().toLocaleTimeString();
+            history.unshift('[' + timestamp + '] ' + message);
+            if (history.length > 10) history.pop();
+
+            const historyList = document.getElementById('historyList');
+            historyList.innerHTML = history.map(item =>
+                '<div class="history-item">' + item + '</div>'
+            ).join('');
+        }
+
+        function clearHistory() {
+            history = [];
+            document.getElementById('historyList').innerHTML =
+                '<div class="history-item">Historial limpiado</div>';
+        }
+
+        // Inicializar
+        updateTruthTableHighlight();
+    </script>
+</body>
+</html>

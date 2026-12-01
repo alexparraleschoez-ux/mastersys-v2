@@ -1,0 +1,522 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dispositivos de Protección - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) { .simulator-grid { grid-template-columns: 1fr; } }
+        .circuit-diagram {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 1.5rem;
+            position: relative;
+            min-height: 400px;
+        }
+        .circuit-diagram h3 {
+            color: #fbbf24;
+            margin-bottom: 1rem;
+        }
+        canvas {
+            width: 100%;
+            height: 350px;
+            display: block;
+        }
+        .controls {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .controls h3 { color: #1e40af; margin-bottom: 1rem; font-size: 1.1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .control-group input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #cbd5e1;
+            outline: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+        }
+        .control-group input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+            border: none;
+        }
+        .control-value {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+        .btn-simulate {
+            width: 100%;
+            padding: 0.75rem;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+        .btn-simulate:hover { background: #dc2626; }
+        .btn-simulate:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+        .btn-reset {
+            width: 100%;
+            padding: 0.75rem;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: background 0.2s;
+        }
+        .btn-reset:hover { background: #059669; }
+        .status-panel {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .status-panel h3 { color: #1e40af; margin-bottom: 1rem; }
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+        .status-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+        }
+        .status-item.normal { border-color: #10b981; }
+        .status-item.warning { border-color: #f59e0b; background: #fef3c7; }
+        .status-item.danger { border-color: #ef4444; background: #fee2e2; }
+        .status-label { font-size: 0.8rem; color: #64748b; margin-bottom: 0.5rem; }
+        .status-value { font-size: 1.3rem; font-weight: 800; }
+        .status-item.normal .status-value { color: #10b981; }
+        .status-item.warning .status-value { color: #f59e0b; }
+        .status-item.danger .status-value { color: #ef4444; }
+        .protection-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .protection-card {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            border-left: 4px solid #1e40af;
+        }
+        .protection-card h4 { color: #1e40af; margin-bottom: 0.75rem; }
+        .protection-card p { color: #475569; font-size: 0.9rem; line-height: 1.5; }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ Dispositivos de Protección</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 8
+        </div>
+
+        <div class="simulator-grid">
+            <div class="circuit-diagram">
+                <h3>⚡ Circuito con Protección</h3>
+                <canvas id="circuitCanvas"></canvas>
+            </div>
+
+            <div class="controls">
+                <h3>🎛️ Controles</h3>
+
+                <div class="control-group">
+                    <label>Voltaje de Fuente
+                        <span class="control-value" id="voltageValue">120 V</span>
+                    </label>
+                    <input type="range" id="voltage" min="12" max="240" value="120" step="12">
+                </div>
+
+                <div class="control-group">
+                    <label>Resistencia de Carga
+                        <span class="control-value" id="loadValue">24 Ω</span>
+                    </label>
+                    <input type="range" id="load" min="1" max="100" value="24" step="1">
+                </div>
+
+                <div class="control-group">
+                    <label>Rating del Breaker
+                        <span class="control-value" id="breakerValue">15 A</span>
+                    </label>
+                    <input type="range" id="breaker" min="5" max="30" value="15" step="5">
+                </div>
+
+                <button class="btn-simulate" id="btnShortCircuit" onclick="simulateShortCircuit()">
+                    ⚠️ Simular Cortocircuito
+                </button>
+                <button class="btn-reset" onclick="resetCircuit()">
+                    🔄 Resetear Circuito
+                </button>
+            </div>
+        </div>
+
+        <div class="status-panel">
+            <h3>📊 Estado del Circuito</h3>
+            <div class="status-grid">
+                <div class="status-item normal" id="statusCurrent">
+                    <div class="status-label">Corriente</div>
+                    <div class="status-value" id="currentValue">5.0 A</div>
+                </div>
+                <div class="status-item normal" id="statusBreaker">
+                    <div class="status-label">Breaker</div>
+                    <div class="status-value" id="breakerStatus">ON</div>
+                </div>
+                <div class="status-item normal" id="statusLoad">
+                    <div class="status-label">Carga</div>
+                    <div class="status-value" id="loadStatus">Normal</div>
+                </div>
+                <div class="status-item normal" id="statusProtection">
+                    <div class="status-label">Protección</div>
+                    <div class="status-value" id="protectionStatus">Activa</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="protection-info">
+            <div class="protection-card">
+                <h4>🔌 Breaker Termomagnético</h4>
+                <p>Protege contra sobrecargas (térmico) y cortocircuitos (magnético). Se activa cuando la corriente supera su rating.</p>
+            </div>
+            <div class="protection-card">
+                <h4>⚡ Fusible</h4>
+                <p>Elemento de un solo uso que se funde cuando la corriente es excesiva. Debe reemplazarse después de activarse.</p>
+            </div>
+            <div class="protection-card">
+                <h4>🔒 Interruptor Diferencial (GFCI)</h4>
+                <p>Detecta fugas de corriente a tierra y corta el circuito en milisegundos para proteger contra descargas eléctricas.</p>
+            </div>
+            <div class="protection-card">
+                <h4>⚡ Supresor de Picos</h4>
+                <p>Protege contra sobretensiones transitorias (rayos, maniobras de red) desviando el exceso de voltaje a tierra.</p>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Principios de Protección</h3>
+            <ul>
+                <li><strong>Sobrecarga:</strong> Corriente excesiva por demasiados dispositivos conectados.</li>
+                <li><strong>Cortocircuito:</strong> Contacto directo entre fase y neutro (resistencia ≈ 0).</li>
+                <li><strong>Fuga a tierra:</strong> Corriente que se escapa por路径 no intencional.</li>
+                <li><strong>Sobretensión:</strong> Voltaje superior al nominal por tiempo breve.</li>
+            </ul>
+            <div class="formula">I = V / R [Ley de Ohm]</div>
+            <div class="formula">P = V × I [Potencia]</div>
+            <div class="formula">Cortocircuito: R → 0, I → ∞</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('circuitCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        let voltage = 120, load = 24, breakerRating = 15;
+        let shortCircuit = false;
+        let breakerTripped = false;
+        let current = 5;
+        let animationTime = 0;
+
+        document.getElementById('voltage').addEventListener('input', (e) => {
+            voltage = parseFloat(e.target.value);
+            document.getElementById('voltageValue').textContent = voltage + ' V';
+            if (!shortCircuit && !breakerTripped) updateCircuit();
+        });
+
+        document.getElementById('load').addEventListener('input', (e) => {
+            load = parseFloat(e.target.value);
+            document.getElementById('loadValue').textContent = load + ' Ω';
+            if (!shortCircuit && !breakerTripped) updateCircuit();
+        });
+
+        document.getElementById('breaker').addEventListener('input', (e) => {
+            breakerRating = parseFloat(e.target.value);
+            document.getElementById('breakerValue').textContent = breakerRating + ' A';
+            if (!breakerTripped) updateCircuit();
+        });
+
+        function updateCircuit() {
+            if (shortCircuit) {
+                current = 1000; // Corriente muy alta en cortocircuito
+            } else {
+                current = voltage / load;
+            }
+
+            document.getElementById('currentValue').textContent = current.toFixed(1) + ' A';
+
+            // Actualizar estados visuales
+            const statusCurrent = document.getElementById('statusCurrent');
+            const statusBreaker = document.getElementById('statusBreaker');
+            const statusLoad = document.getElementById('statusLoad');
+            const statusProtection = document.getElementById('statusProtection');
+
+            if (breakerTripped) {
+                statusCurrent.className = 'status-item danger';
+                statusBreaker.className = 'status-item danger';
+                statusLoad.className = 'status-item danger';
+                statusProtection.className = 'status-item danger';
+                document.getElementById('breakerStatus').textContent = 'TRIPPED';
+                document.getElementById('loadStatus').textContent = 'Sin energía';
+                document.getElementById('protectionStatus').textContent = 'Activada';
+            } else if (current > breakerRating * 0.8) {
+                statusCurrent.className = 'status-item warning';
+                statusBreaker.className = 'status-item normal';
+                statusLoad.className = 'status-item warning';
+                statusProtection.className = 'status-item normal';
+                document.getElementById('breakerStatus').textContent = 'ON';
+                document.getElementById('loadStatus').textContent = 'Cercano al límite';
+                document.getElementById('protectionStatus').textContent = 'Monitoreando';
+            } else {
+                statusCurrent.className = 'status-item normal';
+                statusBreaker.className = 'status-item normal';
+                statusLoad.className = 'status-item normal';
+                statusProtection.className = 'status-item normal';
+                document.getElementById('breakerStatus').textContent = 'ON';
+                document.getElementById('loadStatus').textContent = 'Normal';
+                document.getElementById('protectionStatus').textContent = 'Activa';
+            }
+
+            // Verificar si el breaker debe dispararse
+            if (current > breakerRating && !breakerTripped) {
+                breakerTripped = true;
+                setTimeout(() => {
+                    alert('⚠️ ¡BREAKER DISPARADO!\n\nLa corriente (' + current.toFixed(1) + ' A) superó el rating del breaker (' + breakerRating + ' A).\n\nEl circuito ha sido protegido.');
+                }, 100);
+            }
+        }
+
+        function simulateShortCircuit() {
+            shortCircuit = true;
+            document.getElementById('btnShortCircuit').disabled = true;
+            updateCircuit();
+        }
+
+        function resetCircuit() {
+            shortCircuit = false;
+            breakerTripped = false;
+            document.getElementById('btnShortCircuit').disabled = false;
+            updateCircuit();
+        }
+
+        function drawCircuit() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+
+            // Dibujar fuente de voltaje
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(centerX - 150, centerY, 40, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 16px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText(voltage + 'V', centerX - 150, centerY + 5);
+
+            // Dibujar breaker
+            const breakerColor = breakerTripped ? '#ef4444' : '#10b981';
+            ctx.strokeStyle = breakerColor;
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.moveTo(centerX - 50, centerY - 30);
+            ctx.lineTo(centerX - 50, centerY + 30);
+            ctx.stroke();
+
+            ctx.fillStyle = breakerColor;
+            ctx.font = 'bold 14px Arial';
+            ctx.fillText('BREAKER', centerX - 50, centerY - 50);
+            ctx.fillText(breakerTripped ? 'OFF' : 'ON', centerX - 50, centerY + 50);
+
+            // Dibujar carga (resistencia)
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            for (let i = 0; i < 6; i++) {
+                const x = centerX + 50 + i * 20;
+                const y = centerY + (i % 2 === 0 ? -20 : 20);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            ctx.fillStyle = '#3b82f6';
+            ctx.font = 'bold 14px Arial';
+            ctx.fillText('CARGA', centerX + 100, centerY - 40);
+            ctx.fillText(load + 'Ω', centerX + 100, centerY + 50);
+
+            // Dibujar cables
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(centerX - 110, centerY);
+            ctx.lineTo(centerX - 50, centerY);
+            ctx.moveTo(centerX - 50, centerY);
+            ctx.lineTo(centerX + 50, centerY);
+            ctx.moveTo(centerX + 170, centerY);
+            ctx.lineTo(centerX + 200, centerY);
+            ctx.stroke();
+
+            // Dibujar flujo de corriente (animado)
+            if (!breakerTripped) {
+                const flowSpeed = shortCircuit ? 0.3 : 0.1;
+                const numParticles = shortCircuit ? 20 : 5;
+                ctx.fillStyle = shortCircuit ? '#ef4444' : '#10b981';
+
+                for (let i = 0; i < numParticles; i++) {
+                    const progress = ((animationTime * flowSpeed + i / numParticles) % 1);
+                    const x = centerX - 110 + progress * 310;
+                    const y = centerY + Math.sin(progress * Math.PI * 4) * 10;
+
+                    ctx.beginPath();
+                    ctx.arc(x, y, 5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // Indicador de cortocircuito
+            if (shortCircuit) {
+                ctx.fillStyle = '#ef4444';
+                ctx.font = 'bold 20px Arial';
+                ctx.fillText('⚠️ CORTOCIRCUITO ⚠️', centerX, 30);
+
+                // Efecto de chispa
+                if (Math.random() > 0.7) {
+                    ctx.strokeStyle = '#fbbf24';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    const sparkX = centerX + 100;
+                    const sparkY = centerY;
+                    ctx.moveTo(sparkX, sparkY);
+                    ctx.lineTo(sparkX + (Math.random() - 0.5) * 40, sparkY + (Math.random() - 0.5) * 40);
+                    ctx.stroke();
+                }
+            }
+
+            animationTime += 0.016;
+        }
+
+        function animate() {
+            drawCircuit();
+            requestAnimationFrame(animate);
+        }
+
+        // Inicializar
+        updateCircuit();
+        animate();
+    </script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circuitos de Corriente Alterna - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            min-height: 100vh; 
+            padding: 2rem;
+        }
+        .container { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            background: white; 
+            border-radius: 12px; 
+            padding: 2rem; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2); 
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { 
+            color: #64748b; 
+            font-size: 0.9rem; 
+            margin-bottom: 2rem; 
+            padding-bottom: 1rem; 
+            border-bottom: 2px solid #e2e8f0; 
+        }
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 768px) {
+            .simulator-grid { grid-template-columns: 1fr; }
+        }
+        .canvas-container {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 1rem;
+            position: relative;
+        }
+        canvas {
+            width: 100%;
+            height: 300px;
+            display: block;
+        }
+        .controls {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .control-group {
+            margin-bottom: 1.5rem;
+        }
+        .control-group label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .control-group input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #cbd5e1;
+            outline: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+        }
+        .control-value {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+        .results {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .results h3 {
+            color: #1e40af;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+        .result-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .result-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1e40af;
+        }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 {
+            color: #1e40af;
+            margin-bottom: 1rem;
+        }
+        .theory ul {
+            margin-left: 1.5rem;
+            color: #475569;
+        }
+        .theory li {
+            margin-bottom: 0.5rem;
+        }
+        .btn-back { 
+            display: inline-block; 
+            padding: 0.75rem 1.5rem; 
+            background: #1e40af; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 6px; 
+            font-weight: 600; 
+            transition: background 0.2s; 
+        }
+        .btn-back:hover { background: #1e3a8a; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ Circuitos de Corriente Alterna</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 1
+        </div>
+        
+        <div class="simulator-grid">
+            <div class="canvas-container">
+                <canvas id="waveCanvas"></canvas>
+            </div>
+            
+            <div class="controls">
+                <h3 style="color: #1e40af; margin-bottom: 1rem;">🎛️ Controles</h3>
+                
+                <div class="control-group">
+                    <label>
+                        Amplitud (Vp)
+                        <span class="control-value" id="ampValue">10 V</span>
+                    </label>
+                    <input type="range" id="amplitude" min="1" max="20" value="10" step="1">
+                </div>
+                
+                <div class="control-group">
+                    <label>
+                        Frecuencia (Hz)
+                        <span class="control-value" id="freqValue">60 Hz</span>
+                    </label>
+                    <input type="range" id="frequency" min="10" max="120" value="60" step="10">
+                </div>
+                
+                <div class="control-group">
+                    <label>
+                        Fase (°)
+                        <span class="control-value" id="phaseValue">0°</span>
+                    </label>
+                    <input type="range" id="phase" min="0" max="360" value="0" step="15">
+                </div>
+                
+                <div class="control-group">
+                    <label>
+                        Resistencia (Ω)
+                        <span class="control-value" id="resValue">100 Ω</span>
+                    </label>
+                    <input type="range" id="resistance" min="10" max="1000" value="100" step="10">
+                </div>
+            </div>
+        </div>
+        
+        <div class="results">
+            <h3>📊 Valores Calculados</h3>
+            <div class="results-grid">
+                <div class="result-item">
+                    <div class="result-label">Voltaje Pico (Vp)</div>
+                    <div class="result-value" id="vp">10 V</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">Voltaje Pico-Pico (Vpp)</div>
+                    <div class="result-value" id="vpp">20 V</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">Voltaje RMS (Vrms)</div>
+                    <div class="result-value" id="vrms">7.07 V</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">Voltaje Promedio</div>
+                    <div class="result-value" id="vavg">6.37 V</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">Corriente Pico (Ip)</div>
+                    <div class="result-value" id="ip">0.10 A</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">Potencia Promedio (P)</div>
+                    <div class="result-value" id="power">0.50 W</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="theory">
+            <h3>📚 Conceptos Clave</h3>
+            <ul>
+                <li><strong>Corriente Alterna (AC):</strong> La corriente cambia de dirección periódicamente, siguiendo una onda senoidal.</li>
+                <li><strong>Voltaje Pico (Vp):</strong> Valor máximo de la onda.</li>
+                <li><strong>Voltaje RMS:</strong> Valor efectivo que produce el mismo calor que una corriente continua equivalente.</li>
+            </ul>
+            <div class="formula">V(t) = Vp × sen(2πft + φ)</div>
+            <div class="formula">Vrms = Vp / √2 ≈ 0.707 × Vp</div>
+            <div class="formula">P = Vrms × Irms = Vrms² / R</div>
+        </div>
+        
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('waveCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Ajustar tamaño del canvas
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        // Variables de control
+        let amplitude = 10;
+        let frequency = 60;
+        let phase = 0;
+        let resistance = 100;
+        let time = 0;
+        
+        // Elementos de control
+        const ampSlider = document.getElementById('amplitude');
+        const freqSlider = document.getElementById('frequency');
+        const phaseSlider = document.getElementById('phase');
+        const resSlider = document.getElementById('resistance');
+        
+        // Event listeners
+        ampSlider.addEventListener('input', (e) => {
+            amplitude = parseFloat(e.target.value);
+            document.getElementById('ampValue').textContent = amplitude + ' V';
+            updateResults();
+        });
+        
+        freqSlider.addEventListener('input', (e) => {
+            frequency = parseFloat(e.target.value);
+            document.getElementById('freqValue').textContent = frequency + ' Hz';
+        });
+        
+        phaseSlider.addEventListener('input', (e) => {
+            phase = parseFloat(e.target.value);
+            document.getElementById('phaseValue').textContent = phase + '°';
+        });
+        
+        resSlider.addEventListener('input', (e) => {
+            resistance = parseFloat(e.target.value);
+            document.getElementById('resValue').textContent = resistance + ' Ω';
+            updateResults();
+        });
+        
+        // Calcular y mostrar resultados
+        function updateResults() {
+            const vp = amplitude;
+            const vpp = vp * 2;
+            const vrms = vp / Math.sqrt(2);
+            const vavg = (2 * vp) / Math.PI;
+            const ip = vrms / resistance;
+            const power = (vrms * vrms) / resistance;
+            
+            document.getElementById('vp').textContent = vp.toFixed(2) + ' V';
+            document.getElementById('vpp').textContent = vpp.toFixed(2) + ' V';
+            document.getElementById('vrms').textContent = vrms.toFixed(2) + ' V';
+            document.getElementById('vavg').textContent = vavg.toFixed(2) + ' V';
+            document.getElementById('ip').textContent = ip.toFixed(3) + ' A';
+            document.getElementById('power').textContent = power.toFixed(2) + ' W';
+        }
+        
+        // Dibujar la onda
+        function drawWave() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const centerY = canvas.height / 2;
+            const scaleX = canvas.width / (4 * Math.PI);
+            const scaleY = (canvas.height / 2 - 20) / 20; // Escalar para max 20V
+            
+            // Dibujar ejes
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(canvas.width, centerY);
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.moveTo(50, 0);
+            ctx.lineTo(50, canvas.height);
+            ctx.stroke();
+            
+            // Etiquetas de ejes
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '12px Arial';
+            ctx.fillText('0V', 10, centerY - 5);
+            ctx.fillText('+' + amplitude + 'V', 10, 20);
+            ctx.fillText('-' + amplitude + 'V', 10, canvas.height - 10);
+            ctx.fillText('Tiempo →', canvas.width - 80, centerY + 20);
+            
+            // Dibujar onda senoidal
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            for (let x = 0; x < canvas.width; x++) {
+                const t = (x - 50) / scaleX + time;
+                const y = centerY - amplitude * Math.sin(2 * Math.PI * (frequency / 60) * t + phase * Math.PI / 180) * scaleY;
+                
+                if (x === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            }
+            ctx.stroke();
+            
+            // Dibujar línea de RMS
+            const vrms = amplitude / Math.sqrt(2);
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(0, centerY - vrms * scaleY);
+            ctx.lineTo(canvas.width, centerY - vrms * scaleY);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(0, centerY + vrms * scaleY);
+            ctx.lineTo(canvas.width, centerY + vrms * scaleY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            // Etiqueta RMS
+            ctx.fillStyle = '#10b981';
+            ctx.font = 'bold 12px Arial';
+            ctx.fillText('Vrms = ' + vrms.toFixed(2) + 'V', canvas.width - 120, centerY - vrms * scaleY - 5);
+            
+            time += 0.05;
+        }
+        
+        // Animación
+        function animate() {
+            drawWave();
+            requestAnimationFrame(animate);
+        }
+        
+        // Iniciar
+        updateResults();
+        animate();
+    </script>
+</body>
+</html>

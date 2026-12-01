@@ -1,0 +1,529 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas de Iluminación - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) { .simulator-grid { grid-template-columns: 1fr; } }
+        .room-visualization {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 1rem;
+            position: relative;
+            min-height: 400px;
+        }
+        .room-visualization h3 {
+            color: #fbbf24;
+            margin-bottom: 1rem;
+        }
+        canvas { width: 100%; height: 350px; display: block; border-radius: 6px; }
+        .controls {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .controls h3 { color: #1e40af; margin-bottom: 1rem; font-size: 1.1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .control-group input[type="number"],
+        .control-group input[type="range"],
+        .control-group select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+        .control-group input[type="range"] {
+            height: 6px;
+            border-radius: 3px;
+            background: #cbd5e1;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+        }
+        .control-group input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+            border: none;
+        }
+        .control-value {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+        .results-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .results-box h3 { color: #92400e; margin-bottom: 1rem; }
+        .result-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .result-label { font-size: 0.9rem; color: #64748b; font-weight: 600; }
+        .result-value { font-size: 1.3rem; font-weight: 800; color: #92400e; }
+        .lux-meter {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            text-align: center;
+        }
+        .lux-display {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #fbbf24;
+            margin: 0.5rem 0;
+        }
+        .lux-label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        .lux-bar {
+            height: 20px;
+            background: #334155;
+            border-radius: 10px;
+            margin-top: 1rem;
+            overflow: hidden;
+            position: relative;
+        }
+        .lux-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ef4444 0%, #f59e0b 50%, #10b981 100%);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        .lux-zones {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+        .recommendations {
+            background: #dbeafe;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .recommendations h4 { color: #1e40af; margin-bottom: 0.75rem; }
+        .recommendations ul {
+            margin-left: 1.5rem;
+            color: #1e293b;
+            font-size: 0.9rem;
+        }
+        .recommendations li { margin-bottom: 0.5rem; }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💡 Sistemas de Iluminación</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 2 · <strong>Tema:</strong> 10
+        </div>
+
+        <div class="simulator-grid">
+            <div class="room-visualization">
+                <h3>🏠 Visualización de la Habitación</h3>
+                <canvas id="roomCanvas"></canvas>
+            </div>
+
+            <div class="controls">
+                <h3>🎛️ Parámetros de la Habitación</h3>
+
+                <div class="control-group">
+                    <label>Largo (m)
+                        <span class="control-value" id="lengthValue">5 m</span>
+                    </label>
+                    <input type="range" id="roomLength" min="2" max="15" value="5" step="0.5">
+                </div>
+
+                <div class="control-group">
+                    <label>Ancho (m)
+                        <span class="control-value" id="widthValue">4 m</span>
+                    </label>
+                    <input type="range" id="roomWidth" min="2" max="10" value="4" step="0.5">
+                </div>
+
+                <div class="control-group">
+                    <label>Altura del Techo (m)
+                        <span class="control-value" id="heightValue">2.8 m</span>
+                    </label>
+                    <input type="range" id="roomHeight" min="2" max="4" value="2.8" step="0.1">
+                </div>
+
+                <div class="control-group">
+                    <label>Tipo de Lámpara</label>
+                    <select id="lampType">
+                        <option value="800">LED 9W (800 lm)</option>
+                        <option value="1500">LED 15W (1500 lm)</option>
+                        <option value="2500" selected>Fluorescente 36W (2500 lm)</option>
+                        <option value="3000">Incandescente 100W (3000 lm)</option>
+                        <option value="5000">Halógena 150W (5000 lm)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Número de Lámparas
+                        <span class="control-value" id="numLampsValue">4</span>
+                    </label>
+                    <input type="range" id="numLamps" min="1" max="20" value="4" step="1">
+                </div>
+
+                <div class="control-group">
+                    <label>Altura de Montaje (m)
+                        <span class="control-value" id="mountHeightValue">2.5 m</span>
+                    </label>
+                    <input type="range" id="mountHeight" min="1.5" max="3.5" value="2.5" step="0.1">
+                </div>
+            </div>
+        </div>
+
+        <div class="results-box">
+            <h3>📊 Cálculo de Iluminación</h3>
+            <div class="result-item">
+                <span class="result-label">Área de la Habitación</span>
+                <span class="result-value" id="areaResult">20.0 m²</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Flujo Luminoso Total</span>
+                <span class="result-value" id="totalLumensResult">10000 lm</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Índice del Local (k)</span>
+                <span class="result-value" id="roomIndexResult">1.43</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Factor de Utilización (CU)</span>
+                <span class="result-value" id="cuResult">0.65</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Iluminancia Promedio</span>
+                <span class="result-value" id="illuminanceResult">325 lux</span>
+            </div>
+
+            <div class="lux-meter">
+                <div class="lux-label">Nivel de Iluminación Medido</div>
+                <div class="lux-display" id="luxDisplay">325</div>
+                <div class="lux-label">lux (lx)</div>
+                <div class="lux-bar">
+                    <div class="lux-bar-fill" id="luxBarFill" style="width: 65%;"></div>
+                </div>
+                <div class="lux-zones">
+                    <span>0 (Oscuro)</span>
+                    <span>300 (Oficina)</span>
+                    <span>500 (Precisión)</span>
+                    <span>1000+ (Quirófano)</span>
+                </div>
+            </div>
+
+            <div class="recommendations">
+                <h4>💡 Recomendaciones según el uso:</h4>
+                <ul>
+                    <li><strong>Pasillos/escaleras:</strong> 50-100 lux</li>
+                    <li><strong>Salas/estar:</strong> 100-200 lux</li>
+                    <li><strong>Oficinas:</strong> 300-500 lux</li>
+                    <li><strong>Aulas:</strong> 300-500 lux</li>
+                    <li><strong>Talleres mecánicos:</strong> 500-750 lux</li>
+                    <li><strong>Trabajo de precisión:</strong> 750-1000 lux</li>
+                    <li><strong>Quirófanos:</strong> 1000-2000 lux</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Método de Lúmenes para Cálculo de Iluminación</h3>
+            <ul>
+                <li><strong>Flujo luminoso (Φ):</strong> Cantidad de luz emitida por una fuente, medido en lúmenes (lm).</li>
+                <li><strong>Iluminancia (E):</strong> Luz que llega a una superficie, medida en lux (lm/m²).</li>
+                <li><strong>Factor de utilización (CU):</strong> Porcentaje de luz que llega al plano de trabajo.</li>
+                <li><strong>Factor de mantenimiento (FM):</strong> Considera la depreciación por suciedad y envejecimiento.</li>
+            </ul>
+            <div class="formula">E = (N × Φ × CU × FM) / A</div>
+            <div class="formula">Donde: N = número de lámparas, Φ = lúmenes por lámpara</div>
+            <div class="formula">CU = factor de utilización (0.5-0.7 típico), FM = 0.8 (típico)</div>
+            <div class="formula">k = (L × W) / (Hm × (L + W)) [Índice del local]</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('roomCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        let roomLength = 5;
+        let roomWidth = 4;
+        let roomHeight = 2.8;
+        let lampLumens = 2500;
+        let numLamps = 4;
+        let mountHeight = 2.5;
+        let lightPulse = 0;
+
+        document.getElementById('roomLength').addEventListener('input', (e) => {
+            roomLength = parseFloat(e.target.value);
+            document.getElementById('lengthValue').textContent = roomLength.toFixed(1) + ' m';
+            calculateIllumination();
+        });
+
+        document.getElementById('roomWidth').addEventListener('input', (e) => {
+            roomWidth = parseFloat(e.target.value);
+            document.getElementById('widthValue').textContent = roomWidth.toFixed(1) + ' m';
+            calculateIllumination();
+        });
+
+        document.getElementById('roomHeight').addEventListener('input', (e) => {
+            roomHeight = parseFloat(e.target.value);
+            document.getElementById('heightValue').textContent = roomHeight.toFixed(1) + ' m';
+            calculateIllumination();
+        });
+
+        document.getElementById('lampType').addEventListener('change', (e) => {
+            lampLumens = parseInt(e.target.value);
+            calculateIllumination();
+        });
+
+        document.getElementById('numLamps').addEventListener('input', (e) => {
+            numLamps = parseInt(e.target.value);
+            document.getElementById('numLampsValue').textContent = numLamps;
+            calculateIllumination();
+        });
+
+        document.getElementById('mountHeight').addEventListener('input', (e) => {
+            mountHeight = parseFloat(e.target.value);
+            document.getElementById('mountHeightValue').textContent = mountHeight.toFixed(1) + ' m';
+            calculateIllumination();
+        });
+
+        function calculateIllumination() {
+            const area = roomLength * roomWidth;
+            const totalLumens = numLamps * lampLumens;
+            const roomIndex = (roomLength * roomWidth) / (mountHeight * (roomLength + roomWidth));
+            const CU = 0.5 + (roomIndex * 0.1);
+            const FM = 0.8;
+            const illuminance = (totalLumens * CU * FM) / area;
+
+            document.getElementById('areaResult').textContent = area.toFixed(1) + ' m²';
+            document.getElementById('totalLumensResult').textContent = totalLumens.toLocaleString() + ' lm';
+            document.getElementById('roomIndexResult').textContent = roomIndex.toFixed(2);
+            document.getElementById('cuResult').textContent = Math.min(CU, 0.85).toFixed(2);
+            document.getElementById('illuminanceResult').textContent = illuminance.toFixed(0) + ' lux';
+            document.getElementById('luxDisplay').textContent = Math.round(illuminance);
+
+            const luxPercentage = Math.min((illuminance / 1000) * 100, 100);
+            document.getElementById('luxBarFill').style.width = luxPercentage + '%';
+        }
+
+        function drawRoom() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const margin = 40;
+            const roomWidthPixels = canvas.width - margin * 2;
+            const roomHeightPixels = canvas.height - margin * 2;
+
+            const scaleX = roomWidthPixels / roomLength;
+            const scaleY = roomHeightPixels / roomWidth;
+            const scale = Math.min(scaleX, scaleY);
+
+            const roomPixelWidth = roomLength * scale;
+            const roomPixelHeight = roomWidth * scale;
+            const startX = (canvas.width - roomPixelWidth) / 2;
+            const startY = (canvas.height - roomPixelHeight) / 2;
+
+            // Paredes de la habitación
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(startX, startY, roomPixelWidth, roomPixelHeight);
+
+            // Piso
+            const floorGradient = ctx.createLinearGradient(0, startY + roomPixelHeight * 0.7, 0, startY + roomPixelHeight);
+            floorGradient.addColorStop(0, '#475569');
+            floorGradient.addColorStop(1, '#1e293b');
+            ctx.fillStyle = floorGradient;
+            ctx.fillRect(startX, startY + roomPixelHeight * 0.7, roomPixelWidth, roomPixelHeight * 0.3);
+
+            // Lámparas
+            const lampSpacingX = roomPixelWidth / (Math.ceil(Math.sqrt(numLamps)) + 1);
+            const lampSpacingY = roomPixelHeight / (Math.ceil(numLamps / Math.ceil(Math.sqrt(numLamps))) + 1);
+            const lampsPerRow = Math.ceil(Math.sqrt(numLamps));
+
+            for (let i = 0; i < numLamps; i++) {
+                const row = Math.floor(i / lampsPerRow);
+                const col = i % lampsPerRow;
+                const lampX = startX + lampSpacingX * (col + 1);
+                const lampY = startY + lampSpacingY * (row + 1);
+
+                // Cono de luz
+                const lightRadius = 60 + Math.sin(lightPulse) * 10;
+                const lightGradient = ctx.createRadialGradient(lampX, lampY, 0, lampX, lampY, lightRadius);
+                lightGradient.addColorStop(0, 'rgba(251, 191, 36, 0.8)');
+                lightGradient.addColorStop(0.5, 'rgba(251, 191, 36, 0.3)');
+                lightGradient.addColorStop(1, 'rgba(251, 191, 36, 0)');
+
+                ctx.fillStyle = lightGradient;
+                ctx.beginPath();
+                ctx.arc(lampX, lampY, lightRadius, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Lámpara
+                ctx.fillStyle = '#fbbf24';
+                ctx.beginPath();
+                ctx.arc(lampX, lampY, 8, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = '#92400e';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(lampX, lampY, 8, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            // Dimensiones
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+
+            // Largo
+            ctx.beginPath();
+            ctx.moveTo(startX, startY - 20);
+            ctx.lineTo(startX + roomPixelWidth, startY - 20);
+            ctx.stroke();
+
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 14px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText(roomLength.toFixed(1) + ' m', startX + roomPixelWidth / 2, startY - 25);
+
+            // Ancho
+            ctx.beginPath();
+            ctx.moveTo(startX - 20, startY);
+            ctx.lineTo(startX - 20, startY + roomPixelHeight);
+            ctx.stroke();
+
+            ctx.save();
+            ctx.translate(startX - 25, startY + roomPixelHeight / 2);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillText(roomWidth.toFixed(1) + ' m', 0, 0);
+            ctx.restore();
+
+            ctx.setLineDash([]);
+
+            // Etiqueta de altura
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'right';
+            ctx.fillText('Altura: ' + roomHeight.toFixed(1) + ' m', canvas.width - 10, 20);
+            ctx.fillText('Montaje: ' + mountHeight.toFixed(1) + ' m', canvas.width - 10, 35);
+
+            lightPulse += 0.05;
+        }
+
+        function animate() {
+            drawRoom();
+            requestAnimationFrame(animate);
+        }
+
+        calculateIllumination();
+        animate();
+    </script>
+</body>
+</html>

@@ -1,0 +1,506 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compuertas Lógicas Básicas - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .gate-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .gate-btn {
+            flex: 1;
+            min-width: 100px;
+            padding: 0.75rem;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .gate-btn:hover { border-color: #1e40af; }
+        .gate-btn.active {
+            background: #1e40af;
+            color: white;
+            border-color: #1e40af;
+        }
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 768px) { .simulator-grid { grid-template-columns: 1fr; } }
+        .gate-visualization {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+        }
+        .gate-symbol {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        .gate-name {
+            color: #fbbf24;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+        .inputs-display {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+        .input-display {
+            text-align: center;
+        }
+        .input-label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        .input-value {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            border: 4px solid;
+        }
+        .input-value.zero {
+            background: #ef4444;
+            border-color: #dc2626;
+            color: white;
+        }
+        .input-value.one {
+            background: #10b981;
+            border-color: #059669;
+            color: white;
+            box-shadow: 0 0 20px #10b981;
+        }
+        .output-display {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .output-label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        .output-value {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            border: 5px solid;
+            margin: 0 auto;
+        }
+        .output-value.zero {
+            background: #ef4444;
+            border-color: #dc2626;
+            color: white;
+        }
+        .output-value.one {
+            background: #10b981;
+            border-color: #059669;
+            color: white;
+            box-shadow: 0 0 30px #10b981;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .controls-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; font-size: 1.1rem; }
+        .switch-group { margin-bottom: 1.5rem; }
+        .switch-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .switch-value {
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+        }
+        .switch {
+            position: relative;
+            width: 100%;
+            height: 60px;
+            background: #cbd5e1;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .switch.on { background: #10b981; }
+        .switch-knob {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            transition: left 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .switch.on .switch-knob { left: calc(100% - 55px); }
+        .truth-table {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .truth-table h4 { color: #1e40af; margin-bottom: 0.75rem; font-size: 1rem; }
+        .truth-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .truth-table th,
+        .truth-table td {
+            padding: 0.5rem;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        .truth-table th {
+            background: #1e40af;
+            color: white;
+            font-weight: 700;
+        }
+        .truth-table tr.active-row {
+            background: #fef3c7;
+            font-weight: 700;
+        }
+        .truth-table td {
+            font-size: 0.9rem;
+        }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔀 Compuertas Lógicas Básicas</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 2
+        </div>
+
+        <div class="gate-selector">
+            <button class="gate-btn active" onclick="selectGate('AND')">AND</button>
+            <button class="gate-btn" onclick="selectGate('OR')">OR</button>
+            <button class="gate-btn" onclick="selectGate('NOT')">NOT</button>
+            <button class="gate-btn" onclick="selectGate('NAND')">NAND</button>
+            <button class="gate-btn" onclick="selectGate('NOR')">NOR</button>
+            <button class="gate-btn" onclick="selectGate('XOR')">XOR</button>
+            <button class="gate-btn" onclick="selectGate('XNOR')">XNOR</button>
+        </div>
+
+        <div class="simulator-grid">
+            <div class="gate-visualization">
+                <div class="gate-symbol" id="gateSymbol">⊓</div>
+                <div class="gate-name" id="gateName">Compuerta AND</div>
+
+                <div class="inputs-display" id="inputsDisplay">
+                    <div class="input-display">
+                        <div class="input-label">Entrada A</div>
+                        <div class="input-value zero" id="inputA">0</div>
+                    </div>
+                    <div class="input-display">
+                        <div class="input-label">Entrada B</div>
+                        <div class="input-value zero" id="inputB">0</div>
+                    </div>
+                </div>
+
+                <div class="output-display">
+                    <div class="output-label">Salida Y</div>
+                    <div class="output-value zero" id="outputY">0</div>
+                </div>
+            </div>
+
+            <div class="controls-box">
+                <h3>🎛️ Controles de Entrada</h3>
+
+                <div class="switch-group">
+                    <div class="switch-label">
+                        <span>Entrada A</span>
+                        <span class="switch-value" id="switchAValue">0 (OFF)</span>
+                    </div>
+                    <div class="switch" id="switchA" onclick="toggleSwitch('A')">
+                        <div class="switch-knob"></div>
+                    </div>
+                </div>
+
+                <div class="switch-group" id="switchBGroup">
+                    <div class="switch-label">
+                        <span>Entrada B</span>
+                        <span class="switch-value" id="switchBValue">0 (OFF)</span>
+                    </div>
+                    <div class="switch" id="switchB" onclick="toggleSwitch('B')">
+                        <div class="switch-knob"></div>
+                    </div>
+                </div>
+
+                <div class="truth-table">
+                    <h4>📋 Tabla de Verdad</h4>
+                    <table id="truthTable">
+                        <thead>
+                            <tr>
+                                <th>A</th>
+                                <th>B</th>
+                                <th>Y</th>
+                            </tr>
+                        </thead>
+                        <tbody id="truthTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Compuertas Lógicas Fundamentales</h3>
+            <ul>
+                <li><strong>AND:</strong> Salida 1 solo si TODAS las entradas son 1. (Y = A × B)</li>
+                <li><strong>OR:</strong> Salida 1 si AL MENOS UNA entrada es 1. (Y = A + B)</li>
+                <li><strong>NOT:</strong> Invierte la entrada. (Y = Ā)</li>
+                <li><strong>NAND:</strong> AND negado. Salida 0 solo si todas las entradas son 1.</li>
+                <li><strong>NOR:</strong> OR negado. Salida 1 solo si todas las entradas son 0.</li>
+                <li><strong>XOR:</strong> Salida 1 si las entradas son DIFERENTES.</li>
+                <li><strong>XNOR:</strong> Salida 1 si las entradas son IGUALES.</li>
+            </ul>
+            <div class="formula">AND: Y = A · B</div>
+            <div class="formula">OR: Y = A + B</div>
+            <div class="formula">NOT: Y = Ā (A negado)</div>
+            <div class="formula">XOR: Y = A ⊕ B = A·B̄ + Ā·B</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        let currentGate = 'AND';
+        let inputA = 0;
+        let inputB = 0;
+
+        const gateSymbols = {
+            'AND': '⊓',
+            'OR': '≥1',
+            'NOT': '1',
+            'NAND': '&',
+            'NOR': '≥1',
+            'XOR': '=1',
+            'XNOR': '=1'
+        };
+
+        const gateDescriptions = {
+            'AND': 'Compuerta AND (Y lógica)',
+            'OR': 'Compuerta OR (O lógica)',
+            'NOT': 'Compuerta NOT (Inversor)',
+            'NAND': 'Compuerta NAND (AND negado)',
+            'NOR': 'Compuerta NOR (OR negado)',
+            'XOR': 'Compuerta XOR (OR exclusiva)',
+            'XNOR': 'Compuerta XNOR (XOR negado)'
+        };
+
+        function selectGate(gate) {
+            currentGate = gate;
+            document.querySelectorAll('.gate-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            document.getElementById('gateSymbol').textContent = gateSymbols[gate];
+            document.getElementById('gateName').textContent = gateDescriptions[gate];
+
+            // NOT solo tiene una entrada
+            const switchBGroup = document.getElementById('switchBGroup');
+            if (gate === 'NOT') {
+                switchBGroup.style.display = 'none';
+                document.getElementById('inputsDisplay').innerHTML = `
+                    <div class="input-display">
+                        <div class="input-label">Entrada A</div>
+                        <div class="input-value ${inputA ? 'one' : 'zero'}" id="inputA">${inputA}</div>
+                    </div>
+                `;
+            } else {
+                switchBGroup.style.display = 'block';
+                document.getElementById('inputsDisplay').innerHTML = `
+                    <div class="input-display">
+                        <div class="input-label">Entrada A</div>
+                        <div class="input-value ${inputA ? 'one' : 'zero'}" id="inputA">${inputA}</div>
+                    </div>
+                    <div class="input-display">
+                        <div class="input-label">Entrada B</div>
+                        <div class="input-value ${inputB ? 'one' : 'zero'}" id="inputB">${inputB}</div>
+                    </div>
+                `;
+            }
+
+            updateOutput();
+            generateTruthTable();
+        }
+
+        function toggleSwitch(switchName) {
+            if (switchName === 'A') {
+                inputA = inputA ? 0 : 1;
+                document.getElementById('switchA').classList.toggle('on');
+                document.getElementById('switchAValue').textContent = inputA ? '1 (ON)' : '0 (OFF)';
+                const inputAEl = document.getElementById('inputA');
+                if (inputAEl) {
+                    inputAEl.textContent = inputA;
+                    inputAEl.className = 'input-value ' + (inputA ? 'one' : 'zero');
+                }
+            } else {
+                inputB = inputB ? 0 : 1;
+                document.getElementById('switchB').classList.toggle('on');
+                document.getElementById('switchBValue').textContent = inputB ? '1 (ON)' : '0 (OFF)';
+                const inputBEl = document.getElementById('inputB');
+                if (inputBEl) {
+                    inputBEl.textContent = inputB;
+                    inputBEl.className = 'input-value ' + (inputB ? 'one' : 'zero');
+                }
+            }
+
+            updateOutput();
+            highlightTruthTableRow();
+        }
+
+        function calculateOutput(a, b, gate) {
+            switch(gate) {
+                case 'AND': return a & b;
+                case 'OR': return a | b;
+                case 'NOT': return a ? 0 : 1;
+                case 'NAND': return (a & b) ? 0 : 1;
+                case 'NOR': return (a | b) ? 0 : 1;
+                case 'XOR': return a ^ b;
+                case 'XNOR': return (a ^ b) ? 0 : 1;
+                default: return 0;
+            }
+        }
+
+        function updateOutput() {
+            const output = calculateOutput(inputA, inputB, currentGate);
+            const outputEl = document.getElementById('outputY');
+            outputEl.textContent = output;
+            outputEl.className = 'output-value ' + (output ? 'one' : 'zero');
+        }
+
+        function generateTruthTable() {
+            const tbody = document.getElementById('truthTableBody');
+            tbody.innerHTML = '';
+
+            if (currentGate === 'NOT') {
+                for (let a = 0; a <= 1; a++) {
+                    const output = calculateOutput(a, 0, currentGate);
+                    const row = document.createElement('tr');
+                    row.className = (a === inputA) ? 'active-row' : '';
+                    row.innerHTML = `
+                        <td>${a}</td>
+                        <td>-</td>
+                        <td><strong>${output}</strong></td>
+                    `;
+                    tbody.appendChild(row);
+                }
+            } else {
+                for (let a = 0; a <= 1; a++) {
+                    for (let b = 0; b <= 1; b++) {
+                        const output = calculateOutput(a, b, currentGate);
+                        const row = document.createElement('tr');
+                        row.className = (a === inputA && b === inputB) ? 'active-row' : '';
+                        row.innerHTML = `
+                            <td>${a}</td>
+                            <td>${b}</td>
+                            <td><strong>${output}</strong></td>
+                        `;
+                        tbody.appendChild(row);
+                    }
+                }
+            }
+        }
+
+        function highlightTruthTableRow() {
+            generateTruthTable();
+        }
+
+        // Inicializar
+        generateTruthTable();
+        updateOutput();
+    </script>
+</body>
+</html>

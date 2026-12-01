@@ -1,0 +1,502 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversión A/D y D/A - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 900px) { .simulator-grid { grid-template-columns: 1fr; } }
+        .scope-container {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .scope-container h3 { color: #10b981; margin-bottom: 1rem; text-align: center; font-family: 'Courier New', monospace; }
+        canvas { width: 100%; height: 350px; display: block; border-radius: 6px; background: #020617; }
+        .controls-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        .controls-box h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.25rem; }
+        .control-group label {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .control-group input[type="range"],
+        .control-group select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+        }
+        .control-group input[type="range"] {
+            height: 6px;
+            border-radius: 3px;
+            background: #cbd5e1;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            padding: 0;
+        }
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+        }
+        .control-group input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e40af;
+            cursor: pointer;
+            border: none;
+        }
+        .control-value {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+        .mode-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .mode-btn {
+            flex: 1;
+            padding: 0.75rem;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .mode-btn.active {
+            background: #1e40af;
+            color: white;
+            border-color: #1e40af;
+        }
+        .results-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .results-box h3 { color: #92400e; margin-bottom: 1rem; }
+        .result-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .result-label { font-size: 0.9rem; color: #64748b; font-weight: 600; }
+        .result-value { font-size: 1.3rem; font-weight: 800; color: #92400e; font-family: 'Courier New', monospace; }
+        .digital-value {
+            background: #1e293b;
+            color: #10b981;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 1rem 0;
+            letter-spacing: 2px;
+        }
+        .theory {
+            background: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-back:hover { background: #1e3a8a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Conversión A/D y D/A</h1>
+        <div class="meta">
+            <strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 4
+        </div>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" onclick="selectMode('ADC')">📥 ADC (Analógico → Digital)</button>
+            <button class="mode-btn" onclick="selectMode('DAC')">📤 DAC (Digital → Analógico)</button>
+        </div>
+
+        <div class="simulator-grid">
+            <div class="scope-container">
+                <h3>📟 Osciloscopio - Modo: <span id="modeName">ADC</span></h3>
+                <canvas id="scopeCanvas"></canvas>
+            </div>
+
+            <div class="controls-box">
+                <h3>🎛️ Parámetros</h3>
+
+                <div class="control-group">
+                    <label>Resolución (bits)
+                        <span class="control-value" id="bitsValue">8 bits</span>
+                    </label>
+                    <input type="range" id="resolution" min="2" max="16" value="8" step="1">
+                </div>
+
+                <div class="control-group">
+                    <label>Frecuencia de Muestreo (Hz)
+                        <span class="control-value" id="sampleValue">100 Hz</span>
+                    </label>
+                    <input type="range" id="sampleRate" min="10" max="500" value="100" step="10">
+                </div>
+
+                <div class="control-group">
+                    <label>Frecuencia de Señal (Hz)
+                        <span class="control-value" id="signalValue">10 Hz</span>
+                    </label>
+                    <input type="range" id="signalFreq" min="1" max="50" value="10" step="1">
+                </div>
+
+                <div class="control-group">
+                    <label>Amplitud (V)
+                        <span class="control-value" id="ampValue">5 V</span>
+                    </label>
+                    <input type="range" id="amplitude" min="1" max="10" value="5" step="0.5">
+                </div>
+
+                <div class="control-group">
+                    <label>Voltaje de Referencia (V)
+                        <span class="control-value" id="vrefValue">5 V</span>
+                    </label>
+                    <input type="range" id="vref" min="1" max="10" value="5" step="0.5">
+                </div>
+
+                <div class="control-group">
+                    <label>Tipo de Señal</label>
+                    <select id="signalType">
+                        <option value="sine">Senoidal</option>
+                        <option value="square">Cuadrada</option>
+                        <option value="triangle">Triangular</option>
+                        <option value="sawtooth">Diente de Sierra</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="digital-value" id="digitalValue">
+            Valor Digital: 128 (0x80)
+        </div>
+
+        <div class="results-box">
+            <h3>📊 Resultados de la Conversión</h3>
+            <div class="result-item">
+                <span class="result-label">Niveles de Cuantización</span>
+                <span class="result-value" id="levelsResult">256</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Resolución (LSB)</span>
+                <span class="result-value" id="lsbResult">19.53 mV</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Error de Cuantización</span>
+                <span class="result-value" id="errorResult">±9.77 mV</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Relación S/N (SNR)</span>
+                <span class="result-value" id="snrResult">49.9 dB</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Frecuencia de Nyquist</span>
+                <span class="result-value" id="nyquistResult">50 Hz</span>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Conversión Analógico-Digital y Digital-Analógico</h3>
+            <ul>
+                <li><strong>ADC (Analog-to-Digital Converter):</strong> Muestrea una señal analógica continua y la convierte en valores digitales discretos.</li>
+                <li><strong>DAC (Digital-to-Analog Converter):</strong> Convierte valores digitales de vuelta a una señal analógica (reconstrucción).</li>
+                <li><strong>Resolución:</strong> Número de bits determina los niveles de cuantización (2^n niveles).</li>
+                <li><strong>Frecuencia de Nyquist:</strong> fs ≥ 2×fmax para evitar aliasing (teorema de muestreo).</li>
+                <li><strong>Error de cuantización:</strong> ±LSB/2, donde LSB = Vref / 2^n.</li>
+                <li><strong>SNR teórico:</strong> 6.02×n + 1.76 dB (para n bits).</li>
+            </ul>
+            <div class="formula">LSB = Vref / 2^n [Resolución en voltios]</div>
+            <div class="formula">Valor digital = (Vin / Vref) × (2^n - 1)</div>
+            <div class="formula">fNyquist = 2 × fseñal [Teorema de muestreo]</div>
+            <div class="formula">SNR = 6.02 × n + 1.76 dB [Relación señal/ruido]</div>
+        </div>
+
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('scopeCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let currentMode = 'ADC';
+        let time = 0;
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function selectMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('modeName').textContent = mode;
+            calculate();
+        }
+
+        function calculate() {
+            const bits = parseInt(document.getElementById('resolution').value);
+            const sampleRate = parseInt(document.getElementById('sampleRate').value);
+            const signalFreq = parseInt(document.getElementById('signalFreq').value);
+            const amplitude = parseFloat(document.getElementById('amplitude').value);
+            const vref = parseFloat(document.getElementById('vref').value);
+
+            document.getElementById('bitsValue').textContent = bits + ' bits';
+            document.getElementById('sampleValue').textContent = sampleRate + ' Hz';
+            document.getElementById('signalValue').textContent = signalFreq + ' Hz';
+            document.getElementById('ampValue').textContent = amplitude + ' V';
+            document.getElementById('vrefValue').textContent = vref + ' V';
+
+            const levels = Math.pow(2, bits);
+            const lsb = (vref / levels) * 1000; // en mV
+            const error = lsb / 2;
+            const snr = 6.02 * bits + 1.76;
+            const nyquist = sampleRate / 2;
+
+            document.getElementById('levelsResult').textContent = levels;
+            document.getElementById('lsbResult').textContent = lsb.toFixed(2) + ' mV';
+            document.getElementById('errorResult').textContent = '±' + error.toFixed(2) + ' mV';
+            document.getElementById('snrResult').textContent = snr.toFixed(1) + ' dB';
+            document.getElementById('nyquistResult').textContent = nyquist + ' Hz';
+
+            // Calcular valor digital actual
+            const t = time;
+            const signalType = document.getElementById('signalType').value;
+            let analogValue = 0;
+
+            if (signalType === 'sine') {
+                analogValue = amplitude * Math.sin(2 * Math.PI * signalFreq * t);
+            } else if (signalType === 'square') {
+                analogValue = amplitude * (Math.sin(2 * Math.PI * signalFreq * t) > 0 ? 1 : -1);
+            } else if (signalType === 'triangle') {
+                analogValue = amplitude * (2 * Math.abs(2 * (signalFreq * t - Math.floor(signalFreq * t + 0.5))) - 1);
+            } else if (signalType === 'sawtooth') {
+                analogValue = amplitude * (2 * (signalFreq * t - Math.floor(signalFreq * t)) - 1);
+            }
+
+            // Normalizar a 0-Vref
+            const normalized = ((analogValue + amplitude) / (2 * amplitude)) * vref;
+            const digitalValue = Math.round((normalized / vref) * (levels - 1));
+            const clampedValue = Math.max(0, Math.min(levels - 1, digitalValue));
+
+            document.getElementById('digitalValue').textContent = 
+                'Valor Digital: ' + clampedValue + ' (0x' + clampedValue.toString(16).toUpperCase().padStart(Math.ceil(bits/4), '0') + ')';
+        }
+
+        function drawScope() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const bits = parseInt(document.getElementById('resolution').value);
+            const sampleRate = parseInt(document.getElementById('sampleRate').value);
+            const signalFreq = parseInt(document.getElementById('signalFreq').value);
+            const amplitude = parseFloat(document.getElementById('amplitude').value);
+            const vref = parseFloat(document.getElementById('vref').value);
+            const signalType = document.getElementById('signalType').value;
+
+            // Fondo
+            ctx.fillStyle = '#020617';
+            ctx.fillRect(0, 0, w, h);
+
+            // Cuadrícula
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 10; i++) {
+                const x = (i / 10) * w;
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, h);
+                ctx.stroke();
+            }
+            for (let i = 0; i <= 6; i++) {
+                const y = (i / 6) * h;
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+                ctx.stroke();
+            }
+
+            const midY = h / 2;
+            const scaleY = (h / 2 - 20) / amplitude;
+
+            // Dibujar señal analógica original (azul)
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+
+            for (let x = 0; x < w; x++) {
+                const t = (x / w) * 0.1 + time;
+                let value = 0;
+
+                if (signalType === 'sine') {
+                    value = amplitude * Math.sin(2 * Math.PI * signalFreq * t);
+                } else if (signalType === 'square') {
+                    value = amplitude * (Math.sin(2 * Math.PI * signalFreq * t) > 0 ? 1 : -1);
+                } else if (signalType === 'triangle') {
+                    value = amplitude * (2 * Math.abs(2 * (signalFreq * t - Math.floor(signalFreq * t + 0.5))) - 1);
+                } else if (signalType === 'sawtooth') {
+                    value = amplitude * (2 * (signalFreq * t - Math.floor(signalFreq * t)) - 1);
+                }
+
+                const y = midY - (value * scaleY);
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            // Dibujar señal muestreada (puntos verdes)
+            if (currentMode === 'ADC') {
+                const levels = Math.pow(2, bits);
+                const sampleInterval = w / (sampleRate * 0.01);
+
+                ctx.fillStyle = '#10b981';
+                for (let x = 0; x < w; x += sampleInterval) {
+                    const t = (x / w) * 0.1 + time;
+                    let value = 0;
+
+                    if (signalType === 'sine') {
+                        value = amplitude * Math.sin(2 * Math.PI * signalFreq * t);
+                    } else if (signalType === 'square') {
+                        value = amplitude * (Math.sin(2 * Math.PI * signalFreq * t) > 0 ? 1 : -1);
+                    } else if (signalType === 'triangle') {
+                        value = amplitude * (2 * Math.abs(2 * (signalFreq * t - Math.floor(signalFreq * t + 0.5))) - 1);
+                    } else if (signalType === 'sawtooth') {
+                        value = amplitude * (2 * (signalFreq * t - Math.floor(signalFreq * t)) - 1);
+                    }
+
+                    // Cuantizar
+                    const normalized = ((value + amplitude) / (2 * amplitude)) * levels;
+                    const quantized = Math.round(normalized);
+                    const quantizedValue = (quantized / levels) * 2 * amplitude - amplitude;
+
+                    const y = midY - (quantizedValue * scaleY);
+                    ctx.beginPath();
+                    ctx.arc(x, y, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // Leyenda
+            ctx.fillStyle = '#3b82f6';
+            ctx.font = 'bold 12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('─ Señal Analógica', 10, 20);
+            if (currentMode === 'ADC') {
+                ctx.fillStyle = '#10b981';
+                ctx.fillText('● Muestras Digitalizadas', 10, 40);
+            }
+
+            // Info
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 14px Arial';
+            ctx.textAlign = 'right';
+            ctx.fillText(currentMode + ' | ' + bits + ' bits | ' + sampleRate + ' Hz', w - 10, 20);
+
+            time += 0.016;
+        }
+
+        function animate() {
+            drawScope();
+            calculate();
+            requestAnimationFrame(animate);
+        }
+
+        // Event listeners
+        ['resolution', 'sampleRate', 'signalFreq', 'amplitude', 'vref'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calculate);
+        });
+        document.getElementById('signalType').addEventListener('change', calculate);
+
+        calculate();
+        animate();
+    </script>
+</body>
+</html>

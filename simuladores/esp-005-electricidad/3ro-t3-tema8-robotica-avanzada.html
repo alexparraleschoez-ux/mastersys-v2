@@ -1,0 +1,248 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robótica Avanzada - Cinemática - MasterSys</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); min-height: 100vh; padding: 2rem; color: white; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.5); color: #1e293b; }
+        h1 { color: #1e40af; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid #e2e8f0; }
+        
+        .sim-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+        @media (max-width: 900px) { .sim-grid { grid-template-columns: 1fr; } }
+        
+        .workspace { background: #0f172a; border-radius: 12px; padding: 1rem; position: relative; border: 4px solid #334155; }
+        .workspace h3 { color: #fbbf24; margin-bottom: 0.5rem; text-align: center; }
+        canvas { width: 100%; height: 450px; display: block; background: #020617; border-radius: 6px; cursor: crosshair; }
+        .coord-display { position: absolute; bottom: 20px; left: 20px; background: rgba(0,0,0,0.7); padding: 0.5rem 1rem; border-radius: 6px; font-family: monospace; color: #10b981; }
+        
+        .controls-panel { background: #f8fafc; border-radius: 12px; padding: 1.5rem; }
+        .controls-panel h3 { color: #1e40af; margin-bottom: 1rem; }
+        .control-group { margin-bottom: 1.5rem; }
+        .control-group label { display: block; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .control-group input[type="range"] { width: 100%; height: 6px; border-radius: 3px; background: #cbd5e1; outline: none; -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+        .control-group input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #1e40af; cursor: pointer; }
+        .control-value { display: inline-block; background: #1e40af; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-weight: 700; font-size: 0.85rem; margin-left: 0.5rem; }
+        
+        .mode-switch { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+        .mode-btn { flex: 1; padding: 0.75rem; background: white; border: 2px solid #cbd5e1; border-radius: 6px; cursor: pointer; font-weight: 700; text-align: center; }
+        .mode-btn.active { background: #1e40af; color: white; border-color: #1e40af; }
+        
+        .kinematics-data { background: #1e293b; color: white; padding: 1rem; border-radius: 8px; font-family: monospace; }
+        .data-row { display: flex; justify-content: space-between; margin-bottom: 0.5rem; border-bottom: 1px solid #334155; padding-bottom: 0.5rem; }
+        .data-row:last-child { border-bottom: none; margin-bottom: 0; }
+        .data-label { color: #94a3b8; }
+        .data-value { color: #10b981; font-weight: bold; }
+
+        .theory { background: #f8fafc; border-left: 4px solid #1e40af; padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; }
+        .theory h3 { color: #1e40af; margin-bottom: 1rem; }
+        .theory ul { margin-left: 1.5rem; color: #475569; }
+        .theory li { margin-bottom: 0.5rem; }
+        .formula { background: #1e293b; color: #e2e8f0; padding: 0.75rem 1rem; border-radius: 6px; font-family: 'Courier New', monospace; margin: 0.5rem 0; font-size: 0.95rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.5rem; background: #1e40af; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Robótica Avanzada - Cinemática de Brazo Robótico</h1>
+        <div class="meta"><strong>Módulo:</strong> ESP-005 · <strong>Trimestre:</strong> 3 · <strong>Tema:</strong> 8</div>
+
+        <div class="sim-grid">
+            <div class="workspace">
+                <h3>🏟️ Espacio de Trabajo (Haz clic para Cinemática Inversa)</h3>
+                <canvas id="robotCanvas"></canvas>
+                <div class="coord-display" id="coordDisplay">X: 0 mm | Y: 0 mm</div>
+            </div>
+
+            <div class="controls-panel">
+                <h3>🎛️ Control del Brazo</h3>
+                
+                <div class="mode-switch">
+                    <div class="mode-btn active" id="modeDirect" onclick="setMode('direct')">Cinemática Directa</div>
+                    <div class="mode-btn" id="modeInverse" onclick="setMode('inverse')">Cinemática Inversa</div>
+                </div>
+
+                <div id="directControls">
+                    <div class="control-group">
+                        <label>Ángulo Joint 1 (Base)
+                            <span class="control-value" id="a1Val">45°</span>
+                        </label>
+                        <input type="range" id="angle1" min="-180" max="180" value="45" oninput="updateRobot()">
+                    </div>
+                    <div class="control-group">
+                        <label>Ángulo Joint 2 (Codo)
+                            <span class="control-value" id="a2Val">-30°</span>
+                        </label>
+                        <input type="range" id="angle2" min="-180" max="180" value="-30" oninput="updateRobot()">
+                    </div>
+                </div>
+
+                <div class="kinematics-data">
+                    <div class="data-row"><span class="data-label">Posición X (Efector):</span><span class="data-value" id="posX">0 mm</span></div>
+                    <div class="data-row"><span class="data-label">Posición Y (Efector):</span><span class="data-value" id="posY">0 mm</span></div>
+                    <div class="data-row"><span class="data-label">Longitud Eslabón 1:</span><span class="data-value">150 mm</span></div>
+                    <div class="data-row"><span class="data-label">Longitud Eslabón 2:</span><span class="data-value">100 mm</span></div>
+                    <div class="data-row"><span class="data-label">Alcance Máximo:</span><span class="data-value">250 mm</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="theory">
+            <h3>📚 Cinemática Robótica</h3>
+            <ul>
+                <li><strong>Cinemática Directa:</strong> Dados los ángulos de las articulaciones (q1, q2), calcular la posición (x, y) del efector final. Se usa trigonometría básica.</li>
+                <li><strong>Cinemática Inversa:</strong> Dada una posición deseada (x, y), calcular los ángulos (q1, q2) necesarios para alcanzarla. Es matemáticamente más compleja y puede tener múltiples soluciones o ninguna (fuera de alcance).</li>
+                <li><strong>Espacio de Trabajo:</strong> Área física que el efector final puede alcanzar. Para un brazo 2D de 2 eslabones, es un anillo.</li>
+                <li><strong>Singularidades:</strong> Configuraciones donde el robot pierde grados de libertad (ej: brazo totalmente extendido).</li>
+            </ul>
+            <div class="formula">Directa: x = L1·cos(q1) + L2·cos(q1+q2)</div>
+            <div class="formula">Directa: y = L1·sin(q1) + L2·sin(q1+q2)</div>
+            <div class="formula">Inversa: q2 = acos((x² + y² - L1² - L2²) / (2·L1·L2))</div>
+        </div>
+        <a href="../../docente.html" class="btn-back">← Volver a la plataforma</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('robotCanvas');
+        const ctx = canvas.getContext('2d');
+        let mode = 'direct';
+        let L1 = 150, L2 = 100;
+        let q1 = 45, q2 = -30; // grados
+        let targetX = null, targetY = null;
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            drawRobot();
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function setMode(m) {
+            mode = m;
+            document.getElementById('modeDirect').classList.toggle('active', m === 'direct');
+            document.getElementById('modeInverse').classList.toggle('active', m === 'inverse');
+            document.getElementById('directControls').style.display = m === 'direct' ? 'block' : 'none';
+        }
+
+        function updateRobot() {
+            q1 = parseInt(document.getElementById('angle1').value);
+            q2 = parseInt(document.getElementById('angle2').value);
+            document.getElementById('a1Val').textContent = q1 + '°';
+            document.getElementById('a2Val').textContent = q2 + '°';
+            drawRobot();
+        }
+
+        function solveInverseKinematics(tx, ty) {
+            // Distancia al objetivo
+            const dist = Math.sqrt(tx*tx + ty*ty);
+            
+            // Verificar alcance
+            if (dist > L1 + L2) {
+                // Fuera de alcance, apuntar hacia el objetivo
+                q1 = Math.atan2(ty, tx) * 180 / Math.PI;
+                q2 = 0;
+            } else {
+                // Ley de cosenos para q2
+                const cosQ2 = (tx*tx + ty*ty - L1*L1 - L2*L2) / (2 * L1 * L2);
+                q2 = Math.acos(Math.max(-1, Math.min(1, cosQ2))) * 180 / Math.PI;
+                
+                // Ángulo al objetivo
+                const k1 = L1 + L2 * Math.cos(q2 * Math.PI / 180);
+                const k2 = L2 * Math.sin(q2 * Math.PI / 180);
+                q1 = (Math.atan2(ty, tx) - Math.atan2(k2, k1)) * 180 / Math.PI;
+            }
+            
+            document.getElementById('angle1').value = Math.round(q1);
+            document.getElementById('angle2').value = Math.round(q2);
+            document.getElementById('a1Val').textContent = Math.round(q1) + '°';
+            document.getElementById('a2Val').textContent = Math.round(q2) + '°';
+        }
+
+        canvas.addEventListener('click', (e) => {
+            if (mode !== 'inverse') return;
+            const rect = canvas.getBoundingClientRect();
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2 + 100; // Base del robot
+            
+            // Coordenadas relativas a la base
+            const tx = e.clientX - rect.left - cx;
+            const ty = -(e.clientY - rect.top - cy); // Invertir Y
+            
+            targetX = tx;
+            targetY = ty;
+            solveInverseKinematics(tx, ty);
+            drawRobot();
+        });
+
+        function drawRobot() {
+            const w = canvas.width;
+            const h = canvas.height;
+            const cx = w / 2;
+            const cy = h / 2 + 100; // Base en el centro-abajo
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Grid
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            for(let i=0; i<w; i+=50) { ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i,h); ctx.stroke(); }
+            for(let i=0; i<h; i+=50) { ctx.beginPath(); ctx.moveTo(0,i); ctx.lineTo(w,i); ctx.stroke(); }
+
+            // Espacio de trabajo (círculo punteado)
+            ctx.strokeStyle = '#334155';
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath(); ctx.arc(cx, cy, L1+L2, 0, Math.PI*2); ctx.stroke();
+            ctx.beginPath(); ctx.arc(cx, cy, Math.abs(L1-L2), 0, Math.PI*2); ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Cálculos de posición
+            const rad1 = q1 * Math.PI / 180;
+            const rad2 = (q1 + q2) * Math.PI / 180;
+            
+            const x1 = cx + L1 * Math.cos(rad1);
+            const y1 = cy - L1 * Math.sin(rad1);
+            const x2 = x1 + L2 * Math.cos(rad2);
+            const y2 = y1 - L2 * Math.sin(rad2);
+
+            // Target
+            if (targetX !== null && mode === 'inverse') {
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath(); ctx.arc(cx + targetX, cy - targetY, 8, 0, Math.PI*2); ctx.fill();
+                ctx.strokeStyle = '#ef4444';
+                ctx.beginPath(); ctx.arc(cx + targetX, cy - targetY, 15, 0, Math.PI*2); ctx.stroke();
+            }
+
+            // Eslabón 1
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 12;
+            ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x1, y1); ctx.stroke();
+
+            // Eslabón 2
+            ctx.strokeStyle = '#10b981';
+            ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+
+            // Joints
+            ctx.fillStyle = '#fbbf24';
+            [ [cx, cy], [x1, y1], [x2, y2] ].forEach(([x, y]) => {
+                ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI*2); ctx.fill();
+            });
+
+            // Base
+            ctx.fillStyle = '#64748b';
+            ctx.fillRect(cx - 20, cy, 40, 20);
+
+            // Actualizar datos
+            document.getElementById('posX').textContent = Math.round(x2 - cx) + ' mm';
+            document.getElementById('posY').textContent = Math.round(cy - y2) + ' mm';
+            document.getElementById('coordDisplay').textContent = `X: ${Math.round(x2-cx)} mm | Y: ${Math.round(cy-y2)} mm`;
+        }
+
+        updateRobot();
+    </script>
+</body>
+</html>

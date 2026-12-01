@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador: Estabilidad de Osciladores (RC vs Cristal)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 25px; }
+        .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+        .oscillator-card { background: #f8f9fa; padding: 20px; border-radius: 10px; text-align: center; border-top: 5px solid #3498db; }
+        .oscillator-card.crystal { border-top-color: #e74c3c; }
+        .frequency-display { font-size: 32px; font-weight: bold; color: #2c3e50; margin: 15px 0; font-family: 'Courier New', monospace; }
+        .controls { background: #ecf0f1; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        .control-group { margin: 15px 0; }
+        .control-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #2c3e50; }
+        .control-group input[type="range"] { width: 100%; }
+        .value-display { display: inline-block; background: #3498db; color: white; padding: 5px 15px; border-radius: 15px; margin-left: 10px; font-weight: bold; }
+        .visualizer { height: 100px; background: #000; margin: 15px 0; border-radius: 5px; position: relative; overflow: hidden; }
+        .wave { position: absolute; top: 50%; left: 0; width: 200%; height: 2px; background: #00ff00; transform: translateY(-50%); }
+        .info { background: #e8f4f8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #3498db; }
+        .crystal-visual { width: 60px; height: 40px; background: #bdc3c7; margin: 10px auto; border-radius: 5px; position: relative; border: 2px solid #7f8c8d; }
+        .crystal-visual::before { content: ''; position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px; background: #ecf0f1; border-radius: 2px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⏱️ Simulador: Estabilidad de Osciladores</h1>
+        <p class="subtitle">Compara la deriva térmica entre un oscilador RC y uno de Cristal de Cuarzo</p>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>Temperatura Ambiente: <span class="value-display" id="tempDisplay">25°C</span></label>
+                <input type="range" id="tempSlider" min="-20" max="80" value="25" oninput="updateOscillators()">
+            </div>
+            <div class="control-group">
+                <label>Tiempo de operación: <span class="value-display" id="timeDisplay">0 h</span></label>
+                <input type="range" id="timeSlider" min="0" max="1000" value="0" oninput="updateOscillators()">
+            </div>
+        </div>
+
+        <div class="comparison">
+            <div class="oscillator-card">
+                <h3>📟 Oscilador RC</h3>
+                <div class="visualizer"><div class="wave" id="rcWave"></div></div>
+                <div class="frequency-display" id="rcFreq">1.000000 MHz</div>
+                <p style="color: #e74c3c; font-weight: bold;">Error: <span id="rcError">0.00</span>%</p>
+                <p style="font-size: 12px; color: #7f8c8d;">Alta sensibilidad a temperatura y envejecimiento de componentes.</p>
+            </div>
+            <div class="oscillator-card crystal">
+                <h3>💎 Oscilador de Cristal</h3>
+                <div class="crystal-visual" id="crystalVisual"></div>
+                <div class="visualizer"><div class="wave" id="xtalWave" style="background: #e74c3c;"></div></div>
+                <div class="frequency-display" id="xtalFreq">1.000000 MHz</div>
+                <p style="color: #27ae60; font-weight: bold;">Error: <span id="xtalError">0.0000</span>%</p>
+                <p style="font-size: 12px; color: #7f8c8d;">Extremadamente estable (Q alto, bajo coeficiente térmico).</p>
+            </div>
+        </div>
+
+        <div class="info">
+            <strong>📋 Observación:</strong><br>
+            Mueve el slider de temperatura y observa cómo la frecuencia del oscilador RC se desvía significativamente (hasta un 5% o más), mientras que el cristal de cuarzo mantiene una precisión de partes por millón (ppm).
+        </div>
+    </div>
+
+    <script>
+        function updateOscillators() {
+            const temp = parseInt(document.getElementById('tempSlider').value);
+            const time = parseInt(document.getElementById('timeSlider').value);
+            const baseFreq = 1000000; // 1 MHz
+
+            document.getElementById('tempDisplay').textContent = temp + '°C';
+            document.getElementById('timeDisplay').textContent = time + ' h';
+
+            // RC Oscillator: High drift
+            // Temp coefficient: ~500 ppm/°C, Aging: ~100 ppm/year (simplified)
+            const rcTempDrift = (temp - 25) * 500e-6; 
+            const rcAgingDrift = (time / 8760) * 100e-6; // hours to years
+            const rcTotalDrift = rcTempDrift + rcAgingDrift;
+            const rcCurrentFreq = baseFreq * (1 + rcTotalDrift);
+            const rcErrorPct = rcTotalDrift * 100;
+
+            // Crystal Oscillator: Low drift
+            // Temp coefficient (AT cut): ~0.04 ppm/°C^2 (parabolic), Aging: ~3 ppm/year
+            const xtalTempDrift = Math.pow((temp - 25), 2) * 0.04e-6;
+            const xtalAgingDrift = (time / 8760) * 3e-6;
+            const xtalTotalDrift = xtalTempDrift + xtalAgingDrift;
+            const xtalCurrentFreq = baseFreq * (1 + xtalTotalDrift);
+            const xtalErrorPct = xtalTotalDrift * 100;
+
+            // Update displays
+            document.getElementById('rcFreq').textContent = (rcCurrentFreq / 1000000).toFixed(6) + ' MHz';
+            document.getElementById('rcError').textContent = rcErrorPct.toFixed(2);
+            
+            document.getElementById('xtalFreq').textContent = (xtalCurrentFreq / 1000000).toFixed(6) + ' MHz';
+            document.getElementById('xtalError').textContent = xtalErrorPct.toFixed(4);
+
+            // Visual animation speed (simulated)
+            const rcSpeed = 1 + rcTotalDrift * 10; // Exaggerated for visual effect
+            const xtalSpeed = 1 + xtalTotalDrift * 10;
+            
+            document.getElementById('rcWave').style.animation = `waveMove ${2/rcSpeed}s linear infinite`;
+            document.getElementById('xtalWave').style.animation = `waveMove ${2/xtalSpeed}s linear infinite`;
+            
+            // Crystal vibration visual
+            const vibration = Math.abs(temp - 25) * 0.1;
+            document.getElementById('crystalVisual').style.transform = `translateX(${Math.sin(Date.now()/100)*vibration}px)`;
+        }
+
+        // Add CSS animation dynamically
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes waveMove {
+                0% { transform: translateY(-50%) translateX(0); }
+                100% { transform: translateY(-50%) translateX(-50%); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Animation loop for crystal
+        setInterval(() => {
+            const temp = parseInt(document.getElementById('tempSlider').value);
+            const vibration = Math.abs(temp - 25) * 0.05;
+            document.getElementById('crystalVisual').style.transform = `translateX(${Math.sin(Date.now()/50)*vibration}px)`;
+        }, 50);
+
+        updateOscillators();
+    </script>
+</body>
+</html>

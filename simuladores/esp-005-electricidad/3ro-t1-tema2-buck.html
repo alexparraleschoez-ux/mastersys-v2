@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador: Fuente Buck</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 25px; }
+        canvas { border: 2px solid #34495e; border-radius: 10px; display: block; margin: 20px auto; background: #000; }
+        .controls { background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        .control-group { margin: 15px 0; }
+        .control-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #2c3e50; }
+        .control-group input[type="range"] { width: 100%; }
+        .value-display { display: inline-block; background: #3498db; color: white; padding: 5px 15px; border-radius: 15px; margin-left: 10px; font-weight: bold; }
+        .results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0; }
+        .result-card { background: #ecf0f1; padding: 15px; border-radius: 8px; text-align: center; }
+        .result-value { font-size: 24px; font-weight: bold; color: #2c3e50; }
+        .result-label { color: #7f8c8d; font-size: 12px; }
+        .formula { background: #2c3e50; color: #2ecc71; padding: 15px; border-radius: 8px; text-align: center; font-family: 'Courier New', monospace; font-size: 18px; margin: 15px 0; }
+        .info { background: #e8f4f8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #3498db; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ Simulador: Fuente Buck (Step-Down)</h1>
+        <p class="subtitle">Visualiza la conversión DC-DC con PWM</p>
+
+        <div class="formula">Vout = D × Vin</div>
+
+        <canvas id="buckCanvas" width="860" height="300"></canvas>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>Voltaje de Entrada (Vin): <span class="value-display" id="vinDisplay">12V</span></label>
+                <input type="range" id="vinSlider" min="5" max="24" step="0.5" value="12" oninput="updateBuck()">
+            </div>
+            <div class="control-group">
+                <label>Duty Cycle (D): <span class="value-display" id="dutyDisplay">50%</span></label>
+                <input type="range" id="dutySlider" min="0" max="100" value="50" oninput="updateBuck()">
+            </div>
+            <div class="control-group">
+                <label>Frecuencia PWM: <span class="value-display" id="freqDisplay">50 kHz</span></label>
+                <input type="range" id="freqSlider" min="10" max="200" value="50" oninput="updateBuck()">
+            </div>
+        </div>
+
+        <div class="results">
+            <div class="result-card">
+                <div class="result-label">Vout Teórico</div>
+                <div class="result-value" id="voutCalc">6.0V</div>
+            </div>
+            <div class="result-card">
+                <div class="result-label">Corriente (I=1A)</div>
+                <div class="result-value" id="iout">1.0A</div>
+            </div>
+            <div class="result-card">
+                <div class="result-label">Potencia Salida</div>
+                <div class="result-value" id="pout">6.0W</div>
+            </div>
+            <div class="result-card">
+                <div class="result-label">Eficiencia</div>
+                <div class="result-value" id="efficiency">92%</div>
+            </div>
+        </div>
+
+        <div class="info">
+            <strong>📋 Leyenda:</strong><br>
+            🟡 Señal PWM (Gate del MOSFET) | 🔴 Voltaje antes del filtro | 🟢 Voltaje de salida filtrado (Vout)
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('buckCanvas');
+        const ctx = canvas.getContext('2d');
+        let time = 0;
+
+        function updateBuck() {
+            const vin = parseFloat(document.getElementById('vinSlider').value);
+            const duty = parseInt(document.getElementById('dutySlider').value);
+            const freq = parseInt(document.getElementById('freqSlider').value);
+
+            document.getElementById('vinDisplay').textContent = vin.toFixed(1) + 'V';
+            document.getElementById('dutyDisplay').textContent = duty + '%';
+            document.getElementById('freqDisplay').textContent = freq + ' kHz';
+
+            const vout = (duty / 100) * vin;
+            const iout = 1.0; // Asumimos 1A de carga
+            const pout = vout * iout;
+            const pin = vin * iout;
+            const efficiency = (pout / pin) * 100;
+
+            document.getElementById('voutCalc').textContent = vout.toFixed(2) + 'V';
+            document.getElementById('iout').textContent = iout.toFixed(1) + 'A';
+            document.getElementById('pout').textContent = pout.toFixed(2) + 'W';
+            document.getElementById('efficiency').textContent = efficiency.toFixed(0) + '%';
+
+            drawBuck(vin, duty, vout, freq);
+        }
+
+        function drawBuck(vin, duty, vout, freq) {
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Grid
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 1;
+            for (let i = 0; i < canvas.width; i += 50) {
+                ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height); ctx.stroke();
+            }
+            for (let i = 0; i < canvas.height; i += 50) {
+                ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(canvas.width, i); ctx.stroke();
+            }
+
+            const period = 200; // pixels per period
+            const dutyPixels = (duty / 100) * period;
+            const highY = 50;
+            const lowY = 250;
+            const midY = 150;
+
+            // PWM Signal (Yellow)
+            ctx.strokeStyle = '#f1c40f';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            for (let x = 0; x < canvas.width; x++) {
+                const phase = (x + time) % period;
+                const y = phase < dutyPixels ? highY : lowY;
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            ctx.fillStyle = '#f1c40f';
+            ctx.font = 'bold 14px Arial';
+            ctx.fillText('PWM (Gate)', 10, 30);
+
+            // Switched Voltage (Red) - before filter
+            ctx.strokeStyle = '#e74c3c';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            for (let x = 0; x < canvas.width; x++) {
+                const phase = (x + time) % period;
+                const v = phase < dutyPixels ? vin : 0;
+                const y = midY - (v / 24) * 100;
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            ctx.fillStyle = '#e74c3c';
+            ctx.fillText('Vswitch (antes filtro)', 10, 130);
+
+            // Output Voltage (Green) - filtered
+            ctx.strokeStyle = '#2ecc71';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            for (let x = 0; x < canvas.width; x++) {
+                // Simulated filtered output with small ripple
+                const ripple = Math.sin((x + time) * 0.1) * 2;
+                const y = midY - (vout / 24) * 100 + ripple;
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            ctx.fillStyle = '#2ecc71';
+            ctx.fillText('Vout (filtrado) = ' + vout.toFixed(2) + 'V', 10, 230);
+
+            // Vref line
+            ctx.strokeStyle = '#2ecc71';
+            ctx.setLineDash([5, 5]);
+            const voutY = midY - (vout / 24) * 100;
+            ctx.beginPath();
+            ctx.moveTo(0, voutY);
+            ctx.lineTo(canvas.width, voutY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            time += 2;
+            requestAnimationFrame(() => drawBuck(vin, duty, vout, freq));
+        }
+
+        updateBuck();
+    </script>
+</body>
+</html>
