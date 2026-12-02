@@ -48,10 +48,10 @@ const tema1 = {
     ]
   },
   videos: [
-    { titulo: "Big Data Explicado en 5 Minutos", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v1", duracion: "05:30" },
-    { titulo: "Las 5 V's del Big Data", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v2", duracion: "08:45" },
-    { titulo: "Introducción a Power BI / Tableau", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v3", duracion: "15:20" },
-    { titulo: "Ética en el Uso de Datos", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v4", duracion: "10:15" }
+    { titulo: "Big Data Explicado en 5 Minutos", url: "https://www.youtube.com/watch?v=BOI4hiP93fQ", duracion: "05:17" },
+    { titulo: "Las 5 V's del Big Data", url: "https://www.youtube.com/watch?v=9dmXjshB0t0", duracion: "17:12" },
+    { titulo: "Introducción a Power BI / Tableau", url: "https://www.youtube.com/watch?v=pwJuFbyhZFE&t=120s", duracion: "58:20" },
+    { titulo: "Ética en el Uso de Datos", url: "https://www.youtube.com/watch?v=rirDTCmLMK8", duracion: "11:17" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-3-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -100,10 +100,11 @@ const tema2 = {
     ]
   },
   videos: [
-    { titulo: "IA y Machine Learning Explicados", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v5", duracion: "12:30" },
-    { titulo: "Casos de Uso de IA en Empresas", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v6", duracion: "14:45" },
-    { titulo: "¿Qué es el Deep Learning?", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v7", duracion: "10:20" },
-    { titulo: "Ética y Sesgos en la Inteligencia Artificial", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v8", duracion: "11:10" }
+    { titulo: "Machine Learning Explicados", url: "https://www.youtube.com/watch?v=xrQ1YH0PnrM", duracion: "07:20" },
+    { titulo: "IA Explicados", url: "https://www.youtube.com/watch?v=_tA5cinv0U8", duracion: "08:32" },
+    { titulo: "Casos de Uso de IA en Empresas", url: "https://www.youtube.com/watch?v=fcIBacQhHw4&t=1024s", duracion: "42:05" },
+    { titulo: "¿Qué es el Deep Learning?", url: "https://www.youtube.com/watch?v=45rbhh4SsKU", duracion: "03:25" },
+    { titulo: "Ética y Sesgos en la Inteligencia Artificial", url: "https://www.youtube.com/watch?v=QWFUaDfg0Ks", duracion: "02:11" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-3-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -153,10 +154,10 @@ const tema3 = {
     ]
   },
   videos: [
-    { titulo: "Blockchain Explicado para No Técnicos", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v9", duracion: "10:30" },
-    { titulo: "Smart Contracts: El Futuro de los Acuerdos", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v10", duracion: "12:45" },
-    { titulo: "Blockchain en la Cadena de Suministro", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v11", duracion: "09:20" },
-    { titulo: "Mitos y Realidades de Blockchain", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v12", duracion: "14:10" }
+    { titulo: "Blockchain Explicado para No Técnicos", url: "https://www.youtube.com/watch?v=8rUGRdOi3XM", duracion: "05:41" },
+    { titulo: "Smart Contracts: El Futuro de los Acuerdos", url: "https://www.youtube.com/watch?v=FYHLM9SoO38", duracion: "06:43" },
+    { titulo: "Blockchain en la Cadena de Suministro", url: "https://www.youtube.com/watch?v=0CTsOLo4QrE", duracion: "02:56" },
+    { titulo: "Mitos y Realidades de Blockchain", url: "https://www.youtube.com/watch?v=uyVLpyGgkHQ", duracion: "12:50" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-3-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -204,10 +205,10 @@ const tema4 = {
     ]
   },
   videos: [
-    { titulo: "VR, AR y MR Explicadas", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v13", duracion: "09:30" },
-    { titulo: "Realidad Aumentada en la Industria 4.0", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v14", duracion: "11:45" },
-    { titulo: "Capacitación con Realidad Virtual", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v15", duracion: "08:20" },
-    { titulo: "El Futuro de las Gafas Inteligentes", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v16", duracion: "13:10" }
+    { titulo: "VR, AR y MR Explicadas", url: "https://www.youtube.com/watch?v=ye-VOeayMwA", duracion: "07:07" },
+    { titulo: "Realidad Aumentada en la Industria 4.0", url: "https://www.youtube.com/watch?v=rjOSo_sTQbY", duracion: "08:34" },
+    { titulo: "Aprendizaje con realidad virtual: ¿es el futuro?", url: "https://www.youtube.com/watch?v=OBw_4EYBT3A", duracion: "03:47" },
+    { titulo: "El Futuro de las Gafas Inteligentes", url: "https://www.youtube.com/watch?v=ULy28v1nPMk", duracion: "20:07" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-3-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -257,10 +258,10 @@ const tema5 = {
     ]
   },
   videos: [
-    { titulo: "Computación Cuántica Explicada Fácil", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v17", duracion: "11:30" },
-    { titulo: "¿Qué es un Qubit?", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v18", duracion: "08:45" },
-    { titulo: "El Peligro Cuántico para la Ciberseguridad", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v19", duracion: "12:20" },
-    { titulo: "IBM Quantum Experience: Tour Virtual", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v20", duracion: "14:10" }
+    { titulo: "Computación Cuántica Explicada Fácil", url: "https://www.youtube.com/watch?v=-GUgBeg9Lpo", duracion: "26:04" },
+    { titulo: "¿Qué es un Qubit?", url: "https://www.youtube.com/watch?v=ilPfvMEOmCs", duracion: "09:22" },
+    { titulo: "El Peligro Cuántico para la Ciberseguridad", url: "https://www.youtube.com/watch?v=zj9ooZTIB2k", duracion: "04:24" },
+    { titulo: "IBM Quantum Experience: Tour Virtual", url: "https://www.youtube.com/watch?v=4gpPHWCoWPs", duracion: "10:15" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-3-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -309,10 +310,10 @@ const tema6 = {
     ]
   },
   videos: [
-    { titulo: "ITIL 4 Explicado en 10 Minutos", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v21", duracion: "10:30" },
-    { titulo: "Diferencia entre Incidente y Problema", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v22", duracion: "08:45" },
-    { titulo: "La Cadena de Valor del Servicio", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v23", duracion: "12:20" },
-    { titulo: "Cómo Implementar ITIL en una PYME", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v24", duracion: "14:10" }
+    { titulo: "ITIL 4 Explicado en 15 Minutos", url: "https://www.youtube.com/watch?v=fBhE8DmrGcc", duracion: "17:01" },
+    { titulo: "Diferencia entre Incidente y Problema", url: "https://www.youtube.com/watch?v=CFMOdquERic", duracion: "11:34" },
+    { titulo: "La Cadena de Valor del Servicio", url: "https://www.youtube.com/watch?v=Wd7dOQmoh7U", duracion: "28:11" },
+    { titulo: "Cómo Implementar ITIL en una PYME", url: "https://www.youtube.com/watch?v=Yt-YX9NTGtc", duracion: "20:15" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-3-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -362,10 +363,10 @@ const tema7 = {
     ]
   },
   videos: [
-    { titulo: "Gobernanza de TI Explicada", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v25", duracion: "12:30" },
-    { titulo: "Introducción a COBIT 2019", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v26", duracion: "15:45" },
-    { titulo: "Diferencia entre Gobernanza y Gestión", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v27", duracion: "09:20" },
-    { titulo: "Alineando TI con el Negocio", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v28", duracion: "11:10" }
+    { titulo: "Gobernanza de TI Explicada", url: "https://www.youtube.com/watch?v=Rk2u5sz5cXc", duracion: "07:51" },
+    { titulo: "Introducción a COBIT 2019", url: "https://www.youtube.com/watch?v=zubpo37CEps", duracion: "26:00" },
+    { titulo: "Diferencia entre Gobernanza y Gestión", url: "https://www.youtube.com/watch?v=c66cR1ftx5s", duracion: "07:23" },
+    { titulo: "Alineando TI con el Negocio", url: "https://www.youtube.com/watch?v=rv7Ph9gYQX8", duracion: "03:33" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-3-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -414,10 +415,10 @@ const tema8 = {
     ]
   },
   videos: [
-    { titulo: "ISO 27001 Explicada en 10 Minutos", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v29", duracion: "10:30" },
-    { titulo: "Diferencias entre ISO 9001 e ISO 27001", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v30", duracion: "08:45" },
-    { titulo: "El Ciclo PHVA en la Práctica", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v31", duracion: "11:20" },
-    { titulo: "Cómo Prepararse para una Auditoría ISO", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v32", duracion: "14:10" }
+    { titulo: "ISO 27001 Explicada en 10 Minutos", url: "https://www.youtube.com/watch?v=iZNUDnf7QgQ", duracion: "13:41" },
+    { titulo: "Diferencias entre ISO 9001 e ISO 27001", url: "https://www.youtube.com/watch?v=6N2mN6oTwlc&t=5s", duracion: "02:47" },
+    { titulo: "El Ciclo PHVA en la Práctica", url: "https://www.youtube.com/watch?v=Ny5l08EcEEY", duracion: "10:13" },
+    { titulo: "Cómo Prepararse para una Auditoría ISO", url: "https://www.youtube.com/watch?v=A5KuGvKBbOc", duracion: "09:05" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-3-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -467,10 +468,10 @@ const tema9 = {
     ]
   },
   videos: [
-    { titulo: "¿Qué es Green IT?", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v33", duracion: "09:30" },
-    { titulo: "Eficiencia Energética en Centros de Datos", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v34", duracion: "12:45" },
-    { titulo: "El Problema de la Basura Electrónica", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v35", duracion: "10:20" },
-    { titulo: "Cómo Calcular la Huella de Carbono de TI", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v36", duracion: "11:10" }
+    { titulo: "¿Qué es Green IT?", url: "https://www.youtube.com/watch?v=dz7633sod6U", duracion: "01:26" },
+    { titulo: "Eficiencia Energética en Centros de Datos", url: "https://www.youtube.com/watch?v=N9BxALePqrQ&t=27s", duracion: "05:48" },
+    { titulo: "El Problema de la Basura Electrónica", url: "https://www.youtube.com/watch?v=Qkz6Q9c0CqI", duracion: "08:25" },
+    { titulo: "Cómo Calcular la Huella de Carbono de TI", url: "https://www.youtube.com/watch?v=GKPSACCYskQ", duracion: "03:28" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-3-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -520,10 +521,10 @@ const tema10 = {
     ]
   },
   videos: [
-    { titulo: "Cómo Diseñar una Red Empresarial desde Cero", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v37", duracion: "25:30" },
-    { titulo: "Uso de Cisco Packet Tracer para Principiantes", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v38", duracion: "18:45" },
-    { titulo: "Elaboración de un Presupuesto TI", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v39", duracion: "14:20" },
-    { titulo: "Presentación Efectiva de Proyectos Técnicos", url: "https://www.youtube.com/watch?v=ejemplo_2do_t3_v40", duracion: "12:10" }
+    { titulo: "¿Cómo Diseñar una Red LAN?", url: "https://www.youtube.com/watch?v=d0IC0dKjAaw", duracion: "07:58" },
+    { titulo: "Uso de Cisco Packet Tracer para Principiantes", url: "https://www.youtube.com/watch?v=EmyjMG4nN_4", duracion: "08:53" },
+    { titulo: "Elaboración de un Presupuesto TI", url: "https://www.youtube.com/watch?v=5RN88uStFEM", duracion: "07:51" },
+    { titulo: "Presentación Efectiva de Proyectos Técnicos", url: "https://www.youtube.com/watch?v=VqFmaAfx-5s", duracion: "05:00" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-2do-trimestre-3-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
