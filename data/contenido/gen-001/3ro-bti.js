@@ -89,10 +89,10 @@ const tema1 = {
     ]
   },
   videos: [
-    { titulo: "Sociedad de la Información", url: "https://www.youtube.com/watch?v=ejemplo_r3_t1_v1", duracion: "12:30" },
-    { titulo: "Economía Digital en Ecuador", url: "https://www.youtube.com/watch?v=ejemplo_r3_t1_v2", duracion: "15:45" },
-    { titulo: "Big Data y Sociedad", url: "https://www.youtube.com/watch?v=ejemplo_r3_t1_v3", duracion: "10:20" },
-    { titulo: "El Futuro del Trabajo", url: "https://www.youtube.com/watch?v=ejemplo_r3_t1_v4", duracion: "18:15" }
+    { titulo: "Sociedad de la Información", url: "https://www.youtube.com/watch?v=qtPgFnTwm7s", duracion: "05:11" },
+    { titulo: "Economía Digital en Ecuador", url: "https://www.youtube.com/watch?v=hvBFtngCJv4", duracion: "03:14" },
+    { titulo: "Big Data y Sociedad", url: "https://www.youtube.com/watch?v=m5yVHer5SPk", duracion: "09:31" },
+    { titulo: "El Futuro del Trabajo", url: "https://www.youtube.com/watch?v=DgRuZYcTWis", duracion: "19:44" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-3-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -181,10 +181,10 @@ const tema2 = {
     ]
   },
   videos: [
-    { titulo: "Brecha Digital en Latinoamérica", url: "https://www.youtube.com/watch?v=ejemplo_r3_t2_v1", duracion: "14:20" },
-    { titulo: "Internet Rural en Ecuador", url: "https://www.youtube.com/watch?v=ejemplo_r3_t2_v2", duracion: "11:35" },
-    { titulo: "Alfabetización Digital", url: "https://www.youtube.com/watch?v=ejemplo_r3_t2_v3", duracion: "09:50" },
-    { titulo: "Tecnología para Todos", url: "https://www.youtube.com/watch?v=ejemplo_r3_t2_v4", duracion: "16:40" }
+    { titulo: "Brecha Digital en Latinoamérica", url: "https://www.youtube.com/watch?v=kWepyLJm46M", duracion: "04:46" },
+    { titulo: "Internet Rural en zona rural ", url: "https://www.youtube.com/watch?v=C7zQebWZdGs", duracion: "03:35" },
+    { titulo: "Alfabetización Digital", url: "https://www.youtube.com/watch?v=7WRPHISBUJA", duracion: "03:58" },
+    { titulo: "Tecnología para Todos", url: "https://www.youtube.com/watch?v=fajNRNd8cRU", duracion: "22:32" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-3-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -278,10 +278,10 @@ const tema3 = {
     ]
   },
   videos: [
-    { titulo: "Ley de Protección de Datos Ecuador", url: "https://www.youtube.com/watch?v=ejemplo_r3_t3_v1", duracion: "16:20" },
-    { titulo: "Delitos Informáticos en Ecuador", url: "https://www.youtube.com/watch?v=ejemplo_r3_t3_v2", duracion: "13:45" },
-    { titulo: "Derechos ARCO Explicados", url: "https://www.youtube.com/watch?v=ejemplo_r3_t3_v3", duracion: "10:30" },
-    { titulo: "Firma Electrónica en Ecuador", url: "https://www.youtube.com/watch?v=ejemplo_r3_t3_v4", duracion: "08:50" }
+    { titulo: "Ley de Protección de Datos Ecuador", url: "https://www.youtube.com/watch?v=UsCjfdavInE", duracion: "03:01" },
+    { titulo: "Delitos Informáticos en Ecuador", url: "https://www.youtube.com/watch?v=31xf0BzzDwE", duracion: "51:35" },
+    { titulo: "Derechos ARCO Explicados", url: "https://www.youtube.com/watch?v=Te7BVhB0QSA", duracion: "01:21" },
+    { titulo: "Firma Electrónica en Ecuador", url: "https://www.youtube.com/watch?v=wIP9G6VhWkE&t=50s", duracion: "08:19" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-3-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -370,10 +370,10 @@ const tema4 = {
     ]
   },
   videos: [
-    { titulo: "Ciudadanía Digital Explicada", url: "https://www.youtube.com/watch?v=ejemplo_r3_t4_v1", duracion: "11:40" },
-    { titulo: "Tus Derechos en Internet", url: "https://www.youtube.com/watch?v=ejemplo_r3_t4_v2", duracion: "09:25" },
-    { titulo: "Neutralidad de la Red", url: "https://www.youtube.com/watch?v=ejemplo_r3_t4_v3", duracion: "13:15" },
-    { titulo: "Derecho al Olvido Digital", url: "https://www.youtube.com/watch?v=ejemplo_r3_t4_v4", duracion: "08:50" }
+    { titulo: "Ciudadanía Digital Explicada", url: "https://www.youtube.com/watch?v=dcYgA1qHBpM&t=57s", duracion: "08:57" },
+    { titulo: "Tus Derechos en Internet", url: "https://www.youtube.com/watch?v=dRnYnctdD-4", duracion: "01:57" },
+    { titulo: "Neutralidad de la Red", url: "https://www.youtube.com/watch?v=eKzrk7DhDfs", duracion: "02:10" },
+    { titulo: "Derecho al Olvido Digital", url: "https://www.youtube.com/watch?v=iHrZJfe2J30&t=80s", duracion: "03:49" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-3-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -463,10 +463,10 @@ const tema5 = {
     ]
   },
   videos: [
-    { titulo: "Tu Identidad Digital", url: "https://www.youtube.com/watch?v=ejemplo_r3_t5_v1", duracion: "10:30" },
-    { titulo: "Gestión de Reputación Online", url: "https://www.youtube.com/watch?v=ejemplo_r3_t5_v2", duracion: "14:15" },
-    { titulo: "Marca Personal para Profesionales", url: "https://www.youtube.com/watch?v=ejemplo_r3_t5_v3", duracion: "18:40" },
-    { titulo: "Privacidad en Redes Sociales", url: "https://www.youtube.com/watch?v=ejemplo_r3_t5_v4", duracion: "11:20" }
+    { titulo: "Tu Identidad Digital", url: "https://www.youtube.com/watch?v=2PnYNAO_9CI", duracion: "02:41" },
+    { titulo: "Gestión de Reputación Online", url: "https://www.youtube.com/watch?v=4dkYRBb2jps", duracion: "03:14" },
+    { titulo: "Marca Personal para Profesionales", url: "https://www.youtube.com/watch?v=QjgUr3a5ph8", duracion: "22:44" },
+    { titulo: "Privacidad en Redes Sociales", url: "https://www.youtube.com/watch?v=O5cTzo_t-Uo", duracion: "03:42" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-3-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -555,10 +555,10 @@ const tema6 = {
     ]
   },
   videos: [
-    { titulo: "Ciberactivismo Explicado", url: "https://www.youtube.com/watch?v=ejemplo_r3_t6_v1", duracion: "12:30" },
-    { titulo: "#MeToo: El Movimiento que Cambió el Mundo", url: "https://www.youtube.com/watch?v=ejemplo_r3_t6_v2", duracion: "15:45" },
-    { titulo: "Cómo Organizar una Campaña Digital", url: "https://www.youtube.com/watch?v=ejemplo_r3_t6_v3", duracion: "18:20" },
-    { titulo: "Slacktivismo: ¿Ayuda o Estorba?", url: "https://www.youtube.com/watch?v=ejemplo_r3_t6_v4", duracion: "10:15" }
+    { titulo: "Ciberactivismo Explicado", url: "https://www.youtube.com/watch?v=urlW1TMW2Vw", duracion: "09:46" },
+    { titulo: "#MeToo: El Movimiento que Cambió el Mundo", url: "https://www.youtube.com/watch?v=2bC6wqN-0-E", duracion: "03:57" },
+    { titulo: "Cómo Organizar una Campaña Digital", url: "https://www.youtube.com/watch?v=3AU5sQH3qpU", duracion: "15:21" },
+    { titulo: "Slacktivismo: ¿Ayuda o Estorba?", url: "https://www.youtube.com/watch?v=0EQFKKJBjwE", duracion: "03:52" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-3-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -646,10 +646,10 @@ const tema7 = {
     ]
   },
   videos: [
-    { titulo: "Transformación Digital Explicada", url: "https://www.youtube.com/watch?v=ejemplo_r3_t7_v1", duracion: "14:30" },
-    { titulo: "Casos de Éxito en Latinoamérica", url: "https://www.youtube.com/watch?v=ejemplo_r3_t7_v2", duracion: "18:45" },
-    { titulo: "Cómo Digitalizar tu Negocio", url: "https://www.youtube.com/watch?v=ejemplo_r3_t7_v3", duracion: "22:15" },
-    { titulo: "El Futuro del Trabajo Digital", url: "https://www.youtube.com/watch?v=ejemplo_r3_t7_v4", duracion: "16:40" }
+    { titulo: "Transformación Digital Explicada", url: "https://www.youtube.com/watch?v=6jLexpGHvdw&t=139s", duracion: "08:00" },
+    { titulo: "Casos de Éxito en Latinoamérica", url: "https://www.youtube.com/watch?v=RhwG3CiVCHQ", duracion: "01:57" },
+    { titulo: "Cómo Digitalizar tu Negocio", url: "https://www.youtube.com/watch?v=p1ENKLNgL7Q", duracion: "20:09" },
+    { titulo: "El Futuro del Trabajo Digital", url: "https://www.youtube.com/watch?v=bAAjgX6hBu4&t=130s", duracion: "26:07" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-3-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -741,10 +741,10 @@ const tema8 = {
     ]
   },
   videos: [
-    { titulo: "Industria 4.0 Explicada", url: "https://www.youtube.com/watch?v=ejemplo_r3_t8_v1", duracion: "16:30" },
-    { titulo: "Fábricas Inteligentes del Futuro", url: "https://www.youtube.com/watch?v=ejemplo_r3_t8_v2", duracion: "14:20" },
-    { titulo: "Robots Colaborativos", url: "https://www.youtube.com/watch?v=ejemplo_r3_t8_v3", duracion: "11:45" },
-    { titulo: "El Futuro del Trabajo", url: "https://www.youtube.com/watch?v=ejemplo_r3_t8_v4", duracion: "19:10" }
+    { titulo: "Industria 4.0 Explicada", url: "https://www.youtube.com/watch?v=Z2DK6QJX1rs", duracion: "02:00" },
+    { titulo: "Fábricas Inteligentes del Futuro", url: "https://www.youtube.com/watch?v=chIz56cvR3M", duracion: "33:42" },
+    { titulo: "Robots Colaborativos", url: "https://www.youtube.com/watch?v=4EJHEb7wvis", duracion: "01:08" },
+    { titulo: "El Futuro del Trabajo", url: "https://www.youtube.com/watch?v=yfdtMx94IJ8", duracion: "02:19" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-3-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -836,10 +836,10 @@ const tema9 = {
     ]
   },
   videos: [
-    { titulo: "TIC y Desarrollo Sostenible", url: "https://www.youtube.com/watch?v=ejemplo_r3_t9_v1", duracion: "13:40" },
-    { titulo: "Huella Digital Ambiental", url: "https://www.youtube.com/watch?v=ejemplo_r3_t9_v2", duracion: "10:25" },
-    { titulo: "Green IT: Tecnología Sostenible", url: "https://www.youtube.com/watch?v=ejemplo_r3_t9_v3", duracion: "14:50" },
-    { titulo: "ODS y Tecnología", url: "https://www.youtube.com/watch?v=ejemplo_r3_t9_v4", duracion: "17:30" }
+    { titulo: "TIC y Desarrollo Sostenible", url: "https://www.youtube.com/watch?v=iDWu15XP4Q0", duracion: "20:00" },
+    { titulo: "Huella Digital Ambiental", url: "https://www.youtube.com/watch?v=fLKPsy2_2Og", duracion: "02:47" },
+    { titulo: "Green IT: Tecnología Sostenible", url: "https://www.youtube.com/watch?v=dz7633sod6U&t=12s", duracion: "01:26" },
+    { titulo: "ODS y Tecnología", url: "https://www.youtube.com/watch?v=71iG_9vJMSA", duracion: "04:53" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-3-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -931,10 +931,10 @@ const tema10 = {
     ]
   },
   videos: [
-    { titulo: "El Futuro de la Tecnología", url: "https://www.youtube.com/watch?v=ejemplo_r3_t10_v1", duracion: "20:30" },
-    { titulo: "Computación Cuántica Explicada", url: "https://www.youtube.com/watch?v=ejemplo_r3_t10_v2", duracion: "15:45" },
-    { titulo: "IA y el Futuro del Trabajo", url: "https://www.youtube.com/watch?v=ejemplo_r3_t10_v3", duracion: "18:20" },
-    { titulo: "Habilidades para 2030", url: "https://www.youtube.com/watch?v=ejemplo_r3_t10_v4", duracion: "12:50" }
+    { titulo: "El Futuro de la Tecnología", url: "https://www.youtube.com/watch?v=Mze13RIxCFc", duracion: "16:52" },
+    { titulo: "Computación Cuántica Explicada", url: "https://www.youtube.com/watch?v=YpYuBEzfRlM", duracion: "09:09" },
+    { titulo: "IA y el Futuro del Trabajo", url: "https://www.youtube.com/watch?v=6ie3OUPcCqs", duracion: "09:31" },
+    { titulo: "Habilidades para 2030", url: "https://www.youtube.com/watch?v=k1cmk22ILrg", duracion: "10:40" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-3-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
