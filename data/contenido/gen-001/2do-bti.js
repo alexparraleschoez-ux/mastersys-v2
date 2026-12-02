@@ -89,10 +89,10 @@ const tema1 = {
     ]
   },
   videos: [
-    { titulo: "¿Qué es una Red de Computadoras?", url: "https://www.youtube.com/watch?v=ejemplo_r2_t1_v1", duracion: "08:30" },
-    { titulo: "Componentes de una Red Explicados", url: "https://www.youtube.com/watch?v=ejemplo_r2_t1_v2", duracion: "12:15" },
-    { titulo: "Tipos de Redes: LAN, MAN, WAN", url: "https://www.youtube.com/watch?v=ejemplo_r2_t1_v3", duracion: "10:45" },
-    { titulo: "Cómo Funciona Internet", url: "https://www.youtube.com/watch?v=ejemplo_r2_t1_v4", duracion: "14:20" }
+    { titulo: "¿Qué es una Red de Computadoras?", url: "https://www.youtube.com/watch?v=SKA130JvvhI", duracion: "02:21" },
+    { titulo: "Componentes de una Red Explicados", url: "https://www.youtube.com/watch?v=EAHS6alHe84", duracion: "10:33" },
+    { titulo: "Tipos de Redes: LAN, MAN, WAN", url: "https://www.youtube.com/watch?v=aPHHVwHpg9M&t=209s", duracion: "10:32" },
+    { titulo: "Cómo Funciona Internet", url: "https://www.youtube.com/watch?v=s_fglEDI-p0", duracion: "09:31" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-2-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -186,10 +186,10 @@ const tema2 = {
     ]
   },
   videos: [
-    { titulo: "LAN, MAN, WAN Explicados", url: "https://www.youtube.com/watch?v=ejemplo_r2_t2_v1", duracion: "09:15" },
-    { titulo: "Diseñando una Red LAN", url: "https://www.youtube.com/watch?v=ejemplo_r2_t2_v2", duracion: "15:30" },
-    { titulo: "Redes MAN en Ciudades Inteligentes", url: "https://www.youtube.com/watch?v=ejemplo_r2_t2_v3", duracion: "11:45" },
-    { titulo: "Cómo Funciona una WAN Global", url: "https://www.youtube.com/watch?v=ejemplo_r2_t2_v4", duracion: "13:20" }
+    { titulo: "LAN, MAN, WAN Explicados", url: "https://www.youtube.com/watch?v=l6brkMOJCIo", duracion: "03:35" },
+    { titulo: "Diseñando una Red LAN", url: "https://www.youtube.com/watch?v=d0IC0dKjAaw&t=74s", duracion: "07:58" },
+    { titulo: "Redes MAN en Ciudades Inteligentes", url: "https://www.youtube.com/watch?v=15YC0D4eHPw", duracion: "04:25" },
+    { titulo: "Cómo Funciona una WAN Global", url: "https://www.youtube.com/watch?v=R6NGSRZ5Dpw", duracion: "04:00" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-2-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -286,10 +286,10 @@ const tema3 = {
     ]
   },
   videos: [
-    { titulo: "Topologías de Red Explicadas", url: "https://www.youtube.com/watch?v=ejemplo_r2_t3_v1", duracion: "11:20" },
-    { titulo: "Topología de Estrella en la Práctica", url: "https://www.youtube.com/watch?v=ejemplo_r2_t3_v2", duracion: "08:45" },
-    { titulo: "Redes en Malla: Cómo Funcionan", url: "https://www.youtube.com/watch?v=ejemplo_r2_t3_v3", duracion: "13:10" },
-    { titulo: "Diseñando tu Primera Red", url: "https://www.youtube.com/watch?v=ejemplo_r2_t3_v4", duracion: "16:30" }
+    { titulo: "Topologías de Red Explicadas", url: "https://www.youtube.com/watch?v=oy_vnFR-nzI&t=95s", duracion: "06:08" },
+    { titulo: "Topología de Estrella en la Práctica", url: "https://www.youtube.com/watch?v=EjCY_yVYNjE", duracion: "04:27" },
+    { titulo: "Redes en Malla: Cómo Funcionan", url: "https://www.youtube.com/watch?v=JHu8LTryiFE", duracion: "04:49" },
+    { titulo: "Diseñando tu Primera Red", url: "https://www.youtube.com/watch?v=qT4R0u81-t8", duracion: "08:37" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-2-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -379,10 +379,10 @@ const tema4 = {
     ]
   },
   videos: [
-    { titulo: "TCP/IP Explicado Fácil", url: "https://www.youtube.com/watch?v=ejemplo_r2_t4_v1", duracion: "12:40" },
-    { titulo: "¿Cómo Funciona una Dirección IP?", url: "https://www.youtube.com/watch?v=ejemplo_r2_t4_v2", duracion: "09:25" },
-    { titulo: "DNS: El Teléfono de Internet", url: "https://www.youtube.com/watch?v=ejemplo_r2_t4_v3", duracion: "07:50" },
-    { titulo: "IPv4 vs IPv6: Diferencias", url: "https://www.youtube.com/watch?v=ejemplo_r2_t4_v4", duracion: "11:15" }
+    { titulo: "TCP/IP Explicado Fácil", url: "https://www.youtube.com/watch?v=1pB2kan_AFk", duracion: "06:51" },
+    { titulo: "¿Cómo Funciona una Dirección IP?", url: "https://www.youtube.com/watch?v=QN_hlEUxvHg&t=682s", duracion: "14:30" },
+    { titulo: "DNS: El Teléfono de Internet", url: "https://www.youtube.com/watch?v=t7EGv2I5FpM", duracion: "05:59" },
+    { titulo: "IPv4 vs IPv6: Diferencias", url: "https://www.youtube.com/watch?v=BgVfhIbMheI&t=14s", duracion: "05:01" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-2-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -470,10 +470,10 @@ const tema5 = {
     ]
   },
   videos: [
-    { titulo: "Tipos de Cable de Red", url: "https://www.youtube.com/watch?v=ejemplo_r2_t5_v1", duracion: "10:30" },
-    { titulo: "Fibra Óptica Explicada", url: "https://www.youtube.com/watch?v=ejemplo_r2_t5_v2", duracion: "14:20" },
-    { titulo: "WiFi 6: La Nueva Generación", url: "https://www.youtube.com/watch?v=ejemplo_r2_t5_v3", duracion: "09:45" },
-    { titulo: "Cableado Estructurado Profesional", url: "https://www.youtube.com/watch?v=ejemplo_r2_t5_v4", duracion: "18:15" }
+    { titulo: "Tipos de Cable de Red", url: "https://www.youtube.com/watch?v=svRlc47w9bQ", duracion: "04:42" },
+    { titulo: "Fibra Óptica Explicada", url: "https://www.youtube.com/watch?v=LaKZ5DDRPS8", duracion: "06:17" },
+    { titulo: "WiFi 6: La Nueva Generación", url: "https://www.youtube.com/watch?v=VnklhR-jETA&t=1s", duracion: "02:25" },
+    { titulo: "Cableado Estructurado Profesional", url: "https://www.youtube.com/watch?v=15HpvVxXf_U", duracion: "05:02" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-2-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -564,10 +564,10 @@ const tema6 = {
     ]
   },
   videos: [
-    { titulo: "Gmail para Principiantes", url: "https://www.youtube.com/watch?v=ejemplo_r2_t6_v1", duracion: "15:30" },
-    { titulo: "Google Drive: Todo lo que Necesitas Saber", url: "https://www.youtube.com/watch?v=ejemplo_r2_t6_v2", duracion: "12:45" },
-    { titulo: "Netflix vs Disney+ vs Prime", url: "https://www.youtube.com/watch?v=ejemplo_r2_t6_v3", duracion: "10:20" },
-    { titulo: "Streaming en Vivo con OBS", url: "https://www.youtube.com/watch?v=ejemplo_r2_t6_v4", duracion: "20:15" }
+    { titulo: "Gmail para Principiantes", url: "https://www.youtube.com/watch?v=2AHXar82iL0", duracion: "15:12" },
+    { titulo: "Google Drive: Todo lo que Necesitas Saber", url: "https://www.youtube.com/watch?v=ICzTCPjxUjI", duracion: "10:56" },
+    { titulo: "Netflix vs Disney+ vs Prime", url: "https://www.youtube.com/watch?v=tsH6TUEn8bM", duracion: "08:12" },
+    { titulo: "Streaming en Vivo con OBS", url: "https://www.youtube.com/watch?v=pZKJfp0hPPM", duracion: "17:32" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-2-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -656,10 +656,10 @@ const tema7 = {
     ]
   },
   videos: [
-    { titulo: "Cómo Crear una Tienda Online", url: "https://www.youtube.com/watch?v=ejemplo_r2_t7_v1", duracion: "25:40" },
-    { titulo: "Shopify para Principiantes", url: "https://www.youtube.com/watch?v=ejemplo_r2_t7_v2", duracion: "18:30" },
-    { titulo: "Pagos Digitales Seguros", url: "https://www.youtube.com/watch?v=ejemplo_r2_t7_v3", duracion: "12:15" },
-    { titulo: "Marketing para E-commerce", url: "https://www.youtube.com/watch?v=ejemplo_r2_t7_v4", duracion: "22:10" }
+    { titulo: "Cómo Crear una Tienda Online", url: "https://www.youtube.com/watch?v=LRSwrWEqxXo", duracion: "12:54" },
+    { titulo: "Shopify para Principiantes", url: "https://www.youtube.com/watch?v=nXpfB8Mo_Ys", duracion: "09:57" },
+    { titulo: "¿Qué métodos de pago online existen? Ventajas y desventajas ", url: "https://www.youtube.com/watch?v=bxUkvNzehRE", duracion: "07:33" },
+    { titulo: "Marketing para E-commerce", url: "https://www.youtube.com/watch?v=P2dYTEKA_s8", duracion: "13:20" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-2-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -750,10 +750,10 @@ const tema8 = {
     ]
   },
   videos: [
-    { titulo: "Gobierno Electrónico en Ecuador", url: "https://www.youtube.com/watch?v=ejemplo_r2_t8_v1", duracion: "11:30" },
-    { titulo: "Cómo Hacer Trámites en Línea", url: "https://www.youtube.com/watch?v=ejemplo_r2_t8_v2", duracion: "14:20" },
-    { titulo: "Estonia: El País Más Digital", url: "https://www.youtube.com/watch?v=ejemplo_r2_t8_v3", duracion: "16:45" },
-    { titulo: "Firma Digital en Ecuador", url: "https://www.youtube.com/watch?v=ejemplo_r2_t8_v4", duracion: "09:15" }
+    { titulo: "Gobierno Electrónico en Ecuador", url: "https://www.youtube.com/watch?v=zpXYuBEJEe0", duracion: "02:58" },
+    { titulo: "Cómo Hacer Trámites en Línea", url: "https://www.youtube.com/watch?v=Fc4CgnExDKs", duracion: "02:15" },
+    { titulo: "Estonia: El País Más Digital", url: "https://www.youtube.com/watch?v=wY_vIJ159Vw", duracion: "10:24" },
+    { titulo: "Firma Digital en Ecuador", url: "https://www.youtube.com/watch?v=wIP9G6VhWkE&t=48s", duracion: "08:18" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-2-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -844,10 +844,10 @@ const tema9 = {
     ]
   },
   videos: [
-    { titulo: "Uso Profesional de Redes Sociales", url: "https://www.youtube.com/watch?v=ejemplo_r2_t9_v1", duracion: "14:30" },
-    { titulo: "Cómo Detectar Fake News", url: "https://www.youtube.com/watch?v=ejemplo_r2_t9_v2", duracion: "10:15" },
-    { titulo: "Privacidad en Redes Sociales", url: "https://www.youtube.com/watch?v=ejemplo_r2_t9_v3", duracion: "12:40" },
-    { titulo: "Marketing Digital para Principiantes", url: "https://www.youtube.com/watch?v=ejemplo_r2_t9_v4", duracion: "20:25" }
+    { titulo: "Uso Profesional de Redes Sociales", url: "https://www.youtube.com/watch?v=hgqRvnyjQak&t=55s", duracion: "12:55" },
+    { titulo: "Cómo Detectar Fake News", url: "https://www.youtube.com/watch?v=qMRm4UE1gOc&t=118s", duracion: "04:17" },
+    { titulo: "Privacidad en Redes Sociales", url: "https://www.youtube.com/watch?v=MXf-YGQr6jI", duracion: "02:42" },
+    { titulo: "Marketing Digital para Principiantes", url: "https://www.youtube.com/watch?v=Ctd6BTuZmjA", duracion: "10:02" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-2-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -937,10 +937,10 @@ const tema10 = {
     ]
   },
   videos: [
-    { titulo: "Internet de las Cosas Explicado", url: "https://www.youtube.com/watch?v=ejemplo_r2_t10_v1", duracion: "13:20" },
-    { titulo: "Inteligencia Artificial para Principiantes", url: "https://www.youtube.com/watch?v=ejemplo_r2_t10_v2", duracion: "18:45" },
-    { titulo: "Big Data: El Petróleo del Siglo XXI", url: "https://www.youtube.com/watch?v=ejemplo_r2_t10_v3", duracion: "15:10" },
-    { titulo: "El Futuro de la Tecnología", url: "https://www.youtube.com/watch?v=ejemplo_r2_t10_v4", duracion: "22:30" }
+    { titulo: "Internet de las Cosas Explicado", url: "https://www.youtube.com/watch?v=_jm5JFC3NfI&t=19s", duracion: "02:42" },
+    { titulo: "Inteligencia Artificial para Principiantes", url: "https://www.youtube.com/watch?v=-idMBeCCCzs", duracion: "11:33" },
+    { titulo: "Big Data: El Petróleo del Siglo XXI", url: "https://www.youtube.com/watch?v=pe6IMLll330", duracion: "02:35" },
+    { titulo: "El Futuro de la Tecnología", url: "https://www.youtube.com/watch?v=5Izihr4BCbo", duracion: "12:55" }
   ],
   evaluacion: { bancoPreguntasId: "gen-001-1ero-trimestre-2-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
