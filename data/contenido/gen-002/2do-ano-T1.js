@@ -48,10 +48,10 @@ const tema1 = {
     ]
   },
   videos: [
-    { titulo: "Python desde Cero: Tipos de Datos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v1", duracion: "18:30" },
-    { titulo: "Comprensión de Listas Explicada", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v2", duracion: "12:45" },
-    { titulo: "Tuplas, Sets y Diccionarios", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v3", duracion: "15:20" },
-    { titulo: "Buenas Prácticas en Python (PEP 8)", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v4", duracion: "14:10" }
+    { titulo: "Python desde Cero: Tipos de Datos", url: "https://www.youtube.com/watch?v=_6N18g3ewnw", duracion: "13:58" },
+    { titulo: "Comprensión de Listas Explicada", url: "https://www.youtube.com/watch?v=9_GsGL4ucO8", duracion: "07:19" },
+    { titulo: "Tuplas, Sets y Diccionarios", url: "https://www.youtube.com/watch?v=CCUNuqqn7PQ", duracion: "20:30" },
+    { titulo: "Buenas Prácticas en Python (PEP 8)", url: "https://www.youtube.com/watch?v=KXooRFohoAM", duracion: "07:11" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-1-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -100,10 +100,10 @@ const tema2 = {
     ]
   },
   videos: [
-    { titulo: "Funciones en Python Explicadas", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v5", duracion: "16:30" },
-    { titulo: "Parámetros y Argumentos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v6", duracion: "12:45" },
-    { titulo: "Módulos e Importaciones", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v7", duracion: "14:20" },
-    { titulo: "Funciones Lambda en Python", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v8", duracion: "10:10" }
+    { titulo: "Funciones en Python Explicadas", url: "https://www.youtube.com/watch?v=9k91jETchkI", duracion: "16:12" },
+    { titulo: "Parámetros y Argumentos", url: "https://www.youtube.com/watch?v=7xTHov614ZA", duracion: "02:29" },
+    { titulo: "Módulos e Importaciones", url: "https://www.youtube.com/watch?v=hWbD_6xhYe0", duracion: "09:21" },
+    { titulo: "Funciones Lambda en Python", url: "https://www.youtube.com/watch?v=9NX2rELl0hI", duracion: "13:20" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-1-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -154,10 +154,10 @@ const tema3 = {
     ]
   },
   videos: [
-    { titulo: "Manejo de Excepciones en Python", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v9", duracion: "14:30" },
-    { titulo: "Try / Except / Finally Explicado", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v10", duracion: "11:45" },
-    { titulo: "Crear Excepciones Personalizadas", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v11", duracion: "09:20" },
-    { titulo: "Errores Comunes en Principiantes", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v12", duracion: "12:10" }
+    { titulo: "Manejo de Excepciones en Python", url: "https://www.youtube.com/watch?v=NNvodMT6GIk", duracion: "10:01" },
+    { titulo: "Try / Except / Finally Explicado", url: "https://www.youtube.com/watch?v=jJyKET9ZVdE", duracion: "09:53" },
+    { titulo: "Crear Excepciones Personalizadas", url: "https://www.youtube.com/watch?v=v43Tl9dM_PE", duracion: "04:28" },
+    { titulo: "Errores Comunes en Principiantes", url: "https://www.youtube.com/watch?v=2ZdOp7Yi7qs", duracion: "11:34" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-1-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -206,10 +206,10 @@ const tema4 = {
     ]
   },
   videos: [
-    { titulo: "POO en Python desde Cero", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v13", duracion: "22:30" },
-    { titulo: "Clases y Objetos Explicados", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v14", duracion: "18:45" },
-    { titulo: "Atributos y Métodos en Python", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v15", duracion: "14:20" },
-    { titulo: "Constructor __init__ en Detalle", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v16", duracion: "12:10" }
+    { titulo: "POO en Python desde Cero", url: "https://www.youtube.com/watch?v=JVNirg9qs4M", duracion: "27:31" },
+    { titulo: "Clases y Objetos Explicados", url: "https://www.youtube.com/watch?v=SI7O81GMG2A&t=80s", duracion: "09:41" },
+    { titulo: "Atributos y Métodos en Python", url: "https://www.youtube.com/watch?v=_AJL0R3FrkQ", duracion: "06:31" },
+    { titulo: "Constructor __init__ en Detalle", url: "https://www.youtube.com/watch?v=mLM8n9epNXM", duracion: "04:52" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-1-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -258,10 +258,10 @@ const tema5 = {
     ]
   },
   videos: [
-    { titulo: "Herencia en Python Explicada", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v17", duracion: "18:30" },
-    { titulo: "Polimorfismo con Ejemplos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v18", duracion: "14:45" },
-    { titulo: "Encapsulamiento y @property", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v19", duracion: "12:20" },
-    { titulo: "Herencia Múltiple y MRO", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v20", duracion: "16:10" }
+    { titulo: "Herencia en Python Explicada", url: "https://www.youtube.com/watch?v=0xt806gLghg", duracion: "07:54" },
+    { titulo: "Polimorfismo con Ejemplos", url: "https://www.youtube.com/watch?v=ZRb2s9yuvMw&t=35s", duracion: "11:15" },
+    { titulo: "Encapsulamiento y @property", url: "https://www.youtube.com/watch?v=bwkePc0ntXI", duracion: "15:35" },
+    { titulo: "Herencia Múltiple y MRO", url: "https://www.youtube.com/watch?v=CbSHlQcDk_4", duracion: "12:12" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-1-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -311,10 +311,10 @@ const tema6 = {
     ]
   },
   videos: [
-    { titulo: "Listas en Python a Fondo", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v21", duracion: "16:30" },
-    { titulo: "Tuplas vs. Listas: Cuándo Usar Cada Una", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v22", duracion: "11:45" },
-    { titulo: "Sets y Operaciones de Conjuntos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v23", duracion: "13:20" },
-    { titulo: "Métodos de Listas en Python", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v24", duracion: "14:10" }
+    { titulo: "Listas en Python a Fondo", url: "https://www.youtube.com/watch?v=v25-m1LOUiU", duracion: "08:19" },
+    { titulo: "Tuplas vs. Listas: Cuándo Usar Cada Una", url: "https://www.youtube.com/watch?v=PogXFDqR770", duracion: "09:46" },
+    { titulo: "Sets y Operaciones de Conjuntos", url: "https://www.youtube.com/watch?v=h8Ed0x0ss3A", duracion: "07:35" },
+    { titulo: "Métodos de Listas en Python", url: "https://www.youtube.com/watch?v=VApyK_fCC6Y", duracion: "11:09" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-1-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -364,10 +364,10 @@ const tema7 = {
     ]
   },
   videos: [
-    { titulo: "Diccionarios en Python a Fondo", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v25", duracion: "15:30" },
-    { titulo: "Métodos de Diccionarios", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v26", duracion: "12:45" },
-    { titulo: "Diccionarios y JSON", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v27", duracion: "14:20" },
-    { titulo: "collections: Counter, defaultdict", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v28", duracion: "11:10" }
+    { titulo: "Diccionarios en Python a Fondo", url: "https://www.youtube.com/watch?v=niGaBxyJCSs", duracion: "22:08" },
+    { titulo: "Métodos de Diccionarios", url: "https://www.youtube.com/watch?v=krhyAk6ziTw", duracion: "09:42" },
+    { titulo: "Diccionarios y JSON", url: "https://www.youtube.com/watch?v=fpTtagaZ6JQ", duracion: "20:29" },
+    { titulo: "curso de collections: Counter, defaultdict", url: "https://www.youtube.com/watch?v=Lmsz6h25yiA&list=PLYt6YwKmonu3YiFvjO4Wf5jXJzNCxurrq", duracion: "--:--" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-1-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -417,10 +417,10 @@ const tema8 = {
     ]
   },
   videos: [
-    { titulo: "Pilas y Colas Explicadas", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v29", duracion: "14:30" },
-    { titulo: "Implementar Pila en Python", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v30", duracion: "11:45" },
-    { titulo: "Implementar Cola con deque", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v31", duracion: "10:20" },
-    { titulo: "DFS y BFS con Pilas y Colas", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v32", duracion: "18:10" }
+    { titulo: "Pilas y Colas Explicadas", url: "https://www.youtube.com/watch?v=x8pLMgtRXY0", duracion: "12:56" },
+    { titulo: "Implementar Pila en Python", url: "https://www.youtube.com/watch?v=cXXO0qQGSPA", duracion: "04:54" },
+    { titulo: "Implementar Cola con deque", url: "https://www.youtube.com/watch?v=wuGYzEcgTTw", duracion: "05:56" },
+    { titulo: "DFS y BFS con Pilas y Colas", url: "https://www.youtube.com/watch?v=x8pLMgtRXY0", duracion: "12:56" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-1-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -470,10 +470,10 @@ const tema9 = {
     ]
   },
   videos: [
-    { titulo: "Archivos en Python desde Cero", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v33", duracion: "16:30" },
-    { titulo: "CSV y JSON en Python", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v34", duracion: "19:45" },
-    { titulo: "Manejo de Errores con Archivos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v35", duracion: "12:20" },
-    { titulo: "Rutas y Directorios con pathlib", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v36", duracion: "14:10" }
+    { titulo: "Archivos en Python desde Cero", url: "https://www.youtube.com/watch?v=96NFxn0FjUs", duracion: "11:49" },
+    { titulo: "CSV y JSON en Python", url: "https://www.youtube.com/watch?v=3fRQ_Z0HrCI", duracion: "13:09" },
+    { titulo: "Manejo de Errores con Archivos", url: "https://www.youtube.com/watch?v=XmcGB3GTlUs", duracion: "20:48" },
+    { titulo: "Rutas y Directorios con pathlib", url: "https://www.youtube.com/watch?v=ujelN6Wqc3I", duracion: "26:09" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-1-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -522,10 +522,10 @@ const tema10 = {
     ]
   },
   videos: [
-    { titulo: "Proyecto: Sistema de Gestión en Python", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v37", duracion: "35:30" },
-    { titulo: "POO Aplicada: Proyecto Real", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v38", duracion: "28:45" },
-    { titulo: "Persistencia con JSON en Python", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v39", duracion: "16:20" },
-    { titulo: "Cómo Documentar tu Proyecto", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_v40", duracion: "12:10" }
+    { titulo: "Proyecto: Sistema de Gestión en Python", url: "https://www.youtube.com/watch?v=_zkPVIoqDd8&list=PLoHtVmh39Q8Sg4wcyGPiiX3N0bOmvxrql", duracion: "--:--" },
+    { titulo: "POO Aplicada: Proyecto Real", url: "https://www.youtube.com/watch?v=Ikb5NZEtqzU", duracion: "17:11" },
+    { titulo: "Persistencia con JSON en Python", url: "https://www.youtube.com/watch?v=9beChv3ew6Q", duracion: "04:01" },
+    { titulo: "Cómo Documentar tu Proyecto", url: "https://www.youtube.com/watch?v=zoq1Yoqmbe4", duracion: "12:24" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-1-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };

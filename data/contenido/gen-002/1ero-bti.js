@@ -79,10 +79,10 @@ const tema1 = {
     ]
   },
   videos: [
-    { titulo: "¿Qué es el Pensamiento Computacional?", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t1_v1", duracion: "05:30" },
-    { titulo: "Los 4 Pilares Explicados", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t1_v2", duracion: "08:15" },
-    { titulo: "Pensamiento Computacional sin Computadoras", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t1_v3", duracion: "10:00" },
-    { titulo: "Ejemplos Cotidianos de Algoritmos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t1_v4", duracion: "07:45" }
+    { titulo: "¿Qué es el Pensamiento Computacional?", url: "https://www.youtube.com/watch?v=ti315UlVtS4", duracion: "02:24" },
+    { titulo: "Los 4 Pilares Explicados", url: "https://www.youtube.com/watch?v=AnindI91vgk", duracion: "11:02" },
+    { titulo: "Pensamiento Computacional sin Computadoras", url: "https://www.youtube.com/watch?v=_y1nQKIBl-A", duracion: "02:00" },
+    { titulo: "Ejemplos Cotidianos de Algoritmos", url: "https://www.youtube.com/watch?v=f10jKIslSUY", duracion: "07:21" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-1-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -164,10 +164,10 @@ const tema2 = {
     ]
   },
   videos: [
-    { titulo: "¿Qué es un Algoritmo?", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v1", duracion: "06:20" },
-    { titulo: "Algoritmos en la Vida Diaria", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v2", duracion: "09:10" },
-    { titulo: "Cómo Escribir un Algoritmo", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v3", duracion: "11:30" },
-    { titulo: "Historia de la palabra Algoritmo", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v4", duracion: "05:45" }
+    { titulo: "¿Qué es un Algoritmo?", url: "https://www.youtube.com/watch?v=U3CGMyjzlvM", duracion: "04:47" },
+    { titulo: "Algoritmos en la Vida Diaria", url: "https://www.youtube.com/watch?v=RSJrBEhdZxw", duracion: "07:36" },
+    { titulo: "Cómo Escribir un Algoritmo", url: "https://www.youtube.com/watch?v=5uIj-vd9__A", duracion: "11:16" },
+    { titulo: "Historia de la palabra Algoritmo", url: "https://www.youtube.com/watch?v=qXdbRWF0D-E", duracion: "12:46" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-1-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -247,10 +247,11 @@ const tema3 = {
     ]
   },
   videos: [
-    { titulo: "Simbología de Diagramas de Flujo", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v1", duracion: "08:00" },
-    { titulo: "Cómo hacer un Diagrama de Flujo", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v2", duracion: "12:30" },
-    { titulo: "Ejemplos Prácticos de Diagramas", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v3", duracion: "15:00" },
-    { titulo: "Herramientas para Diagramar (Lucidchart, Draw.io)", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v4", duracion: "10:15" }
+    { titulo: "Simbología de Diagramas de Flujo", url: "https://www.youtube.com/watch?v=qDttSc3RQBc", duracion: "03:32" },
+    { titulo: "Cómo hacer un Diagrama de Flujo", url: "https://www.youtube.com/watch?v=RTWzhECFNyc", duracion: "04:45" },
+    { titulo: "Ejemplos Prácticos de Diagramas", url: "https://www.youtube.com/watch?v=Kucgc6NpGwc&t=25s", duracion: "05:50" },
+    { titulo: "Herramientas para Diagramar (Lucidchart, Draw.io)", url: "https://www.youtube.com/watch?v=-wgG0oH8ml0", duracion: "10:39" },
+    { titulo: "Herramientas para Diagramar (Draw.io)", url: "https://www.youtube.com/watch?v=JACDHC2VIhY", duracion: "10:21" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-1-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -329,10 +330,10 @@ const tema4 = {
     ]
   },
   videos: [
-    { titulo: "Estructura Secuencial Explicada", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t4_v1", duracion: "07:15" },
-    { titulo: "Ejemplos de Algoritmos Secuenciales", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t4_v2", duracion: "10:30" },
-    { titulo: "Diagrama de Flujo Secuencial", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t4_v3", duracion: "09:00" },
-    { titulo: "Primeros pasos en PSeInt (Secuencial)", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t4_v4", duracion: "12:45" }
+    { titulo: "Estructura Secuencial Explicada", url: "https://www.youtube.com/watch?v=dMIjeWkzwRI", duracion: "02:39" },
+    { titulo: "Ejemplos de Algoritmos Secuenciales", url: "https://www.youtube.com/watch?v=3ij_yFoyjOw", duracion: "14:54" },
+    { titulo: "Diagrama de Flujo Secuencial", url: "https://www.youtube.com/watch?v=PStJ1PkmyrY", duracion: "10:33" },
+    { titulo: "Primeros pasos en PSeInt (Secuencial)", url: "https://www.youtube.com/watch?v=raYnhTaLfVo", duracion: "02:50" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-1-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -412,10 +413,10 @@ const tema5 = {
     ]
   },
   videos: [
-    { titulo: "Estructura Si-Entonces Explicada", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t5_v1", duracion: "08:30" },
-    { titulo: "Ejemplos de Si-Entonces-Sino", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t5_v2", duracion: "11:15" },
-    { titulo: "Estructura Según (Case) en PSeInt", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t5_v3", duracion: "09:45" },
-    { titulo: "Diagramas de Flujo con Decisiones", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t5_v4", duracion: "10:20" }
+    { titulo: "Estructura Si-Entonces Explicada", url: "https://www.youtube.com/watch?v=muiu0oqVsAY", duracion: "02:10" },
+    { titulo: "Ejemplos de Si-Entonces-Sino", url: "https://www.youtube.com/watch?v=XdL-lpLC3vk", duracion: "14:55" },
+    { titulo: "Estructura Según (Case) en PSeInt", url: "https://www.youtube.com/watch?v=bEhXn7AHEIo", duracion: "14:21" },
+    { titulo: "Diagramas de Flujo con Decisiones", url: "https://www.youtube.com/watch?v=VT0sS9eW9rg", duracion: "02:07" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-1-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -494,10 +495,10 @@ const tema6 = {
     ]
   },
   videos: [
-    { titulo: "Bucle Mientras (While) Explicado", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t6_v1", duracion: "09:00" },
-    { titulo: "Bucle Para (For) en PSeInt", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t6_v2", duracion: "10:30" },
-    { titulo: "¿Cómo evitar Bucles Infinitos?", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t6_v3", duracion: "07:15" },
-    { titulo: "Ejercicios Resueltos de Repetición", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t6_v4", duracion: "15:20" }
+    { titulo: "Bucle Mientras (While) Explicado", url: "https://www.youtube.com/watch?v=Cea0bywr7-w", duracion: "14:49" },
+    { titulo: "Bucle Para (For) en PSeInt", url: "https://www.youtube.com/watch?v=tHQLTppTi-A", duracion: "10:17" },
+    { titulo: "¿Cómo evitar Bucles Infinitos?", url: "https://www.youtube.com/watch?v=7j3FonVzXP0", duracion: "05:48" },
+    { titulo: "Ejercicios Resueltos de Repetición", url: "https://www.youtube.com/watch?v=HCt0R30vw_g", duracion: "11:18" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-1-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -578,10 +579,10 @@ FinProceso</pre>`
     ]
   },
   videos: [
-    { titulo: "Descarga e Instalación de PSeInt", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t7_v1", duracion: "06:00" },
-    { titulo: "Tu Primer Programa en PSeInt", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t7_v2", duracion: "10:15" },
-    { titulo: "Configuración del Perfil Flexible vs Estricto", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t7_v3", duracion: "08:30" },
-    { titulo: "Cómo Generar Diagramas en PSeInt", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t7_v4", duracion: "07:45" }
+    { titulo: "Descarga e Instalación de PSeInt", url: "https://www.youtube.com/watch?v=qm_fbJA7Xf4", duracion: "02:54" },
+    { titulo: "Tu Primer Programa en PSeInt", url: "https://www.youtube.com/watch?v=Qx-imrQb7jQ", duracion: "15:15" },
+    { titulo: "Configuración del Perfil Flexible vs Estricto", url: "https://www.youtube.com/watch?v=KoXrvBvPAJE", duracion: "03:32" },
+    { titulo: "Cómo Generar Diagramas en PSeInt", url: "https://www.youtube.com/watch?v=TtEcsfDZuUY", duracion: "09:12" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-1-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -659,10 +660,10 @@ const tema8 = {
     ]
   },
   videos: [
-    { titulo: "Variables y Tipos de Datos Explicados", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t8_v1", duracion: "09:30" },
-    { titulo: "¿Qué es una Variable en Programación?", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t8_v2", duracion: "07:15" },
-    { titulo: "Errores Comunes con Tipos de Datos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t8_v3", duracion: "08:45" },
-    { titulo: "Declaración de Variables en PSeInt", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t8_v4", duracion: "10:00" }
+    { titulo: "Variables y Tipos de Datos Explicados", url: "https://www.youtube.com/watch?v=ZiRqyT4UIW8", duracion: "06:24" },
+    { titulo: "¿Qué es una Variable en Programación?", url: "https://www.youtube.com/watch?v=kZfuJvkdcHU", duracion: "02:34" },
+    { titulo: "Errores Comunes con Tipos de Datos", url: "https://www.youtube.com/watch?v=UCsBOJOcarg", duracion: "08:53" },
+    { titulo: "Declaración de Variables en PSeInt", url: "https://www.youtube.com/watch?v=UX2G1HZU1QM", duracion: "10:32" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-1-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -749,10 +750,10 @@ const tema9 = {
     ]
   },
   videos: [
-    { titulo: "Operadores en Programación Explicados", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t9_v1", duracion: "11:00" },
-    { titulo: "Operador Módulo (MOD) y sus Trucos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t9_v2", duracion: "08:30" },
-    { titulo: "Tablas de Verdad: AND, OR, NOT", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t9_v3", duracion: "09:15" },
-    { titulo: "Precedencia de Operadores en PSeInt", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t9_v4", duracion: "07:45" }
+    { titulo: "Operadores en Programación Explicados", url: "https://www.youtube.com/watch?v=SfCpp2aOgWc", duracion: "02:21" },
+    { titulo: "Operador Módulo (MOD) y sus Trucos", url: "https://www.youtube.com/watch?v=M3-D56444uE", duracion: "04:13" },
+    { titulo: "Tablas de Verdad: AND, OR, NOT", url: "https://www.youtube.com/watch?v=libWb5M0xxg&t=15s", duracion: "09:02" },
+    { titulo: "Precedencia de Operadores en PSeInt", url: "https://www.youtube.com/watch?v=0xhMVXOr4BM", duracion: "10:27" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-1-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -829,10 +830,10 @@ const tema10 = {
     ]
   },
   videos: [
-    { titulo: "Cómo hacer una Prueba de Escritorio", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t10_v1", duracion: "12:00" },
-    { titulo: "Tabla de Variables Paso a Paso", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t10_v2", duracion: "10:30" },
-    { titulo: "Errores de Sintaxis vs Lógicos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t10_v3", duracion: "08:15" },
-    { titulo: "Depuración (Debugging) para Principiantes", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t10_v4", duracion: "14:20" }
+    { titulo: "Cómo hacer una Prueba de Escritorio", url: "https://www.youtube.com/watch?v=6gAwS0FgzUY&t=77s", duracion: "06:15" },
+    { titulo: "Tabla de Variables Paso a Paso", url: "https://www.youtube.com/watch?v=LMx5MuaSwgo", duracion: "11:03" },
+    { titulo: "Errores de Sintaxis vs Lógicos", url: "https://www.youtube.com/watch?v=cwbEUZYlCTc", duracion: "08:25" },
+    { titulo: "Depuración (Debugging) para Principiantes", url: "https://www.youtube.com/watch?v=WzT08m4uyuk&t=124s", duracion: "09:45" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-1-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
