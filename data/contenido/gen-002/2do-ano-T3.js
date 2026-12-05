@@ -49,10 +49,10 @@ const tema1 = {
     ]
   },
   videos: [
-    { titulo: "Arquitectura Cliente-Servidor Explicada", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v1", duracion: "14:30" },
-    { titulo: "Frontend vs Backend: Diferencias", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v2", duracion: "11:45" },
-    { titulo: "Métodos HTTP: GET, POST, PUT, DELETE", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v3", duracion: "12:20" },
-    { titulo: "¿Cómo Funciona Internet por Dentro?", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v4", duracion: "16:10" }
+    { titulo: "Arquitectura Cliente-Servidor Explicada", url: "https://www.youtube.com/watch?v=lC6JOQLIgp0", duracion: "09:12" },
+    { titulo: "Frontend vs Backend: Diferencias", url: "https://www.youtube.com/watch?v=i9M7gdzlA7I", duracion: "08:48" },
+    { titulo: "Métodos HTTP: GET, POST, PUT, DELETE", url: "https://www.youtube.com/watch?v=l2MihYAj0Iw", duracion: "13:31" },
+    { titulo: "¿Cómo Funciona Internet por Dentro?", url: "https://www.youtube.com/watch?v=rw41W8crZ_Y&t=9s", duracion: "10:18" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-3-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -101,10 +101,10 @@ const tema2 = {
     ]
   },
   videos: [
-    { titulo: "Flask desde Cero: Tu Primera API", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v5", duracion: "22:30" },
-    { titulo: "REST API Explicada con Ejemplos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v6", duracion: "18:45" },
-    { titulo: "CRUD Completo con Flask", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v7", duracion: "28:20" },
-    { titulo: "Probar APIs con Postman", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v8", duracion: "14:10" }
+    { titulo: "Flask desde Cero: Tu Primera API", url: "https://www.youtube.com/watch?v=b0ZrmhyyCY4", duracion: "10:01" },
+    { titulo: "REST API Explicada con Ejemplos", url: "https://www.youtube.com/watch?v=8-Mv5ih5hTE&t=41s", duracion: "12:21" },
+    { titulo: "CRUD Completo con Flask", url: "https://www.youtube.com/watch?v=Zfpbnmdi-pE", duracion: "55:15" },
+    { titulo: "Probar APIs con Postman", url: "https://www.youtube.com/watch?v=FQAQO90LoQU", duracion: "15:50" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-3-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -156,10 +156,10 @@ const tema3 = {
     ]
   },
   videos: [
-    { titulo: "Consumir APIs con Python Requests", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v9", duracion: "18:30" },
-    { titulo: "Códigos de Estado HTTP Explicados", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v10", duracion: "12:45" },
-    { titulo: "API del Clima con Python", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v11", duracion: "20:20" },
-    { titulo: "Autenticación con API Keys", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v12", duracion: "14:10" }
+    { titulo: "Consumir APIs con Python Requests", url: "https://www.youtube.com/watch?v=ibBAoNq0tl8", duracion: "16:17" },
+    { titulo: "Códigos de Estado HTTP Explicados", url: "https://www.youtube.com/watch?v=LYprAkna7Z4", duracion: "20:00" },
+    { titulo: "API del Clima con Python", url: "https://www.youtube.com/watch?v=nksauZe87Nw", duracion: "04:41" },
+    { titulo: "Autenticación con API Keys", url: "https://www.youtube.com/watch?v=GcVtElYa17s", duracion: "09:41" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-3-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -209,10 +209,10 @@ const tema4 = {
     ]
   },
   videos: [
-    { titulo: "Git desde Cero: Comandos Esenciales", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v13", duracion: "22:30" },
-    { titulo: "Ramas y Merges en Git", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v14", duracion: "18:45" },
-    { titulo: "Flujo de Trabajo con GitHub", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v15", duracion: "20:20" },
-    { titulo: "Resolver Conflictos de Merge", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v16", duracion: "14:10" }
+    { titulo: "Git desde Cero: Comandos Esenciales", url: "https://www.youtube.com/watch?v=H2h_ew9dc_0", duracion: "17:47" },
+    { titulo: "Ramas y Merges en Git", url: "https://www.youtube.com/watch?v=qLadfs6N8aU", duracion: "11:01" },
+    { titulo: "Flujo de Trabajo con GitHub", url: "https://www.youtube.com/watch?v=fc_eMU8faSY&t=13s", duracion: "13:45" },
+    { titulo: "Resolver Conflictos de Merge", url: "https://www.youtube.com/watch?v=ufN38CUhfVU", duracion: "06:09" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-3-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -262,10 +262,10 @@ const tema5 = {
     ]
   },
   videos: [
-    { titulo: "Metodologías Ágiles Explicadas", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v17", duracion: "16:30" },
-    { titulo: "Scrum en 15 Minutos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v18", duracion: "15:45" },
-    { titulo: "Kanban para Principiantes", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v19", duracion: "12:20" },
-    { titulo: "User Stories: Cómo Escribirlas", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v20", duracion: "10:10" }
+    { titulo: "Metodologías Ágiles Explicadas", url: "https://www.youtube.com/watch?v=HhC75IonpOU", duracion: "06:21" },
+    { titulo: "Scrum en 12 Minutos", url: "https://www.youtube.com/watch?v=XDOayQIuC78", duracion: "12:16" },
+    { titulo: "Kanban para Principiantes", url: "https://www.youtube.com/watch?v=B-uwQg7RgH8&t=53s", duracion: "08:57" },
+    { titulo: "User Stories: Cómo Escribirlas", url: "https://www.youtube.com/watch?v=ky6wFiF5vMk", duracion: "06:52" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-3-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -315,10 +315,10 @@ const tema6 = {
     ]
   },
   videos: [
-    { titulo: "Testing en Python con pytest", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v21", duracion: "18:30" },
-    { titulo: "Debugging con VS Code", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v22", duracion: "14:45" },
-    { titulo: "Test-Driven Development (TDD)", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v23", duracion: "16:20" },
-    { titulo: "Cobertura de Código con Coverage", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v24", duracion: "12:10" }
+    { titulo: "Testing en Python con pytest", url: "https://www.youtube.com/watch?v=JZ0TMkwMgp8", duracion: "20:03" },
+    { titulo: "Debugging con VS Code", url: "https://www.youtube.com/watch?v=lPg5VUrOVgY", duracion: "17:52" },
+    { titulo: "Test-Driven Development (TDD)", url: "https://www.youtube.com/watch?v=eZzF0BDAfOg", duracion: "06:21" },
+    { titulo: "Cobertura de Código con Coverage", url: "https://www.youtube.com/watch?v=qOhFKWyfygs", duracion: "15:09" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-3-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -367,10 +367,10 @@ const tema7 = {
     ]
   },
   videos: [
-    { titulo: "IA y Machine Learning Explicados", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v25", duracion: "16:30" },
-    { titulo: "scikit-learn desde Cero", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v26", duracion: "22:45" },
-    { titulo: "Tu Primer Modelo de ML", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v27", duracion: "18:20" },
-    { titulo: "Ética en Inteligencia Artificial", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v28", duracion: "14:10" }
+    { titulo: "IA y Machine Learning Explicados", url: "https://www.youtube.com/watch?v=dKqwnCKrpVI", duracion: "04:40" },
+    { titulo: "scikit-learn desde Cero", url: "https://www.youtube.com/watch?v=qUjIybMkXBs", duracion: "47:57" },
+    { titulo: "Tu Primer Modelo de ML", url: "https://www.youtube.com/watch?v=lwxgWOkgdhM", duracion: "14:41" },
+    { titulo: "Ética en Inteligencia Artificial", url: "https://www.youtube.com/watch?v=QWFUaDfg0Ks&t=11s", duracion: "02:11" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-3-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -420,10 +420,10 @@ const tema8 = {
     ]
   },
   videos: [
-    { titulo: "Ética en Programación", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v29", duracion: "16:30" },
-    { titulo: "Licencias de Software Explicadas", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v30", duracion: "14:45" },
-    { titulo: "Privacidad y Protección de Datos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v31", duracion: "18:20" },
-    { titulo: "Sesgos Algorítmicos: El Problema Invisible", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v32", duracion: "15:10" }
+    { titulo: "Ética en Programación", url: "https://www.youtube.com/watch?v=QJJBlzQnvzk", duracion: "35:51" },
+    { titulo: "Licencias de Software Explicadas", url: "https://www.youtube.com/watch?v=Ze6Fn7DpKTE", duracion: "10:05" },
+    { titulo: "Privacidad y Protección de Datos", url: "https://www.youtube.com/watch?v=6RAPm8DCUqw", duracion: "03:33" },
+    { titulo: "Sesgos Algorítmicos: El Problema Invisible", url: "https://www.youtube.com/watch?v=nkOPXgpWS9w", duracion: "01:53" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-3-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -473,10 +473,10 @@ const tema9 = {
     ]
   },
   videos: [
-    { titulo: "Deploy en GitHub Pages", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v33", duracion: "14:30" },
-    { titulo: "Desplegar en Netlify o Vercel", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v34", duracion: "16:45" },
-    { titulo: "CI/CD con GitHub Actions", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v35", duracion: "20:20" },
-    { titulo: "Dominios y DNS Explicados", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v36", duracion: "12:10" }
+    { titulo: "Deploy en GitHub Pages", url: "https://www.youtube.com/watch?v=e5AwNU3Y2es&t=28s", duracion: "05:31" },
+    { titulo: "Desplegar en Netlify o Vercel", url: "https://www.youtube.com/watch?v=QWBRajuUM7U&t=3s", duracion: "02:30" },
+    { titulo: "CI/CD con GitHub Actions", url: "https://www.youtube.com/watch?v=xXde5PzV8X4", duracion: "22:23" },
+    { titulo: "Dominios y DNS Explicados", url: "https://www.youtube.com/watch?v=SRfU9meXlC8", duracion: "09:01" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-3-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -526,10 +526,10 @@ const tema10 = {
     ]
   },
   videos: [
-    { titulo: "Proyecto Full-Stack desde Cero", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v37", duracion: "45:30" },
-    { titulo: "Flask + SQLite + Frontend", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v38", duracion: "38:15" },
-    { titulo: "Deploy de App Full-Stack", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v39", duracion: "25:40" },
-    { titulo: "Presentación Efectiva de Proyectos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t3_v40", duracion: "14:10" }
+    { titulo: "Proyecto Full-Stack desde Cero", url: "https://www.youtube.com/watch?v=ClzZ75goou0", duracion: "2:22:47" },
+    { titulo: "Flask + SQLite + Frontend", url: "https://www.youtube.com/watch?v=NkRxZg_ELjM&list=PLMLdiraLeES2JUghbXxsgVi_7ifYiWoC6", duracion: "--:--" },
+    { titulo: "Deploy de App Full-Stack", url: "https://www.youtube.com/watch?v=uKQGC82FtHc", duracion: "32:54" },
+    { titulo: "Presentación Efectiva de Proyectos", url: "https://www.youtube.com/watch?v=E6StRLc38VU", duracion: "07:55" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-3-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
