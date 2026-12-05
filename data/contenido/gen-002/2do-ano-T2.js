@@ -49,10 +49,10 @@ const tema1 = {
     ]
   },
   videos: [
-    { titulo: "Bases de Datos Relacionales Explicadas", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v1", duracion: "14:30" },
-    { titulo: "Diseño de Tablas y Relaciones", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v2", duracion: "18:45" },
-    { titulo: "Claves Primarias y Foráneas", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v3", duracion: "12:20" },
-    { titulo: "SQL vs NoSQL: ¿Cuál Elegir?", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v4", duracion: "15:10" }
+    { titulo: "Bases de Datos Relacionales Explicadas", url: "https://www.youtube.com/watch?v=CBVp8sbo1w0", duracion: "04:12" },
+    { titulo: "Diseño de Tablas y Relaciones", url: "https://www.youtube.com/watch?v=wMhuWX7WbPA", duracion: "19:02" },
+    { titulo: "Claves Primarias y Foráneas", url: "https://www.youtube.com/watch?v=bXK4cjifJQ4", duracion: "02:47" },
+    { titulo: "SQL vs NoSQL: ¿Cuál Elegir?", url: "https://www.youtube.com/watch?v=8K1PKSqHFRQ", duracion: "17:14" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-2-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -104,10 +104,10 @@ const tema2 = {
     ]
   },
   videos: [
-    { titulo: "SQL desde Cero: SELECT y WHERE", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v5", duracion: "16:30" },
-    { titulo: "Filtros Avanzados con SQL", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v6", duracion: "14:45" },
-    { titulo: "ORDER BY y LIMIT", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v7", duracion: "11:20" },
-    { titulo: "Ejercicios Prácticos de SQL Básico", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v8", duracion: "20:10" }
+    { titulo: "SQL desde Cero: SELECT y WHERE", url: "https://www.youtube.com/watch?v=jzSXSgVXGMg", duracion: "07:00" },
+    { titulo: "Filtros Avanzados con SQL", url: "https://www.youtube.com/watch?v=NIlg7du5ikI", duracion: "17:36" },
+    { titulo: "ORDER BY y LIMIT", url: "https://www.youtube.com/watch?v=1Kt5HDyL8SY", duracion: "08:25" },
+    { titulo: "Ejercicios Prácticos de SQL Básico", url: "https://www.youtube.com/watch?v=bECscwNLJp0&list=PL5-YFEhXnZhGiu2iOUOwcJsg24UmeC8H-", duracion: "11:39" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-2-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -158,10 +158,10 @@ const tema3 = {
     ]
   },
   videos: [
-    { titulo: "Funciones de Agregación en SQL", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v9", duracion: "15:30" },
-    { titulo: "JOINs Explicados con Ejemplos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v10", duracion: "18:45" },
-    { titulo: "Subconsultas en SQL", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v11", duracion: "14:20" },
-    { titulo: "GROUP BY y HAVING", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v12", duracion: "12:10" }
+    { titulo: "Funciones de Agregación en SQL", url: "https://www.youtube.com/watch?v=ZrYr78blpy8", duracion: "05:03" },
+    { titulo: "JOINs Explicados con Ejemplos", url: "https://www.youtube.com/watch?v=0BstRqp6Svg", duracion: "07:59" },
+    { titulo: "Subconsultas en SQL", url: "https://www.youtube.com/watch?v=xuASGBwNboU", duracion: "15:59" },
+    { titulo: "GROUP BY y HAVING", url: "https://www.youtube.com/watch?v=LETxd6z_u50", duracion: "14:14" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-2-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -211,10 +211,10 @@ const tema4 = {
     ]
   },
   videos: [
-    { titulo: "SQLite con Python desde Cero", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v13", duracion: "20:30" },
-    { titulo: "CRUD Completo con SQLite", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v14", duracion: "25:45" },
-    { titulo: "Diseño de Base de Datos para App", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v15", duracion: "18:20" },
-    { titulo: "SQLite vs MySQL: ¿Cuándo Usar Cada Una?", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v16", duracion: "14:10" }
+    { titulo: "SQLite con Python desde Cero", url: "https://www.youtube.com/watch?v=4FDVzF0Z9Yo", duracion: "06:31" },
+    { titulo: "CRUD Completo con SQLite", url: "https://www.youtube.com/watch?v=LqApetk4YrU", duracion: "1:39:16" },
+    { titulo: "Diseño de Base de Datos para App", url: "https://www.youtube.com/watch?v=0a7jqSCN1vw", duracion: "36:19" },
+    { titulo: "SQLite vs MySQL: ¿Cuándo Usar Cada Una?", url: "https://www.youtube.com/watch?v=oiVaBTj6SFk&t=51s", duracion: "04:05" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-2-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -264,10 +264,10 @@ const tema5 = {
     ]
   },
   videos: [
-    { titulo: "HTML5 Semántico Explicado", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v17", duracion: "16:30" },
-    { titulo: "Estructura Básica de una Página Web", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v18", duracion: "14:45" },
-    { titulo: "Formularios en HTML5", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v19", duracion: "18:20" },
-    { titulo: "Accesibilidad Web con HTML Semántico", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v20", duracion: "12:10" }
+    { titulo: "HTML5 Semántico Explicado", url: "https://www.youtube.com/watch?v=wx92etmlHtc", duracion: "22:16" },
+    { titulo: "Estructura Básica de una Página Web", url: "https://www.youtube.com/watch?v=EvKm8yhM7V8", duracion: "06:22" },
+    { titulo: "Formularios en HTML5", url: "https://www.youtube.com/watch?v=tpCOfg1FgPw", duracion: "10:45" },
+    { titulo: "Accesibilidad Web con HTML Semántico", url: "https://www.youtube.com/watch?v=FeXpLU515AI", duracion: "04:48" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-2-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -317,10 +317,11 @@ const tema6 = {
     ]
   },
   videos: [
-    { titulo: "CSS3 desde Cero", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v21", duracion: "22:30" },
-    { titulo: "Flexbox en 15 Minutos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v22", duracion: "15:45" },
-    { titulo: "CSS Grid Layout Completo", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v23", duracion: "20:20" },
-    { titulo: "Animaciones y Transiciones CSS", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v24", duracion: "16:10" }
+    { titulo: "CSS3 desde Cero", url: "https://www.youtube.com/watch?v=wZniZEbPAzk", duracion: "2:05:27" },
+    { titulo: "Flexbox en 15 Minutos", url: "https://www.youtube.com/watch?v=QFXSgGg-HWo", duracion: "15:54" },
+    { titulo: "CSS Grid Layout Completo", url: "https://www.youtube.com/watch?v=-kgGATnsPbs", duracion: "20:15" },
+    { titulo: "Animaciones en CSS", url: "https://www.youtube.com/watch?v=8Jh2K3tq5n0", duracion: "20:25" },
+    { titulo: "Transiciones en CSS", url: "https://www.youtube.com/watch?v=jdGpehoFoWA", duracion: "10:05" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-2-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -370,10 +371,10 @@ const tema7 = {
     ]
   },
   videos: [
-    { titulo: "Diseño Responsivo desde Cero", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v25", duracion: "18:30" },
-    { titulo: "Mobile First Explicado", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v26", duracion: "14:45" },
-    { titulo: "Media Queries en la Práctica", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v27", duracion: "16:20" },
-    { titulo: "Frameworks CSS: Bootstrap vs. Tailwind", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v28", duracion: "20:10" }
+    { titulo: "Diseño Responsivo desde Cero", url: "https://www.youtube.com/watch?v=yneuaVjotO8", duracion: "14:12" },
+    { titulo: "Mobile First Explicado", url: "https://www.youtube.com/watch?v=U5Ppor3Jpcs", duracion: "41:47" },
+    { titulo: "Media Queries en la Práctica", url: "https://www.youtube.com/watch?v=yneuaVjotO8&t=3s", duracion: "14:12" },
+    { titulo: "Frameworks CSS: Bootstrap vs. Tailwind", url: "https://www.youtube.com/watch?v=8qXpyKlMiPc", duracion: "12:31" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-2-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -422,10 +423,10 @@ const tema8 = {
     ]
   },
   videos: [
-    { titulo: "JavaScript desde Cero", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v29", duracion: "25:30" },
-    { titulo: "Variables y Tipos de Datos en JS", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v30", duracion: "14:45" },
-    { titulo: "Operadores en JavaScript", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v31", duracion: "12:20" },
-    { titulo: "let vs. const vs. var Explicado", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v32", duracion: "10:10" }
+    { titulo: "JavaScript desde Cero", url: "https://www.youtube.com/watch?v=QoC4RxNIs5M", duracion: "3:58:55" },
+    { titulo: "Variables y Tipos de Datos en JS", url: "https://www.youtube.com/watch?v=kXMpu07zjN4", duracion: "11:58" },
+    { titulo: "Operadores en JavaScript", url: "https://www.youtube.com/watch?v=A9TBH7tKwVk", duracion: "18:14" },
+    { titulo: "let vs. const vs. var Explicado", url: "https://www.youtube.com/watch?v=a8SJJPvkGIE", duracion: "10:44" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-2-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -476,10 +477,10 @@ const tema9 = {
     ]
   },
   videos: [
-    { titulo: "DOM y JavaScript desde Cero", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v33", duracion: "22:30" },
-    { titulo: "Eventos en JavaScript", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v34", duracion: "16:45" },
-    { titulo: "Funciones Flecha (Arrow Functions)", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v35", duracion: "12:20" },
-    { titulo: "Proyecto: Lista de Tareas con JS", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v36", duracion: "28:10" }
+    { titulo: "DOM y JavaScript desde Cero", url: "https://www.youtube.com/watch?v=4ILE0y58J00", duracion: "12:58" },
+    { titulo: "Eventos en JavaScript", url: "https://www.youtube.com/watch?v=03eid8Lc8V8", duracion: "24:14" },
+    { titulo: "Funciones Flecha (Arrow Functions)", url: "https://www.youtube.com/watch?v=HVEkbCZAuqA", duracion: "05:20" },
+    { titulo: "Proyecto: Lista de Tareas con JS", url: "https://www.youtube.com/watch?v=6YMDmZwfaSc", duracion: "43:54" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-2-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -529,10 +530,10 @@ const tema10 = {
     ]
   },
   videos: [
-    { titulo: "Proyecto: Lista de Tareas con JS", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v37", duracion: "32:30" },
-    { titulo: "Calculadora con HTML, CSS y JS", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v38", duracion: "28:45" },
-    { titulo: "Portafolio Web desde Cero", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v39", duracion: "45:20" },
-    { titulo: "Deploy en GitHub Pages", url: "https://www.youtube.com/watch?v=ejemplo_gen002_2do_t2_v40", duracion: "14:10" }
+    { titulo: "Proyecto: Lista de Tareas con JS", url: "https://www.youtube.com/watch?v=P03OPwNmDKs", duracion: "17:30" },
+    { titulo: "Calculadora con HTML, CSS y JS", url: "https://www.youtube.com/watch?v=hZFEgkrOwks", duracion: "24:48" },
+    { titulo: "Portafolio Web desde Cero", url: "https://www.youtube.com/watch?v=dqZPS1Ztxb8", duracion: "1:06:44" },
+    { titulo: "Deploy en GitHub Pages", url: "https://www.youtube.com/watch?v=e5AwNU3Y2es", duracion: "05:31" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-2do-trimestre-2-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
