@@ -95,10 +95,10 @@ mi_carro.arrancar()</pre>`
     ]
   },
   videos: [
-    { titulo: "POO Explicada Fácil", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v1", duracion: "15:30" },
-    { titulo: "Clases y Objetos en Python", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v2", duracion: "18:45" },
-    { titulo: "Los 4 Pilares de la POO", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v3", duracion: "20:10" },
-    { titulo: "POO vs Programación Procedural", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v4", duracion: "12:25" }
+    { titulo: "POO Explicada Fácil", url: "https://www.youtube.com/watch?v=SI7O81GMG2A&t=87s", duracion: "09:41 " },
+    { titulo: "Clases y Objetos en Python", url: "https://www.youtube.com/watch?v=-E4O0mz-gGE", duracion: "14:21" },
+    { titulo: "Los 4 Pilares de la POO", url: "https://www.youtube.com/watch?v=ixDm_lVDcFQ", duracion: "16:01" },
+    { titulo: "POO vs Programación Procedural", url: "https://www.youtube.com/watch?v=bCIzb08Lciw", duracion: "01:52" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-3-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -192,10 +192,10 @@ est1.presentarse()</pre>`
     ]
   },
   videos: [
-    { titulo: "Clases en Python desde Cero", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v5", duracion: "22:15" },
-    { titulo: "Objetos y Constructores", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v6", duracion: "16:40" },
-    { titulo: "Atributos y Métodos en Python", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v7", duracion: "14:20" },
-    { titulo: "Proyecto: Sistema de Biblioteca en Python", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v8", duracion: "35:10" }
+    { titulo: "Clases en Python desde Cero", url: "https://www.youtube.com/watch?v=JVNirg9qs4M&t=11s", duracion: "27:31" },
+    { titulo: "Objetos y Constructores", url: "https://www.youtube.com/watch?v=fdfXkiuVHp4", duracion: "13:24" },
+    { titulo: "Atributos y Métodos en Python", url: "https://www.youtube.com/watch?v=jfSiPpNtYUs", duracion: "04:19" },
+    { titulo: "Proyecto: Sistema de Biblioteca en Python", url: "https://www.youtube.com/watch?v=iYqJHe7DBcI", duracion: "25:04" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-3-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -297,10 +297,10 @@ class Estudiante(Persona):
     ]
   },
   videos: [
-    { titulo: "Herencia en Python Explicada", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v9", duracion: "18:30" },
-    { titulo: "Polimorfismo con Ejemplos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v10", duracion: "14:45" },
-    { titulo: "super() y Método Padre", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v11", duracion: "11:20" },
-    { titulo: "Herencia Múltiple en Python", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v12", duracion: "16:15" }
+    { titulo: "Herencia en Python Explicada", url: "https://www.youtube.com/watch?v=XDSzqWgRprA", duracion: "07:46" },
+    { titulo: "Polimorfismo con Ejemplos", url: "https://www.youtube.com/watch?v=2jX22t4Bh4k", duracion: "12:06" },
+    { titulo: "super() y Método Padre", url: "https://www.youtube.com/watch?v=J-CsFh4lp0w", duracion: "19:04" },
+    { titulo: "Herencia Múltiple en Python", url: "https://www.youtube.com/watch?v=9p1zl-a8FBk", duracion: "21:50" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-3-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -401,10 +401,10 @@ with open("datos.json") as f:
     ]
   },
   videos: [
-    { titulo: "Archivos en Python desde Cero", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v13", duracion: "16:30" },
-    { titulo: "CSV y JSON en Python", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v14", duracion: "19:45" },
-    { titulo: "Manejo de Errores con Archivos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v15", duracion: "12:20" },
-    { titulo: "Proyecto: Analizador de CSV", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v16", duracion: "25:10" }
+    { titulo: "Archivos en Python desde Cero", url: "https://www.youtube.com/watch?v=96NFxn0FjUs&t=172s", duracion: "11:49" },
+    { titulo: "CSV y JSON en Python", url: "https://www.youtube.com/watch?v=LrMRkFE_UU4", duracion: "11:04" },
+    { titulo: "Manejo de Errores con Archivos", url: "https://www.youtube.com/watch?v=96NFxn0FjUs&t=7s", duracion: "11:49" },
+    { titulo: "Proyecto: Analizador de CSV", url: "https://www.youtube.com/watch?v=_cv0Ettt2oE&t=13s", duracion: "11:17" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-3-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -520,10 +520,10 @@ conn.close()</pre>`
     ]
   },
   videos: [
-    { titulo: "Bases de Datos desde Cero", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v17", duracion: "25:30" },
-    { titulo: "SQL Básico en 30 Minutos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v18", duracion: "32:15" },
-    { titulo: "SQLite con Python", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v19", duracion: "20:40" },
-    { titulo: "Diseño de Bases de Datos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v20", duracion: "28:10" }
+    { titulo: "Bases de Datos desde Cero", url: "https://www.youtube.com/watch?v=OuJerKzV5T0&t=807s", duracion: "6:50:11" },
+    { titulo: "SQL Básico en 30 Minutos", url: "https://www.youtube.com/watch?v=yLoh2sSDECw", duracion: "10:58" },
+    { titulo: "SQLite con Python", url: "https://www.youtube.com/watch?v=D724srl5LKI", duracion: "09:43" },
+    { titulo: "Diseño de Bases de Datos", url: "https://www.youtube.com/watch?v=WU1tUV_krtA", duracion: "13:45" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-3-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -619,10 +619,10 @@ else:
     ]
   },
   videos: [
-    { titulo: "¿Qué es una API?", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v21", duracion: "12:30" },
-    { titulo: "REST APIs Explicadas", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v22", duracion: "18:45" },
-    { titulo: "Consumir APIs con Python", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v23", duracion: "22:10" },
-    { titulo: "Postman para Principiantes", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v24", duracion: "15:20" }
+    { titulo: "¿Qué es una API?", url: "https://www.youtube.com/watch?v=u2Ms34GE14U", duracion: "12:10" },
+    { titulo: "REST APIs Explicadas", url: "https://www.youtube.com/watch?v=8-Mv5ih5hTE&t=41s", duracion: "12:21" },
+    { titulo: "Taller Consumir APIs en Python", url: "https://www.youtube.com/watch?v=SD_gvyH8tLU&list=PLpOqH6AE0tNguX5SG8HpcD3lfmzWrIn9n", duracion: "--:--" },
+    { titulo: "Postman para Principiantes", url: "https://www.youtube.com/watch?v=qsejysrhJiU", duracion: "15:36" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-3-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -728,10 +728,10 @@ git merge nueva-feature</pre>`
     ]
   },
   videos: [
-    { titulo: "Git desde Cero", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v25", duracion: "28:30" },
-    { titulo: "GitHub para Principiantes", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v26", duracion: "22:15" },
-    { titulo: "Flujo de Trabajo con Ramas", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v27", duracion: "18:40" },
-    { titulo: "Resolver Conflictos de Merge", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v28", duracion: "15:20" }
+    { titulo: "Git desde Cero", url: "https://www.youtube.com/watch?v=H2h_ew9dc_0&t=19s", duracion: "17:47" },
+    { titulo: "GitHub para Principiantes", url: "https://www.youtube.com/watch?v=44ziZ12rJwU", duracion: "05:27" },
+    { titulo: "Flujo de Trabajo con Ramas", url: "https://www.youtube.com/watch?v=3FssKkNqUHE", duracion: "06:38" },
+    { titulo: "Resolver Conflictos de Merge", url: "https://www.youtube.com/watch?v=ufN38CUhfVU&t=33s", duracion: "06:09" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-3-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -840,10 +840,10 @@ document.getElementById('titulo').textContent = 'Nuevo título';</pre>`
     ]
   },
   videos: [
-    { titulo: "HTML y CSS desde Cero", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v29", duracion: "45:30" },
-    { titulo: "JavaScript para Principiantes", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v30", duracion: "38:15" },
-    { titulo: "Tu Primera Página Web", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v31", duracion: "25:40" },
-    { titulo: "Responsive Design con CSS", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v32", duracion: "20:10" }
+    { titulo: "HTML y CSS desde Cero", url: "https://www.youtube.com/watch?v=ELSm-G201Ls", duracion: "--:--:--" },
+    { titulo: "JavaScript para Principiantes", url: "https://www.youtube.com/watch?v=QoC4RxNIs5M&t=6s", duracion: "--:--" },
+    { titulo: "Tu Primera Página Web", url: "https://www.youtube.com/watch?v=EvKm8yhM7V8&t=84s", duracion: "06:22" },
+    { titulo: "Responsive Design con CSS", url: "https://www.youtube.com/watch?v=yneuaVjotO8&t=9s", duracion: "14:12" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-3-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -935,10 +935,10 @@ const tema9 = {
     ]
   },
   videos: [
-    { titulo: "Cómo Planificar un Proyecto", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v33", duracion: "18:30" },
-    { titulo: "De la Idea al Código", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v34", duracion: "25:15" },
-    { titulo: "Deploy en GitHub Pages", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v35", duracion: "14:40" },
-    { titulo: "Presentación de Proyectos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v36", duracion: "12:20" }
+    { titulo: "Cómo Planificar un Proyecto", url: "https://www.youtube.com/watch?v=VnMSagtx2ww", duracion: "03:17" },
+    { titulo: "De la Idea al Código", url: "https://www.youtube.com/watch?v=_y88EhFXHhc&t=4s", duracion: "15:20" },
+    { titulo: "Deploy en GitHub Pages", url: "https://www.youtube.com/watch?v=e5AwNU3Y2es&t=29s", duracion: "05:31" },
+    { titulo: "Presentación de Proyectos", url: "https://www.youtube.com/watch?v=E6StRLc38VU&t=76s", duracion: "07:55" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-3-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -1026,10 +1026,10 @@ const tema10 = {
     ]
   },
   videos: [
-    { titulo: "Ética en la Programación", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v37", duracion: "16:30" },
-    { titulo: "Sesgos en Algoritmos de IA", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v38", duracion: "22:15" },
-    { titulo: "Privacidad y Protección de Datos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v39", duracion: "18:40" },
-    { titulo: "Código Abierto: Filosofía y Práctica", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t3_v40", duracion: "20:10" }
+    { titulo: "Ética en la Programación", url: "https://www.youtube.com/watch?v=QJJBlzQnvzk&t=50s", duracion: "35:51" },
+    { titulo: "Sesgos en Algoritmos de IA", url: "https://www.youtube.com/watch?v=PxYA2NLVdbc", duracion: "04:17" },
+    { titulo: "Privacidad y Protección de Datos", url: "https://www.youtube.com/watch?v=6RAPm8DCUqw&t=11s", duracion: "03:33" },
+    { titulo: "Código Abierto: Filosofía y Práctica", url: "https://www.youtube.com/watch?v=8Q_JiSm8Zoo", duracion: "12:38" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-3-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
