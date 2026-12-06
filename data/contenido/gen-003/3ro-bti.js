@@ -49,10 +49,10 @@ const tema1 = {
     ]
   },
   videos: [
-    { titulo: "Bioética en la Era Digital", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v1", duracion: "16:30" },
-    { titulo: "CRISPR y los Límites de la Edición Genética", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v2", duracion: "14:45" },
-    { titulo: "Neuralink: ¿Futuro o Distopía?", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v3", duracion: "12:20" },
-    { titulo: "IA en Medicina: Beneficios y Riesgos", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v4", duracion: "18:15" }
+    { titulo: "Bioética en la Era Digital", url: "https://www.youtube.com/watch?v=fwTqnyn1zjk", duracion: "01:16" },
+    { titulo: "CRISPR y los Límites de la Edición Genética", url: "https://www.youtube.com/watch?v=NMIc49qGt2g", duracion: "16:10" },
+    { titulo: "Neuralink: ¿Futuro o Distopía?", url: "https://www.youtube.com/watch?v=Ny2ho-ibrpQ", duracion: "07:35" },
+    { titulo: "IA en Medicina: Beneficios y Riesgos", url: "https://www.youtube.com/watch?v=QrHo1NdaW54", duracion: "07:50" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-3-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -102,10 +102,10 @@ const tema2 = {
     ]
   },
   videos: [
-    { titulo: "IA y Derechos Humanos", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v5", duracion: "15:30" },
-    { titulo: "Sesgos Algorítmicos: El Caso COMPAS", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v6", duracion: "12:45" },
-    { titulo: "La Ley de IA de la Unión Europea", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v7", duracion: "18:20" },
-    { titulo: "Armas Autónomas: El Debate Ético", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v8", duracion: "14:10" }
+    { titulo: "IA y Derechos Humanos", url: "https://www.youtube.com/watch?v=zvN2V-zErOs", duracion: "37:00" },
+    { titulo: "Sesgos Algorítmicos: El Caso COMPAS", url: "https://www.youtube.com/watch?v=N3LtTOEjr2E", duracion: "04:24" },
+    { titulo: "La Ley de IA de la Unión Europea", url: "https://www.youtube.com/watch?v=cjAu2qZbCwY", duracion: "07:06" },
+    { titulo: "Armas Autónomas: El Debate Ético", url: "https://www.youtube.com/watch?v=uDb_8IrXbWA", duracion: "01:56" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-3-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -155,10 +155,10 @@ const tema3 = {
     ]
   },
   videos: [
-    { titulo: "¿Qué es el Metaverso?", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v9", duracion: "13:30" },
-    { titulo: "Riesgos Éticos del Metaverso", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v10", duracion: "16:45" },
-    { titulo: "Acoso en Realidad Virtual", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v11", duracion: "11:20" },
-    { titulo: "El Futuro del Trabajo en el Metaverso", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v12", duracion: "14:10" }
+    { titulo: "¿Qué es el Metaverso?", url: "https://www.youtube.com/watch?v=XIJwITC2DeU", duracion: "05:21" },
+    { titulo: "Riesgos Éticos del Metaverso", url: "https://www.youtube.com/watch?v=r9hZnO_nvp4", duracion: "02:11" },
+    { titulo: "Acoso en Realidad Virtual", url: "https://www.youtube.com/watch?v=2GWK1cYK3iE", duracion: "01:18" },
+    { titulo: "El Futuro del Trabajo en el Metaverso", url: "https://www.youtube.com/watch?v=IL8CMshsJa8", duracion: "11:00" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-3-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -208,10 +208,10 @@ const tema4 = {
     ]
   },
   videos: [
-    { titulo: "Blockchain Explicado Ético y Ambientalmente", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v13", duracion: "14:30" },
-    { titulo: "El Costo Ambiental de Bitcoin", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v14", duracion: "11:45" },
-    { titulo: "Estafas Cripto: Cómo Protegerte", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v15", duracion: "13:20" },
-    { titulo: "DeFi: ¿Democratización o Especulación?", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v16", duracion: "16:10" }
+    { titulo: "Blockchain Explicado Ético y Ambientalmente", url: "https://www.youtube.com/watch?v=8rUGRdOi3XM&t=11s", duracion: "05:41" },
+    { titulo: "El Costo Ambiental de Bitcoin", url: "https://www.youtube.com/watch?v=H_djHCQSl0A", duracion: "13:46" },
+    { titulo: "Estafas Cripto: Cómo Protegerte", url: "https://www.youtube.com/watch?v=REirMIdonEE", duracion: "23:11" },
+    { titulo: "DeFi: ¿Democratización o Especulación?", url: "https://www.youtube.com/watch?v=SY5YlK4msck", duracion: "13:26" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-3-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -260,10 +260,10 @@ const tema5 = {
     ]
   },
   videos: [
-    { titulo: "El Capitalismo de Vigilancia Explicado", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v17", duracion: "18:30" },
-    { titulo: "The Social Dilemma: Resumen", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v18", duracion: "15:45" },
-    { titulo: "Cómo las Apps te Hacen Adicto", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v19", duracion: "12:20" },
-    { titulo: "Minimalismo Digital: Recuperar tu Atención", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v20", duracion: "14:10" }
+    { titulo: "El Capitalismo de Vigilancia Explicado", url: "https://www.youtube.com/watch?v=-mLr29wthYU", duracion: "16:20" },
+    { titulo: "The Social Dilemma: Resumen", url: "https://www.youtube.com/watch?v=Pl3IS7Yq_Rk&t=14s", duracion: "05:39" },
+    { titulo: "Cómo las Apps te Hacen Adicto", url: "https://www.youtube.com/watch?v=8O-CEGvobeg", duracion: "09:52" },
+    { titulo: "Minimalismo Digital: Recuperar tu Atención", url: "https://www.youtube.com/watch?v=59RNn5colBs", duracion: "54:21" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-3-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -313,10 +313,10 @@ const tema6 = {
     ]
   },
   videos: [
-    { titulo: "Guerra Híbrida y Desinformación", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v21", duracion: "17:30" },
-    { titulo: "Cómo Operan las Granjas de Trolls", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v22", duracion: "14:45" },
-    { titulo: "Deepfakes: La Nueva Amenaza", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v23", duracion: "12:20" },
-    { titulo: "Defendiendo la Democracia Digital", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v24", duracion: "16:10" }
+    { titulo: "Guerra Híbrida y Desinformación", url: "https://www.youtube.com/watch?v=WdwjaVWjx2I", duracion: "03:35" },
+    { titulo: "Cómo Operan las Granjas de Trolls", url: "https://www.youtube.com/watch?v=Ofo7tSaSA1M", duracion: "08:19" },
+    { titulo: "Deepfakes: La Nueva Amenaza", url: "https://www.youtube.com/watch?v=vnu2bw_mlm8&t=7s", duracion: "06:31" },
+    { titulo: "Defendiendo la Democracia Digital", url: "https://www.youtube.com/watch?v=fHFK9qOyQ5A", duracion: "01:47" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-3-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -366,10 +366,10 @@ const tema7 = {
     ]
   },
   videos: [
-    { titulo: "Ética Hacker Explicada", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v25", duracion: "13:30" },
-    { titulo: "White Hat vs. Black Hat", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v26", duracion: "11:45" },
-    { titulo: "Cómo Convertirse en Hacker Ético", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v27", duracion: "18:20" },
-    { titulo: "La Historia de Kevin Mitnick", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v28", duracion: "15:10" }
+    { titulo: "Ética Hacker Explicada", url: "https://www.youtube.com/watch?v=ncMk42EmKV8", duracion: "07:26" },
+    { titulo: "White Hat vs. Black Hat", url: "https://www.youtube.com/watch?v=EJsjnKsWnw8", duracion: "03:02" },
+    { titulo: "Cómo Convertirse en Hacker Ético", url: "https://www.youtube.com/watch?v=UZS_OpxR1EU", duracion: "49:35" },
+    { titulo: "La Historia de Kevin Mitnick", url: "https://www.youtube.com/watch?v=0X0pDsglgno", duracion: "34:17" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-3-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -419,10 +419,10 @@ const tema8 = {
     ]
   },
   videos: [
-    { titulo: "El Futuro del Trabajo con IA", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v29", duracion: "16:30" },
-    { titulo: "Gig Economy: ¿Oportunidad o Explotación?", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v30", duracion: "14:45" },
-    { titulo: "Derecho a la Desconexión Digital", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v31", duracion: "11:20" },
-    { titulo: "Vigilancia Laboral: Límites Éticos", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v32", duracion: "13:10" }
+    { titulo: "El Futuro del Trabajo con IA", url: "https://www.youtube.com/watch?v=Kv1V7INGO7w", duracion: "--:--" },
+    { titulo: "Gig Economy: ¿Oportunidad o Explotación?", url: "https://www.youtube.com/watch?v=sd96j4RLp4g", duracion: "35:08" },
+    { titulo: "Derecho a la Desconexión Digital", url: "https://www.youtube.com/watch?v=HETjp6RvqpU", duracion: "20:26" },
+    { titulo: "Vigilancia Laboral: Límites Éticos", url: "https://www.youtube.com/watch?v=gv0Q2KkjcUc&t=55s", duracion: "01:28" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-3-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -472,10 +472,10 @@ const tema9 = {
     ]
   },
   videos: [
-    { titulo: "Colonialismo de Datos Explicado", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v33", duracion: "15:30" },
-    { titulo: "Soberanía Digital en Latinoamérica", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v34", duracion: "18:45" },
-    { titulo: "Big Tech y el Poder Global", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v35", duracion: "14:20" },
-    { titulo: "Datos como Recurso Estratégico", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v36", duracion: "12:10" }
+    { titulo: "Colonialismo de Datos Explicado", url: "https://www.youtube.com/watch?v=WLz9xWBZ7Zs", duracion: "05:32" },
+    { titulo: "Soberanía Digital en Latinoamérica", url: "https://www.youtube.com/watch?v=WEpz0rR2C6c", duracion: "01:32" },
+    { titulo: "Big Tech y el Poder Global", url: "https://www.youtube.com/watch?v=A3cGMNxRNJ0", duracion: "42:26" },
+    { titulo: "Datos como Recurso Estratégico", url: "https://www.youtube.com/watch?v=PhD-GkgLlt8", duracion: "16:45" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-3-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -525,10 +525,10 @@ const tema10 = {
     ]
   },
   videos: [
-    { titulo: "El Futuro de la Ciudadanía Digital", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v37", duracion: "16:30" },
-    { titulo: "Pacto Digital Global de la ONU", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v38", duracion: "14:45" },
-    { titulo: "Derechos Digitales para el Futuro", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v39", duracion: "12:20" },
-    { titulo: "Construyendo una Ética Tech Global", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v40", duracion: "18:10" }
+    { titulo: "El Futuro de la Ciudadanía Digital", url: "https://www.youtube.com/watch?v=7L2xdReZysQ", duracion: "05:40" },
+    { titulo: "Pacto Digital Global", url: "https://www.youtube.com/watch?v=V5wT0VRC9_U", duracion: "02:59" },
+    { titulo: "Derechos Digitales para el Futuro", url: "https://www.youtube.com/watch?v=BLByhLTsE8c", duracion: "01:27" },
+    { titulo: "Construyendo una Ética Tech Global", url: "https://www.youtube.com/watch?v=SroXRSCF4CM", duracion: "07:35" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-3-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
