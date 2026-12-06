@@ -48,10 +48,10 @@ const tema1 = {
     ]
   },
   videos: [
-    { titulo: "¿Qué es la Ciudadanía Digital?", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t1_v1", duracion: "08:30" },
-    { titulo: "Netiqueta: Reglas de Oro", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t1_v2", duracion: "06:15" },
-    { titulo: "Comunicación Efectiva en el Trabajo", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t1_v3", duracion: "10:20" },
-    { titulo: "Ética en Redes Sociales", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t1_v4", duracion: "09:45" }
+    { titulo: "¿Qué es la Ciudadanía Digital?", url: "https://www.youtube.com/watch?v=QAiN164WQ-o", duracion: "02:01" },
+    { titulo: "Netiqueta: Reglas de Oro", url: "https://www.youtube.com/watch?v=SrDvQCcNwWQ", duracion: "05:29" },
+    { titulo: "Comunicación Efectiva en el Trabajo", url: "https://www.youtube.com/watch?v=aCnm_sHE0UA", duracion: "00:53" },
+    { titulo: "Ética en Redes Sociales", url: "https://www.youtube.com/watch?v=NI68FYGyinQ", duracion: "03:12" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-1-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -100,10 +100,10 @@ const tema2 = {
     ]
   },
   videos: [
-    { titulo: "Tu Huella Digital Explicada", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v1", duracion: "07:30" },
-    { titulo: "Cómo Limpiar tu Identidad Digital", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v2", duracion: "11:20" },
-    { titulo: "Marca Personal para Estudiantes", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v3", duracion: "09:45" },
-    { titulo: "Privacidad en Internet", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v4", duracion: "08:15" }
+    { titulo: "Tu Huella Digital Explicada", url: "https://www.youtube.com/watch?v=fLKPsy2_2Og&t=23s", duracion: "02:47" },
+    { titulo: "Cómo Limpiar tu Identidad Digital", url: "https://www.youtube.com/watch?v=wNPnkwyzi7E", duracion: "08:51" },
+    { titulo: "Marca Personal para Estudiantes", url: "https://www.youtube.com/watch?v=KHAtUSdO7lU", duracion: "14:10" },
+    { titulo: "Privacidad en Internet", url: "https://www.youtube.com/watch?v=CXmjnNoDrTI", duracion: "03:16" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-1-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -153,10 +153,10 @@ const tema3 = {
     ]
   },
   videos: [
-    { titulo: "¿Qué es el Ciberacoso?", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v1", duracion: "06:45" },
-    { titulo: "Grooming: Cómo Proteger a los Menores", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v2", duracion: "09:30" },
-    { titulo: "Cómo Denunciar en Ecuador", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v3", duracion: "08:15" },
-    { titulo: "Salud Mental y Redes Sociales", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t3_v4", duracion: "11:20" }
+    { titulo: "¿Qué es el Ciberacoso?", url: "https://www.youtube.com/watch?v=E235oRqubv4", duracion: "03:52" },
+    { titulo: "Grooming: Cómo Proteger a los Menores", url: "https://www.youtube.com/watch?v=Pa2ttVRA-xU", duracion: "03:21" },
+    { titulo: "Cómo Denunciar en Ecuador", url: "https://www.youtube.com/watch?v=e7Xn5t9KWEY", duracion: "03:25" },
+    { titulo: "Salud Mental y Redes Sociales", url: "https://www.youtube.com/watch?v=WqUML62md8w", duracion: "03:01" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-1-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -205,10 +205,10 @@ const tema4 = {
     ]
   },
   videos: [
-    { titulo: "Propiedad Intelectual Explicada", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t4_v1", duracion: "08:00" },
-    { titulo: "Cómo Funcionan las Licencias Creative Commons", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t4_v2", duracion: "06:30" },
-    { titulo: "Evitar el Plagio en Trabajos Académicos", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t4_v3", duracion: "10:15" },
-    { titulo: "Software Libre vs. Código Cerrado", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t4_v4", duracion: "12:40" }
+    { titulo: "Propiedad Intelectual Explicada", url: "https://www.youtube.com/watch?v=NgfJQ2zmcD4", duracion: "05:44" },
+    { titulo: "Cómo Funcionan las Licencias Creative Commons", url: "https://www.youtube.com/watch?v=dAfkDSRBfZU", duracion: "05:27" },
+    { titulo: "Evitar el Plagio en Trabajos Académicos", url: "https://www.youtube.com/watch?v=rqC38gAcrbQ", duracion: "02:43" },
+    { titulo: "Software libre vs Código abierto", url: "https://www.youtube.com/watch?v=pRbs3xTltqA", duracion: "14:10" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-1-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -255,10 +255,10 @@ const tema5 = {
     ]
   },
   videos: [
-    { titulo: "Ley de Protección de Datos Ecuador Explicada", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t5_v1", duracion: "12:30" },
-    { titulo: "Derechos ARCO Paso a Paso", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t5_v2", duracion: "09:15" },
-    { titulo: "Privacidad por Diseño en Software", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t5_v3", duracion: "11:40" },
-    { titulo: "Multas y Sanciones en la LOPDP", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t5_v4", duracion: "08:20" }
+    { titulo: "Ley de Protección de Datos Ecuador Explicada", url: "https://www.youtube.com/watch?v=UsCjfdavInE&t=15s", duracion: "03:01" },
+    { titulo: "Derechos ARCO Paso a Paso", url: "https://www.youtube.com/watch?v=Te7BVhB0QSA", duracion: "01:21" },
+    { titulo: "Privacidad por Diseño en Software", url: "https://www.youtube.com/watch?v=QG5e6aPFzM8", duracion: "2:21:16" },
+    { titulo: "Multas y Sanciones en la LOPDP", url: "https://www.youtube.com/watch?v=Tv3JdgDWPhI", duracion: "01:44" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-1-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -309,10 +309,10 @@ const tema6 = {
     ]
   },
   videos: [
-    { titulo: "Delitos Informáticos en el COIP", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t6_v1", duracion: "14:20" },
-    { titulo: "Diferencia entre Hacking Ético y Delito", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t6_v2", duracion: "10:15" },
-    { titulo: "Ciberacoso y Grooming: Marco Legal", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t6_v3", duracion: "09:30" },
-    { titulo: "Cadena de Custodia de Evidencia Digital", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t6_v4", duracion: "12:45" }
+    { titulo: "Delitos Informáticos en el COIP", url: "https://www.youtube.com/watch?v=Baw006aZdHI", duracion: "05:40" },
+    { titulo: "Diferencia entre Hacking Ético y Delito", url: "https://www.youtube.com/watch?v=J5mUzc6rQOo", duracion: "10:34" },
+    { titulo: "Ciberacoso y Grooming: Marco Legal", url: "https://www.youtube.com/watch?v=yTL5luduppo", duracion: "02:36" },
+    { titulo: "Cadena de Custodia de Evidencia Digital", url: "https://www.youtube.com/watch?v=kVoY3w_dpkI", duracion: "05:08" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-1-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -362,10 +362,10 @@ const tema7 = {
     ]
   },
   videos: [
-    { titulo: "Cómo Detectar Fake News", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t7_v1", duracion: "08:45" },
-    { titulo: "Pensamiento Crítico en la Era Digital", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t7_v2", duracion: "11:20" },
-    { titulo: "Deepfakes: La Nueva Amenaza", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t7_v3", duracion: "09:30" },
-    { titulo: "Herramientas de Verificación de Datos", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t7_v4", duracion: "10:15" }
+    { titulo: "Cómo Detectar Fake News", url: "https://www.youtube.com/watch?v=UpkuaidCRUM", duracion: "01:12" },
+    { titulo: "Pensamiento Crítico en la Era Digital", url: "https://www.youtube.com/watch?v=i-htv81L04g", duracion: "08:10" },
+    { titulo: "Deepfakes: La Nueva Amenaza", url: "https://www.youtube.com/watch?v=vnu2bw_mlm8", duracion: "06:31" },
+    { titulo: "Herramientas de Verificación de Datos", url: "https://www.youtube.com/watch?v=yW4-q6I53kE", duracion: "01:55" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-1-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -414,10 +414,10 @@ const tema8 = {
     ]
   },
   videos: [
-    { titulo: "Cómo Crear Contraseñas Inhackeables", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t8_v1", duracion: "07:30" },
-    { titulo: "Phishing: Cómo No Caer en la Trampa", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t8_v2", duracion: "09:15" },
-    { titulo: "Configurar 2FA en Todas Tus Cuentas", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t8_v3", duracion: "11:40" },
-    { titulo: "Ingeniería Social Explicada", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t8_v4", duracion: "10:20" }
+    { titulo: "Cómo Crear Contraseñas Inhackeables", url: "https://www.youtube.com/watch?v=GaZxT9P2tX0&t=14s", duracion: "04:02" },
+    { titulo: "Phishing: Cómo No Caer en la Trampa", url: "https://www.youtube.com/watch?v=UuuAlP7ay6U", duracion: "04:47" },
+    { titulo: "Configurar 2FA en Todas Tus Cuentas", url: "https://www.youtube.com/watch?v=dzLMCjwQf1c", duracion: "05:38" },
+    { titulo: "Ingeniería Social Explicada", url: "https://www.youtube.com/watch?v=PN0j35dbG-8", duracion: "04:38" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-1-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -466,10 +466,10 @@ const tema9 = {
     ]
   },
   videos: [
-    { titulo: "¿Qué es la Green IT?", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t9_v1", duracion: "08:15" },
-    { titulo: "El Problema de la Basura Electrónica", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t9_v2", duracion: "12:30" },
-    { titulo: "Cómo Hacer tu PC más Eficiente Energéticamente", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t9_v3", duracion: "09:45" },
-    { titulo: "Tecnología y Objetivos de Desarrollo Sostenible", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t9_v4", duracion: "11:20" }
+    { titulo: "¿Qué es la Green IT?", url: "https://www.youtube.com/watch?v=dz7633sod6U", duracion: "01:26" },
+    { titulo: "El Problema de la Basura Electrónica", url: "https://www.youtube.com/watch?v=TgPko3EWzXw&t=9s", duracion: "07:06" },
+    { titulo: "Cómo Hacer tu PC más Eficiente Energéticamente", url: "https://www.youtube.com/watch?v=S-wuQBHx9Nw", duracion: "03:34" },
+    { titulo: "Tecnología y Objetivos de Desarrollo Sostenible", url: "https://www.youtube.com/watch?v=ndyBxSTqlPM", duracion: "01:26" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-1-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -518,10 +518,10 @@ const tema10 = {
     ]
   },
   videos: [
-    { titulo: "Ética en la Inteligencia Artificial", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t10_v1", duracion: "13:45" },
-    { titulo: "Sesgos Algorítmicos Explicados", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t10_v2", duracion: "10:20" },
-    { titulo: "El Futuro del Trabajo con IA", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t10_v3", duracion: "15:30" },
-    { titulo: "Regulación de la IA en el Mundo", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t10_v4", duracion: "11:15" }
+    { titulo: "Ética en la Inteligencia Artificial", url: "https://www.youtube.com/watch?v=QWFUaDfg0Ks", duracion: "02:11" },
+    { titulo: "Sesgos Algorítmicos Explicados", url: "https://www.youtube.com/watch?v=nkOPXgpWS9w", duracion: "01:53" },
+    { titulo: "El Futuro del Trabajo con IA", url: "https://www.youtube.com/watch?v=yfdtMx94IJ8", duracion: "02:19" },
+    { titulo: "Regulación de la IA en el Mundo", url: "https://www.youtube.com/watch?v=tygi-TDuQCs", duracion: "06:13" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-1-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };

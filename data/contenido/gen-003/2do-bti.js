@@ -48,10 +48,10 @@ const tema1 = {
     ]
   },
   videos: [
-    { titulo: "Cómo Funcionan los Algoritmos de Redes Sociales", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v1", duracion: "12:30" },
-    { titulo: "Configurar Privacidad en Facebook e Instagram", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v2", duracion: "15:20" },
-    { titulo: "Qué Datos Recopila TikTok de Ti", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v3", duracion: "10:45" },
-    { titulo: "El Costo Real de las Redes Sociales Gratis", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v4", duracion: "14:15" }
+    { titulo: "Cómo Funcionan los Algoritmos de Redes Sociales", url: "https://www.youtube.com/watch?v=uuCunODhySY", duracion: "01:35" },
+    { titulo: "Configurar Privacidad en Facebook e Instagram", url: "https://www.youtube.com/watch?v=oMYhyz0Mvyc", duracion: "06:53" },
+    { titulo: "Qué Datos Recopila TikTok de Ti", url: "https://www.youtube.com/watch?v=g6_7saoRF0M", duracion: "04:36" },
+    { titulo: "El Costo Real de las Redes Sociales Gratis", url: "https://www.youtube.com/watch?v=Pl3IS7Yq_Rk", duracion: "05:39" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-2-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -101,10 +101,10 @@ const tema2 = {
     ]
   },
   videos: [
-    { titulo: "Cómo Comprar Seguro en Internet", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v5", duracion: "11:30" },
-    { titulo: "Derechos del Consumidor Digital en Ecuador", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v6", duracion: "14:20" },
-    { titulo: "Cómo Identificar Tiendas Falsas", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v7", duracion: "09:45" },
-    { titulo: "Qué Hacer si Te Estafan Online", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v8", duracion: "12:15" }
+    { titulo: "Cómo Comprar Seguro en Internet", url: "https://www.youtube.com/watch?v=6GPbzwZVKcU", duracion: "05:18" },
+    { titulo: "Derechos del Consumidor Digital ", url: "https://www.youtube.com/watch?v=Ws8y8cgXo6k", duracion: "05:10" },
+    { titulo: "Cómo Identificar Tiendas Falsas", url: "https://www.youtube.com/watch?v=_BivuAGQ_h8", duracion: "02:15" },
+    { titulo: "Qué Hacer si Te Estafan Online", url: "https://www.youtube.com/watch?v=POhh7oHtGk0", duracion: "09:34" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-2-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -153,10 +153,10 @@ const tema3 = {
     ]
   },
   videos: [
-    { titulo: "Autenticación Multifactor Explicada", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v9", duracion: "10:30" },
-    { titulo: "Cómo Configurar 2FA en Todas Tus Cuentas", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v10", duracion: "15:45" },
-    { titulo: "Qué Hacer si Te Hackean", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v11", duracion: "12:20" },
-    { titulo: "Gestores de Contraseñas: Guía Completa", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v12", duracion: "14:10" }
+    { titulo: "Autenticación Multifactor Explicada", url: "https://www.youtube.com/watch?v=xkxYPon37eY", duracion: "01:36" },
+    { titulo: "Cómo Configurar 2FA en Todas Tus Cuentas", url: "https://www.youtube.com/watch?v=HbXkBq-HGp0", duracion: "02:21" },
+    { titulo: "Qué Hacer si Te Hackean", url: "https://www.youtube.com/watch?v=Z_FwjFi5wSY", duracion: "13:09" },
+    { titulo: "Gestores de Contraseñas: Guía Completa", url: "https://www.youtube.com/watch?v=8pVgkI9-dx8", duracion: "10:33" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-2-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -206,10 +206,10 @@ const tema4 = {
     ]
   },
   videos: [
-    { titulo: "Gobierno Electrónico en Ecuador", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v13", duracion: "13:30" },
-    { titulo: "Cómo Hacer Trámites en Línea", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v14", duracion: "16:20" },
-    { titulo: "Estonia: El País Más Digital del Mundo", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v15", duracion: "18:45" },
-    { titulo: "Votación Digital: ¿Segura o Riesgosa?", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v16", duracion: "14:10" }
+    { titulo: "Gobierno Electrónico en Ecuador", url: "https://www.youtube.com/watch?v=zpXYuBEJEe0", duracion: "02:58" },
+    { titulo: "Cómo Hacer Trámites en Línea", url: "https://www.youtube.com/watch?v=Fc4CgnExDKs&t=15s", duracion: "02:15" },
+    { titulo: "Estonia: El País Más Digital del Mundo", url: "https://www.youtube.com/watch?v=wY_vIJ159Vw&t=47s", duracion: "10:24" },
+    { titulo: "Votación Digital: ¿Segura o Riesgosa?", url: "https://www.youtube.com/watch?v=BkpzmSw7WoM", duracion: "09:31" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-2-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -259,10 +259,10 @@ const tema5 = {
     ]
   },
   videos: [
-    { titulo: "Periodismo Digital en la Era de Internet", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v17", duracion: "14:30" },
-    { titulo: "Libertad de Expresión y sus Límites", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v18", duracion: "12:45" },
-    { titulo: "Cómo Identificar Periodismo de Calidad", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v19", duracion: "11:20" },
-    { titulo: "El Rol del Fact-Checking", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v20", duracion: "09:15" }
+    { titulo: "Periodismo Digital en la Era de Internet", url: "https://www.youtube.com/watch?v=MYo77gdL0O0", duracion: "06:44" },
+    { titulo: "Libertad de Expresión y sus Límites", url: "https://www.youtube.com/watch?v=IAII_isit4M", duracion: "02:10" },
+    { titulo: "Cómo Identificar Periodismo de Calidad", url: "https://www.youtube.com/watch?v=em4OPUvn27s", duracion: "02:14" },
+    { titulo: "El Rol del Fact-Checking", url: "https://www.youtube.com/watch?v=rw0hG53SKH0", duracion: "04:40" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-2-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -312,10 +312,10 @@ const tema6 = {
     ]
   },
   videos: [
-    { titulo: "Derechos de Autor en Internet Explicados", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v21", duracion: "13:30" },
-    { titulo: "Creative Commons: Cómo Usar Contenido Legalmente", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v22", duracion: "11:45" },
-    { titulo: "Fair Use: Cuándo Puedes Usar Contenido Protegido", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v23", duracion: "14:20" },
-    { titulo: "Copyright en YouTube: Reclamaciones y Disputas", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v24", duracion: "10:15" }
+    { titulo: "Derechos de Autor en Internet Explicados", url: "https://www.youtube.com/watch?v=EOyt8Cq_agU", duracion: "02:55" },
+    { titulo: "Creative Commons: Cómo Usar Contenido Legalmente", url: "https://www.youtube.com/watch?v=ZEMFaRl-GE8&t=97s", duracion: "09:29" },
+    { titulo: "Fair Use: Cuándo Puedes Usar Contenido Protegido", url: "https://www.youtube.com/watch?v=0gLNwp9RedY", duracion: "05:59" },
+    { titulo: "Copyright en YouTube: Reclamaciones y Disputas", url: "https://www.youtube.com/watch?v=8TpYyN5BqqA", duracion: "12:44" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-2-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -365,10 +365,10 @@ const tema7 = {
     ]
   },
   videos: [
-    { titulo: "Vigilancia Masiva Explicada", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v25", duracion: "16:30" },
-    { titulo: "Edward Snowden y la NSA", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v26", duracion: "14:45" },
-    { titulo: "Cómo Proteger tu Privacidad Online", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v27", duracion: "12:20" },
-    { titulo: "VPN, Tor y Herramientas de Privacidad", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v28", duracion: "18:15" }
+    { titulo: "Vigilancia Masiva Explicada", url: "https://www.youtube.com/watch?v=kFpF3Uv0H_k", duracion: "10:19" },
+    { titulo: "Edward Snowden y la NSA", url: "https://www.youtube.com/watch?v=pegl53Yooj0", duracion: "29:08" },
+    { titulo: "Cómo Proteger tu Privacidad Online", url: "https://www.youtube.com/watch?v=NvG3_g-8eHM", duracion: "30:21" },
+    { titulo: "VPN, Tor y Herramientas de Privacidad", url: "https://www.youtube.com/watch?v=B98fTiL5Jfw", duracion: "18:27" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-2-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -418,10 +418,10 @@ const tema8 = {
     ]
   },
   videos: [
-    { titulo: "Ética en el Desarrollo de Software", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v29", duracion: "15:30" },
-    { titulo: "Sesgos Algorítmicos: El Problema Invisible", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v30", duracion: "12:45" },
-    { titulo: "Privacidad por Diseño en Desarrollo", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v31", duracion: "14:20" },
-    { titulo: "Responsabilidad del Desarrollador", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v32", duracion: "11:15" }
+    { titulo: "Ética en el Desarrollo de Software", url: "https://www.youtube.com/watch?v=hx7prbm1-cw", duracion: "06:03" },
+    { titulo: "Sesgos Algorítmicos: El Problema Invisible", url: "https://www.youtube.com/watch?v=PxYA2NLVdbc&t=8s", duracion: "04:17" },
+    { titulo: "Privacidad por Diseño en Desarrollo", url: "https://www.youtube.com/watch?v=QG5e6aPFzM8&t=5s", duracion: "--:--" },
+    { titulo: "Responsabilidad del Desarrollador", url: "https://www.youtube.com/watch?v=EE0AEyOjPq0", duracion: "01:19" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-2-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -471,10 +471,10 @@ const tema9 = {
     ]
   },
   videos: [
-    { titulo: "Accesibilidad Web Explicada", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v33", duracion: "13:30" },
-    { titulo: "WCAG: Estándares de Accesibilidad", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v34", duracion: "16:45" },
-    { titulo: "Cómo Diseñar para Discapacidad Visual", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v35", duracion: "11:20" },
-    { titulo: "Tecnología Asistiva: Lectores de Pantalla", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v36", duracion: "14:10" }
+    { titulo: "Accesibilidad Web Explicada", url: "https://www.youtube.com/watch?v=gQIKQO41pME", duracion: "02:20" },
+    { titulo: "WCAG: Estándares de Accesibilidad", url: "https://www.youtube.com/watch?v=j2NBcJjw1tQ", duracion: "50:31" },
+    { titulo: "Apps para personas con discapacidad visual", url: "https://www.youtube.com/watch?v=0r_VW0EP_a8", duracion: "02:40" },
+    { titulo: "Tecnología Asistiva: Lectores de Pantalla", url: "https://www.youtube.com/watch?v=i4gLepAgh8c", duracion: "03:40" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-2-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -523,10 +523,10 @@ const tema10 = {
     ]
   },
   videos: [
-    { titulo: "Futuro de la Regulación Digital", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v37", duracion: "15:30" },
-    { titulo: "Ley de IA de la Unión Europea Explicada", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v38", duracion: "18:45" },
-    { titulo: "Regulación de Criptomonedas en el Mundo", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v39", duracion: "12:20" },
-    { titulo: "Desafíos Legales del Metaverso", url: "https://www.youtube.com/watch?v=ejemplo_gen003_t2_v40", duracion: "14:10" }
+    { titulo: "Futuro de la Regulación Digital", url: "https://www.youtube.com/watch?v=5Izihr4BCbo&t=11s", duracion: "12:55" },
+    { titulo: "Ley de IA de la Unión Europea Explicada", url: "https://www.youtube.com/watch?v=QcG6TFA6Ysg", duracion: "04:25" },
+    { titulo: "Regulación de Criptomonedas en el Mundo", url: "https://www.youtube.com/watch?v=8ZQ7-qCWTrE", duracion: "14:16" },
+    { titulo: "Desafíos Legales del Metaverso", url: "https://www.youtube.com/watch?v=WzsTB5sz1sA", duracion: "02:43" }
   ],
   evaluacion: { bancoPreguntasId: "gen-003-1ero-trimestre-2-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
