@@ -90,10 +90,11 @@ FinProceso</pre>`
     ]
   },
   videos: [
-    { titulo: "Funciones en Programación Explicadas", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v1", duracion: "12:30" },
-    { titulo: "Funciones vs Procedimientos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v2", duracion: "09:15" },
-    { titulo: "Modularidad en PSeInt", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v3", duracion: "14:20" },
-    { titulo: "Primeros Pasos con Funciones", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v4", duracion: "11:45" }
+    { titulo: "Funciones en Programación Explicadas", url: "https://www.youtube.com/watch?v=XCHKaSNjoak", duracion: "08:07" },
+    { titulo: "Funciones", url: "https://www.youtube.com/watch?v=e5M-oF3ROt0", duracion: "12:10" },
+    { titulo: "Procedimientos", url: "https://www.youtube.com/watch?v=vo-J_q7Cwe4", duracion: "12:29" },
+    { titulo: "Modularidad en PSeInt", url: "https://www.youtube.com/watch?v=o-87vLU0hS8", duracion: "10:07" },
+    { titulo: "Primeros Pasos con Funciones", url: "https://www.youtube.com/watch?v=XnQPV8bnePg", duracion: "08:17" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-2-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -187,10 +188,10 @@ Escribir "Promedio: ", promedio;</pre>`
     ]
   },
   videos: [
-    { titulo: "Arreglos Unidimensionales Explicados", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v5", duracion: "15:20" },
-    { titulo: "Vectores en PSeInt", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v6", duracion: "12:45" },
-    { titulo: "Ejercicios con Arreglos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v7", duracion: "18:30" },
-    { titulo: "Arrays en Programación", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v8", duracion: "10:15" }
+    { titulo: "Arreglos Unidimensionales Explicados", url: "https://www.youtube.com/watch?v=T5UzSReL_6k", duracion: "04:56" },
+    { titulo: "Vectores en PSeInt", url: "https://www.youtube.com/watch?v=F3fdlR1qu_g", duracion: "10:39" },
+    { titulo: "Ejercicios con Arreglos", url: "https://www.youtube.com/watch?v=ywVUXaQ1N8s&list=PLaxZkGlLWHGU8Es_SDHr8sLkxDUVPTz_N", duracion: "16:22" },
+    { titulo: "Arrays en Programación", url: "https://www.youtube.com/watch?v=OHwl0RO4bac", duracion: "06:35" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-2-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -280,10 +281,10 @@ FinPara</pre>`
     ]
   },
   videos: [
-    { titulo: "Matrices en Programación", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v9", duracion: "14:30" },
-    { titulo: "Arreglos Bidimensionales Explicados", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v10", duracion: "11:20" },
-    { titulo: "Ejercicios con Matrices", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v11", duracion: "16:45" },
-    { titulo: "Matrices en PSeInt", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v12", duracion: "13:10" }
+    { titulo: "Matrices en Programación", url: "https://www.youtube.com/watch?v=twRXsDm2FUo", duracion: "05:40" },
+    { titulo: "Arreglos Bidimensionales Explicados", url: "https://www.youtube.com/watch?v=3mC6u0u-CwY", duracion: "21:31" },
+    { titulo: "Ejercicios con Matrices", url: "https://www.youtube.com/watch?v=N5EbmAEb8tw", duracion: "12:17" },
+    { titulo: "Matrices en PSeInt", url: "https://www.youtube.com/watch?v=aWnDSKp8ZQk", duracion: "10:42" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-2-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -377,10 +378,10 @@ FinProceso</pre>`
     ]
   },
   videos: [
-    { titulo: "Strings en Programación", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v13", duracion: "10:30" },
-    { titulo: "Manipulación de Cadenas", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v14", duracion: "13:15" },
-    { titulo: "Funciones de Texto", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v15", duracion: "11:40" },
-    { titulo: "Ejercicios con Strings", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v16", duracion: "15:20" }
+    { titulo: "Strings en Programación", url: "https://www.youtube.com/watch?v=Pr-9wkSJDJk", duracion: "05:39" },
+    { titulo: "Manipulación de Cadenas", url: "https://www.youtube.com/watch?v=1CDE1pdVDGw", duracion: "28:29" },
+    { titulo: "Funciones de Texto", url: "https://www.youtube.com/watch?v=2pE0dV_45po", duracion: "21:33" },
+    { titulo: "Ejercicios con Strings", url: "https://www.youtube.com/watch?v=b28WIUn4SYk", duracion: "32:55" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-2-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -466,10 +467,10 @@ Escribir clase[1].promedio;</pre>`
     ]
   },
   videos: [
-    { titulo: "Registros en Programación", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v17", duracion: "12:00" },
-    { titulo: "Structs y Records", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v18", duracion: "10:30" },
-    { titulo: "Tipos de Datos Compuestos", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v19", duracion: "14:15" },
-    { titulo: "Ejercicios con Registros", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v20", duracion: "16:40" }
+    { titulo: "Registros en Programación", url: "https://www.youtube.com/watch?v=P4zt9CKzsiE", duracion: "10:29" },
+    { titulo: "Structs y Records", url: "https://www.youtube.com/watch?v=zQS29AD7epQ", duracion: "05:28" },
+    { titulo: "Tipos de Datos Compuestos", url: "https://www.youtube.com/watch?v=su135A2Sg3g", duracion: "05:40" },
+    { titulo: "Ejercicios con Registros", url: "https://www.youtube.com/watch?v=iQZJh33QQlQ", duracion: "54:07" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-2-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -571,10 +572,10 @@ FinProceso</pre>`
     ]
   },
   videos: [
-    { titulo: "Búsqueda Lineal Explicada", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v21", duracion: "08:30" },
-    { titulo: "Búsqueda Binaria Paso a Paso", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v22", duracion: "12:15" },
-    { titulo: "Comparación de Algoritmos de Búsqueda", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v23", duracion: "10:45" },
-    { titulo: "Ejercicios de Búsqueda", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v24", duracion: "14:20" }
+    { titulo: "Búsqueda Lineal Explicada", url: "https://www.youtube.com/watch?v=0SSkMnP-3IQ", duracion: "21:54" },
+    { titulo: "Búsqueda Binaria Paso a Paso", url: "https://www.youtube.com/watch?v=L7BPRzPzZtY&t=42s", duracion: "04:25" },
+    { titulo: "Comparación de Algoritmos de Búsqueda", url: "https://www.youtube.com/watch?v=HmUpRHn31FU", duracion: "04:09" },
+    { titulo: "Ejercicios de Búsqueda", url: "https://www.youtube.com/watch?v=Hppz41HGFxo", duracion: "09:30" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-2-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -660,10 +661,10 @@ Paso 3: [1, 2, 3, 5, 8]  ✓ Ordenado</pre>`
     ]
   },
   videos: [
-    { titulo: "Bubble Sort Visualizado", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v25", duracion: "07:30" },
-    { titulo: "Selection Sort Explicado", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v26", duracion: "09:15" },
-    { titulo: "Insertion Sort Paso a Paso", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v27", duracion: "10:40" },
-    { titulo: "Comparación de Algoritmos de Ordenamiento", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v28", duracion: "13:20" }
+    { titulo: "Bubble Sort Visualizado", url: "https://www.youtube.com/watch?v=pqZ04TT15PQ", duracion: "07:01" },
+    { titulo: "Selection Sort Explicado", url: "https://www.youtube.com/watch?v=Lt8TpRPPRJ0", duracion: "03:21" },
+    { titulo: "Insertion Sort Paso a Paso", url: "https://www.youtube.com/watch?v=6GU6AGEWYJY", duracion: "10:04" },
+    
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-2-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -764,10 +765,10 @@ FinFuncion</pre>`
     ]
   },
   videos: [
-    { titulo: "Recursividad Explicada Fácil", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v29", duracion: "11:30" },
-    { titulo: "Factorial Recursivo", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v30", duracion: "08:45" },
-    { titulo: "Fibonacci con Recursión", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v31", duracion: "10:20" },
-    { titulo: "Recursión vs Iteración", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v32", duracion: "12:15" }
+    { titulo: "Recursividad Explicada Fácil", url: "https://www.youtube.com/watch?v=YwRjEOFxvO0", duracion: "12:03" },
+    { titulo: "Factorial Recursivo", url: "https://www.youtube.com/watch?v=LbUywePdG4I", duracion: "02:39" },
+    { titulo: "Fibonacci con Recursión", url: "https://www.youtube.com/watch?v=4_3zoM_J_Vw", duracion: "03:15" },
+    { titulo: "Recursión vs Iteración", url: "https://www.youtube.com/watch?v=B2lPfMDZTVI", duracion: "08:34" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-2-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -863,10 +864,10 @@ FinIntentar</pre>`
     ]
   },
   videos: [
-    { titulo: "Validación de Datos en Programación", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v33", duracion: "10:30" },
-    { titulo: "Manejo de Errores y Excepciones", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v34", duracion: "13:15" },
-    { titulo: "Programación Defensiva", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v35", duracion: "11:40" },
-    { titulo: "Errores Comunes en Principiantes", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v36", duracion: "09:20" }
+    { titulo: "Validación de Datos en Programación", url: "https://www.youtube.com/watch?v=V-24-Wj7AMI", duracion: "11:41" },
+    { titulo: "Manejo de Excepciones", url: "https://www.youtube.com/watch?v=njd0bZiQDm0", duracion: "05:22" },
+    { titulo: "Programación Defensiva", url: "https://www.youtube.com/watch?v=Fu0-H1tm7eo", duracion: "06:31" },
+    { titulo: "Errores Comunes en Principiantes", url: "https://www.youtube.com/watch?v=eJwRBaJpa3I", duracion: "08:29" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-2-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
@@ -977,10 +978,10 @@ else:
     ]
   },
   videos: [
-    { titulo: "Python para Principiantes", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v37", duracion: "20:00" },
-    { titulo: "De PSeInt a Python", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v38", duracion: "15:30" },
-    { titulo: "Tu Primer Programa en Python", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v39", duracion: "12:45" },
-    { titulo: "Instalación y Configuración de Python", url: "https://www.youtube.com/watch?v=ejemplo_gen002_t2_v40", duracion: "10:20" }
+    { titulo: "Python para Principiantes", url: "https://www.youtube.com/watch?v=_6N18g3ewnw&t=6s", duracion: "13:58" },
+    { titulo: "De PSeInt a Python", url: "https://www.youtube.com/watch?v=DhDMjQML4fw", duracion: "07:06" },
+    { titulo: "Tu Primer Programa en Python", url: "https://www.youtube.com/watch?v=lQy2urna3lA", duracion: "04:27" },
+    { titulo: "Instalación y Configuración de Python", url: "https://www.youtube.com/watch?v=xd_0RN2SyfI&t=46s", duracion: "04:43" }
   ],
   evaluacion: { bancoPreguntasId: "gen-002-1ero-trimestre-2-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
 };
