@@ -56,10 +56,10 @@ export const temasEsp001_3ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "¿Qué es la Nube? Explicación para principiantes", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v1_1", duracion: "12:30" },
-      { titulo: "IaaS, PaaS y SaaS explicados con ejemplos", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v1_2", duracion: "14:45" },
-      { titulo: "Nube Pública vs. Privada vs. Híbrida", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v1_3", duracion: "11:20" },
-      { titulo: "Ventajas y desventajas de migrar a la nube", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v1_4", duracion: "13:15" }
+      { titulo: "¿Qué es la Nube? Explicación para principiantes", url: "https://www.youtube.com/watch?v=h4Af5bbFAq0", duracion: "22:45" },
+      { titulo: "IaaS, PaaS y SaaS explicados con ejemplos", url: "https://www.youtube.com/watch?v=VR8aXePkQ5M&t=66s", duracion: "06:36" },
+      { titulo: "Nube Pública vs. Privada vs. Híbrida", url: "https://www.youtube.com/watch?v=d120LXYABWE&t=14s", duracion: "05:39" },
+      { titulo: "Ventajas y desventajas de migrar a la nube", url: "https://www.youtube.com/watch?v=P6us8vT2PIo&t=47s", duracion: "03:06" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-2-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -115,10 +115,10 @@ export const temasEsp001_3ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "AWS vs Azure vs Google Cloud: ¿Cuál elegir?", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v2_1", duracion: "16:30" },
-      { titulo: "Recorrido por la consola de AWS para principiantes", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v2_2", duracion: "18:45" },
-      { titulo: "Servicios principales de Azure explicados", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v2_3", duracion: "14:20" },
-      { titulo: "Cómo evitar cargos inesperados en la nube", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v2_4", duracion: "11:15" }
+      { titulo: "AWS vs Azure vs Google Cloud: ¿Cuál elegir?", url: "https://www.youtube.com/watch?v=oK1bdIHMCQo&t=11s", duracion: "16:14" },
+      { titulo: "Recorrido por la consola de AWS para principiantes", url: "https://www.youtube.com/watch?v=C8v31uF1n5Q", duracion: "22:43" },
+      { titulo: "Servicios principales de Azure explicados", url: "https://www.youtube.com/watch?v=dQFIvM2x-nE&t=42s", duracion: "18:56" },
+      { titulo: "Cómo evitar cargos inesperados en la nube", url: "https://www.youtube.com/watch?v=I-bZvQlmN6I", duracion: "24:13" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-2-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -175,10 +175,10 @@ export const temasEsp001_3ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "¿Qué es Infraestructura como Código (IaC)?", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v3_1", duracion: "14:30" },
-      { titulo: "Ansible para principiantes: tu primer Playbook", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v3_2", duracion: "18:45" },
-      { titulo: "Terraform explicado: crea infraestructura en AWS", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v3_3", duracion: "20:20" },
-      { titulo: "Ansible vs. Terraform: ¿Cuándo usar cada uno?", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v3_4", duracion: "12:15" }
+      { titulo: "¿Qué es Infraestructura como Código (IaC)?", url: "https://www.youtube.com/watch?v=pKQKZGQ4XmE", duracion: "01:14" },
+      { titulo: "Ansible para principiantes: tu primer Playbook", url: "https://www.youtube.com/watch?v=nc4p5HLqybw", duracion: "05:44" },
+      { titulo: "Terraform explicado: crea infraestructura en AWS", url: "https://www.youtube.com/watch?v=1XvmcKT0DXo", duracion: "49:53" },
+      { titulo: "Ansible vs. Terraform: ¿Cuándo usar cada uno?", url: "https://www.youtube.com/watch?v=bFXTB77M-9Y", duracion: "08:32" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-2-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -234,10 +234,10 @@ export const temasEsp001_3ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Alta Disponibilidad explicada con ejemplos", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v4_1", duracion: "15:30" },
-      { titulo: "Configurar Nginx como Balanceador de Carga", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v4_2", duracion: "18:45" },
-      { titulo: "HAProxy: Balanceo de carga avanzado", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v4_3", duracion: "16:20" },
-      { titulo: "Arquitecturas Active-Active vs Active-Passive", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v4_4", duracion: "12:15" }
+      { titulo: "Alta Disponibilidad explicada con ejemplos", url: "https://www.youtube.com/watch?v=G5_Spn7zNd4", duracion: "09:33" },
+      { titulo: "Configurar Nginx como Balanceador de Carga", url: "https://www.youtube.com/watch?v=xJ7BKnZbwCU", duracion: "08:14" },
+      { titulo: "HAProxy: Balanceo de carga avanzado", url: "https://www.youtube.com/watch?v=7ljiOD6MbLA", duracion: "05:21" },
+      { titulo: "Arquitecturas Active-Active vs Active-Passive", url: "https://www.youtube.com/watch?v=d-Bfi5qywFo", duracion: "11:46" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-2-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -293,10 +293,10 @@ export const temasEsp001_3ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Plan de Recuperación ante Desastres (DRP) explicado", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v5_1", duracion: "16:30" },
-      { titulo: "RTO y RPO: cómo calcularlos para tu empresa", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v5_2", duracion: "14:45" },
-      { titulo: "Hot, Warm y Cold Sites: diferencias y usos", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v5_3", duracion: "12:20" },
-      { titulo: "Cómo hacer un simulacro de recuperación", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v5_4", duracion: "15:15" }
+      { titulo: "Plan de Recuperación ante Desastres (DRP) explicado", url: "https://www.youtube.com/watch?v=0bkIA3KKs08", duracion: "26:31" },
+      { titulo: "RTO y RPO: cómo calcularlos para tu empresa", url: "https://www.youtube.com/watch?v=QecbNJfWYOo&t=8s", duracion: "02:29" },
+      { titulo: "Hot, Warm y Cold Sites: diferencias y usos", url: "https://www.youtube.com/watch?v=xWTbPY0OfB0", duracion: "02:30" },
+      { titulo: "Cómo hacer un simulacro de recuperación", url: "https://www.youtube.com/watch?v=SQPTygQOV8Q", duracion: "02:34" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-2-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -353,10 +353,10 @@ export const temasEsp001_3ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "¿Qué es un SIEM y por qué es importante?", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v6_1", duracion: "15:30" },
-      { titulo: "Wazuh: SIEM Open Source paso a paso", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v6_2", duracion: "22:45" },
-      { titulo: "ELK Stack: Elasticsearch, Logstash, Kibana", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v6_3", duracion: "18:20" },
-      { titulo: "Correlación de eventos y detección de amenazas", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v6_4", duracion: "14:15" }
+      { titulo: "¿Qué es un SIEM y por qué es importante?", url: "https://www.youtube.com/watch?v=nKMy5Dmcjwo", duracion: "03:21" },
+      { titulo: "Wazuh: SIEM Open Source paso a paso", url: "https://www.youtube.com/watch?v=g9zpIOGCK5g", duracion: "05:37" },
+      { titulo: "ELK Stack: Elasticsearch, Logstash, Kibana", url: "https://www.youtube.com/watch?v=jT-y6oS10jk", duracion: "04:08" },
+      { titulo: "Correlación de eventos y detección de amenazas", url: "https://www.youtube.com/watch?v=NZvlclo15p0", duracion: "08:09" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-2-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -413,10 +413,10 @@ export const temasEsp001_3ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Kubernetes para principiantes: Deployments y Services", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v7_1", duracion: "20:30" },
-      { titulo: "ConfigMaps y Secrets en Kubernetes", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v7_2", duracion: "14:45" },
-      { titulo: "Autoescalado con HPA en Kubernetes", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v7_3", duracion: "16:20" },
-      { titulo: "Ingress: Enrutamiento de tráfico en K8s", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v7_4", duracion: "18:15" }
+      { titulo: "Kubernetes para principiantes: Deployments y Services", url: "https://www.youtube.com/watch?v=5tGaij3cbHU", duracion: "06:45" },
+      { titulo: "ConfigMaps y Secrets en Kubernetes", url: "https://www.youtube.com/watch?v=8V-Knk76tWs", duracion: "21:49" },
+      { titulo: "Autoescalado con HPA en Kubernetes", url: "https://www.youtube.com/watch?v=QhHzygBoN_8", duracion: "11:10" },
+      { titulo: "Ingress: Enrutamiento de tráfico en K8s", url: "https://www.youtube.com/watch?v=U87QO6VxReA", duracion: "21:17" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-2-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -473,10 +473,10 @@ export const temasEsp001_3ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "¿Qué es DevOps? Explicación completa", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v8_1", duracion: "16:30" },
-      { titulo: "CI/CD: Integración y Entrega Continua", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v8_2", duracion: "18:45" },
-      { titulo: "Crear tu primer pipeline con GitHub Actions", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v8_3", duracion: "20:20" },
-      { titulo: "Jenkins vs. GitLab CI vs. GitHub Actions", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v8_4", duracion: "14:15" }
+      { titulo: "¿Qué es DevOps? Explicación completa", url: "https://www.youtube.com/watch?v=3-vd5NDH1-I", duracion: "05:24" },
+      { titulo: "CI/CD: Integración y Entrega Continua", url: "https://www.youtube.com/watch?v=6eRkCnFhHRg", duracion: "06:40" },
+      { titulo: "Crear tu primer pipeline con GitHub Actions", url: "https://www.youtube.com/watch?v=Rs3SBnED5QY", duracion: "15:34" },
+      { titulo: "Jenkins vs. GitLab CI vs. GitHub Actions", url: "https://www.youtube.com/watch?v=9GHLYF4_pr4", duracion: "07:16" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-2-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -533,10 +533,10 @@ export const temasEsp001_3ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Prometheus y Grafana: Monitoreo moderno", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v9_1", duracion: "20:30" },
-      { titulo: "Instalar Prometheus y Grafana con Docker", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v9_2", duracion: "18:45" },
-      { titulo: "PromQL: Consultas básicas y avanzadas", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v9_3", duracion: "22:20" },
-      { titulo: "Crear dashboards profesionales en Grafana", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v9_4", duracion: "16:15" }
+      { titulo: "Prometheus y Grafana: Monitoreo moderno", url: "https://www.youtube.com/watch?v=Ittv7abrK9I", duracion: "03:58" },
+      { titulo: "Instalar Prometheus y Grafana con Docker", url: "https://www.youtube.com/watch?v=wjNGl94D9Vc", duracion: "46:46" },
+      { titulo: "PromQL: Consultas básicas y avanzadas", url: "https://www.youtube.com/watch?v=hvACEDjHQZE", duracion: "38:33" },
+      { titulo: "Crear dashboards profesionales en Grafana", url: "https://www.youtube.com/watch?v=kFJRr1Ph3fk", duracion: "23:22" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-2-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -593,10 +593,10 @@ export const temasEsp001_3ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Introducción al Pentesting Ético", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v10_1", duracion: "18:30" },
-      { titulo: "Hardening de servidores Linux: guía completa", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v10_2", duracion: "22:45" },
-      { titulo: "ISO 27001 y GDPR explicados para TI", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v10_3", duracion: "16:20" },
-      { titulo: "Respuesta a incidentes de ciberseguridad", url: "https://www.youtube.com/watch?v=esp001_3ro_t2_v10_4", duracion: "19:15" }
+      { titulo: "Introducción al Pentesting Ético", url: "https://www.youtube.com/watch?v=s01g8hblBjM", duracion: "--:--" },
+      { titulo: "Hardening de servidores Linux: guía completa", url: "https://www.youtube.com/watch?v=uPzXUh1HWSw", duracion: "16:25" },
+      { titulo: "ISO 27001 y GDPR explicados para TI", url: "https://www.youtube.com/watch?v=p1SIMBtlpAU", duracion: "05:08" },
+      { titulo: "Respuesta a incidentes de ciberseguridad", url: "https://www.youtube.com/watch?v=9GyQ5j05Taw", duracion: "05:05" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-2-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }

@@ -57,10 +57,10 @@ export const temasEsp001_3ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Python para Administradores de Sistemas", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v1_1", duracion: "22:30" },
-      { titulo: "Automatizar tareas con Python y la librería os/subprocess", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v1_2", duracion: "18:45" },
-      { titulo: "Consumir APIs REST con Python (requests)", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v1_3", duracion: "16:20" },
-      { titulo: "Buenas prácticas y estructura de scripts profesionales", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v1_4", duracion: "14:15" }
+      { titulo: "Python para Administradores de Sistemas", url: "https://www.youtube.com/watch?v=12YJ5ORzppI", duracion: "37:46" },
+      { titulo: "Automatizar tareas con Python y la librería os/subprocess", url: "https://www.youtube.com/watch?v=rQuXwOh0jUM", duracion: "25:50" },
+      { titulo: "Consumir APIs REST con Python (requests)", url: "https://www.youtube.com/watch?v=SD_gvyH8tLU&list=PLpOqH6AE0tNguX5SG8HpcD3lfmzWrIn9n", duracion: "--:--" },
+      { titulo: "Buenas prácticas y estructura de scripts profesionales", url: "https://www.youtube.com/watch?v=np-8ivtLRwI&list=PLDbrnXa6SAzUsIAqsjVOeyagmmAvmwsG2", duracion: "--:--" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-3-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -117,10 +117,10 @@ export const temasEsp001_3ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Ansible Roles: Estructura y mejores prácticas", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v2_1", duracion: "18:30" },
-      { titulo: "Cifrar secretos con Ansible Vault", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v2_2", duracion: "14:45" },
-      { titulo: "Plantillas dinámicas con Jinja2 en Ansible", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v2_3", duracion: "16:20" },
-      { titulo: "Introducción a AWX / Ansible Tower", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v2_4", duracion: "20:15" }
+      { titulo: "Ansible Roles: Estructura y mejores prácticas", url: "https://www.youtube.com/watch?v=5tH-uroFfW8", duracion: "34:35" },
+      { titulo: "Cifrar secretos con Ansible Vault", url: "https://www.youtube.com/watch?v=G_pQJY8ssFQ", duracion: "19:22" },
+      { titulo: "Plantillas dinámicas con Jinja2 en Ansible", url: "https://www.youtube.com/watch?v=U7a61YZoqB0", duracion: "28:24" },
+      { titulo: "Introducción a AWX / Ansible Tower", url: "https://www.youtube.com/watch?v=49x1jEliq5U", duracion: "33:08" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-3-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -177,10 +177,10 @@ export const temasEsp001_3ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Terraform State: Gestión remota y bloqueo", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v3_1", duracion: "16:30" },
-      { titulo: "Crear y usar Módulos en Terraform", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v3_2", duracion: "20:45" },
-      { titulo: "Variables y Outputs para módulos reutilizables", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v3_3", duracion: "14:20" },
-      { titulo: "Flujo de trabajo profesional con Terraform y Git", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v3_4", duracion: "18:15" }
+      { titulo: "Terraform State: Gestión remota y bloqueo", url: "https://www.youtube.com/watch?v=3YPsO9wu21k", duracion: "14:35" },
+      { titulo: "Crear y usar Módulos en Terraform", url: "https://www.youtube.com/watch?v=wiNcWwyfwyQ", duracion: "17:26" },
+      { titulo: "Variables y Outputs para módulos reutilizables", url: "https://www.youtube.com/watch?v=MVdx2qm_vTU", duracion: "12:27" },
+      { titulo: "Flujo de trabajo Git", url: "https://www.youtube.com/watch?v=MEbZTKctlFA&t=80s", duracion: "09:53" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-3-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -235,10 +235,10 @@ export const temasEsp001_3ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Volúmenes Persistentes (PV) y Claims (PVC) en K8s", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v4_1", duracion: "18:30" },
-      { titulo: "Estrategias de despliegue: Rolling, Blue-Green, Canary", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v4_2", duracion: "16:45" },
-      { titulo: "Asegurar el clúster con Network Policies", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v4_3", duracion: "14:20" },
-      { titulo: "Mantenimiento de nodos: Drain y Uncordon", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v4_4", duracion: "12:15" }
+      { titulo: "Volúmenes Persistentes (PV) y Claims (PVC) en K8s", url: "https://www.youtube.com/watch?v=iX91NRo9cg0", duracion: "16:58" },
+      { titulo: "Estrategias de despliegue: Rolling, Blue-Green, Canary", url: "https://www.youtube.com/watch?v=yjSCX1MBK-g", duracion: "11:38" },
+      { titulo: "Asegurar el clúster con Network Policies", url: "https://www.youtube.com/watch?v=qQT8ow2uct0&t=107s", duracion: "08:48" },
+      { titulo: "Gestión de cargas de trabajo de nodos con Kubernetes Cordon y Drain", url: "https://www.youtube.com/watch?v=tsCCdPzSBMo", duracion: "13:18" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-3-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -294,10 +294,10 @@ export const temasEsp001_3ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Aplicando CIS Benchmarks en Linux y Windows", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v5_1", duracion: "18:30" },
-      { titulo: "SELinux explicado para administradores de sistemas", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v5_2", duracion: "16:45" },
-      { titulo: "Auditoría de sistema con auditd en Linux", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v5_3", duracion: "14:20" },
-      { titulo: "Mejores prácticas de seguridad en Docker", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v5_4", duracion: "15:15" }
+      { titulo: "Cómo hacer que tu computadora sea súper segura con CIS Benchmark y Wazuh", url: "https://www.youtube.com/watch?v=_qeyrgLPOzY", duracion: "17:21" },
+      { titulo: "SELinux explicado para administradores de sistemas", url: "https://www.youtube.com/watch?v=UnvbKpwCKl0", duracion: "15:31" },
+      { titulo: "Auditoría de sistema con auditd en Linux", url: "https://www.youtube.com/watch?v=DgszZ6KV1ok", duracion: "14:20" },
+      { titulo: "Mejores prácticas de seguridad en Docker", url: "https://www.youtube.com/watch?v=OIoXJP9zs7g", duracion: "14:28" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-3-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -351,10 +351,10 @@ export const temasEsp001_3ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Pila ELK: Instalación y configuración básica", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v6_1", duracion: "22:30" },
-      { titulo: "Prometheus y Grafana: Monitoreo moderno", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v6_2", duracion: "20:45" },
-      { titulo: "Diseño de alertas efectivas y runbooks", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v6_3", duracion: "16:20" },
-      { titulo: "Introducción a Trazas Distribuidas con Jaeger", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v6_4", duracion: "18:15" }
+      { titulo: "Pila ELK: Instalación y configuración básica", url: "https://www.youtube.com/watch?v=7i9VRJoeoOg", duracion: "20:15" },
+      { titulo: "Prometheus y Grafana: Monitoreo moderno", url: "https://www.youtube.com/watch?v=lbcElrA1Ro8", duracion: "08:16" },
+      { titulo: "Diseño de alertas efectivas y runbooks", url: "https://www.youtube.com/watch?v=tXBe3S4nCgA", duracion: "08:57" },
+      { titulo: "Introducción a Trazas Distribuidas con Jaeger", url: "https://www.youtube.com/watch?v=83kYDv82hWE&t=140s", duracion: "19:31" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-3-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -409,10 +409,10 @@ export const temasEsp001_3ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "La regla 3-2-1-1-0 explicada", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v7_1", duracion: "14:30" },
-      { titulo: "Introducción a Proxmox Backup Server", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v7_2", duracion: "18:45" },
-      { titulo: "Veeam SureBackup: Verificación automatizada de backups", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v7_3", duracion: "16:20" },
-      { titulo: "Cómo proteger tus backups contra Ransomware", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v7_4", duracion: "15:15" }
+      { titulo: "La regla 3-2-1-1-0 explicada", url: "https://www.youtube.com/watch?v=T3tbjc35vZI", duracion: "16:41" },
+      { titulo: "Introducción a Proxmox Backup Server", url: "https://www.youtube.com/watch?v=sws3iNGKsXs", duracion: "18:02" },
+      { titulo: "Veeam SureBackup: Verificación automatizada de backups", url: "https://www.youtube.com/watch?v=aDFkpCBtWe8", duracion: "44:52" },
+      { titulo: "Cómo proteger tus backups contra Ransomware", url: "https://www.youtube.com/watch?v=Sx6gklWbK7Q&t=10s", duracion: "34:00" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-3-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -467,10 +467,10 @@ export const temasEsp001_3ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Metodología para resolver problemas de rendimiento", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v8_1", duracion: "16:30" },
-      { titulo: "Tuning del kernel de Linux: sysctl y swappiness", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v8_2", duracion: "18:45" },
-      { titulo: "Optimización de red con TCP BBR en Linux", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v8_3", duracion: "14:20" },
-      { titulo: "Introducción al profiling con eBPF y bcc-tools", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v8_4", duracion: "20:15" }
+      { titulo: "Metodología para resolver problemas de rendimiento", url: "https://www.youtube.com/watch?v=-N3COpZjz1E", duracion: "11:33" },
+      { titulo: "Tuning del kernel de Linux: sysctl y swappiness", url: "https://www.youtube.com/watch?v=wjWbenK-gkg", duracion: "17:24" },
+      { titulo: "Configuración de red en Linux desde cero", url: "https://www.youtube.com/watch?v=liR6BeQgF20", duracion: "25:44" },
+      { titulo: "Introducción al profiling con eBPF y bcc-tools", url: "https://www.youtube.com/watch?v=w8nFRoFJ6EQ", duracion: "--:--" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-3-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -526,10 +526,10 @@ export const temasEsp001_3ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Fases de la respuesta a incidentes (NIST)", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v9_1", duracion: "18:30" },
-      { titulo: "Preservación de evidencia y cadena de custodia", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v9_2", duracion: "16:45" },
-      { titulo: "Análisis forense de memoria RAM con Volatility", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v9_3", duracion: "22:20" },
-      { titulo: "Investigación de un servidor Linux comprometido", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v9_4", duracion: "24:15" }
+      { titulo: "Fases de la respuesta a incidentes (NIST)", url: "https://www.youtube.com/watch?v=Er8NOnop89Q", duracion: "24:13" },
+      { titulo: "Preservación de evidencia y cadena de custodia", url: "https://www.youtube.com/watch?v=jQM2i4a-miU&t=12s", duracion: "--:--" },
+      { titulo: "Análisis forense de memoria RAM con Volatility", url: "https://www.youtube.com/watch?v=cEhi8j-tx40", duracion: "09:15" },
+      { titulo: "Investigación de un servidor Linux comprometido", url: "https://www.youtube.com/watch?v=lix42b0k8QU", duracion: "08:59" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-3-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -585,10 +585,10 @@ export const temasEsp001_3ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Cómo estructurar tu proyecto final de TI", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v10_1", duracion: "16:30" },
-      { titulo: "Diseño de arquitecturas de red con Draw.io", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v10_2", duracion: "14:45" },
-      { titulo: "Creación de un portafolio técnico en GitHub", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v10_3", duracion: "18:20" },
-      { titulo: "Consejos para la defensa oral de tu proyecto", url: "https://www.youtube.com/watch?v=esp001_3ro_t3_v10_4", duracion: "12:15" }
+      { titulo: "Cómo estructurar tu proyecto final de TI", url: "https://www.youtube.com/watch?v=x2MSTOmqG_M", duracion: "10:10" },
+      { titulo: "Diseño de arquitecturas de red con Draw.io", url: "https://www.youtube.com/watch?v=9cwGh_cLuik", duracion: "03:13" },
+      { titulo: "Creación de un portafolio técnico en GitHub", url: "https://www.youtube.com/watch?v=ZUeklrWb_mE", duracion: "11:32" },
+      { titulo: "Consejos para la defensa oral de tu proyecto", url: "https://www.youtube.com/watch?v=ybL-DbHwnOs", duracion: "12:19" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-3-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
