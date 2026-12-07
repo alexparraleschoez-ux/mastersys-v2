@@ -346,7 +346,8 @@ export const temasEsp001_3ro_T1 = [
     },
     videos: [
       { titulo: "Introducción a scripting en Bash", url: "https://www.youtube.com/watch?v=tNeRFm2jY7c&t=138s", duracion: "34:06" },
-      { titulo: "Variables, condicionales y bucles en Bash", url: "https://www.youtube.com/watch?v=0Lx7Bbkm5vU https://www.youtube.com/watch?v=AurbltMTjME", duracion: "13:28" },
+      { titulo: "Condicionales en Bash", url: "https://www.youtube.com/watch?v=0Lx7Bbkm5vU", duracion: "13:28" },
+      { titulo: "Variables, en Bash", url: "https://www.youtube.com/watch?v=AurbltMTjME", duracion: "--:--" },
       { titulo: "Cómo programar tareas con Cron", url: "https://www.youtube.com/watch?v=SYAsMONYN6k", duracion: "06:09" },
       { titulo: "Redirección y tuberías en Linux", url: "https://www.youtube.com/watch?v=Hsno6279tik", duracion: "04:54" }
     ],
@@ -458,7 +459,8 @@ export const temasEsp001_3ro_T1 = [
     },
     videos: [
       { titulo: "Configurar UFW en Linux paso a paso", url: "https://www.youtube.com/watch?v=XtRXm4FFK7Q", duracion: "13:15" },
-      { titulo: "Asegurar servidor SSH: claves y configuración", url: "https://www.youtube.com/watch?v=1_X2vVunC38 https://www.youtube.com/watch?v=YqfSI7IOOzA", duracion: "02:02" },
+      { titulo: "Asegurar servidor SSH: Configuración", url: "https://www.youtube.com/watch?v=1_X2vVunC38", duracion: "--:--" },
+      { titulo: "Asegurar servidor SSH: claves ", url: " https://www.youtube.com/watch?v=YqfSI7IOOzA", duracion: "--:--" },
       { titulo: "Instalar y configurar Fail2Ban", url: "https://www.youtube.com/watch?v=vWaVIA8XMh4", duracion: "05:13" },
       { titulo: "Firewall de Windows con Seguridad Avanzada", url: "https://www.youtube.com/watch?v=BwzDZSua4tM", duracion: "04:21" }
     ],
