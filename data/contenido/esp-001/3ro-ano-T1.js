@@ -57,10 +57,10 @@ export const temasEsp001_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Windows Server vs Linux: ¿Cuál elegir?", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v1_1", duracion: "14:30" },
-      { titulo: "Introducción a Windows Server 2022", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v1_2", duracion: "18:45" },
-      { titulo: "Instalación de Ubuntu Server paso a paso", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v1_3", duracion: "12:20" },
-      { titulo: "Administración de servidores sin interfaz gráfica", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v1_4", duracion: "15:10" }
+      { titulo: "Windows Server vs Linux: ¿Cuál elegir?", url: "https://www.youtube.com/watch?v=jP6oRv1A-UU", duracion: "07:42" },
+      { titulo: "Introducción a Windows Server 2022", url: "https://www.youtube.com/watch?v=oieK6LYroPQ&list=PLnB2gEd2oMZaqYiNmioryiYDINhs9aZc-", duracion: "--:--" },
+      { titulo: "Instalación de Ubuntu Server paso a paso", url: "https://www.youtube.com/watch?v=CN0H6I3z2E8", duracion: "08:29" },
+      { titulo: "Administración de servidores sin interfaz gráfica", url: "https://www.youtube.com/watch?v=wkEK9ZZuQVI", duracion: "11:32" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-1-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -116,10 +116,10 @@ export const temasEsp001_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Crear y vincular GPOs en Active Directory", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v2_1", duracion: "16:30" },
-      { titulo: "Orden de procesamiento LSDOU explicado", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v2_2", duracion: "12:45" },
-      { titulo: "Filtrado de seguridad en GPOs", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v2_3", duracion: "11:20" },
-      { titulo: "Solucionar problemas con gpresult", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v2_4", duracion: "14:15" }
+      { titulo: "Crear y vincular GPOs en Active Directory", url: "https://www.youtube.com/watch?v=VMnKyLFdZkQ&t=12s", duracion: "15:59" },
+      { titulo: "Orden de procesamiento LSDOU explicado", url: "https://www.youtube.com/watch?v=5Ka1UxF1Hi4", duracion: "09:33" },
+      { titulo: "Filtrado de seguridad en GPOs", url: "https://www.youtube.com/watch?v=HcT89U4iHCM", duracion: "10:40" },
+      { titulo: "Solucionar problemas con gpresult", url: "https://www.youtube.com/watch?v=dq3HhNoGLNk", duracion: "05:33" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-1-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -175,10 +175,10 @@ export const temasEsp001_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Configurar servidor DHCP en Linux", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v3_1", duracion: "15:30" },
-      { titulo: "Servidor DNS con BIND9 paso a paso", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v3_2", duracion: "18:45" },
-      { titulo: "Apache vs Nginx: ¿Cuál elegir?", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v3_3", duracion: "12:20" },
-      { titulo: "Configurar Virtual Hosts en Apache", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v3_4", duracion: "14:15" }
+      { titulo: "Configurar servidor DHCP en Linux", url: "https://www.youtube.com/watch?v=P2WOpAWZiyI", duracion: "22:57" },
+      { titulo: "Servidor DNS con BIND9 paso a paso", url: "https://www.youtube.com/watch?v=jq5potgQ7_k", duracion: "47:05" },
+      { titulo: "Apache vs Nginx: ¿Cuál elegir?", url: "https://www.youtube.com/watch?v=PCB83ol-mbs&t=11s", duracion: "12:41" },
+      { titulo: "Configurar Virtual Hosts en Apache", url: "https://www.youtube.com/watch?v=SaxNRcImcWI", duracion: "06:05" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-1-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -231,10 +231,10 @@ export const temasEsp001_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Instalar y configurar WSUS paso a paso", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v4_1", duracion: "22:30" },
-      { titulo: "Permisos de Compartir vs NTFS explicados", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v4_2", duracion: "14:45" },
-      { titulo: "Configurar Cuotas de Disco con FSRM", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v4_3", duracion: "16:20" },
-      { titulo: "Implementar impresoras por GPO", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v4_4", duracion: "11:15" }
+      { titulo: "Instalar y configurar WSUS paso a paso", url: "https://www.youtube.com/watch?v=eCICykTz6UQ", duracion: "10:51" },
+      { titulo: "Permisos de Compartir vs NTFS explicados", url: "https://www.youtube.com/watch?v=c7QjAFIK2l8", duracion: "08:41" },
+      { titulo: "Configurar Cuotas de Disco con FSRM", url: "https://www.youtube.com/watch?v=aeddQRwbxPg", duracion: "38:45" },
+      { titulo: "Implementar impresoras por GPO", url: "https://www.youtube.com/watch?v=6COWyUVP27c", duracion: "13:22" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-1-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -289,10 +289,10 @@ export const temasEsp001_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Introducción a PowerShell para principiantes", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v5_1", duracion: "20:30" },
-      { titulo: "Tuberías (Pipes) y filtrado en PowerShell", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v5_2", duracion: "15:45" },
-      { titulo: "Cómo crear y ejecutar tu primer script .ps1", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v5_3", duracion: "12:20" },
-      { titulo: "Automatizar tareas con bucles y condicionales", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v5_4", duracion: "18:10" }
+      { titulo: "Introducción a PowerShell para principiantes", url: "https://www.youtube.com/watch?v=lJSju4xwFAM&t=9s", duracion: "1:45:20" },
+      { titulo: "Tuberías (Pipes) y filtrado en PowerShell", url: "https://www.youtube.com/watch?v=QbpNBG-o-oM", duracion: "14:16" },
+      { titulo: "Cómo crear y ejecutar tu primer script .ps1", url: "https://www.youtube.com/watch?v=A4Q0XTctV5M", duracion: "02:59" },
+      { titulo: "Automatizar tareas con bucles y condicionales", url: "https://www.youtube.com/watch?v=f-QhF-CkQpE", duracion: "09:55" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-1-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -345,10 +345,10 @@ export const temasEsp001_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Introducción a scripting en Bash", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v6_1", duracion: "18:30" },
-      { titulo: "Variables, condicionales y bucles en Bash", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v6_2", duracion: "16:45" },
-      { titulo: "Cómo programar tareas con Cron", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v6_3", duracion: "12:20" },
-      { titulo: "Redirección y tuberías en Linux", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v6_4", duracion: "11:15" }
+      { titulo: "Introducción a scripting en Bash", url: "https://www.youtube.com/watch?v=tNeRFm2jY7c&t=138s", duracion: "34:06" },
+      { titulo: "Variables, condicionales y bucles en Bash", url: "https://www.youtube.com/watch?v=0Lx7Bbkm5vU https://www.youtube.com/watch?v=AurbltMTjME", duracion: "13:28" },
+      { titulo: "Cómo programar tareas con Cron", url: "https://www.youtube.com/watch?v=SYAsMONYN6k", duracion: "06:09" },
+      { titulo: "Redirección y tuberías en Linux", url: "https://www.youtube.com/watch?v=Hsno6279tik", duracion: "04:54" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-1-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -403,10 +403,10 @@ export const temasEsp001_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Instalar Zabbix Server en Ubuntu paso a paso", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v7_1", duracion: "25:30" },
-      { titulo: "Instalar y configurar Zabbix Agent en Windows", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v7_2", duracion: "12:45" },
-      { titulo: "Crear Triggers y Alertas en Zabbix", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v7_3", duracion: "16:20" },
-      { titulo: "Monitorear un Router con SNMP en Zabbix", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v7_4", duracion: "14:15" }
+      { titulo: "Instalar Zabbix Server en Ubuntu paso a paso", url: "https://www.youtube.com/watch?v=PhakWxUpGNQ", duracion: "18:06" },
+      { titulo: "Instalar y configurar Zabbix Agent en Windows", url: "https://www.youtube.com/watch?v=fJtKnJFIRSA", duracion: "11:01" },
+      { titulo: "Crear Triggers y Alertas en Zabbix", url: "https://www.youtube.com/watch?v=df48URlvISw&t=87s", duracion: "11:02" },
+      { titulo: "Monitorear un Router con SNMP en Zabbix", url: "https://www.youtube.com/watch?v=yAKkJerSO-8", duracion: "03:05" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-1-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -457,10 +457,10 @@ export const temasEsp001_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Configurar UFW en Linux paso a paso", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v8_1", duracion: "14:30" },
-      { titulo: "Asegurar servidor SSH: claves y configuración", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v8_2", duracion: "18:45" },
-      { titulo: "Instalar y configurar Fail2Ban", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v8_3", duracion: "12:20" },
-      { titulo: "Firewall de Windows con Seguridad Avanzada", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v8_4", duracion: "16:15" }
+      { titulo: "Configurar UFW en Linux paso a paso", url: "https://www.youtube.com/watch?v=XtRXm4FFK7Q", duracion: "13:15" },
+      { titulo: "Asegurar servidor SSH: claves y configuración", url: "https://www.youtube.com/watch?v=1_X2vVunC38 https://www.youtube.com/watch?v=YqfSI7IOOzA", duracion: "02:02" },
+      { titulo: "Instalar y configurar Fail2Ban", url: "https://www.youtube.com/watch?v=vWaVIA8XMh4", duracion: "05:13" },
+      { titulo: "Firewall de Windows con Seguridad Avanzada", url: "https://www.youtube.com/watch?v=BwzDZSua4tM", duracion: "04:21" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-1-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -513,10 +513,10 @@ export const temasEsp001_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Introducción a Docker Compose con ejemplo práctico", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v9_1", duracion: "18:30" },
-      { titulo: "¿Qué es Kubernetes? Explicado para principiantes", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v9_2", duracion: "15:45" },
-      { titulo: "Arquitectura de un clúster de Kubernetes", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v9_3", duracion: "16:20" },
-      { titulo: "Diferencias entre Pod, Deployment y Service", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v9_4", duracion: "14:15" }
+      { titulo: "Introducción a Docker Compose con ejemplo práctico", url: "https://www.youtube.com/watch?v=oR0nBx5C9DM", duracion: "16:21" },
+      { titulo: "¿Qué es Kubernetes? Explicado para principiantes", url: "https://www.youtube.com/watch?v=oTf0KxK1QNo", duracion: "07:56" },
+      { titulo: "Arquitectura de un clúster de Kubernetes", url: "https://www.youtube.com/watch?v=JYnJRqDjqgg", duracion: "08:08" },
+      { titulo: "Diferencias entre Pod, Deployment y Service", url: "https://www.youtube.com/watch?v=ZrOAszf9LWE", duracion: "26:14" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-1-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -567,10 +567,10 @@ export const temasEsp001_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Metodología de Troubleshooting de CompTIA", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v10_1", duracion: "16:30" },
-      { titulo: "Diagnóstico de red con Wireshark y ping", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v10_2", duracion: "19:45" },
-      { titulo: "Cómo leer logs de Linux para solucionar errores", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v10_3", duracion: "14:20" },
-      { titulo: "Uso de systemctl para diagnosticar servicios caídos", url: "https://www.youtube.com/watch?v=esp001_3ro_t1_v10_4", duracion: "12:15" }
+      { titulo: "Metodología de Troubleshooting de CompTIA", url: "https://www.youtube.com/watch?v=XT3VA7g00xQ", duracion: "15:27" },
+      { titulo: "Diagnóstico de red con Wireshark y ping", url: "https://www.youtube.com/watch?v=shp42M7gbDE", duracion: "12:34" },
+      { titulo: "Cómo leer logs de Linux para solucionar errores", url: "https://www.youtube.com/watch?v=WjWEqJwe29Q", duracion: "10:45" },
+      { titulo: "Uso de systemctl para diagnosticar servicios caídos", url: "https://www.youtube.com/watch?v=BQjZ2RKENrs", duracion: "08:08" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-3ro-trimestre-1-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
