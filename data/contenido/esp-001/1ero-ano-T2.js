@@ -58,10 +58,10 @@ export const temasEsp001_1ero_T2 = [
       ]
     },
     videos: [
-      { titulo: "Checklist antes de formatear una PC", url: "https://www.youtube.com/watch?v=esp001_t2_v1_1", duracion: "12:30" },
-      { titulo: "Cómo hacer respaldo completo de Windows", url: "https://www.youtube.com/watch?v=esp001_t2_v1_2", duracion: "15:45" },
-      { titulo: "PC Health Check: verificar requisitos de Windows 11", url: "https://www.youtube.com/watch?v=esp001_t2_v1_3", duracion: "08:20" },
-      { titulo: "Inventario de hardware con Speccy", url: "https://www.youtube.com/watch?v=esp001_t2_v1_4", duracion: "10:15" }
+      { titulo: "Checklist antes de formatear una PC", url: "https://www.youtube.com/watch?v=LeCYmY0fzcA", duracion: "03:21" },
+      { titulo: "Cómo hacer respaldo completo de Windows", url: "https://www.youtube.com/watch?v=07HKVG5zAAg&t=12s", duracion: "03:43" },
+      { titulo: "PC Health Check: verificar requisitos de Windows 11", url: "https://www.youtube.com/watch?v=57kQipfJS90", duracion: "07:42" },
+      { titulo: "Speccy Como saber que hardware o componentes tiene mi ordenador", url: "https://www.youtube.com/watch?v=Xfe_PapWFqM", duracion: "03:13" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-2-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -119,10 +119,10 @@ export const temasEsp001_1ero_T2 = [
       ]
     },
     videos: [
-      { titulo: "Crear USB booteable con Media Creation Tool", url: "https://www.youtube.com/watch?v=esp001_t2_v2_1", duracion: "10:30" },
-      { titulo: "Rufus: opciones avanzadas para Windows 11", url: "https://www.youtube.com/watch?v=esp001_t2_v2_2", duracion: "14:20" },
-      { titulo: "Descargar ISO oficial de Windows 11", url: "https://www.youtube.com/watch?v=esp001_t2_v2_3", duracion: "08:45" },
-      { titulo: "Verificar que el USB bootea correctamente", url: "https://www.youtube.com/watch?v=esp001_t2_v2_4", duracion: "07:15" }
+      { titulo: "Crear USB booteable con Media Creation Tool", url: "https://www.youtube.com/watch?v=OqNkJUAMt8I", duracion: "03:27" },
+      { titulo: "Rufus: opciones avanzadas para Windows 11", url: "https://www.youtube.com/watch?v=csVz6pH-6aw&t=93s", duracion: "06:33" },
+      { titulo: "Descargar ISO oficial de Windows 11", url: "https://www.youtube.com/watch?v=7sEoO5ddnOs", duracion: "02:41" },
+      { titulo: "Verificar que el USB bootea correctamente", url: "https://www.youtube.com/watch?v=xuh1D7H72rA", duracion: "01:58" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-2-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -181,10 +181,10 @@ export const temasEsp001_1ero_T2 = [
       ]
     },
     videos: [
-      { titulo: "Cómo entrar a BIOS/UEFI en cualquier PC", url: "https://www.youtube.com/watch?v=esp001_t2_v3_1", duracion: "09:30" },
-      { titulo: "Configurar orden de arranque para USB", url: "https://www.youtube.com/watch?v=esp001_t2_v3_2", duracion: "11:45" },
-      { titulo: "Activar Secure Boot y TPM 2.0", url: "https://www.youtube.com/watch?v=esp001_t2_v3_3", duracion: "13:20" },
-      { titulo: "Diferencias entre BIOS y UEFI explicadas", url: "https://www.youtube.com/watch?v=esp001_t2_v3_4", duracion: "10:15" }
+      { titulo: "Cómo entrar a BIOS/UEFI en cualquier PC", url: "https://www.youtube.com/watch?v=xAdkZ81pcHc", duracion: "02:13" },
+      { titulo: "Configurar orden de arranque para USB", url: "https://www.youtube.com/watch?v=zKoYzcIp3YQ", duracion: "04:18" },
+      { titulo: "Activar Secure Boot y TPM 2.0", url: "https://www.youtube.com/watch?v=Csk9T3ppphc", duracion: "05:14" },
+      { titulo: "Diferencias entre BIOS y UEFI explicadas", url: "https://www.youtube.com/watch?v=ibGkd69mlJY", duracion: "02:39" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-2-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -245,10 +245,10 @@ export const temasEsp001_1ero_T2 = [
       ]
     },
     videos: [
-      { titulo: "Instalar Windows 11 desde USB paso a paso", url: "https://www.youtube.com/watch?v=esp001_t2_v4_1", duracion: "18:30" },
-      { titulo: "Particionado correcto durante instalación", url: "https://www.youtube.com/watch?v=esp001_t2_v4_2", duracion: "12:45" },
-      { titulo: "Configuración inicial de Windows 11 (OOBE)", url: "https://www.youtube.com/watch?v=esp001_t2_v4_3", duracion: "14:20" },
-      { titulo: "Errores comunes en instalación y cómo evitarlos", url: "https://www.youtube.com/watch?v=esp001_t2_v4_4", duracion: "11:10" }
+      { titulo: "Instalar Windows 11 desde USB paso a paso", url: "https://www.youtube.com/watch?v=6oaEGRaW82Q&t=23s", duracion: "05:00" },
+      { titulo: "Particionado correcto durante instalación", url: "https://www.youtube.com/watch?v=OiNL7E54X6s", duracion: "04:36" },
+      { titulo: "Configuración inicial de Windows 11 ", url: "https://www.youtube.com/watch?v=b_hbH5yslvg", duracion: "02:58" },
+      { titulo: "Errores comunes en instalación y cómo evitarlos", url: "https://www.youtube.com/watch?v=b4bloiEA97c", duracion: "01:37" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-2-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -305,10 +305,10 @@ export const temasEsp001_1ero_T2 = [
       ]
     },
     videos: [
-      { titulo: "Tipos de licencias de Windows explicados", url: "https://www.youtube.com/watch?v=esp001_t2_v5_1", duracion: "11:30" },
-      { titulo: "Cómo activar Windows 11 legalmente", url: "https://www.youtube.com/watch?v=esp001_t2_v5_2", duracion: "09:45" },
-      { titulo: "Verificar tipo de licencia instalada", url: "https://www.youtube.com/watch?v=esp001_t2_v5_3", duracion: "07:20" },
-      { titulo: "Solucionar errores de activación de Windows", url: "https://www.youtube.com/watch?v=esp001_t2_v5_4", duracion: "12:15" }
+      { titulo: "Tipos de licencias de Windows explicados", url: "https://www.youtube.com/watch?v=tNQXog6VmgA", duracion: "15:03" },
+      { titulo: "Cómo activar Windows 11 legalmente", url: "https://www.youtube.com/watch?v=dpIdQdB-L-4", duracion: "07:00" },
+      { titulo: "Verificar tipo de licencia instalada", url: "https://www.youtube.com/watch?v=wCISRP0PM_A", duracion: "01:32" },
+      { titulo: "Solucionar errores de activación de Windows", url: "https://www.youtube.com/watch?v=s2xNRyMXnhs", duracion: "02:17" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-2-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -367,10 +367,10 @@ export const temasEsp001_1ero_T2 = [
       ]
     },
     videos: [
-      { titulo: "Configuración inicial de Windows 11 (OOBE)", url: "https://www.youtube.com/watch?v=esp001_t2_v6_1", duracion: "16:30" },
-      { titulo: "Cuenta Microsoft vs. cuenta local", url: "https://www.youtube.com/watch?v=esp001_t2_v6_2", duracion: "10:45" },
-      { titulo: "Configurar privacidad en Windows 11", url: "https://www.youtube.com/watch?v=esp001_t2_v6_3", duracion: "12:20" },
-      { titulo: "Saltar cuenta Microsoft en Windows 11 Home", url: "https://www.youtube.com/watch?v=esp001_t2_v6_4", duracion: "08:15" }
+      { titulo: "Configuración inicial de Windows 11 (OOBE)", url: "https://www.youtube.com/watch?v=BGQOK7L0BV4", duracion: "17:23" },
+      { titulo: "Cuenta Microsoft vs. cuenta local", url: "https://www.youtube.com/watch?v=atGs_hsETzc", duracion: "12:19" },
+      { titulo: "Configurar privacidad en Windows 11", url: "https://www.youtube.com/watch?v=w2W371V1TTo", duracion: "02:26" },
+      { titulo: "Quitar Cuenta Microsoft Windows 11 2026", url: "https://www.youtube.com/watch?v=_brfZWoTEok", duracion: "04:47" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-2-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -428,10 +428,10 @@ export const temasEsp001_1ero_T2 = [
       ]
     },
     videos: [
-      { titulo: "Instalar drivers después de formatear", url: "https://www.youtube.com/watch?v=esp001_t2_v7_1", duracion: "14:30" },
-      { titulo: "Administrador de dispositivos explicado", url: "https://www.youtube.com/watch?v=esp001_t2_v7_2", duracion: "11:45" },
-      { titulo: "Instalar driver de NVIDIA paso a paso", url: "https://www.youtube.com/watch?v=esp001_t2_v7_3", duracion: "09:20" },
-      { titulo: "Usar DDU para limpiar drivers de video", url: "https://www.youtube.com/watch?v=esp001_t2_v7_4", duracion: "12:10" }
+      { titulo: "Instalar drivers después de formatear", url: "https://www.youtube.com/watch?v=a2Krz-eK5_w&t=149s", duracion: "07:44" },
+      { titulo: "Administrador de dispositivos explicado", url: "https://www.youtube.com/watch?v=tzKNIA0rOPk&t=4s", duracion: "06:14" },
+      { titulo: "Instalar driver de NVIDIA paso a paso", url: "https://www.youtube.com/watch?v=w9VqAKqu1O8", duracion: "05:00" },
+      { titulo: "Usar DDU para limpiar drivers de video", url: "https://www.youtube.com/watch?v=3ZVi8g4d3lI", duracion: "06:45" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-2-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -489,10 +489,10 @@ export const temasEsp001_1ero_T2 = [
       ]
     },
     videos: [
-      { titulo: "Configurar Windows Update correctamente", url: "https://www.youtube.com/watch?v=esp001_t2_v8_1", duracion: "11:30" },
-      { titulo: "Qué es Patch Tuesday y por qué importa", url: "https://www.youtube.com/watch?v=esp001_t2_v8_2", duracion: "09:45" },
-      { titulo: "Solucionar errores de Windows Update", url: "https://www.youtube.com/watch?v=esp001_t2_v8_3", duracion: "13:20" },
-      { titulo: "Desinstalar una actualización problemática", url: "https://www.youtube.com/watch?v=esp001_t2_v8_4", duracion: "08:15" }
+      { titulo: "Configurar Windows Update correctamente", url: "https://www.youtube.com/watch?v=Az03CobFMPA", duracion: "02:46" },
+      { titulo: "Qué es Patch Tuesday y por qué importa", url: "https://www.youtube.com/watch?v=cqGEWMhgel4", duracion: "01:12" },
+      { titulo: "Solucionar errores de Windows Update", url: "https://www.youtube.com/watch?v=Fitg3G-dc_k", duracion: "07:30" },
+      { titulo: "Desinstalar una actualización problemática", url: "https://www.youtube.com/watch?v=6GdJENQ7YWc", duracion: "09:18" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-2-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -551,10 +551,10 @@ export const temasEsp001_1ero_T2 = [
       ]
     },
     videos: [
-      { titulo: "Mantenimiento completo de Windows 11", url: "https://www.youtube.com/watch?v=esp001_t2_v9_1", duracion: "18:30" },
-      { titulo: "Liberar espacio en disco paso a paso", url: "https://www.youtube.com/watch?v=esp001_t2_v9_2", duracion: "10:45" },
-      { titulo: "SFC y DISM: reparar Windows", url: "https://www.youtube.com/watch?v=esp001_t2_v9_3", duracion: "12:20" },
-      { titulo: "Usar el Visor de eventos para diagnosticar", url: "https://www.youtube.com/watch?v=esp001_t2_v9_4", duracion: "14:10" }
+      { titulo: "Mantenimiento completo de Windows 11", url: "https://www.youtube.com/watch?v=BQuFNJ1VDU8", duracion: "14:13" },
+      { titulo: "Liberar espacio en disco paso a paso", url: "https://www.youtube.com/watch?v=yxeb4gzlXHQ&t=6s", duracion: "05:13" },
+      { titulo: "SFC y DISM: reparar Windows", url: "https://www.youtube.com/watch?v=Yk8OR4fr_Gg", duracion: "04:02" },
+      { titulo: "Usar el Visor de eventos para diagnosticar", url: "https://www.youtube.com/watch?v=qKEforVYibQ", duracion: "06:52" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-2-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -612,10 +612,10 @@ export const temasEsp001_1ero_T2 = [
       ]
     },
     videos: [
-      { titulo: "Crear y usar puntos de restauración", url: "https://www.youtube.com/watch?v=esp001_t2_v10_1", duracion: "12:30" },
-      { titulo: "Historial de archivos paso a paso", url: "https://www.youtube.com/watch?v=esp001_t2_v10_2", duracion: "14:45" },
-      { titulo: "Crear imagen completa del sistema", url: "https://www.youtube.com/watch?v=esp001_t2_v10_3", duracion: "16:20" },
-      { titulo: "USB de recuperación de Windows 11", url: "https://www.youtube.com/watch?v=esp001_t2_v10_4", duracion: "11:10" }
+      { titulo: "Crear y usar puntos de restauración", url: "https://www.youtube.com/watch?v=Wf17BwAslWw", duracion: "01:57" },
+      { titulo: "Historial de archivos paso a paso", url: "https://www.youtube.com/watch?v=THl7i9NYAdA", duracion: "01:32" },
+      { titulo: "Crear imagen completa del sistema", url: "https://www.youtube.com/watch?v=3WgmY5A5Roo", duracion: "22:21" },
+      { titulo: "USB de recuperación de Windows 11", url: "https://www.youtube.com/watch?v=39VHq_o9_p8", duracion: "04:18" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-2-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
