@@ -56,10 +56,10 @@ export const temasEsp001_1ero_T1 = [
       ]
     },
     videos: [
-      { titulo: "¿Qué es un Sistema Operativo? Explicación fácil", url: "https://www.youtube.com/watch?v=esp001_t1_v1_1", duracion: "08:45" },
-      { titulo: "Funciones del Sistema Operativo a fondo", url: "https://www.youtube.com/watch?v=esp001_t1_v1_2", duracion: "12:30" },
-      { titulo: "Hardware, SO y Aplicaciones: la cadena", url: "https://www.youtube.com/watch?v=esp001_t1_v1_3", duracion: "10:20" },
-      { titulo: "¿Qué pasa si apagas el SO?", url: "https://www.youtube.com/watch?v=esp001_t1_v1_4", duracion: "07:15" }
+      { titulo: "¿Qué es un Sistema Operativo? Explicación fácil", url: "https://www.youtube.com/watch?v=fsuroRYmagw&t=76s", duracion: "08:37" },
+      { titulo: "Funciones del Sistema Operativo a fondo", url: "https://www.youtube.com/watch?v=y3CnByob1ss", duracion: "06:07" },
+      { titulo: "Hardware, SO y Aplicaciones: la cadena", url: "https://www.youtube.com/watch?v=gVaE2F0jOJs", duracion: "03:13" },
+      { titulo: "¿Qué pasa si apagas el SO en una actualización?", url: "https://www.youtube.com/watch?v=YlczBSjVQQ4", duracion: "12:35" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-1-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -115,10 +115,10 @@ export const temasEsp001_1ero_T1 = [
       ]
     },
     videos: [
-      { titulo: "Historia de los Sistemas Operativos", url: "https://www.youtube.com/watch?v=esp001_t1_v2_1", duracion: "12:30" },
-      { titulo: "De las tarjetas perforadas a Windows 11", url: "https://www.youtube.com/watch?v=esp001_t1_v2_2", duracion: "15:45" },
-      { titulo: "El nacimiento de UNIX y su legado", url: "https://www.youtube.com/watch?v=esp001_t1_v2_3", duracion: "11:20" },
-      { titulo: "Linus Torvalds y la creación de Linux", url: "https://www.youtube.com/watch?v=esp001_t1_v2_4", duracion: "14:10" }
+      { titulo: "Historia de los Sistemas Operativos", url: "https://www.youtube.com/watch?v=3plPtVRf0Os&t=67s", duracion: "08:47" },
+      { titulo: "De las tarjetas perforadas a Windows 11", url: "https://www.youtube.com/watch?v=-2JkNvV-a2c", duracion: "11:04" },
+      { titulo: "El nacimiento de UNIX y su legado", url: "https://www.youtube.com/watch?v=cuBqxOvkhi4&t=708s", duracion: "14:22" },
+      { titulo: "Linus Torvalds y la creación de Linux", url: "https://www.youtube.com/watch?v=tzjn1FMGfdg", duracion: "13:17" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-1-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -173,10 +173,11 @@ export const temasEsp001_1ero_T1 = [
       ]
     },
     videos: [
-      { titulo: "Tipos de Sistemas Operativos", url: "https://www.youtube.com/watch?v=esp001_t1_v3_1", duracion: "09:15" },
-      { titulo: "Monousuario vs. Multiusuario", url: "https://www.youtube.com/watch?v=esp001_t1_v3_2", duracion: "08:30" },
-      { titulo: "SO de tiempo real: ¿qué son?", url: "https://www.youtube.com/watch?v=esp001_t1_v3_3", duracion: "11:45" },
-      { titulo: "Software libre vs. propietario", url: "https://www.youtube.com/watch?v=esp001_t1_v3_4", duracion: "13:20" }
+      { titulo: "Tipos de Sistemas Operativos", url: "https://www.youtube.com/watch?v=E-9B6fYLKS0", duracion: "17:00" },
+      { titulo: "Que son los sistemas operativos Monousuario", url: "https://www.youtube.com/watch?v=Lj2olzRfFKY", duracion: "05:44" },
+      { titulo: "Que son los sistemas operativos Multiusuario", url: "https://www.youtube.com/watch?v=g-XOyXu7tj0", duracion: "04:45" },
+      { titulo: "SO de tiempo real: ¿qué son?", url: "https://www.youtube.com/watch?v=t05P6SdpMOM", duracion: "15:57" },
+      { titulo: "Software libre vs. propietario", url: "https://www.youtube.com/watch?v=d25nfQIgOB8", duracion: "10:16" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-1-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -233,10 +234,10 @@ export const temasEsp001_1ero_T1 = [
       ]
     },
     videos: [
-      { titulo: "Arquitectura del Sistema Operativo", url: "https://www.youtube.com/watch?v=esp001_t1_v4_1", duracion: "11:40" },
-      { titulo: "¿Qué es el Kernel?", url: "https://www.youtube.com/watch?v=esp001_t1_v4_2", duracion: "09:25" },
-      { titulo: "Shell vs. GUI: ¿cuál es cuál?", url: "https://www.youtube.com/watch?v=esp001_t1_v4_3", duracion: "08:50" },
-      { titulo: "Modo kernel y modo usuario", url: "https://www.youtube.com/watch?v=esp001_t1_v4_4", duracion: "12:15" }
+      { titulo: "Arquitectura del Sistema Operativo", url: "https://www.youtube.com/watch?v=TFvnVLqDono", duracion: "02:44" },
+      { titulo: "¿Qué es el Kernel?", url: "https://www.youtube.com/watch?v=3epohkSc0b4", duracion: "10:00" },
+      { titulo: "Shell vs. GUI: ¿cuál es cuál?", url: "https://www.youtube.com/watch?v=1YxHXBsVNGQ", duracion: "09:17" },
+      { titulo: "Modo kernel y modo usuario", url: "https://www.youtube.com/watch?v=r3kvL1CkTMk", duracion: "02:40" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-1-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -292,10 +293,10 @@ export const temasEsp001_1ero_T1 = [
       ]
     },
     videos: [
-      { titulo: "Recorrido por Windows 11", url: "https://www.youtube.com/watch?v=esp001_t1_v5_1", duracion: "14:00" },
-      { titulo: "Cómo usar el Explorador de archivos", url: "https://www.youtube.com/watch?v=esp001_t1_v5_2", duracion: "10:30" },
-      { titulo: "Configuración de Windows 11 paso a paso", url: "https://www.youtube.com/watch?v=esp001_t1_v5_3", duracion: "12:45" },
-      { titulo: "Atajos de teclado esenciales de Windows", url: "https://www.youtube.com/watch?v=esp001_t1_v5_4", duracion: "08:20" }
+      { titulo: "Recorrido por Windows 11", url: "https://www.youtube.com/watch?v=ShaCjM6DIwQ", duracion: "39:16" },
+      { titulo: "Cómo usar el Explorador de archivos", url: "https://www.youtube.com/watch?v=xxb53RVvVLA", duracion: "04:58" },
+      { titulo: "Configuración de Windows 11 paso a paso", url: "https://www.youtube.com/watch?v=EMThojsqBTY", duracion: "11:57" },
+      { titulo: "Atajos de teclado esenciales de Windows", url: "https://www.youtube.com/watch?v=PsCgZqLTd2E", duracion: "06:30" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-1-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -354,10 +355,10 @@ export const temasEsp001_1ero_T1 = [
       ]
     },
     videos: [
-      { titulo: "Comandos básicos de Linux", url: "https://www.youtube.com/watch?v=esp001_t1_v6_1", duracion: "13:20" },
-      { titulo: "Instalar Ubuntu paso a paso", url: "https://www.youtube.com/watch?v=esp001_t1_v6_2", duracion: "18:45" },
-      { titulo: "¿Qué es una distribución Linux?", url: "https://www.youtube.com/watch?v=esp001_t1_v6_3", duracion: "10:15" },
-      { titulo: "Estructura de carpetas en Linux", url: "https://www.youtube.com/watch?v=esp001_t1_v6_4", duracion: "12:30" }
+      { titulo: "Comandos básicos de Linux", url: "https://www.youtube.com/watch?v=8y5bMyW9XUA", duracion: "10:24" },
+      { titulo: "Instalar Ubuntu paso a paso", url: "https://www.youtube.com/watch?v=CN0H6I3z2E8&t=9s", duracion: "08:29" },
+      { titulo: "¿Qué es una distribución Linux?", url: "https://www.youtube.com/watch?v=NIQZOviElSU", duracion: "01:36" },
+      { titulo: "Estructura de carpetas en Linux", url: "https://www.youtube.com/watch?v=6Xs0s71DMac", duracion: "10:00" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-1-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -412,10 +413,10 @@ export const temasEsp001_1ero_T1 = [
       ]
     },
     videos: [
-      { titulo: "Android vs. iOS: diferencias clave", url: "https://www.youtube.com/watch?v=esp001_t1_v7_1", duracion: "10:50" },
-      { titulo: "Introducción a macOS para usuarios de Windows", url: "https://www.youtube.com/watch?v=esp001_t1_v7_2", duracion: "14:20" },
-      { titulo: "Cómo funciona Android por dentro", url: "https://www.youtube.com/watch?v=esp001_t1_v7_3", duracion: "12:35" },
-      { titulo: "Ecosistema Apple: AirDrop, Handoff, iCloud", url: "https://www.youtube.com/watch?v=esp001_t1_v7_4", duracion: "09:45" }
+      { titulo: "Android vs. iOS: diferencias clave", url: "https://www.youtube.com/watch?v=mQJ2AR7BkQs", duracion: "30:58" },
+      { titulo: "Introducción a macOS para usuarios de Windows", url: "https://www.youtube.com/watch?v=eMAShRleqnM", duracion: "08:11" },
+      { titulo: "Cómo funciona Android por dentro", url: "https://www.youtube.com/watch?v=gr_B4MHRu3g", duracion: "12:50" },
+      { titulo: "Ecosistema Apple: AirDrop", url: "https://www.youtube.com/watch?v=ITEg4459-HE", duracion: "06:19" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-1-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -471,10 +472,10 @@ export const temasEsp001_1ero_T1 = [
       ]
     },
     videos: [
-      { titulo: "Cómo instalar Windows 11 desde USB", url: "https://www.youtube.com/watch?v=esp001_t1_v8_1", duracion: "18:30" },
-      { titulo: "Particionar disco sin perder datos", url: "https://www.youtube.com/watch?v=esp001_t1_v8_2", duracion: "12:45" },
-      { titulo: "Crear USB booteable con Rufus", url: "https://www.youtube.com/watch?v=esp001_t1_v8_3", duracion: "08:20" },
-      { titulo: "Instalar Linux Ubuntu paso a paso", url: "https://www.youtube.com/watch?v=esp001_t1_v8_4", duracion: "15:10" }
+      { titulo: "Cómo instalar Windows 11 desde USB", url: "https://www.youtube.com/watch?v=Rj7YDLwWY6A&t=155s", duracion: "08:09" },
+      { titulo: "Particionar disco sin perder datos", url: "https://www.youtube.com/watch?v=w7GU-IYNsZE&t=55s", duracion: "07:38" },
+      { titulo: "Crear USB booteable con Rufus", url: "https://www.youtube.com/watch?v=csVz6pH-6aw&t=90s", duracion: "06:33" },
+      { titulo: "Instalar Linux Ubuntu paso a paso", url: "https://www.youtube.com/watch?v=cQDOJb9FXnU", duracion: "09:13" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-1-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -530,10 +531,10 @@ export const temasEsp001_1ero_T1 = [
       ]
     },
     videos: [
-      { titulo: "Cómo instalar drivers correctamente", url: "https://www.youtube.com/watch?v=esp001_t1_v9_1", duracion: "09:30" },
-      { titulo: "Administrador de dispositivos explicado", url: "https://www.youtube.com/watch?v=esp001_t1_v9_2", duracion: "11:20" },
-      { titulo: "Actualizar driver de NVIDIA paso a paso", url: "https://www.youtube.com/watch?v=esp001_t1_v9_3", duracion: "08:45" },
-      { titulo: "Revertir driver tras un fallo", url: "https://www.youtube.com/watch?v=esp001_t1_v9_4", duracion: "07:15" }
+      { titulo: "Cómo instalar drivers correctamente", url: "https://www.youtube.com/watch?v=a2Krz-eK5_w&t=125s", duracion: "07:44" },
+      { titulo: "Administrador de dispositivos explicado", url: "https://www.youtube.com/watch?v=tzKNIA0rOPk", duracion: "06:14" },
+      { titulo: "Actualizar driver de NVIDIA paso a paso", url: "https://www.youtube.com/watch?v=0_iNp8UvAow&t=65s", duracion: "07:34" },
+      { titulo: "Revertir driver tras un fallo", url: "https://www.youtube.com/watch?v=nM5N5nBc448", duracion: "01:21" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-1-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -589,10 +590,10 @@ export const temasEsp001_1ero_T1 = [
       ]
     },
     videos: [
-      { titulo: "Mantenimiento preventivo de Windows", url: "https://www.youtube.com/watch?v=esp001_t1_v10_1", duracion: "15:10" },
-      { titulo: "Cómo hacer respaldos con la regla 3-2-1", url: "https://www.youtube.com/watch?v=esp001_t1_v10_2", duracion: "10:45" },
-      { titulo: "Windows Update: configurar y pausar", url: "https://www.youtube.com/watch?v=esp001_t1_v10_3", duracion: "08:30" },
-      { titulo: "Liberar espacio en disco en Windows", url: "https://www.youtube.com/watch?v=esp001_t1_v10_4", duracion: "09:20" }
+      { titulo: "Mantenimiento preventivo de Windows", url: "https://www.youtube.com/watch?v=BCnQGgctQ_Y&t=34s", duracion: "05:59" },
+      { titulo: "Cómo hacer respaldos con la regla 3-2-1", url: "https://www.youtube.com/watch?v=JIXqOr28TcI", duracion: "14:48" },
+      { titulo: "Windows Update: configurar y pausar", url: "https://www.youtube.com/watch?v=0MX2fLv3Hy8&t=90s", duracion: "08:39" },
+      { titulo: "Liberar espacio en disco en Windows", url: "https://www.youtube.com/watch?v=yxeb4gzlXHQ", duracion: "05:13" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-1-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
