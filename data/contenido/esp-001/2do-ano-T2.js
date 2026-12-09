@@ -58,10 +58,10 @@ export const temasEsp001_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "HDD vs SSD vs NVMe: diferencias y rendimiento", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v1_1", duracion: "14:30" },
-      { titulo: "Cómo elegir el almacenamiento correcto", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v1_2", duracion: "11:45" },
-      { titulo: "Instalación de SSD NVMe M.2 paso a paso", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v1_3", duracion: "09:20" },
-      { titulo: "NAS: almacenamiento en red para empresas", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v1_4", duracion: "16:10" }
+      { titulo: "HDD vs SSD vs NVMe: diferencias y rendimiento", url: "https://www.youtube.com/watch?v=mVLlPIyvxkY", duracion: "05:51" },
+      { titulo: "Cómo elegir el almacenamiento correcto", url: "https://www.youtube.com/watch?v=xHQSa2W9EPY", duracion: "06:40" },
+      { titulo: "Instalación de SSD NVMe M.2 paso a paso", url: "https://www.youtube.com/watch?v=hRpAcenoTYc", duracion: "04:25" },
+      { titulo: "NAS: almacenamiento en red ", url: "https://www.youtube.com/watch?v=YPlCdjCmX0I", duracion: "11:56" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-2-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -120,10 +120,10 @@ export const temasEsp001_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Sistemas de archivos explicados: NTFS, FAT32, exFAT", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v2_1", duracion: "13:30" },
-      { titulo: "ext4 vs NTFS: diferencias y rendimiento", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v2_2", duracion: "11:45" },
-      { titulo: "Cómo formatear un disco en diferentes sistemas", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v2_3", duracion: "09:20" },
-      { titulo: "APFS: el sistema de archivos de Apple", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v2_4", duracion: "10:15" }
+      { titulo: "Sistemas de archivos explicados: NTFS, FAT32, exFAT", url: "https://www.youtube.com/watch?v=-IlJs68P66U", duracion: "05:15" },
+      { titulo: "ext4 vs NTFS: diferencias y rendimiento", url: "https://www.youtube.com/watch?v=60TOqlGonuQ", duracion: "10:28" },
+      { titulo: "Cómo formatear un disco correctamente", url: "https://www.youtube.com/watch?v=PSSOOHEGz5c", duracion: "07:27" },
+      { titulo: "APFS: el sistema de archivos de Apple", url: "https://www.youtube.com/watch?v=hummb1_GhCQ", duracion: "02:47" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-2-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -182,10 +182,10 @@ export const temasEsp001_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "MBR vs GPT: diferencias y cuándo usar cada uno", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v3_1", duracion: "12:30" },
-      { titulo: "Particionado de discos en Windows paso a paso", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v3_2", duracion: "15:45" },
-      { titulo: "GParted: particionado en Linux", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v3_3", duracion: "14:20" },
-      { titulo: "Dual boot: particionado para Windows y Linux", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v3_4", duracion: "18:10" }
+      { titulo: "MBR vs GPT: diferencias y cuándo usar cada uno", url: "https://www.youtube.com/watch?v=HYAq-Q6Okpo", duracion: "03:40" },
+      { titulo: "Particionado de discos en Windows paso a paso", url: "https://www.youtube.com/watch?v=w7GU-IYNsZE&t=140s", duracion: "07:38" },
+      { titulo: "GParted: particionado en Linux", url: "https://www.youtube.com/watch?v=j8EvKJH_GDg", duracion: "08:57" },
+      { titulo: "Dual boot: particionado para Windows y Linux", url: "https://www.youtube.com/watch?v=2AmlgqbTurI&t=32s", duracion: "14:28" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-2-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -244,10 +244,10 @@ export const temasEsp001_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Administrador de discos de Windows completo", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v4_1", duracion: "16:30" },
-      { titulo: "diskpart: comandos esenciales", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v4_2", duracion: "14:45" },
-      { titulo: "Convertir MBR a GPT sin perder datos", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v4_3", duracion: "11:20" },
-      { titulo: "Redimensionar particiones en Windows", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v4_4", duracion: "13:15" }
+      { titulo: "Administrador de discos de Windows completo", url: "https://www.youtube.com/watch?v=Kfj-mKrwhNU", duracion: "02:19" },
+      { titulo: "diskpart: comandos esenciales", url: "https://www.youtube.com/watch?v=yfpEgkouPEw", duracion: "24:11" },
+      { titulo: "Convertir MBR a GPT sin perder datos", url: "https://www.youtube.com/watch?v=OeRbhJ9-64Q", duracion: "03:59" },
+      { titulo: "Redimensionar particiones en Windows", url: "https://www.youtube.com/watch?v=de7rLjBLl8g", duracion: "05:40" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-2-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -305,10 +305,10 @@ export const temasEsp001_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "fdisk y parted: particionado en Linux", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v5_1", duracion: "18:30" },
-      { titulo: "lsblk y df: monitoreo de discos", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v5_2", duracion: "12:45" },
-      { titulo: "GParted: particionado gráfico en Linux", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v5_3", duracion: "15:20" },
-      { titulo: "Montar discos y editar fstab", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v5_4", duracion: "14:10" }
+      { titulo: "fdisk y parted: particionado en Linux", url: "https://www.youtube.com/watch?v=VDsfvHICZaU", duracion: "07:12" },
+      { titulo: "lsblk: monitoreo de discos", url: "https://www.youtube.com/watch?v=I57_MNRNdhQ", duracion: "01:45" },
+      { titulo: "GParted: particionado gráfico en Linux", url: "https://www.youtube.com/watch?v=kB6WTCDW5o0", duracion: "06:56" },
+      { titulo: "Montar discos y editar fstab", url: "https://www.youtube.com/watch?v=NEJftBliey8", duracion: "11:31" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-2-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -366,10 +366,10 @@ export const temasEsp001_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "RAID explicado: niveles 0, 1, 5, 6, 10", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v6_1", duracion: "17:30" },
-      { titulo: "Configurar RAID por software en Windows", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v6_2", duracion: "14:45" },
-      { titulo: "RAID en Linux con mdadm", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v6_3", duracion: "19:20" },
-      { titulo: "RAID por hardware vs. software", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v6_4", duracion: "12:10" }
+      { titulo: "RAID explicado: niveles 0, 1, 5, 6, 10", url: "https://www.youtube.com/watch?v=_4GY4g9N-Dg", duracion: "03:20" },
+      { titulo: "Configurar RAID por software en Windows", url: "https://www.youtube.com/watch?v=Xfpw9_-dz2Y&t=186s", duracion: "16:03" },
+      { titulo: "RAID en Linux con mdadm", url: "https://www.youtube.com/watch?v=xskTd-ctdiE", duracion: "35:44" },
+      { titulo: "RAID por hardware vs. software", url: "https://www.youtube.com/watch?v=ifqqbG7Ika4&t=138s", duracion: "15:34" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-2-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -427,10 +427,11 @@ export const temasEsp001_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Tipos de backup: completo, incremental, diferencial", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v7_1", duracion: "15:30" },
-      { titulo: "Estrategia de backup 3-2-1", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v7_2", duracion: "12:45" },
-      { titulo: "RTO y RPO: métricas de backup", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v7_3", duracion: "11:20" },
-      { titulo: "Herramientas de backup en Windows y Linux", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v7_4", duracion: "16:10" }
+      { titulo: "Tipos de backup: completo, incremental, diferencial", url: "https://www.youtube.com/watch?v=Qya68hQ-zfA", duracion: "04:57" },
+      { titulo: "Estrategia de backup 3-2-1", url: "https://www.youtube.com/watch?v=JIXqOr28TcI", duracion: "14:28" },
+      { titulo: "RTO y RPO: métricas de backup", url: "https://www.youtube.com/watch?v=SQPTygQOV8Q&t=8s", duracion: "02:34" },
+      { titulo: "Herramientas de backup Linux", url: "https://www.youtube.com/watch?v=V24FK6uskxE", duracion: "14:24" }
+      { titulo: "Herramientas de backup en Windows", url: "https://www.youtube.com/watch?v=bJiP8sHaUlg", duracion: "05:33" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-2-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -488,10 +489,11 @@ export const temasEsp001_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Regla 3-2-1 de backup explicada", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v8_1", duracion: "13:30" },
-      { titulo: "Esquema GFS vs. Torre de Hanoi", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v8_2", duracion: "16:45" },
-      { titulo: "Backups inmutables contra ransomware", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v8_3", duracion: "14:20" },
-      { titulo: "Cómo probar la restauración de backups", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v8_4", duracion: "11:10" }
+      { titulo: "Regla 3-2-1 de backup explicada", url: "https://www.youtube.com/watch?v=PM_M4Iz6I4o&t=8s", duracion: "03:13" },
+      { titulo: "Torre de Hanoi", url: "https://www.youtube.com/watch?v=LM68IQvIo_E", duracion: "07:32" },
+      { titulo: "Esquema GFS", url: "https://www.youtube.com/watch?v=OjvQEod63gg&t=131s", duracion: "07:04" },
+      { titulo: "Backups inmutables contra ransomware", url: "https://www.youtube.com/watch?v=BQP75KwV0RQ", duracion: "06:34" },
+      { titulo: "Cómo probar la restauración de backups", url: "https://www.youtube.com/watch?v=GpLQ8Z_Oz3I", duracion: "06:38" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-2-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -550,10 +552,10 @@ export const temasEsp001_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Recuperación de datos con TestDisk y PhotoRec", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v9_1", duracion: "20:30" },
-      { titulo: "Recuva: recuperar archivos borrados en Windows", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v9_2", duracion: "12:45" },
-      { titulo: "Crear imagen de disco con dd", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v9_3", duracion: "15:20" },
-      { titulo: "Cuándo acudir a un laboratorio de recuperación", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v9_4", duracion: "11:10" }
+      { titulo: "Recuperación de datos con TestDisk y PhotoRec", url: "https://www.youtube.com/watch?v=Y5tvM1MgUyY", duracion: "06:58" },
+      { titulo: "Recuva: recuperar archivos borrados en Windows", url: "https://www.youtube.com/watch?v=w5wEb2tumfc", duracion: "08:55" },
+      { titulo: "Crear imagen de disco con dd", url: "https://www.youtube.com/watch?v=DPTD_wpKsTk", duracion: "14:47" },
+      { titulo: "Cuál es tu mejor opción para recuperar tus datos ", url: "https://www.youtube.com/watch?v=-LNNzB5L9g0", duracion: "03:13" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-2-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -611,10 +613,10 @@ export const temasEsp001_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "OneDrive vs Google Drive vs Dropbox: comparación", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v10_1", duracion: "16:30" },
-      { titulo: "Nextcloud: tu propia nube privada", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v10_2", duracion: "19:45" },
-      { titulo: "Sincronización y colaboración en la nube", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v10_3", duracion: "13:20" },
-      { titulo: "Seguridad en la nube: mejores prácticas", url: "https://www.youtube.com/watch?v=esp001_2do_t2_v10_4", duracion: "14:15" }
+      { titulo: "OneDrive vs Google Drive vs Dropbox: comparación", url: "https://www.youtube.com/watch?v=3Foav_QWdoo", duracion: "04:29" },
+      { titulo: "Nextcloud: tu propia nube privada", url: "https://www.youtube.com/watch?v=RgCjXIy_jMg", duracion: "12:59" },
+      { titulo: "Sincronización y colaboración en la nube", url: "https://www.youtube.com/watch?v=pXZakp3HNv4", duracion: "07:28" },
+      { titulo: "Seguridad en la nube: mejores prácticas", url: "https://www.youtube.com/watch?v=GxGSYCVIEzc", duracion: "04:16" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-2-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
