@@ -430,7 +430,7 @@ export const temasEsp001_2do_T2 = [
       { titulo: "Tipos de backup: completo, incremental, diferencial", url: "https://www.youtube.com/watch?v=Qya68hQ-zfA", duracion: "04:57" },
       { titulo: "Estrategia de backup 3-2-1", url: "https://www.youtube.com/watch?v=JIXqOr28TcI", duracion: "14:28" },
       { titulo: "RTO y RPO: métricas de backup", url: "https://www.youtube.com/watch?v=SQPTygQOV8Q&t=8s", duracion: "02:34" },
-      { titulo: "Herramientas de backup Linux", url: "https://www.youtube.com/watch?v=V24FK6uskxE", duracion: "14:24" }
+      { titulo: "Herramientas de backup Linux", url: "https://www.youtube.com/watch?v=V24FK6uskxE", duracion: "14:24" },
       { titulo: "Herramientas de backup en Windows", url: "https://www.youtube.com/watch?v=bJiP8sHaUlg", duracion: "05:33" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-2-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
