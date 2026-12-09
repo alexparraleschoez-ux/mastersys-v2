@@ -362,7 +362,7 @@ export const temasEsp001_2do_T3 = [
     videos: [
       { titulo: "Cómo usar Snapshots en VirtualBox", url: "https://www.youtube.com/watch?v=daIzxcGZMmI", duracion: "04:26" },
       { titulo: "Snapshots en VMware: creación y restauración", url: "https://www.youtube.com/watch?v=jn9OvYK7FXY", duracion: "12:55" },
-      { titulo: "Por qué los Snapshots NO son Backups", url: "https://www.youtube.com/shorts/G8Nhbjf_ojU", duracion: "00:33" },
+      { titulo: "Por qué los Snapshots NO son Backups", url: "https://www.youtube.com/watch?v=NnX_qPrBRy8", duracion: "06:21" },
       { titulo: "Cómo fusionar y limpiar snapshots antiguos", url: "https://www.youtube.com/watch?v=Mp7oTPmZVFs", duracion: "03:04" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-3-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
