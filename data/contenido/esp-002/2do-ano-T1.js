@@ -54,10 +54,10 @@ export const temasEsp002_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Seguridad en el taller de servicio técnico", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v1_1", duracion: "14:30" },
-      { titulo: "Ergonomía para técnicos de computación", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v1_2", duracion: "10:45" },
-      { titulo: "Cómo usar un extintor CO2 correctamente", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v1_3", duracion: "08:20" },
-      { titulo: "Riesgos eléctricos en la reparación de PCs", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v1_4", duracion: "12:15" }
+      { titulo: "Seguridad en el taller de servicio técnico", url: "https://www.youtube.com/watch?v=a718HZtMDRk", duracion: "03:01" },
+      { titulo: "Ergonomía para técnicos de computación", url: "https://www.youtube.com/watch?v=oFM9lfAQofs", duracion: "04:13" },
+      { titulo: "Cómo usar un extintor CO2 correctamente", url: "https://www.youtube.com/watch?v=DwBQLbU-uBE", duracion: "02:34" },
+      { titulo: "Riesgos eléctricos en la reparación de PCs", url: "https://www.youtube.com/watch?v=Ha8j_X_lnnM&t=7s", duracion: "09:37" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-1-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -109,10 +109,10 @@ export const temasEsp002_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Electricidad básica para técnicos de PC", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v2_1", duracion: "16:30" },
-      { titulo: "La Ley de Ohm explicada de forma sencilla", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v2_2", duracion: "11:45" },
-      { titulo: "Cómo usar un multímetro digital paso a paso", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v2_3", duracion: "14:20" },
-      { titulo: "Desglose de los voltajes de una fuente ATX", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v2_4", duracion: "13:15" }
+      { titulo: "Electricidad básica para técnicos de PC", url: "https://www.youtube.com/watch?v=UyOtGpnU8Y8", duracion: "04:05" },
+      { titulo: "La Ley de Ohm explicada de forma sencilla", url: "https://www.youtube.com/watch?v=Az9YgKQ_UH4&t=40s", duracion: "09:20" },
+      { titulo: "Cómo usar un multímetro digital paso a paso", url: "https://www.youtube.com/watch?v=Z1pxudDk-BM&t=53s", duracion: "09:29" },
+      { titulo: "Desglose de los voltajes de una fuente ATX", url: "https://www.youtube.com/watch?v=4aati9EtbjA&t=120s", duracion: "09:10" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-1-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -163,10 +163,10 @@ export const temasEsp002_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "¿Qué es la ESD y cómo destruir tu PC sin querer?", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v3_1", duracion: "12:30" },
-      { titulo: "Cómo usar correctamente una pulsera antiestática", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v3_2", duracion: "08:45" },
-      { titulo: "Mitos y realidades sobre la electricidad estática", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v3_3", duracion: "11:20" },
-      { titulo: "Buenas prácticas al manipular hardware sensible", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v3_4", duracion: "14:15" }
+      { titulo: "¿Qué es la ESD y cómo destruir tu PC sin querer?", url: "https://www.youtube.com/watch?v=bpp35yD-p8E&t=4s", duracion: "06:07" },
+      { titulo: "Cómo usar correctamente una pulsera antiestática", url: "https://www.youtube.com/watch?v=QZkWN3jOsYU&t=6s", duracion: "01:35" },
+      { titulo: "Mitos y realidades sobre la electricidad estática", url: "https://www.youtube.com/watch?v=rl2KJZgOLIs", duracion: "42:00" },
+      { titulo: "Buenas prácticas al manipular hardware sensible", url: "https://www.youtube.com/watch?v=vk4F0wXn_0I&t=3s", duracion: "13:08" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-1-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -221,10 +221,10 @@ export const temasEsp002_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "El kit de herramientas esencial para técnicos de PC", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v4_1", duracion: "15:30" },
-      { titulo: "Cómo usar un multímetro para diagnosticar PCs", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v4_2", duracion: "18:45" },
-      { titulo: "Limpieza profesional de PC: herramientas y técnicas", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v4_3", duracion: "14:20" },
-      { titulo: "Cómo aplicar pasta térmica correctamente", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v4_4", duracion: "11:15" }
+      { titulo: "El kit de herramientas esencial para técnicos de PC", url: "https://www.youtube.com/watch?v=b7yrJ8sg0xI&t=5s", duracion: "02:34" },
+      { titulo: "Cómo usar un multímetro para diagnosticar PCs", url: "https://www.youtube.com/watch?v=ot2M5-jR8Iw&t=2s", duracion: "39:52" },
+      { titulo: "Limpieza profesional de PC: herramientas y técnicas", url: "https://www.youtube.com/watch?v=BCnQGgctQ_Y&t=2s", duracion: "07:59" },
+      { titulo: "Cómo aplicar pasta térmica correctamente", url: "https://www.youtube.com/watch?v=keKNvaB4D-w", duracion: "07:41" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-1-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -275,10 +275,10 @@ export const temasEsp002_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Anatomía de una PC: todos los componentes explicados", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v5_1", duracion: "18:30" },
-      { titulo: "Diferencias entre HDD, SSD SATA y NVMe", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v5_2", duracion: "14:45" },
-      { titulo: "Cómo identificar una fuente de poder de calidad", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v5_3", duracion: "16:20" },
-      { titulo: "Compatibilidad entre CPU y Placa Madre", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v5_4", duracion: "12:15" }
+      { titulo: "Anatomía de una PC: todos los componentes explicados", url: "https://www.youtube.com/watch?v=PHpdJmti8W0&t=3s", duracion: "03:47" },
+      { titulo: "Diferencias entre HDD, SSD SATA y NVMe", url: "https://www.youtube.com/watch?v=mVLlPIyvxkY&t=2s", duracion: "05:51" },
+      { titulo: "Cómo identificar una fuente de poder de calidad", url: "https://www.youtube.com/watch?v=_1rnI8SfXqg&t=3s", duracion: "13:46" },
+      { titulo: "Compatibilidad entre CPU y Placa Madre", url: "https://www.youtube.com/watch?v=5_nybPlCjPQ&t=1s", duracion: "16:54" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-1-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -329,10 +329,10 @@ export const temasEsp002_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Cómo leer un manual de placa madre como un profesional", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v6_1", duracion: "16:30" },
-      { titulo: "Conexión correcta del panel frontal (F_PANEL)", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v6_2", duracion: "11:45" },
-      { titulo: "Interpretación de Debug LEDs y Q-Codes", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v6_3", duracion: "14:20" },
-      { titulo: "Cómo encontrar el manual de cualquier laptop o PC", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v6_4", duracion: "09:15" }
+      { titulo: "Cómo leer un manual de placa madre como un profesional", url: "https://www.youtube.com/watch?v=JID8zywzeLU&t=4s", duracion: "17:35" },
+      { titulo: "Conexión correcta del panel frontal (F_PANEL)", url: "https://www.youtube.com/watch?v=LaEG46sGz2A&t=2s", duracion: "03:22" },
+      { titulo: "Interpretación de Debug LEDs y Q-Codes", url: "https://www.youtube.com/watch?v=NZ3lVegQE9c&t=15s", duracion: "01:50" },
+      { titulo: "Cómo encontrar el manual de cualquier laptop ", url: "https://www.youtube.com/watch?v=eUXuRp_EYx8", duracion: "00:00" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-1-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -385,10 +385,10 @@ export const temasEsp002_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Cómo crear una Orden de Trabajo profesional", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v7_1", duracion: "14:30" },
-      { titulo: "Checklist de recepción de equipos en taller", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v7_2", duracion: "11:45" },
-      { titulo: "Cómo manejar la responsabilidad de los datos del cliente", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v7_3", duracion: "10:20" },
-      { titulo: "Flujo de diagnóstico paso a paso en el taller", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v7_4", duracion: "16:15" }
+      { titulo: "Cómo crear una Orden de Trabajo profesional", url: "https://www.youtube.com/watch?v=p4uQWA5r5YU", duracion: "04:57" },
+      { titulo: "Recepción de equipos en taller", url: "https://www.youtube.com/watch?v=iq5lI8Omjms", duracion: "04:45" },
+      { titulo: "Cómo manejar la responsabilidad de los datos del cliente", url: "https://www.youtube.com/watch?v=bxwYRRLJjeU", duracion: "02:00" },
+      { titulo: "Flujo de diagnóstico paso a paso en el taller", url: "https://www.youtube.com/watch?v=bz2J6xILf4Y", duracion: "09:01" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-1-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -440,10 +440,10 @@ export const temasEsp002_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Cómo limpiar un teclado mecánico a fondo", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v8_1", duracion: "16:30" },
-      { titulo: "Limpieza segura de monitores y pantallas de laptop", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v8_2", duracion: "10:45" },
-      { titulo: "Arreglar un mouse con doble clic o scroll sucio", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v8_3", duracion: "12:20" },
-      { titulo: "Mantenimiento preventivo de impresoras de inyección y láser", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v8_4", duracion: "14:15" }
+      { titulo: "Cómo limpiar un teclado mecánico a fondo", url: "https://www.youtube.com/watch?v=jw9NPUYK2gc&t=4s", duracion: "08:07" },
+      { titulo: "Limpieza segura de monitores y pantallas de laptop", url: "https://www.youtube.com/watch?v=TuScKk5HiU8&t=1s", duracion: "03:21" },
+      { titulo: "Arreglar un mouse con doble clic o scroll sucio", url: "https://www.youtube.com/watch?v=JVveiTMrBRA&t=1s", duracion: "10:48" },
+      { titulo: "Mantenimiento preventivo de impresoras de inyección y láser", url: "https://www.youtube.com/watch?v=ShWbz6IryMg", duracion: "09:54" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-1-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -496,10 +496,10 @@ export const temasEsp002_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "¿Qué son los RAEE y por qué son peligrosos?", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v9_1", duracion: "14:30" },
-      { titulo: "Cómo reciclar componentes de PC correctamente", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v9_2", duracion: "12:45" },
-      { titulo: "El peligro de las baterías de litio hinchadas", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v9_3", duracion: "10:20" },
-      { titulo: "Economía circular en la reparación de electrónicos", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v9_4", duracion: "16:15" }
+      { titulo: "¿Qué son los RAEE y por qué son peligrosos?", url: "https://www.youtube.com/watch?v=uI5WxntDwWI", duracion: "17:17" },
+      { titulo: "Cómo reciclar componentes de PC correctamente", url: "https://www.youtube.com/watch?v=48DaUeRU_T4&t=1s", duracion: "17:01" },
+      { titulo: "El peligro de las baterías de litio hinchadas", url: "https://www.youtube.com/watch?v=g3Jjz-5YDmU&rco=1", duracion: "10:11" },
+      { titulo: "Economía circular en la reparación de electrónicos", url: "https://www.youtube.com/watch?v=MI2CuQqSXMk&t=66s", duracion: "04:25" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-1-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -551,10 +551,10 @@ export const temasEsp002_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Ética profesional en el servicio técnico de computadoras", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v10_1", duracion: "16:30" },
-      { titulo: "Cómo manejar clientes difíciles en el taller", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v10_2", duracion: "14:45" },
-      { titulo: "La importancia de la transparencia en los presupuestos", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v10_3", duracion: "11:20" },
-      { titulo: "Privacidad y confidencialidad de datos del cliente", url: "https://www.youtube.com/watch?v=esp002_2do_t1_v10_4", duracion: "12:15" }
+      { titulo: "Ética profesional en el servicio técnico de computadoras", url: "https://www.youtube.com/watch?v=tf7wOUb4sVg&t=10s", duracion: "16:25" },
+      { titulo: "Cómo manejar clientes difíciles en el taller", url: "https://www.youtube.com/watch?v=JnBnO8DfP1M&t=2s", duracion: "05:38" },
+      { titulo: "La importancia de la transparencia en los presupuestos", url: "https://www.youtube.com/watch?v=sU5uVvYH5XM", duracion: "00:52" },
+      { titulo: "Privacidad y confidencialidad de datos del cliente", url: "https://www.youtube.com/watch?v=Ye9Rv2Yia6I&t=3s", duracion: "20:22" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-1-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
