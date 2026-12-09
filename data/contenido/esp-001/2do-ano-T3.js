@@ -59,10 +59,10 @@ export const temasEsp001_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "¿Qué es la virtualización y cómo funciona?", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v1_1", duracion: "12:30" },
-      { titulo: "Hipervisores Tipo 1 vs Tipo 2 explicados", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v1_2", duracion: "10:45" },
-      { titulo: "Ventajas de la virtualización en empresas", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v1_3", duracion: "14:20" },
-      { titulo: "Arquitectura de una Máquina Virtual", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v1_4", duracion: "11:15" }
+      { titulo: "¿Qué es la virtualización y cómo funciona?", url: "https://www.youtube.com/watch?v=K1vPbQtOlSc", duracion: "12:34" },
+      { titulo: "Hipervisores Tipo 1 vs Tipo 2 explicados", url: "https://www.youtube.com/watch?v=PcvLr1tRBnQ", duracion: "06:20" },
+      { titulo: "Ventajas de la virtualización en los ambientes laborales", url: "https://www.youtube.com/watch?v=rOleL91pJQs", duracion: "12:13" },
+      { titulo: "Arquitectura de una Máquina Virtual", url: "https://www.youtube.com/watch?v=UC5TWqJp7Z0", duracion: "10:50" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-3-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -120,10 +120,10 @@ export const temasEsp001_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Instalar y configurar Oracle VirtualBox", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v2_1", duracion: "15:30" },
-      { titulo: "VMware Workstation Pro: guía de inicio", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v2_2", duracion: "14:45" },
-      { titulo: "Cómo habilitar Hyper-V en Windows 10/11", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v2_3", duracion: "10:20" },
-      { titulo: "Habilitar VT-x / AMD-V en la BIOS", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v2_4", duracion: "08:15" }
+      { titulo: "Instalar y configurar Oracle VirtualBox", url: "https://www.youtube.com/watch?v=7mNtLD9eAvo&t=170s", duracion: "08:48" },
+      { titulo: "VMware Workstation Pro: guía de inicio", url: "https://www.youtube.com/watch?v=UbhQsY1WzRk&t=86s", duracion: "07:44" },
+      { titulo: "Cómo habilitar Hyper-V en Windows 10/11", url: "https://www.youtube.com/watch?v=Bpsice4QuL8", duracion: "06:22" },
+      { titulo: "Habilitar VT-x / AMD-V en la BIOS", url: "https://www.youtube.com/watch?v=nGkh25pZvKc", duracion: "04:05" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-3-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -180,10 +180,10 @@ export const temasEsp001_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Crear tu primera Máquina Virtual en VirtualBox", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v3_1", duracion: "18:30" },
-      { titulo: "Instalar Windows 11 en una VM paso a paso", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v3_2", duracion: "20:45" },
-      { titulo: "Cómo instalar Guest Additions en VirtualBox", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v3_3", duracion: "08:20" },
-      { titulo: "VMware Tools: instalación y beneficios", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v3_4", duracion: "10:15" }
+      { titulo: "Crear tu primera Máquina Virtual en VirtualBox", url: "https://www.youtube.com/watch?v=thHiBAgCbO4", duracion: "15:21" },
+      { titulo: "Instalar Windows 11 en una VM paso a paso", url: "https://www.youtube.com/watch?v=K9Mg5QTRI0I", duracion: "08:44" },
+      { titulo: "Cómo instalar Guest Additions en VirtualBox", url: "https://www.youtube.com/watch?v=i19roi6W7BM", duracion: "03:59" },
+      { titulo: "VMware Tools: instalación y beneficios", url: "https://www.youtube.com/watch?v=HWzLU7Z9inc", duracion: "04:04" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-3-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -240,10 +240,10 @@ export const temasEsp001_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Cómo asignar RAM y CPU correctamente en VMs", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v4_1", duracion: "14:30" },
-      { titulo: "Disco dinámico vs fijo: prueba de rendimiento", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v4_2", duracion: "11:45" },
-      { titulo: "Solucionar lentitud en Máquinas Virtuales", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v4_3", duracion: "16:20" },
-      { titulo: "Entendiendo el CPU Overcommit en virtualización", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v4_4", duracion: "13:15" }
+      { titulo: "Cómo asignar RAM y CPU correctamente en VMs", url: "https://www.youtube.com/watch?v=V5EoT2puflg", duracion: "06:25" },
+      { titulo: "Disco dinámico vs fijo: prueba de rendimiento", url: "https://www.youtube.com/watch?v=NPr3xLqqg04", duracion: "06:43" },
+      { titulo: "Solucionar lentitud en Máquinas Virtuales", url: "https://www.youtube.com/watch?v=GJdhCDak8vg", duracion: "01:49" },
+      { titulo: "Entendiendo el CPU Overcommit en virtualización", url: "https://www.youtube.com/watch?v=Abot9mAHqNo", duracion: "03:44" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-3-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -299,10 +299,10 @@ export const temasEsp001_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Modos de red en VirtualBox explicados", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v5_1", duracion: "15:30" },
-      { titulo: "Configurar red Puente vs NAT paso a paso", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v5_2", duracion: "12:45" },
-      { titulo: "Crear una red interna aislada para pruebas", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v5_3", duracion: "14:20" },
-      { titulo: "Solucionar problemas de red en Máquinas Virtuales", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v5_4", duracion: "11:10" }
+      { titulo: "Modos de red en VirtualBox explicados", url: "https://www.youtube.com/watch?v=Aec9wxzRQ-U", duracion: "22:48" },
+      { titulo: "Configurar red Puente vs NAT paso a paso", url: "https://www.youtube.com/watch?v=vd5V5guIVj0", duracion: "12:14" },
+      { titulo: "Crear una red interna aislada para pruebas", url: "https://www.youtube.com/watch?v=7NaOZk1XXng", duracion: "27:19" },
+      { titulo: "Solucionar problemas de red en Máquinas Virtuales", url: "https://www.youtube.com/watch?v=QIXOeYlC8PM", duracion: "08:46" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-3-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -360,10 +360,10 @@ export const temasEsp001_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Cómo usar Snapshots en VirtualBox", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v6_1", duracion: "12:30" },
-      { titulo: "Snapshots en VMware: creación y restauración", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v6_2", duracion: "11:45" },
-      { titulo: "Por qué los Snapshots NO son Backups", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v6_3", duracion: "09:20" },
-      { titulo: "Cómo fusionar y limpiar snapshots antiguos", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v6_4", duracion: "13:10" }
+      { titulo: "Cómo usar Snapshots en VirtualBox", url: "https://www.youtube.com/watch?v=daIzxcGZMmI", duracion: "04:26" },
+      { titulo: "Snapshots en VMware: creación y restauración", url: "https://www.youtube.com/watch?v=jn9OvYK7FXY", duracion: "12:55" },
+      { titulo: "Por qué los Snapshots NO son Backups", url: "https://www.youtube.com/shorts/G8Nhbjf_ojU", duracion: "00:33" },
+      { titulo: "Cómo fusionar y limpiar snapshots antiguos", url: "https://www.youtube.com/watch?v=Mp7oTPmZVFs", duracion: "03:04" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-3-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -421,10 +421,11 @@ export const temasEsp001_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Introducción a KVM y QEMU en Linux", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v7_1", duracion: "16:30" },
-      { titulo: "Crear una VM con virt-manager", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v7_2", duracion: "14:45" },
-      { titulo: "Comandos esenciales de virsh", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v7_3", duracion: "12:20" },
-      { titulo: "Proxmox VE: virtualización empresarial con KVM", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v7_4", duracion: "18:10" }
+      { titulo: "Introducción a QEMU en Linux", url: "https://www.youtube.com/watch?v=ISvdxtW-Cls", duracion: "12:49" },
+      { titulo: "Introducción a KVM Linux", url: "https://www.youtube.com/watch?v=dzrLHm5OCew", duracion: "08:45" },
+      { titulo: "Crear una VM con virt-manager", url: "https://www.youtube.com/watch?v=xoadQ6D8Z6A&t=161s", duracion: "21:50" },
+      { titulo: "Comandos esenciales de virsh", url: "https://www.youtube.com/watch?v=8y5bMyW9XUA&t=2s", duracion: "10:24" },
+      { titulo: "Proxmox VE: virtualización empresarial con KVM", url: "https://www.youtube.com/watch?v=DAMaL0lBsLY", duracion: "20:40" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-3-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -482,10 +483,10 @@ export const temasEsp001_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Docker vs Máquinas Virtuales: diferencias clave", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v8_1", duracion: "13:30" },
-      { titulo: "Introducción a Docker: Imágenes y Contenedores", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v8_2", duracion: "16:45" },
-      { titulo: "Cuándo usar VMs y cuándo usar Contenedores", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v8_3", duracion: "11:20" },
-      { titulo: "Conceptos básicos de seguridad en Docker", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v8_4", duracion: "14:15" }
+      { titulo: "Docker vs Máquinas Virtuales: diferencias clave", url: "https://www.youtube.com/watch?v=n32vN84KXJ8&t=85s", duracion: "04:27" },
+      { titulo: "Introducción a Docker", url: "https://www.youtube.com/watch?v=9eTVZwMZJsA&t=74s", duracion: "18:52" },
+      { titulo: "Cuándo usar VMs y cuándo usar Contenedores", url: "https://www.youtube.com/watch?v=v8lpw8zrD_0", duracion: "08:51" },
+      { titulo: "Conceptos básicos de seguridad en Docker", url: "https://www.youtube.com/watch?v=q8JH5mtehxU", duracion: "12:08" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-3-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -542,10 +543,10 @@ export const temasEsp001_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Clonar Máquinas Virtuales en VirtualBox", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v9_1", duracion: "10:30" },
-      { titulo: "Exportar e importar VMs en formato OVA", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v9_2", duracion: "12:45" },
-      { titulo: "Crear plantillas de Windows con Sysprep", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v9_3", duracion: "15:20" },
-      { titulo: "Cómo funciona la Migración en Vivo (vMotion)", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v9_4", duracion: "14:10" }
+      { titulo: "Clonar Máquinas Virtuales en VirtualBox", url: "https://www.youtube.com/watch?v=N0gOWxJgZEQ", duracion: "04:31" },
+      { titulo: "Exportar e importar VMs en formato OVA", url: "https://www.youtube.com/watch?v=Y5lbMADmrrA", duracion: "13:10" },
+      { titulo: "Crear plantillas de Windows con Sysprep", url: "https://www.youtube.com/watch?v=qfWYZGPEw4g", duracion: "16:14" },
+      { titulo: "Cómo funciona la Migración en Vivo (vMotion)", url: "https://www.youtube.com/watch?v=GMXpqZ-S70U", duracion: "08:06" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-3-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -602,10 +603,10 @@ export const temasEsp001_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Mejores prácticas de seguridad en virtualización", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v10_1", duracion: "15:30" },
-      { titulo: "Cómo optimizar el rendimiento de tus VMs", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v10_2", duracion: "14:45" },
-      { titulo: "Monitoreo de máquinas virtuales con Zabbix", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v10_3", duracion: "18:20" },
-      { titulo: "Errores comunes que colapsan entornos virtuales", url: "https://www.youtube.com/watch?v=esp001_2do_t3_v10_4", duracion: "12:10" }
+      { titulo: "Mejores prácticas de seguridad en virtualización", url: "https://www.youtube.com/watch?v=P6zfZ9jD22w", duracion: "14:52" },
+      { titulo: "Cómo optimizar el rendimiento de tus VMs", url: "https://www.youtube.com/watch?v=EwVAK6hpY6I", duracion: "10:35" },
+      { titulo: "Monitoreo de máquinas virtuales con Zabbix", url: "https://www.youtube.com/watch?v=zG7B2YGIaRs", duracion: "13:50" },
+      { titulo: "Errores comunes que colapsan entornos virtuales", url: "https://www.youtube.com/watch?v=tIt7WzwjfHk", duracion: "14:43" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-3-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
