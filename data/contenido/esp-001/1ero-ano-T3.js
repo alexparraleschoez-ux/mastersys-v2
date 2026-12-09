@@ -59,10 +59,10 @@ export const temasEsp001_1ero_T3 = [
       ]
     },
     videos: [
-      { titulo: "¿Qué es Linux y por qué es importante?", url: "https://www.youtube.com/watch?v=esp001_t3_v1_1", duracion: "12:30" },
-      { titulo: "Historia de Linux y Linus Torvalds", url: "https://www.youtube.com/watch?v=esp001_t3_v1_2", duracion: "15:45" },
-      { titulo: "Software Libre vs. Código Abierto", url: "https://www.youtube.com/watch?v=esp001_t3_v1_3", duracion: "10:20" },
-      { titulo: "Por qué Linux domina el mundo", url: "https://www.youtube.com/watch?v=esp001_t3_v1_4", duracion: "14:15" }
+      { titulo: "¿Qué es Linux y por qué es importante?", url: "https://www.youtube.com/watch?v=NIQZOviElSU", duracion: "01:36" },
+      { titulo: "Historia de Linux y Linus Torvalds", url: "https://www.youtube.com/watch?v=rjzU6D7XY7c&t=402s", duracion: "17:39" },
+      { titulo: "Software Libre vs. Código Abierto", url: "https://www.youtube.com/watch?v=pRbs3xTltqA&t=7s", duracion: "14:10" },
+      { titulo: "Por qué Linux domina el mundo", url: "https://www.youtube.com/watch?v=f4exOo4ngIA", duracion: "09:41" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-3-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -120,10 +120,10 @@ export const temasEsp001_1ero_T3 = [
       ]
     },
     videos: [
-      { titulo: "Mejores distribuciones Linux para principiantes", url: "https://www.youtube.com/watch?v=esp001_t3_v2_1", duracion: "14:30" },
-      { titulo: "Ubuntu vs. Linux Mint: ¿cuál elegir?", url: "https://www.youtube.com/watch?v=esp001_t3_v2_2", duracion: "11:45" },
-      { titulo: "Distribuciones Linux para servidores", url: "https://www.youtube.com/watch?v=esp001_t3_v2_3", duracion: "13:20" },
-      { titulo: "Kali Linux: hacking ético", url: "https://www.youtube.com/watch?v=esp001_t3_v2_4", duracion: "16:10" }
+      { titulo: "Mejores distribuciones Linux para principiantes", url: "https://www.youtube.com/watch?v=EjTqx7q89-M", duracion: "08:31" },
+      { titulo: "Ubuntu vs. Linux Mint: ¿cuál elegir?", url: "https://www.youtube.com/watch?v=89xuEpZaks8", duracion: "13:01" },
+      { titulo: "Distribuciones Linux para servidores", url: "https://www.youtube.com/watch?v=CHdVXJB7Bkw", duracion: "07:20" },
+      { titulo: "Kali Linux: hacking ético", url: "https://www.youtube.com/watch?v=nsmSZPLhGGU", duracion: "12:49" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-3-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -180,10 +180,10 @@ export const temasEsp001_1ero_T3 = [
       ]
     },
     videos: [
-      { titulo: "Instalar Ubuntu en dual boot con Windows", url: "https://www.youtube.com/watch?v=esp001_t3_v3_1", duracion: "18:30" },
-      { titulo: "Crear máquina virtual con VirtualBox", url: "https://www.youtube.com/watch?v=esp001_t3_v3_2", duracion: "14:45" },
-      { titulo: "Usar Live USB para probar Linux", url: "https://www.youtube.com/watch?v=esp001_t3_v3_3", duracion: "10:20" },
-      { titulo: "Particionado manual en Linux", url: "https://www.youtube.com/watch?v=esp001_t3_v3_4", duracion: "16:15" }
+      { titulo: "Instalar Ubuntu en dual boot con Windows", url: "https://www.youtube.com/watch?v=wIj7sHK0SkQ&t=91s", duracion: "20:07" },
+      { titulo: "Crear máquina virtual con VirtualBox", url: "https://www.youtube.com/watch?v=hZ5J-wYuIO0", duracion: "11:29" },
+      { titulo: "Usar Live USB para probar Linux", url: "https://www.youtube.com/watch?v=I_EvKn1qc9s", duracion: "05:04" },
+      { titulo: "Particionado manual en Linux", url: "https://www.youtube.com/watch?v=hh8p5hlwToQ", duracion: "10:54" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-3-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -242,10 +242,10 @@ export const temasEsp001_1ero_T3 = [
       ]
     },
     videos: [
-      { titulo: "GNOME vs. KDE vs. XFCE: comparación", url: "https://www.youtube.com/watch?v=esp001_t3_v4_1", duracion: "15:30" },
-      { titulo: "Personalizar GNOME con extensiones", url: "https://www.youtube.com/watch?v=esp001_t3_v4_2", duracion: "12:45" },
-      { titulo: "KDE Plasma: el escritorio más personalizable", url: "https://www.youtube.com/watch?v=esp001_t3_v4_3", duracion: "14:20" },
-      { titulo: "XFCE: Linux rápido en equipos antiguos", url: "https://www.youtube.com/watch?v=esp001_t3_v4_4", duracion: "11:10" }
+      { titulo: "GNOME vs. KDE vs. XFCE: comparación", url: "https://www.youtube.com/watch?v=2JBGQfPR5xQ", duracion: "03:00" },
+      { titulo: "Personalizar GNOME con extensiones", url: "https://www.youtube.com/watch?v=XU0veX_c5O0", duracion: "20:34" },
+      { titulo: "KDE Plasma: el escritorio más personalizable", url: "https://www.youtube.com/watch?v=UXA8zFuSb-U", duracion: "10:17" },
+      { titulo: "XFCE: Linux rápido en equipos antiguos", url: "https://www.youtube.com/watch?v=PDu2yUWbzsw", duracion: "12:54" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-3-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -304,10 +304,10 @@ export const temasEsp001_1ero_T3 = [
       ]
     },
     videos: [
-      { titulo: "Introducción a la terminal de Linux", url: "https://www.youtube.com/watch?v=esp001_t3_v5_1", duracion: "16:30" },
-      { titulo: "Comandos básicos de Linux para principiantes", url: "https://www.youtube.com/watch?v=esp001_t3_v5_2", duracion: "18:45" },
-      { titulo: "Navegar por el sistema de archivos", url: "https://www.youtube.com/watch?v=esp001_t3_v5_3", duracion: "12:20" },
-      { titulo: "Autocompletado y trucos de la terminal", url: "https://www.youtube.com/watch?v=esp001_t3_v5_4", duracion: "10:15" }
+      { titulo: "Introducción a la terminal de Linux", url: "https://www.youtube.com/watch?v=3xQRR3iNqDQ", duracion: "14:39" },
+      { titulo: "Comandos básicos de Linux para principiantes", url: "https://www.youtube.com/watch?v=BZN7Tqeu8eA", duracion: "09:50" },
+      { titulo: "Navegar por el sistema de archivos", url: "https://www.youtube.com/watch?v=a915kUwPmWY", duracion: "08:41" },
+      { titulo: "Autocompletado y trucos de la terminal", url: "https://www.youtube.com/watch?v=B6YiXInMPRA", duracion: "23:19" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-3-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -370,10 +370,10 @@ export const temasEsp001_1ero_T3 = [
       ]
     },
     videos: [
-      { titulo: "Comandos esenciales de Linux", url: "https://www.youtube.com/watch?v=esp001_t3_v6_1", duracion: "20:30" },
-      { titulo: "Gestión de archivos en terminal", url: "https://www.youtube.com/watch?v=esp001_t3_v6_2", duracion: "15:45" },
-      { titulo: "find y grep: búsqueda avanzada", url: "https://www.youtube.com/watch?v=esp001_t3_v6_3", duracion: "12:20" },
-      { titulo: "Trucos de productividad en terminal", url: "https://www.youtube.com/watch?v=esp001_t3_v6_4", duracion: "11:15" }
+      { titulo: "Comandos esenciales de Linux", url: "https://www.youtube.com/watch?v=8y5bMyW9XUA", duracion: "10:24" },
+      { titulo: "Gestión de archivos en terminal", url: "https://www.youtube.com/watch?v=dhIvRmGMpyM", duracion: "16:48" },
+      { titulo: "find y grep: búsqueda avanzada", url: "https://www.youtube.com/watch?v=A4yngkJ3m7s", duracion: "14:59" },
+      { titulo: "Trucos de productividad en terminal", url: "https://www.youtube.com/watch?v=s4-IDaK-LKE", duracion: "05:58" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-3-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -433,10 +433,11 @@ export const temasEsp001_1ero_T3 = [
       ]
     },
     videos: [
-      { titulo: "Usuarios y permisos en Linux", url: "https://www.youtube.com/watch?v=esp001_t3_v7_1", duracion: "18:30" },
-      { titulo: "chmod y chown explicados", url: "https://www.youtube.com/watch?v=esp001_t3_v7_2", duracion: "14:45" },
-      { titulo: "sudo: cómo usarlo correctamente", url: "https://www.youtube.com/watch?v=esp001_t3_v7_3", duracion: "12:20" },
-      { titulo: "Gestión de grupos en Linux", url: "https://www.youtube.com/watch?v=esp001_t3_v7_4", duracion: "11:15" }
+      { titulo: "Usuarios y permisos en Linux", url: "https://www.youtube.com/watch?v=Ws67Q", duracion: "15:46" },
+      { titulo: "chmod explicados", url: "https://www.youtube.com/watch?v=MbdJ42OKdf8", duracion: "09:39" },
+      { titulo: "chown y chgrp explicados", url: "https://www.youtube.com/watch?v=tivLO7Knuvs", duracion: "12:39" },
+      { titulo: "sudo: cómo usarlo correctamente", url: "https://www.youtube.com/watch?v=Hc9Tfr3tY_A&t=40s", duracion: "08:46" },
+      { titulo: "Gestión de grupos en Linux", url: "https://www.youtube.com/watch?v=44Pq-2Ryx8k&t=7s", duracion: "11:10" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-3-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -494,10 +495,10 @@ export const temasEsp001_1ero_T3 = [
       ]
     },
     videos: [
-      { titulo: "Gestores de paquetes en Linux", url: "https://www.youtube.com/watch?v=esp001_t3_v8_1", duracion: "16:30" },
-      { titulo: "APT: instalación de software en Ubuntu", url: "https://www.youtube.com/watch?v=esp001_t3_v8_2", duracion: "12:45" },
-      { titulo: "Snap y Flatpak: paquetes universales", url: "https://www.youtube.com/watch?v=esp001_t3_v8_3", duracion: "14:20" },
-      { titulo: "Instalar software desde código fuente", url: "https://www.youtube.com/watch?v=esp001_t3_v8_4", duracion: "11:10" }
+      { titulo: "Gestores de paquetes en Linux", url: "https://www.youtube.com/watch?v=6t3mim3aiwc", duracion: "05:53" },
+      { titulo: "APT: instalación de software en Ubuntu", url: "https://www.youtube.com/watch?v=ZAoL5NtkLYI", duracion: "09:45" },
+      { titulo: "Snap y Flatpak: paquetes universales", url: "https://www.youtube.com/watch?v=EW9qjebz7kU", duracion: "08:28" },
+      { titulo: "Instalar software desde código fuente", url: "https://www.youtube.com/watch?v=3VDcUsgpMmY", duracion: "27:56" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-3-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -557,10 +558,10 @@ export const temasEsp001_1ero_T3 = [
       ]
     },
     videos: [
-      { titulo: "Configuración de red en Linux", url: "https://www.youtube.com/watch?v=esp001_t3_v9_1", duracion: "17:30" },
-      { titulo: "nmcli: gestionar redes desde terminal", url: "https://www.youtube.com/watch?v=esp001_t3_v9_2", duracion: "13:45" },
-      { titulo: "Firewall UFW en Ubuntu", url: "https://www.youtube.com/watch?v=esp001_t3_v9_3", duracion: "11:20" },
-      { titulo: "SSH: acceso remoto seguro", url: "https://www.youtube.com/watch?v=esp001_t3_v9_4", duracion: "14:15" }
+      { titulo: "Configuración de red en Linux", url: "https://www.youtube.com/watch?v=liR6BeQgF20&t=89s", duracion: "25:44" },
+      { titulo: "nmcli: gestionar redes desde terminal", url: "https://www.youtube.com/watch?v=mhjFwDUrwLg", duracion: "13:14" },
+      { titulo: "Firewall UFW en Ubuntu", url: "https://www.youtube.com/watch?v=tXBVHf1srOg&t=7s", duracion: "03:54" },
+      { titulo: "SSH: acceso remoto seguro", url: "https://www.youtube.com/watch?v=-OR6fHeggmU", duracion: "41:11" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-3-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -621,10 +622,10 @@ export const temasEsp001_1ero_T3 = [
       ]
     },
     videos: [
-      { titulo: "Mantenimiento completo de Linux", url: "https://www.youtube.com/watch?v=esp001_t3_v10_1", duracion: "19:30" },
-      { titulo: "Actualizar y limpiar Ubuntu", url: "https://www.youtube.com/watch?v=esp001_t3_v10_2", duracion: "14:45" },
-      { titulo: "Personalizar GNOME con extensiones", url: "https://www.youtube.com/watch?v=esp001_t3_v10_3", duracion: "16:20" },
-      { titulo: "Automatizar tareas con cron", url: "https://www.youtube.com/watch?v=esp001_t3_v10_4", duracion: "13:15" }
+      { titulo: "Mantenimiento completo de Linux", url: "https://www.youtube.com/watch?v=TqMREjXSW-w", duracion: "10:56" },
+      { titulo: "Actualizar y limpiar Ubuntu", url: "https://www.youtube.com/watch?v=IHAf8xcr3DM", duracion: "03:58" },
+      { titulo: "Personalizar GNOME con extensiones", url: "https://www.youtube.com/watch?v=vfxueKCUqLA", duracion: "07:22" },
+      { titulo: "Automatizar tareas con cron", url: "https://www.youtube.com/watch?v=oIGhCix-wEc", duracion: "05:30" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-1ero-trimestre-3-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
