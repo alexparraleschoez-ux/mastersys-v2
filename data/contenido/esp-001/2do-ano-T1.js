@@ -57,10 +57,10 @@ export const temasEsp001_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Crear y administrar usuarios en Windows 11", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v1_1", duracion: "14:30" },
-      { titulo: "User Account Control (UAC) explicado", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v1_2", duracion: "11:45" },
-      { titulo: "Diferencias entre Administrador y Usuario Estándar", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v1_3", duracion: "09:20" },
-      { titulo: "Gestión avanzada de usuarios con PowerShell", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v1_4", duracion: "16:10" }
+      { titulo: "Crear y administrar usuarios en Windows 11", url: "https://www.youtube.com/watch?v=F_oFdabFBt4", duracion: "05:25" },
+      { titulo: "User Account Control (UAC) explicado", url: "https://www.youtube.com/watch?v=SpgFwF4Phew", duracion: "08:35" },
+      { titulo: "Diferencias entre Administrador y Usuario Estándar", url: "https://www.youtube.com/watch?v=b9iWn5UOkv8", duracion: "02:11" },
+      { titulo: "Gestión avanzada de usuarios con PowerShell", url: "https://www.youtube.com/watch?v=Hm1g2Vhvr1g", duracion: "17:10" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-1-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -120,10 +120,10 @@ export const temasEsp001_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Permisos NTFS en Windows explicados", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v2_1", duracion: "16:30" },
-      { titulo: "Crear y administrar grupos en Windows", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v2_2", duracion: "12:45" },
-      { titulo: "Herencia de permisos NTFS", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v2_3", duracion: "14:20" },
-      { titulo: "Permisos avanzados y auditoría", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v2_4", duracion: "18:10" }
+      { titulo: "Permisos NTFS en Windows explicados", url: "https://www.youtube.com/watch?v=c7QjAFIK2l8&t=10s", duracion: "08:41" },
+      { titulo: "Crear y administrar grupos en Windows", url: "https://www.youtube.com/watch?v=VMnKyLFdZkQ&t=9s", duracion: "15:59" },
+      { titulo: "Herencia de permisos NTFS", url: "https://www.youtube.com/watch?v=eE8EZNMJSRw", duracion: "12:21" },
+      { titulo: "Permisos avanzados y auditoría", url: "https://www.youtube.com/watch?v=JH0FIdiG5ds", duracion: "21:49" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-1-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -181,10 +181,10 @@ export const temasEsp001_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Políticas de contraseñas en Windows", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v3_1", duracion: "15:30" },
-      { titulo: "Configurar bloqueo de cuentas", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v3_2", duracion: "11:45" },
-      { titulo: "Windows Hello: configuración y uso", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v3_3", duracion: "13:20" },
-      { titulo: "Autenticación de dos factores (2FA)", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v3_4", duracion: "14:15" }
+      { titulo: "Políticas de contraseñas en Windows", url: "https://www.youtube.com/watch?v=TT5B-d_ggO8", duracion: "12:03" },
+      { titulo: "Configurar bloqueo de cuentas", url: "https://www.youtube.com/watch?v=5DKf0oDe61U", duracion: "05:03" },
+      { titulo: "Windows Hello: configuración y uso", url: "https://www.youtube.com/watch?v=bhq--y_3DUg&t=15s", duracion: "03:09" },
+      { titulo: "Autenticación de dos factores (2FA)", url: "https://www.youtube.com/watch?v=dzLMCjwQf1c&t=6s", duracion: "05:38" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-1-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -243,10 +243,10 @@ export const temasEsp001_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Archivos /etc/passwd y /etc/shadow explicados", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v4_1", duracion: "17:30" },
-      { titulo: "Crear y gestionar usuarios en Linux", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v4_2", duracion: "14:45" },
-      { titulo: "Grupos y permisos en Linux", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v4_3", duracion: "12:20" },
-      { titulo: "sudo y visudo: configuración avanzada", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v4_4", duracion: "16:15" }
+      { titulo: "Archivos /etc/passwd y /etc/shadow explicados", url: "https://www.youtube.com/watch?v=4uOqTkx13RY", duracion: "05:44" },
+      { titulo: "Crear y gestionar usuarios en Linux", url: "https://www.youtube.com/watch?v=rnLfNfBiBts", duracion: "12:20" },
+      { titulo: "Grupos y permisos en Linux", url: "https://www.youtube.com/watch?v=KhbM0BQ3_ew", duracion: "17:25" },
+      { titulo: "sudo y visudo: configuración avanzada", url: "https://www.youtube.com/watch?v=RJsV4lnfopw", duracion: "04:52" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-1-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -302,10 +302,10 @@ export const temasEsp001_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "ACLs en Linux: guía completa", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v5_1", duracion: "18:30" },
-      { titulo: "SUID, SGID y Sticky Bit explicados", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v5_2", duracion: "15:45" },
-      { titulo: "Permisos avanzados con setfacl y getfacl", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v5_3", duracion: "14:20" },
-      { titulo: "Casos de uso reales de permisos especiales", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v5_4", duracion: "12:10" }
+      { titulo: "ACLs en Linux: guía completa", url: "https://www.youtube.com/watch?v=ZlBrKlmGAdc", duracion: "12:00" },
+      { titulo: "SUID, SGID y Sticky Bit explicados", url: "https://www.youtube.com/watch?v=Y-AQMJ18d90", duracion: "14:07" },
+      { titulo: "Permisos avanzados con setfacl y getfacl", url: "https://www.youtube.com/watch?v=Et2cvQvIyUY", duracion: "09:14" },
+      { titulo: "Casos de uso reales de permisos especiales", url: "https://www.youtube.com/watch?v=ZwukTGSJHG4", duracion: "20:26" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-1-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -364,10 +364,10 @@ export const temasEsp001_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Configurar políticas de contraseñas en Windows", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v6_1", duracion: "16:30" },
-      { titulo: "Bloqueo de cuentas y protección contra fuerza bruta", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v6_2", duracion: "12:45" },
-      { titulo: "Auditoría de seguridad en Windows", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v6_3", duracion: "14:20" },
-      { titulo: "Mejores prácticas de contraseñas 2024", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v6_4", duracion: "11:10" }
+      { titulo: "Configurar políticas de contraseñas en Windows", url: "https://www.youtube.com/watch?v=n9aamtyoERw", duracion: "03:37" },
+      { titulo: "Bloqueo de cuentas y protección contra fuerza bruta", url: "https://www.youtube.com/watch?v=jWUfgqupa0o", duracion: "--:--" },
+      { titulo: "Auditoría de seguridad en Windows", url: "https://www.youtube.com/watch?v=-uHV5ak-stg", duracion: "15:18" },
+      { titulo: "Mejores prácticas de contraseñas 2024", url: "https://www.youtube.com/watch?v=7wtlpbzoo0M", duracion: "03:21" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-1-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -426,10 +426,10 @@ export const temasEsp001_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "PAM explicado: autenticación en Linux", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v7_1", duracion: "19:30" },
-      { titulo: "Configurar sudoers de forma segura", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v7_2", duracion: "15:45" },
-      { titulo: "Políticas de contraseñas con pam_pwquality", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v7_3", duracion: "13:20" },
-      { titulo: "Alias y reglas avanzadas en sudoers", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v7_4", duracion: "14:15" }
+      { titulo: "PAM explicado: autenticación en Linux", url: "https://www.youtube.com/watch?v=N_9cataaMVI", duracion: "10:25" },
+      { titulo: "Configurar sudoers de forma segura", url: "https://www.youtube.com/watch?v=2YFf8v-oVhU&t=10s", duracion: "23:54" },
+      { titulo: "Políticas de contraseñas con pam_pwquality", url: "https://www.youtube.com/watch?v=lzpjTJAJzCM", duracion: "16:58" },
+      { titulo: "Alias y reglas avanzadas en sudoers", url: "https://www.youtube.com/watch?v=Lhgb391BT5o", duracion: "42:24" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-1-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -487,10 +487,10 @@ export const temasEsp001_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Configurar auditorías en Windows", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v8_1", duracion: "17:30" },
-      { titulo: "Visor de Eventos: interpretación de logs", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v8_2", duracion: "14:45" },
-      { titulo: "Detectar ataques con logs de seguridad", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v8_3", duracion: "16:20" },
-      { titulo: "PowerShell para auditoría avanzada", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v8_4", duracion: "19:10" }
+      { titulo: "Configurar auditorías en Windows", url: "https://www.youtube.com/watch?v=JH0FIdiG5ds&t=59s", duracion: "21:49" },
+      { titulo: "Visor de Eventos: interpretación de logs", url: "https://www.youtube.com/watch?v=qKEforVYibQ&t=1s", duracion: "06:52" },
+      { titulo: "Detectar ataques con logs de seguridad", url: "https://www.youtube.com/watch?v=WK0l4htEGUg", duracion: "04:21" },
+      { titulo: "PowerShell para auditoría avanzada", url: "https://www.youtube.com/watch?v=BNWxM3HkK_o", duracion: "08:16" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-1-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -548,10 +548,10 @@ export const temasEsp001_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Logs en Linux: guía completa", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v9_1", duracion: "18:30" },
-      { titulo: "journalctl: logs de systemd", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v9_2", duracion: "14:45" },
-      { titulo: "auditd: auditoría avanzada", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v9_3", duracion: "16:20" },
-      { titulo: "fail2ban: protección contra fuerza bruta", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v9_4", duracion: "13:10" }
+      { titulo: "Logs en Linux: guía completa", url: "https://www.youtube.com/watch?v=WjWEqJwe29Q&t=14s", duracion: "10:45" },
+      { titulo: "journalctl: logs de systemd", url: "https://www.youtube.com/watch?v=n-zVXfHaBo4", duracion: "06:37" },
+      { titulo: "auditd: auditoría avanzada", url: "https://www.youtube.com/watch?v=DgszZ6KV1ok&t=34s", duracion: "14:18" },
+      { titulo: "fail2ban: protección contra fuerza bruta", url: "https://www.youtube.com/watch?v=pE6AOyLpYrA", duracion: "23:49" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-1-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -610,10 +610,10 @@ export const temasEsp001_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Active Directory explicado desde cero", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v10_1", duracion: "22:30" },
-      { titulo: "Unir equipo Windows a dominio", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v10_2", duracion: "16:45" },
-      { titulo: "Group Policy: configuración masiva", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v10_3", duracion: "19:20" },
-      { titulo: "Samba AD: alternativa gratuita a Windows Server", url: "https://www.youtube.com/watch?v=esp001_2do_t1_v10_4", duracion: "21:10" }
+      { titulo: "Active Directory explicado desde cero", url: "https://www.youtube.com/watch?v=daYt6R4PJrI&t=12s", duracion: "40:16" },
+      { titulo: "Unir equipo Windows a dominio", url: "https://www.youtube.com/watch?v=YuHTFWusJvU", duracion: "06:17" },
+      { titulo: "Group Policy: configuración masiva", url: "https://www.youtube.com/watch?v=X7NDJ6Hwra8&t=24s", duracion: "08:08" },
+      { titulo: "Samba AD: alternativa gratuita a Windows Server", url: "https://www.youtube.com/watch?v=k8Dl9RVYNLA", duracion: "19:38" }
     ],
     evaluacion: { bancoPreguntasId: "esp-001-2do-trimestre-1-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
