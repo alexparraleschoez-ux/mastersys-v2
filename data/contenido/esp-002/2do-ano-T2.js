@@ -52,10 +52,10 @@ export const temasEsp002_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Cómo preparar tu estación de trabajo para mantenimiento de PC", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v1_1", duracion: "14:30" },
-      { titulo: "Checklist paso a paso antes de abrir una PC", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v1_2", duracion: "11:45" },
-      { titulo: "Protocolos de seguridad ESD en el taller", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v1_3", duracion: "10:20" },
-      { titulo: "Cómo documentar un mantenimiento con fotos", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v1_4", duracion: "09:15" }
+      { titulo: "Cómo preparar tu estación de trabajo para mantenimiento de PC", url: "https://www.youtube.com/watch?v=4AtQ10iJmA8&list=PLh41Jkdg0TyZs6OLkqJgAkM80mzAfdD1x", duracion: "--:--" },
+      { titulo: "Checklist paso a paso antes de abrir una PC", url: "https://www.youtube.com/watch?v=h7HmMxI9Rl4", duracion: "37:24" },
+      { titulo: "Protocolos de seguridad ESD en el taller", url: "https://www.youtube.com/watch?v=mAfdudYJL_s", duracion: "06:18" },
+      { titulo: "Cómo documentar un mantenimiento con fotos", url: "https://www.youtube.com/watch?v=-eLPF99fXPA", duracion: "13:54" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-2-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -107,10 +107,10 @@ export const temasEsp002_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Guía completa de desensamble de PC de escritorio", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v2_1", duracion: "18:30" },
-      { titulo: "Cómo abrir una laptop sin romper las pestañas", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v2_2", duracion: "14:45" },
-      { titulo: "Manejo correcto de conectores ZIF y FFC", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v2_3", duracion: "10:20" },
-      { titulo: "Organización de tornillos con plantillas magnéticas", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v2_4", duracion: "08:15" }
+      { titulo: "Guía completa de desensamble de PC de escritorio", url: "https://www.youtube.com/watch?v=4SXrdHVXvug", duracion: "30:12" },
+      { titulo: "Cómo abrir una laptop sin romper las pestañas", url: "https://www.youtube.com/watch?v=VU-S2Q631ek", duracion: "03:33" },
+      { titulo: "Manejo correcto de conector FPC", url: "https://www.youtube.com/watch?v=NHYpR9__Vgg", duracion: "06:00" },
+      { titulo: "Organización de tornillos con plantillas magnéticas", url: "https://www.youtube.com/watch?v=17W8P1XTYNQ", duracion: "06:10" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-2-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -162,10 +162,10 @@ export const temasEsp002_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Limpieza profunda de PC paso a paso", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v3_1", duracion: "20:30" },
-      { titulo: "Cómo limpiar ventiladores sin dañarlos", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v3_2", duracion: "11:45" },
-      { titulo: "Limpieza de contactos de RAM con goma de borrar", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v3_3", duracion: "08:20" },
-      { titulo: "Mantenimiento de filtros de polvo en gabinetes", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v3_4", duracion: "09:15" }
+      { titulo: "Limpieza profunda de PC paso a paso", url: "https://www.youtube.com/watch?v=uFM0N8zhpX4&t=660s", duracion: "37:38" },
+      { titulo: "Cómo limpiar ventiladores sin dañarlos", url: "https://www.youtube.com/watch?v=CcoFl_Iaj0U", duracion: "04:49" },
+      { titulo: "Limpieza de contactos de RAM con goma de borrar", url: "https://www.youtube.com/watch?v=6oL_ZmNHnHM", duracion: "06:11" },
+      { titulo: "Mantenimiento de filtros de polvo en gabinetes", url: "https://www.youtube.com/watch?v=BCnQGgctQ_Y&t=7s", duracion: "05:59" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-2-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -216,10 +216,10 @@ export const temasEsp002_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Cómo cambiar la pasta térmica correctamente", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v4_1", duracion: "16:30" },
-      { titulo: "Métodos de aplicación de pasta térmica comparados", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v4_2", duracion: "12:45" },
-      { titulo: "Cómo cambiar thermal pads en una tarjeta de video", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v4_3", duracion: "18:20" },
-      { titulo: "Peligros del metal líquido en CPUs", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v4_4", duracion: "14:15" }
+      { titulo: "Cómo cambiar la pasta térmica correctamente", url: "https://www.youtube.com/watch?v=zeveKd8XY1o&t=35s", duracion: "10:34" },
+      { titulo: "Métodos de aplicación de pasta térmica comparados", url: "https://www.youtube.com/watch?v=fc6rE_eNijo&t=115s", duracion: "05:15" },
+      { titulo: "Cómo cambiar thermal pads en una tarjeta de video", url: "https://www.youtube.com/watch?v=8EE8kTtTGoM", duracion: "14:17" },
+      { titulo: "Peligros del metal líquido en CPUs", url: "https://www.youtube.com/watch?v=FQTBcAH7KUc", duracion: "25:45" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-2-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -271,10 +271,10 @@ export const temasEsp002_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Guía definitiva de Cable Management", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v5_1", duracion: "18:30" },
-      { titulo: "Cómo mejorar el flujo de aire en tu PC", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v5_2", duracion: "14:45" },
-      { titulo: "Uso de bridas de velcro vs. nylon", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v5_3", duracion: "09:20" },
-      { titulo: "Cable management en laptops: rutas y precauciones", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v5_4", duracion: "12:15" }
+      { titulo: "Guía definitiva de Cable Management", url: "https://www.youtube.com/watch?v=MT_1HqazFII", duracion: "24:29" },
+      { titulo: "Cómo mejorar el flujo de aire en tu PC", url: "https://www.youtube.com/watch?v=csG855jjIR8", duracion: "03:17" },
+      { titulo: "Uso de bridas de velcro vs. nylon", url: "https://www.youtube.com/watch?v=B3TI_2wgdZs", duracion: "11:48" },
+      { titulo: "Cable management en laptops: rutas y precauciones", url: "https://www.youtube.com/watch?v=IWYLdQDwYZM", duracion: "14:30" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-2-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -325,10 +325,10 @@ export const temasEsp002_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Cómo limpiar una fuente de poder de forma segura", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v6_1", duracion: "12:30" },
-      { titulo: "Cómo probar una fuente de poder con multímetro", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v6_2", duracion: "16:45" },
-      { titulo: "La verdad sobre la prueba del clip (paperclip test)", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v6_3", duracion: "10:20" },
-      { titulo: "Cómo elegir un UPS para tu PC", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v6_4", duracion: "14:15" }
+      { titulo: "Cómo limpiar una fuente de poder de forma segura", url: "https://www.youtube.com/watch?v=Ic9lOVmR6F8", duracion: "13:53" },
+      { titulo: "Cómo probar una fuente de poder con multímetro", url: "https://www.youtube.com/watch?v=4aati9EtbjA&t=154s", duracion: "09:10" },
+      { titulo: "La verdad sobre la prueba del clip (paperclip test)", url: "https://www.youtube.com/watch?v=blT3Lv7Wm6M", duracion: "01:24" },
+      { titulo: "Cómo elegir un UPS para tu PC", url: "https://www.youtube.com/watch?v=jhvK6lrck6w", duracion: "09:29" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-2-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -379,10 +379,10 @@ export const temasEsp002_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Cómo interpretar los datos S.M.A.R.T. de un disco", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v7_1", duracion: "16:30" },
-      { titulo: "Desfragmentar HDD vs. Optimizar SSD en Windows", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v7_2", duracion: "11:45" },
-      { titulo: "Cómo limpiar y probar módulos de memoria RAM", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v7_3", duracion: "14:20" },
-      { titulo: "Por qué nunca debes golpear un disco duro encendido", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v7_4", duracion: "08:15" }
+      { titulo: "Cómo interpretar los datos S.M.A.R.T. de un disco", url: "https://www.youtube.com/watch?v=xt_wUlu8A4c", duracion: "08:38" },
+      { titulo: "Desfragmentar HDD vs. Optimizar SSD en Windows", url: "https://www.youtube.com/watch?v=vzXgIxoGvZc", duracion: "04:35" },
+      { titulo: "Cómo limpiar y probar módulos de memoria RAM", url: "https://www.youtube.com/watch?v=c4WfOhWVDww", duracion: "04:04" },
+      { titulo: "Por qué nunca debes golpear un disco duro encendido", url: "https://www.youtube.com/watch?v=eWFkAUy4z9o", duracion: "14:31" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-2-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -432,10 +432,10 @@ export const temasEsp002_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Cómo limpiar un disipador de CPU correctamente", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v8_1", duracion: "14:30" },
-      { titulo: "Mantenimiento y mitos de la refrigeración líquida AIO", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v8_2", duracion: "16:45" },
-      { titulo: "Cómo limpiar el ventilador de una laptop a fondo", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v8_3", duracion: "18:20" },
-      { titulo: "Configurar la curva de ventiladores en la BIOS", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v8_4", duracion: "11:15" }
+      { titulo: "Cómo limpiar un disipador de CPU correctamente", url: "https://www.youtube.com/watch?v=pEtrDbXBn7Q", duracion: "06:00" },
+      { titulo: "Mantenimiento y mitos de la refrigeración líquida AIO", url: "https://www.youtube.com/watch?v=4CNIfNhxyzE", duracion: "20:23" },
+      { titulo: "Cómo limpiar el ventilador de una laptop a fondo", url: "https://www.youtube.com/watch?v=k2by7Iejjuw", duracion: "09:54" },
+      { titulo: "Configurar la curva de ventiladores en la BIOS", url: "https://www.youtube.com/watch?v=gm63nAMdjL4", duracion: "09:44" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-2-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -487,10 +487,9 @@ export const temasEsp002_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Cómo hacer stress test a tu PC de forma segura", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v9_1", duracion: "18:30" },
-      { titulo: "Interpretando temperaturas con HWiNFO64", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v9_2", duracion: "14:45" },
-      { titulo: "Prueba de estrés de RAM con MemTest86", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v9_3", duracion: "12:20" },
-      { titulo: "Checklist final antes de entregar un equipo reparado", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v9_4", duracion: "10:15" }
+      { titulo: "Cómo hacer stress test a tu PC de forma segura", url: "https://www.youtube.com/watch?v=uC-L5ddriJE", duracion: "04:44" },
+      { titulo: "Interpretando temperaturas con HWiNFO64", url: "https://www.youtube.com/watch?v=qKAy-VXW4OY", duracion: "11:17" },
+      { titulo: "Prueba de estrés de RAM con MemTest86", url: "https://www.youtube.com/watch?v=s7maSQk4Ilw&t=17s", duracion: "03:35" },
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-2-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -543,10 +542,10 @@ export const temasEsp002_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Cómo crear un informe de mantenimiento profesional", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v10_1", duracion: "14:30" },
-      { titulo: "La importancia de las fotos en el servicio técnico", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v10_2", duracion: "10:45" },
-      { titulo: "Cómo dar recomendaciones técnicas a clientes no técnicos", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v10_3", duracion: "12:20" },
-      { titulo: "Plantilla de informe de mantenimiento preventivo (ejemplo)", url: "https://www.youtube.com/watch?v=esp002_2do_t2_v10_4", duracion: "09:15" }
+      { titulo: "Cómo crear un informe de mantenimiento profesional", url: "https://www.youtube.com/watch?v=hHMV9wMXZrg", duracion: "03:00" },
+      { titulo: "La importancia del buen servicio técnico", url: "https://www.youtube.com/watch?v=ZdskuZHVA9w", duracion: "18:50" },
+      { titulo: "Cómo dar recomendaciones técnicas a clientes no técnicos", url: "https://www.youtube.com/watch?v=51IMLf7WRn0", duracion: "14:02" },
+      { titulo: "Plantilla de informe de mantenimiento preventivo (ejemplo)", url: "https://www.youtube.com/watch?v=xzVjBhQZZBo", duracion: "12:49" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-2-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
