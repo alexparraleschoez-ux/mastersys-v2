@@ -52,10 +52,10 @@ export const temasEsp002_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Metodología de diagnóstico de PC paso a paso", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v1_1", duracion: "18:30" },
-      { titulo: "Cómo usar una tarjeta POST para diagnosticar", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v1_2", duracion: "12:45" },
-      { titulo: "El método de descarte: aislando el componente fallido", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v1_3", duracion: "15:20" },
-      { titulo: "Inspección visual: qué buscar en una placa madre dañada", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v1_4", duracion: "14:15" }
+      { titulo: "Metodología de diagnóstico de PC paso a paso", url: "https://www.youtube.com/watch?v=lgsC_WmaQyA", duracion: "38:00" },
+      { titulo: "Cómo usar una tarjeta POST para diagnosticar", url: "https://www.youtube.com/watch?v=rRh-I3cm6A0", duracion: "04:59" },
+      { titulo: "El método de descarte: aislando el componente fallido", url: "https://www.youtube.com/watch?v=trwXp6hMN8M", duracion: "15:33" },
+      { titulo: "Inspección visual: qué buscar en una placa madre dañada", url: "https://www.youtube.com/watch?v=ZmJ1-RkwObc", duracion: "14:17" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-3-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -106,10 +106,10 @@ export const temasEsp002_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Cómo usar un multímetro digital para reparar PCs", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v2_1", duracion: "20:30" },
-      { titulo: "Probando una fuente de poder con multímetro paso a paso", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v2_2", duracion: "16:45" },
-      { titulo: "Cómo detectar cortocircuitos en placa madre", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v2_3", duracion: "14:20" },
-      { titulo: "Pruebas de continuidad: cables, fusibles y switches", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v2_4", duracion: "12:15" }
+      { titulo: "Cómo usar un multímetro digital para reparar PCs", url: "https://www.youtube.com/watch?v=5xJwFPvHWO8&t=62s", duracion: "07:47" },
+      { titulo: "Probando una fuente de poder con multímetro paso a paso", url: "https://www.youtube.com/watch?v=71wlUWOT3To", duracion: "17:17" },
+      { titulo: "Cómo detectar cortocircuitos en placa madre", url: "https://www.youtube.com/watch?v=w3OZ-3tgUio", duracion: "08:11" },
+      { titulo: "Pruebas de continuidad: cables, fusibles y switches", url: "https://www.youtube.com/watch?v=LTMvH_0bpzM", duracion: "08:01" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-3-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -160,10 +160,10 @@ export const temasEsp002_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Cómo diagnosticar una fuente de poder defectuosa", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v3_1", duracion: "18:30" },
-      { titulo: "Prueba del clip y medición con multímetro", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v3_2", duracion: "14:45" },
-      { titulo: "Cómo elegir la fuente de poder correcta para tu PC", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v3_3", duracion: "16:20" },
-      { titulo: "PELIGRO: Por qué NO mezclar cables modulares", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v3_4", duracion: "11:15" }
+      { titulo: "Cómo diagnosticar una fuente de poder defectuosa", url: "https://www.youtube.com/watch?v=6FTp35WRJbU", duracion: "06:04" },
+      { titulo: "Prueba del clip y medición con multímetro", url: "https://www.youtube.com/watch?v=r2H0Z1zlxGo&t=118s", duracion: "09:40" },
+      { titulo: "Cómo elegir la fuente de poder correcta para tu PC", url: "https://www.youtube.com/watch?v=R9RB9HFq--g", duracion: "05:10" },
+      { titulo: "PELIGRO: Por qué NO mezclar cables modulares", url: "https://www.youtube.com/watch?v=_gQs08ZP9Ng", duracion: "10:41" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-3-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -215,10 +215,10 @@ export const temasEsp002_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Cómo diagnosticar una placa madre muerta", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v4_1", duracion: "18:30" },
-      { titulo: "Cómo hacer un Clear CMOS correctamente", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v4_2", duracion: "10:45" },
-      { titulo: "Interpretando códigos POST y Debug LEDs", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v4_3", duracion: "14:20" },
-      { titulo: "Prueba de aislamiento: el método mínimo para arrancar", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v4_4", duracion: "16:15" }
+      { titulo: "Cómo diagnosticar una placa madre muerta", url: "https://www.youtube.com/watch?v=_i0A9rYeN6Y&t=1s", duracion: "21:45" },
+      { titulo: "Cómo hacer un Clear CMOS correctamente", url: "https://www.youtube.com/watch?v=537OcTSQHEs", duracion: "01:35" },
+      { titulo: "Interpretando códigos POST y Debug LEDs", url: "https://www.youtube.com/watch?v=QvIVtmFq2cw", duracion: "18:27" },
+      { titulo: "Prueba de aislamiento: el método mínimo para arrancar", url: "https://www.youtube.com/watch?v=n6Ri4orCf34", duracion: "16:03" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-3-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -270,10 +270,10 @@ export const temasEsp002_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Cómo instalar un CPU de forma segura (Intel y AMD)", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v5_1", duracion: "16:30" },
-      { titulo: "Cómo enderezar pines doblados en un socket LGA", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v5_2", duracion: "14:45" },
-      { titulo: "Diagnóstico de thermal throttling y apagones por calor", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v5_3", duracion: "15:20" },
-      { titulo: "Limpieza y aplicación correcta de pasta térmica", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v5_4", duracion: "12:15" }
+      { titulo: "Cómo instalar un CPU de forma segura (Intel y AMD)", url: "https://www.youtube.com/watch?v=t7FwSCf3rc8", duracion: "03:12" },
+      { titulo: "Cómo enderezar pines doblados en un socket LGA", url: "https://www.youtube.com/watch?v=BFjJ4PuGb1Q", duracion: "16:38" },
+      { titulo: "Diagnóstico de thermal throttling y apagones por calor", url: "https://www.youtube.com/watch?v=swQCs66mlZs", duracion: "07:00" },
+      { titulo: "Limpieza y aplicación correcta de pasta térmica", url: "https://www.youtube.com/watch?v=erIMtt9GDYc", duracion: "08:56" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-3-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -324,10 +324,10 @@ export const temasEsp002_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Cómo diagnosticar y limpiar módulos de RAM", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v6_1", duracion: "14:30" },
-      { titulo: "Prueba exhaustiva de memoria con MemTest86", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v6_2", duracion: "18:45" },
-      { titulo: "Guía de compatibilidad de RAM: DDR4, DDR5 y Dual Channel", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v6_3", duracion: "16:20" },
-      { titulo: "Cómo instalar RAM correctamente sin romper el slot", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v6_4", duracion: "10:15" }
+      { titulo: "Cómo diagnosticar y limpiar módulos de RAM", url: "https://www.youtube.com/watch?v=3RPHSikMsvY", duracion: "09:21" },
+      { titulo: "Prueba exhaustiva de memoria con MemTest86", url: "https://www.youtube.com/watch?v=ZqWVY489DGk", duracion: "09:42" },
+      { titulo: "Guía de compatibilidad de RAM: DDR4, DDR5 y Dual Channel", url: "https://www.youtube.com/watch?v=lVEOKOmbc1w", duracion: "08:21" },
+      { titulo: "Cómo instalar RAM correctamente sin romper el slot", url: "https://www.youtube.com/watch?v=pLx8gq3E_k4", duracion: "01:22" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-3-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -380,10 +380,10 @@ export const temasEsp002_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Cómo diagnosticar un disco duro con CrystalDiskInfo", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v7_1", duracion: "14:30" },
-      { titulo: "Clonar un disco duro a SSD paso a paso", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v7_2", duracion: "18:45" },
-      { titulo: "Instalación correcta de un SSD M.2 NVMe", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v7_3", duracion: "10:20" },
-      { titulo: "Recuperación de archivos de un disco que no arranca", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v7_4", duracion: "16:15" }
+      { titulo: "Cómo diagnosticar un disco duro con CrystalDiskInfo", url: "https://www.youtube.com/watch?v=rYs2_LfuoEI", duracion: "06:17" },
+      { titulo: "Clonar un disco duro a SSD paso a paso", url: "https://www.youtube.com/watch?v=y3yp03B41GQ", duracion: "08:48" },
+      { titulo: "Instalación correcta de un SSD M.2 NVMe", url: "https://www.youtube.com/watch?v=hRpAcenoTYc&t=1s", duracion: "04:25" },
+      { titulo: "Recuperación de archivos de un disco que no arranca", url: "https://www.youtube.com/watch?v=foRO4uxODf4", duracion: "08:58" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-3-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -435,10 +435,10 @@ export const temasEsp002_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Cómo diagnosticar una tarjeta de video defectuosa", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v8_1", duracion: "18:30" },
-      { titulo: "Uso de DDU para limpieza total de drivers de video", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v8_2", duracion: "14:45" },
-      { titulo: "Cómo instalar o cambiar una tarjeta de video de forma segura", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v8_3", duracion: "12:20" },
-      { titulo: "Solucionar problemas de red y audio con hardware alternativo", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v8_4", duracion: "11:15" }
+      { titulo: "Cómo diagnosticar una tarjeta de video defectuosa", url: "https://www.youtube.com/watch?v=Bt8TWGYS04o", duracion: "04:29" },
+      { titulo: "Uso de DDU para limpieza total de drivers de video", url: "https://www.youtube.com/watch?v=3ZVi8g4d3lI&t=5s", duracion: "06:45" },
+      { titulo: "Cómo instalar o cambiar una tarjeta de video de forma segura", url: "https://www.youtube.com/watch?v=Ti9mXR8PHQU", duracion: "04:59" },
+      { titulo: "Solucionar problemas de red y audio con hardware alternativo", url: "https://www.youtube.com/watch?v=y1PwN7Tnhy8", duracion: "05:33" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-3-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -489,10 +489,10 @@ export const temasEsp002_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Cómo desarmar una laptop sin romper nada", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v9_1", duracion: "20:30" },
-      { titulo: "Reemplazo de pantalla de laptop paso a paso", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v9_2", duracion: "16:45" },
-      { titulo: "Cómo cambiar un teclado de laptop (todos los métodos)", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v9_3", duracion: "18:20" },
-      { titulo: "Diagnóstico y reemplazo seguro de baterías de laptop", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v9_4", duracion: "14:15" }
+      { titulo: "Cómo desarmar una laptop sin romper nada", url: "https://www.youtube.com/watch?v=9VzxJwwt200&t=78s", duracion: "08:15" },
+      { titulo: "Reemplazo de pantalla de laptop paso a paso", url: "https://www.youtube.com/watch?v=1z-OdQmxVCg", duracion: "08:54" },
+      { titulo: "Cómo cambiar un teclado de laptop (todos los métodos)", url: "https://www.youtube.com/watch?v=Et0e0ra4D00", duracion: "03:08" },
+      { titulo: "Diagnóstico y reemplazo seguro de baterías de laptop", url: "https://www.youtube.com/watch?v=QB2Q1_QTUeE", duracion: "13:56" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-3-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -544,10 +544,8 @@ export const temasEsp002_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Checklist final antes de entregar una PC reparada", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v10_1", duracion: "14:30" },
-      { titulo: "Cómo crear un informe técnico profesional para clientes", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v10_2", duracion: "12:45" },
-      { titulo: "Cómo explicar una reparación técnica a un cliente no técnico", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v10_3", duracion: "11:20" },
-      { titulo: "La importancia del seguimiento post-venta en servicio técnico", url: "https://www.youtube.com/watch?v=esp002_2do_t3_v10_4", duracion: "09:15" }
+     
+      { titulo: "La importancia del seguimiento post-venta en servicio técnico", url: "https://www.youtube.com/watch?v=ufPW8xa2ODw", duracion: "06:41" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-2do-trimestre-3-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
