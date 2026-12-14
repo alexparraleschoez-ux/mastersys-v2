@@ -54,10 +54,10 @@ export const temasEsp002_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Uso avanzado del multímetro digital en reparación de PCs", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v1_1", duracion: "18:30" },
-      { titulo: "Introducción al osciloscopio para técnicos de mantenimiento", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v1_2", duracion: "22:45" },
-      { titulo: "Cómo usar una fuente de poder regulable para pruebas", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v1_3", duracion: "16:20" },
-      { titulo: "Diagnóstico con cámara térmica en placas electrónicas", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v1_4", duracion: "14:15" }
+      { titulo: "Uso avanzado del multímetro digital en reparación de PCs", url: "https://www.youtube.com/watch?v=kmcanVmoB2I", duracion: "27:06" },
+      { titulo: "Introducción al osciloscopio para técnicos de mantenimiento", url: "https://www.youtube.com/watch?v=FXCdisjR7dg", duracion: "39:26" },
+      { titulo: "Cómo usar una fuente de poder regulable para pruebas", url: "https://www.youtube.com/watch?v=191NrWjSa8Y", duracion: "15:33" },
+      { titulo: "Diagnóstico con cámara térmica en placas electrónicas", url: "https://www.youtube.com/watch?v=VeaCmBbp8NQ", duracion: "06:09" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-3ro-trimestre-1-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -110,10 +110,10 @@ export const temasEsp002_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Arquitectura interna de una fuente conmutada moderna", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v2_1", duracion: "20:30" },
-      { titulo: "Certificaciones 80 Plus y Cybenetics explicadas", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v2_2", duracion: "16:45" },
-      { titulo: "Cómo medir ripple y ruido en una fuente con osciloscopio", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v2_3", duracion: "18:20" },
-      { titulo: "Fuentes redundantes en servidores: configuración y mantenimiento", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v2_4", duracion: "15:15" }
+      { titulo: "Arquitectura interna de una fuente conmutada moderna", url: "https://www.youtube.com/watch?v=HT5zgIqPVjI", duracion: "26:27" },
+      { titulo: "Certificaciones 80 Plus y Cybenetics explicadas", url: "https://www.youtube.com/watch?v=AsKXBIvF-I0", duracion: "18:18" },
+      { titulo: "Cómo medir ripple y ruido en una fuente con osciloscopio", url: "https://www.youtube.com/watch?v=ZSJFtCmiX7M", duracion: "02:42" },
+      { titulo: "Fuentes redundantes en servidores: configuración y mantenimiento", url: "https://www.youtube.com/watch?v=otpMe3TK32Q", duracion: "20:44" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-3ro-trimestre-1-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -166,10 +166,10 @@ export const temasEsp002_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Mantenimiento de sistemas AIO de última generación", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v3_1", duracion: "16:30" },
-      { titulo: "Construcción y mantenimiento de un custom loop", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v3_2", duracion: "24:45" },
-      { titulo: "Refrigeración por inmersión: el futuro de los data centers", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v3_3", duracion: "18:20" },
-      { titulo: "Gestión térmica en centros de datos: PUE y free cooling", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v3_4", duracion: "20:15" }
+      { titulo: "Mantenimiento de sistemas AIO de última generación", url: "https://www.youtube.com/watch?v=6C-ACq24Q2s", duracion: "27:17" },
+      { titulo: "Construcción y mantenimiento de un custom loop", url: "https://www.youtube.com/watch?v=2tXZ7l6m6d4", duracion: "13:57" },
+      { titulo: "Refrigeración por inmersión: el futuro de los data centers", url: "https://www.youtube.com/watch?v=21aXI6l7cos", duracion: "04:17" },
+      { titulo: "Gestión térmica en centros de datos: PUE y free cooling", url: "https://www.youtube.com/watch?v=WFBPQzEO6Fw", duracion: "02:52" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-3ro-trimestre-1-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -222,10 +222,10 @@ export const temasEsp002_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Instalación y configuración de controladora RAID hardware", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v4_1", duracion: "22:30" },
-      { titulo: "Diferencias entre HBA y RAID: cuándo usar cada una", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v4_2", duracion: "16:45" },
-      { titulo: "Instalación de tarjetas de red 10GbE en servidores", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v4_3", duracion: "18:20" },
-      { titulo: "GPUs para cómputo: instalación y configuración en workstations", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v4_4", duracion: "20:15" }
+      { titulo: "Instalación y configuración de controladora RAID hardware", url: "https://www.youtube.com/watch?v=0AQLBJfSMIw", duracion: "05:18" },
+      { titulo: "Diferencias entre HBA y RAID: cuándo usar cada una", url: "https://www.youtube.com/watch?v=xEbQohy6v8U", duracion: "22:42" },
+      { titulo: "Instalación de tarjetas de red 10GbE en servidores", url: "https://www.youtube.com/watch?v=LvJsm2ikMcI", duracion: "04:44" },
+      { titulo: "GPUs para cómputo: instalación y configuración en workstations", url: "https://www.youtube.com/watch?v=1A01g3gRtUQ", duracion: "16:12" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-3ro-trimestre-1-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -277,10 +277,10 @@ export const temasEsp002_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Diagnóstico de placas madre con multímetro: guía completa", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v5_1", duracion: "26:30" },
-      { titulo: "Cómo encontrar un corto en una placa madre con inyección de voltaje", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v5_2", duracion: "22:45" },
-      { titulo: "Reemplazo de MOSFETs en VRM con estación de aire caliente", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v5_3", duracion: "18:20" },
-      { titulo: "Uso de boardview y schematics para diagnóstico", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v5_4", duracion: "20:15" }
+      { titulo: "Diagnóstico de placas madre con multímetro: guía completa", url: "https://www.youtube.com/watch?v=UCYTf3M4Y54", duracion: "10:38" },
+      { titulo: "Cómo encontrar un corto en una placa madre con inyección de voltaje", url: "https://www.youtube.com/watch?v=fWlu3uVt7FU", duracion: "10:00" },
+      { titulo: "Reemplazo de MOSFETs en VRM con estación de aire caliente", url: "https://www.youtube.com/watch?v=CCKs7jnMljI", duracion: "05:46" },
+      { titulo: "Uso de boardview y schematics para diagnóstico", url: "https://www.youtube.com/watch?v=Kr-xEegHslM", duracion: "20:33" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-3ro-trimestre-1-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -331,10 +331,10 @@ export const temasEsp002_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Dimensionamiento correcto de un UPS empresarial", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v6_1", duracion: "18:30" },
-      { titulo: "Mantenimiento de bancos de baterías VRLA", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v6_2", duracion: "16:45" },
-      { titulo: "Puesta a tierra: medición con telurímetro", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v6_3", duracion: "20:20" },
-      { titulo: "Arquitecturas de UPS en centros de datos (N+1, 2N)", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v6_4", duracion: "22:15" }
+      { titulo: "Dimensionamiento correcto de un UPS empresarial", url: "https://www.youtube.com/watch?v=5alOcdG9xY8", duracion: "06:08" },
+      { titulo: "Mantenimiento de bancos de baterías VRLA", url: "https://www.youtube.com/watch?v=Ar0R27PgdyI", duracion: "39:34" },
+      { titulo: "Puesta a tierra: medición con telurímetro", url: "https://www.youtube.com/watch?v=s-GVkh9mWDk", duracion: "07:20" },
+      { titulo: "Arquitecturas de UPS en centros de datos (N+1, 2N)", url: "https://www.youtube.com/watch?v=FWpWU9tiKs4", duracion: "07:06" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-3ro-trimestre-1-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -386,10 +386,10 @@ export const temasEsp002_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Certificación de cableado con Fluke DSX", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v7_1", duracion: "20:30" },
-      { titulo: "Organización profesional de racks y patch panels", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v7_2", duracion: "18:45" },
-      { titulo: "Interpretación de resultados de certificación", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v7_3", duracion: "16:20" },
-      { titulo: "Documentación de cableado con NetBox", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v7_4", duracion: "22:15" }
+      { titulo: "Certificación de cableado con Fluke DSX", url: "https://www.youtube.com/watch?v=IyBCVSF-BiY", duracion: "07:42" },
+      { titulo: "Organización profesional de racks y patch panels", url: "https://www.youtube.com/watch?v=ml2xY6pfJGw", duracion: "04:21" },
+      { titulo: "Interpretación de resultados de certificación", url: "https://www.youtube.com/watch?v=zzBLXQD9UrU", duracion: "59:20" },
+      { titulo: "Documentación de cableado con NetBox", url: "https://www.youtube.com/watch?v=Q37EosL496g", duracion: "10:20" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-3ro-trimestre-1-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -442,10 +442,10 @@ export const temasEsp002_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Diseño de sistema de videovigilancia IP profesional", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v8_1", duracion: "24:30" },
-      { titulo: "Instalación de cámaras PoE y configuración de NVR", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v8_2", duracion: "20:45" },
-      { titulo: "Control de acceso biométrico: instalación y configuración", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v8_3", duracion: "18:20" },
-      { titulo: "Ciberseguridad en sistemas de videovigilancia IP", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v8_4", duracion: "16:15" }
+      { titulo: "Diseño de sistema de videovigilancia IP profesional", url: "https://www.youtube.com/watch?v=UQdnLEGQL5E", duracion: "19:13" },
+      { titulo: "Instalación de cámaras PoE y configuración de NVR", url: "https://www.youtube.com/watch?v=KcRI0FSN3sQ", duracion: "26:28" },
+      { titulo: "Control de acceso biométrico: instalación y configuración", url: "https://www.youtube.com/watch?v=9OlvkJ-vBIE", duracion: "11:55" },
+      { titulo: "Ciberseguridad en sistemas de videovigilancia IP", url: "https://www.youtube.com/watch?v=7CHVXdo5JSg", duracion: "03:28" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-3ro-trimestre-1-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -499,10 +499,10 @@ export const temasEsp002_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Mantenimiento preventivo de servidores Dell/HPE/Lenovo", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v9_1", duracion: "22:30" },
-      { titulo: "Uso de iDRAC/iLO para gestión remota", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v9_2", duracion: "18:45" },
-      { titulo: "Reemplazo hot-swap de discos y fuentes en servidores", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v9_3", duracion: "16:20" },
-      { titulo: "Workstations profesionales: configuración y mantenimiento", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v9_4", duracion: "20:15" }
+      { titulo: "Mantenimiento preventivo de servidores Dell/HPE/Lenovo", url: "https://www.youtube.com/watch?v=isxX5Fyp5Ug", duracion: "10:28" },
+      { titulo: "Uso de iDRAC/iLO para gestión remota", url: "https://www.youtube.com/watch?v=4xbogCHTssg", duracion: "06:24" },
+      { titulo: "Reemplazo hot-swap de discos y fuentes en servidores", url: "https://www.youtube.com/watch?v=Z6q6xdE9PPg", duracion: "02:45" },
+      { titulo: "Workstations profesionales: configuración y mantenimiento", url: "https://www.youtube.com/watch?v=-GRjSnRgMI4&list=PLZxz8Tv7Em0I5HyfOyqlmnyQRQiu9FmN6", duracion: "--:--" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-3ro-trimestre-1-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -555,10 +555,11 @@ export const temasEsp002_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Documentación profesional de infraestructura TI", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v10_1", duracion: "18:30" },
-      { titulo: "Implementación de CMDB con NetBox", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v10_2", duracion: "24:45" },
-      { titulo: "Gestión de inventario TI con GLPI", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v10_3", duracion: "20:20" },
-      { titulo: "Cómo elaborar informes técnicos profesionales", url: "https://www.youtube.com/watch?v=esp002_3ro_t1_v10_4", duracion: "16:15" }
+      { titulo: "Documentación profesional de infraestructura TI", url: "https://www.youtube.com/watch?v=_Yzs7jFd_FM&t=81s", duracion: "03:47" },
+      { titulo: "Implementación de CMDB ", url: "https://www.youtube.com/watch?v=_nLTanJgiFo", duracion: "03:37" },
+      { titulo: "Implementación de NetBox", url: "https://www.youtube.com/watch?v=Kr1V0sEQhAU&t=21s", duracion: "08:17" },
+      { titulo: "Gestión de inventario TI con GLPI", url: "https://www.youtube.com/watch?v=uSND5mmM23E", duracion: "11:07" },
+      { titulo: "Cómo elaborar informes técnicos profesionales", url: "https://www.youtube.com/watch?v=9UmDB75msPo&t=47s", duracion: "08:40" }
     ],
     evaluacion: { bancoPreguntasId: "esp-002-3ro-trimestre-1-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
