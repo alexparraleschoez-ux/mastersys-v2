@@ -21,7 +21,7 @@ export const robotica_bas_02 = {
       tiempoMin: 45,
       objetivo: 'Identificar qué es un robot y sus 3 partes básicas (sensor, procesador, actuador) mediante observación.',
       materiales: ['1 ficha ilustrada del robot por niño', 'Video corto "¿Qué es un robot?" (2 min)', 'Crayones de colores', 'Pizarra o proyector'],
-      diseno: 'assets/img/robotica/bas-02/p1-robot-amigo.svg',
+      diseno: 'assets/img/robotica/bas-02/p1-robot-amigo.png',
       introduccion: 'Un robot es una máquina especial que puede hacer tres cosas: SENTIR (como tus ojos), PENSAR (como tu cerebro) y ACTUAR (como tus manos). Hoy vamos a conocer a "Roby", un robot amigo que nos enseña sus 3 partes.',
       sabiasQue: { titulo: '¿Sabías que...?', contenido: 'La palabra "robot" viene del idioma checo "robota" y significa "trabajo duro". ¡Los robots se inventaron para ayudar a los humanos con las tareas más pesadas!' },
       paraQueSirve: 'Te ayuda a entender las máquinas inteligentes de tu casa: la aspiradora robot, el ascensor e incluso el semáforo de la esquina son robots.',
@@ -38,10 +38,9 @@ export const robotica_bas_02 = {
       ],
       datosCuriosos: ['Hay robots que limpian el fondo del mar.', 'Los robots de fábrica pueden levantar más de 500 kilos.'],
       videos: [
-        { titulo: '¿Qué es un robot? (Smile and Learn)', url: 'https://www.youtube.com/watch?v=8QnspBMWTJY', duracion: '03:12' },
-        { titulo: 'Los Robots para Niños', url: 'https://www.youtube.com/watch?v=5m8oT4hVd4k', duracion: '05:48' },
-        { titulo: 'Tipos de Robots en la vida real', url: 'https://www.youtube.com/watch?v=J0wQv0v0v0v', duracion: '04:30' },
-        { titulo: 'Cómo funcionan los robots', url: 'https://www.youtube.com/watch?v=rAKX10OnXbU', duracion: '02:29' }
+        { titulo: "¿Qué es un robot? | Robots para niños", url: "https://www.youtube.com/watch?v=8QnspBMWTJY", duracion: "03:12" },
+        { titulo: "Cómo funcionan los robots", url: "https://www.youtube.com/watch?v=rAKX10OnXbU", duracion: "02:29" },
+        { titulo: "Tipos de Robots en la vida real", url: "https://www.youtube.com/watch?v=5m8oT4hVd4k", duracion: "04:30" }
       ],
       vistaDocente: {
         preparacion: ['Imprimir 1 ficha ilustrada del robot por estudiante (o proyectar una grande).', 'Reproducir ANTES de clase los videos de YouTube para verificar que cargan.', 'Tener lista una imagen de una aspiradora robot o un semáforo como ejemplo real.'],
@@ -57,7 +56,7 @@ export const robotica_bas_02 = {
       },
       vistaEstudiante: {
         tema: '¿Qué es un robot? Sus 3 partes: ojos (sensor), cerebro (procesador) y manos (motor).',
-        diseno: 'assets/img/robotica/bas-02/p1-robot-amigo.svg',
+        diseno: 'assets/img/robotica/bas-02/p1-robot-amigo.png',
         materiales: ['Ficha ilustrada', 'Video', 'Crayones'],
         pasos: ['Mira la ficha del robot y encierra en un círculo sus ojos (sensor).', 'Encierra en un cuadrado su cerebro (procesador).', 'Pinta una estrella donde está su motor.', 'Cuéntale a tu compañero qué parte del robot te gusta más.'],
         mision: 'Dibuja TU propio robot amigo en el cuaderno y ponle un nombre. ¡No olvides sus ojos, su cerebro y su motor!',
@@ -74,7 +73,7 @@ export const robotica_bas_02 = {
       tiempoMin: 45,
       objetivo: 'Construir un circuito simple (pila + LED + cinta de cobre) que encienda un semáforo de cartón.',
       materiales: ['1 cartulina negra (15x25 cm)', '3 LEDs (rojo, amarillo, verde)', '1 pila 3V con base o pila botón CR2032', '1 rollo de cinta de cobre conductiva', '1 marcador'],
-      diseno: 'assets/img/robotica/bas-02/p2-semaforo-papel.svg',
+      diseno: 'assets/img/robotica/bas-02/p2-semaforo-papel.png',
       introduccion: 'La electricidad viaja por los cables como el agua por una manguera: necesita un CAMINO COMPLETO. Hoy vas a construir un semáforo de papel y harás que las luces enciendan con una cinta mágica: ¡la cinta de cobre!',
       sabiasQue: { titulo: '¿Sabías que...?', contenido: 'El primer semáforo del mundo se instaló en Londres en 1868... ¡funcionaba con gas y explotó! Los semáforos eléctricos llegaron muchos años después.' },
       paraQueSirve: 'Para entender cómo funciona la electricidad: si el camino se corta, la luz se apaga. ¡Así funcionan todas las máquinas del mundo!',
@@ -87,10 +86,8 @@ export const robotica_bas_02 = {
       preguntasGuia: ['¿Qué pasa si levanto un pedazo de cinta?', '¿Por qué el LED tiene una pata larga y una corta?', '¿Dónde ves circuitos en tu casa?'],
       datosCuriosos: ['Un LED gasta 10 veces menos energía que un foco normal.', 'El cobre es el metal que se usa en casi todos los cables del mundo.'],
       videos: [
-        { titulo: 'Circuitos Eléctricos para Niños', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Cómo funciona un Semáforo', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '05:10' },
-        { titulo: 'Experimento: LED con pila', url: 'https://www.youtube.com/watch?v=SQRw3GwktxA', duracion: '06:30' },
-        { titulo: 'La Electricidad explicada a niños', url: 'https://www.youtube.com/watch?v=rw41W8crZ_Y', duracion: '10:18' }
+        { titulo: "Circuitos Eléctricos para Niños", url: "https://www.youtube.com/watch?v=brb8zlxt_ng", duracion: "04:24" },
+        { titulo: "La Electricidad explicada a niños", url: "https://www.youtube.com/watch?v=rw41W8crZ_Y", duracion: "10:18" }
       ],
       vistaDocente: {
         preparacion: ['Arma TÚ un semáforo de prueba la noche anterior y verifica que los 3 LEDs enciendan.', 'Corta tiras de cinta de cobre de 10 cm (una por conexión).', 'Revisa que las pilas tengan carga; ten pilas de repuesto.', 'Verifica que los videos de YouTube carguen en el equipo del aula.'],
@@ -106,7 +103,7 @@ export const robotica_bas_02 = {
       },
       vistaEstudiante: {
         tema: 'Mi semáforo de papel: hago que la luz encienda con cinta mágica de cobre.',
-        diseno: 'assets/img/robotica/bas-02/p2-semaforo-papel.svg',
+        diseno: 'assets/img/robotica/bas-02/p2-semaforo-papel.png',
         materiales: ['Cartulina negra', '3 LEDs', 'Pila 3V', 'Cinta de cobre'],
         pasos: ['Pega la pila en la parte de abajo de la cartulina.', 'Pega una cinta de cobre del lado + de la pila a la pata LARGA del LED rojo.', 'Frotar la cinta con el dedo para que pegue bien.', '¡Mira! El LED enciende. Repite con el amarillo y el verde.'],
         mision: 'Logra que los 3 LEDs enciendan en orden: rojo, amarillo y verde. ¡Eres un ingeniero de semáforos!',
@@ -124,7 +121,7 @@ export const robotica_bas_02 = {
       tiempoMin: 45,
       objetivo: 'Construir un brazo mecánico de cartón que agarre objetos usando palancas (sin electrónica).',
       materiales: ['2 tiras de cartón (4x20 cm)', '4 pajillas (popotes)', '1 lápiz sin punta (eje)', '40 cm de hilo o cuerda delgada', 'Cinta adhesiva', '1 palillo', 'Objetos pequeños para agarrar (pelotas de papel)'],
-      diseno: 'assets/img/robotica/bas-02/p3-brazo-carton.svg',
+      diseno: 'assets/img/robotica/bas-02/p3-brazo-carton.png',
       introduccion: 'Tu brazo funciona como una máquina: los huesos son las piezas duras, el codo es el punto que gira y los músculos jalan los huesos. Hoy construiremos un brazo de robot con cartón que agarra objetos jalando un hilo.',
       sabiasQue: { titulo: '¿Sabías que...?', contenido: 'Las excavadoras gigantes que ves en la calle usan el MISMO truco de tu brazo de cartón: piezas unidas con ejes y cables que jalan. ¡Solo que son del tamaño de una casa!' },
       paraQueSirve: 'Para entender cómo se mueven los brazos de los robots de fábrica que arman los carros y los juguetes.',
@@ -137,10 +134,8 @@ export const robotica_bas_02 = {
       preguntasGuia: ['¿Qué parte de tu cuerpo es como el lápiz (eje)?', '¿Qué hace el hilo: empuja o jala?', '¿Qué pasa si el hilo está muy flojo?'],
       datosCuriosos: ['Tu codo es una palanca natural.', 'El brazo de la Estación Espacial Internacional mide 17 metros.'],
       videos: [
-        { titulo: 'Cómo hacer un Brazo Robótico de Cartón', url: 'https://www.youtube.com/watch?v=-1clqsilLQ0', duracion: '05:42' },
-        { titulo: 'Máquinas Simples: Palancas', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'Brazo Hidráulico para Niños', url: 'https://www.youtube.com/watch?v=6DcGWI7Z3XE', duracion: '04:17' },
-        { titulo: 'Cómo se mueven los robots', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
+        { titulo: "Cómo hacer un Brazo Robótico de Cartón", url: "https://www.youtube.com/watch?v=-1clqsilLQ0", duracion: "05:42" },
+        { titulo: "Máquinas Simples: Palancas", url: "https://www.youtube.com/watch?v=_FLQBlCwaLU", duracion: "07:12" }
       ],
       vistaDocente: {
         preparacion: ['PRE-RECORTA las tiras de cartón y las "uñas" de la mano (los niños de 6 años no deben usar tijeras grandes).', 'Haz los hoyos del eje con palillo antes de clase.', 'Prueba tu brazo modelo: debe agarrar una pelota de papel sin soltarla.', 'Verifica que los videos carguen en el aula.'],
@@ -156,7 +151,7 @@ export const robotica_bas_02 = {
       },
       vistaEstudiante: {
         tema: 'Mi brazo robótico de cartón que agarra como una mano.',
-        diseno: 'assets/img/robotica/bas-02/p3-brazo-carton.svg',
+        diseno: 'assets/img/robotica/bas-02/p3-brazo-carton.png',
         materiales: ['Cartón', 'Pajillas', 'Lápiz', 'Hilo', 'Cinta'],
         pasos: ['Une las 2 piezas de cartón con el lápiz como si fuera un codo.', 'Pega las pajillas en la "mano" del brazo.', 'Pasa el hilo por las pajillas.', 'Tira del hilo: ¡tu mano robótica agarra!'],
         mision: 'Agarra una pelota de papel y pásasela a tu compañero sin que se caiga.',
@@ -173,7 +168,7 @@ export const robotica_bas_02 = {
       tiempoMin: 45,
       objetivo: 'Crear un robot vibratorio con un cabezal de cepillo de dientes y motor que dibuja patrones al moverse.',
       materiales: ['1 cabezal de cepillo de dientes (cortado)', '1 motor vibratorio (de celular viejo) o motor DC pequeño con pila botón', 'Cinta doble cara', '3-4 marcadores de colores', '1 pila botón 3V', 'Hoja grande de papel'],
-      diseno: 'assets/img/robotica/bas-02/p4-robot-dibuja.svg',
+      diseno: 'assets/img/robotica/bas-02/p4-robot-dibuja.png',
       introduccion: '¿Sabes cómo vibra tu celular cuando llega un mensaje? Adentro tiene un motorcito que gira y hace temblar todo. Hoy pegaremos ese motor a un cepillo de dientes y crearemos un robot que BAILA y DIBUJA al mismo tiempo.',
       sabiasQue: { titulo: '¿Sabías que...?', contenido: 'Tu celular vibra con un mini motor MUY parecido al de este robot. ¡Los bristlebots se construyen en escuelas de robótica de todo el mundo!' },
       paraQueSirve: 'Para ver cómo la energía de una pila se convierte en movimiento. Esa misma idea mueve juguetes, ventiladores y autos eléctricos.',
@@ -186,10 +181,8 @@ export const robotica_bas_02 = {
       preguntasGuia: ['¿Por qué el robot dibuja líneas curvas y no rectas?', '¿Qué pasaría si el motor está en una esquina?', '¿Dónde has visto vibrar algo?'],
       datosCuriosos: ['Las cerdas del cepillo funcionan como las patas de un insecto.', 'Hay artistas que usan bristlebots para pintar cuadros enteros.'],
       videos: [
-        { titulo: 'Bristlebot: Robot de Cepillo que Dibuja', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '08:15' },
-        { titulo: 'Cómo funciona un Motor', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Robot Bailarín para Niños', url: 'https://www.youtube.com/watch?v=5m8oT4hVd4k', duracion: '05:48' },
-        { titulo: 'Energía: de la pila al movimiento', url: 'https://www.youtube.com/watch?v=rw41W8crZ_Y', duracion: '10:18' }
+        { titulo: "Bristlebot: Robot de Cepillo que Dibuja", url: "https://www.youtube.com/watch?v=26rLHJ24E_M", duracion: "08:15" },
+        { titulo: "Cómo funciona un Motor", url: "https://www.youtube.com/watch?v=6DcGWI7Z3XE", duracion: "04:17" }
       ],
       vistaDocente: {
         preparacion: ['Corta los cabezales de cepillo ANTES de clase.', 'Verifica que cada motor vibra al conectar la pila.', 'Prueba tu bristlebot modelo: debe moverse solo sobre el papel.', 'Verifica que los videos carguen en el aula.'],
@@ -205,7 +198,7 @@ export const robotica_bas_02 = {
       },
       vistaEstudiante: {
         tema: 'Un robot que vibra y dibuja con marcadores de colores.',
-        diseno: 'assets/img/robotica/bas-02/p4-robot-dibuja.svg',
+        diseno: 'assets/img/robotica/bas-02/p4-robot-dibuja.png',
         materiales: ['Cabezal de cepillo', 'Motor', 'Marcadores', 'Pila'],
         pasos: ['Pega el motor en el centro del cepillo.', 'Pega los marcadores alrededor como si fueran patas.', 'Conecta la pila al motor.', 'Suelta tu robot en el papel y mira cómo dibuja.'],
         mision: 'Haz que tu robot dibuje un espiral grande sin que se voltee.',
@@ -223,7 +216,7 @@ export const robotica_bas_02 = {
       tiempoMin: 45,
       objetivo: 'Programar un personaje que avance y salude usando bloques visuales (code.org / Scratch Jr).',
       materiales: ['Tablet o PC con internet (1 por pareja)', 'Proyector', 'Cuenta gratuita en studio.code.org (Course 1)'],
-      diseno: 'assets/img/robotica/bas-02/p5-secuencia-bloques.svg',
+      diseno: 'assets/img/robotica/bas-02/p5-secuencia-bloques.png',
       simuladorExterno: 'https://studio.code.org/s/course1',
       introduccion: 'Los robots no piensan solos: necesitan que alguien les dé ORDENES EN ORDEN. Eso se llama programar. Hoy serás programador: darás órdenes a un personaje arrastrando bloques de colores, como piezas de rompecabezas.',
       sabiasQue: { titulo: '¿Sabías que...?', contenido: 'La primera programadora de la historia fue una mujer: Ada Lovelace, en el año 1843... ¡mucho antes de que existieran las computadoras!' },
@@ -237,10 +230,8 @@ export const robotica_bas_02 = {
       preguntasGuia: ['¿Qué pasa si saludas ANTES de caminar?', '¿Qué bloque hace que todo empiece?', '¿Tu receta de sándwich es un algoritmo? ¿Por qué?'],
       datosCuriosos: ['code.org tiene más de 100 millones de estudiantes en todo el mundo.', 'Los semáforos, los microondas y los juguetes también tienen un programa adentro.'],
       videos: [
-        { titulo: 'Programación para Niños con code.org', url: 'https://www.youtube.com/watch?v=fsuroRYmagw', duracion: '08:37' },
-        { titulo: 'Scratch Jr: Primeros Pasos', url: 'https://www.youtube.com/watch?v=4fvxluVqmMw', duracion: '10:20' },
-        { titulo: 'Qué es un Algoritmo (para niños)', url: 'https://www.youtube.com/watch?v=GlneC5eA-ZA', duracion: '06:01' },
-        { titulo: 'Introducción a la Programación', url: 'https://www.youtube.com/watch?v=eVxFqq_3IQg', duracion: '09:42' }
+        { titulo: "Programación para Niños con code.org", url: "https://www.youtube.com/watch?v=fsuroRYmagw", duracion: "08:37" },
+        { titulo: "Qué es un Algoritmo (para niños)", url: "https://www.youtube.com/watch?v=GlneC5eA-ZA", duracion: "06:01" }
       ],
       vistaDocente: {
         preparacion: ['Crear una cuenta de docente en studio.code.org y probar el Course 1 (Puzzle 1-4).', 'Verificar que las tablets/PC tengan internet y el navegador abierto en code.org.', 'Proyectar la pantalla con el personaje visible desde toda el aula.', 'Verificar que los videos carguen en el aula.'],
@@ -256,7 +247,7 @@ export const robotica_bas_02 = {
       },
       vistaEstudiante: {
         tema: 'Doy órdenes a mi personaje con bloques de colores, como un programador.',
-        diseno: 'assets/img/robotica/bas-02/p5-secuencia-bloques.svg',
+        diseno: 'assets/img/robotica/bas-02/p5-secuencia-bloques.png',
         materiales: ['Tablet o PC', 'code.org'],
         pasos: ['Abre code.org y elige el rompecabezas 1.', 'Arrastra el bloque verde INICIO.', 'Pega después un bloque de mover y uno de saludar.', 'Presiona ▶ y mira qué hace tu personaje.'],
         mision: 'Haz que tu personaje dé 4 pasos y luego salude. ¡Sin caerse!',
@@ -273,7 +264,7 @@ export const robotica_bas_02 = {
       tiempoMin: 45,
       objetivo: 'Construir un cochete impulsado por motor y competir por distancia recorrida.',
       materiales: ['4 tapas de botella (ruedas)', '2 pajillas duras (ejes)', '1 lápiz o palito (eje del motor)', '1 motor DC pequeño + pila 3V', '1 tira de cartón (chasis 8x15 cm)', '1 goma elástica (banda de transmisión)', 'Cinta adhesiva'],
-      diseno: 'assets/img/robotica/bas-02/p6-cochete.svg',
+      diseno: 'assets/img/robotica/bas-02/p6-cochete.png',
       introduccion: 'Un auto de verdad tiene: carrocería, ruedas, ejes que giran y un motor. Hoy construirás tu propio cochete con materiales reciclados y competirás contra tus compañeros: ¿quién llega más lejos?',
       sabiasQue: { titulo: '¿Sabías que...?', contenido: 'Los autos eléctricos funcionan IGUAL que tu cochete: motor + batería + ruedas. ¡Solo que el tuyo corre a 200 km/h y el de tu mesa a 2 km/h!' },
       paraQueSirve: 'Para entender cómo la energía de una pila se transforma en velocidad, y por qué las ruedas deben estar bien alineadas.',
@@ -285,11 +276,9 @@ export const robotica_bas_02 = {
       conclusion: 'Motor + ejes alineados + buena tracción = un cochete que corre lejos.',
       preguntasGuia: ['¿Por qué el cochete va en curva si un eje está torcido?', '¿Qué pasa si la goma está muy floja?', '¿Qué ruedas giran más rápido, las grandes o las pequeñas?'],
       datosCuriosos: ['Un auto de Fórmula 1 tiene más de 1000 caballos de fuerza.', 'Las tapas de botella son ruedas perfectas: redondas, livianas y con surcos.'],
-      videos: [
-        { titulo: 'Cómo hacer un Auto de Carrera Casero', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '12:30' },
-        { titulo: 'Coche Eléctrico con Motor y Pila', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Cómo funcionan las Ruedas y Ejes', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'Máquinas Simples para Niños', url: 'https://www.youtube.com/watch?v=rw41W8crZ_Y', duracion: '10:18' }
+     videos: [
+        { titulo: "Cómo hacer un Auto de Carrera Casero", url: "https://www.youtube.com/watch?v=26rLHJ24E_M", duracion: "12:30" },
+        { titulo: "Cómo funcionan las Ruedas y Ejes", url: "https://www.youtube.com/watch?v=sUtBxWy5-eY", duracion: "06:44" }
       ],
       vistaDocente: {
         preparacion: ['Prueba tu cochete modelo: debe correr al menos 2 metros en línea recta.', 'Marca una pista de carrera con cinta en el piso (3 carriles de 4 metros).', 'Ten gomas elásticas de repuesto y pilas extra.', 'Verifica que los videos carguen en el aula.'],
@@ -305,7 +294,7 @@ export const robotica_bas_02 = {
       },
       vistaEstudiante: {
         tema: 'Mi cochete de carrera hecho con tapas, pajillas y un motor.',
-        diseno: 'assets/img/robotica/bas-02/p6-cochete.svg',
+        diseno: 'assets/img/robotica/bas-02/p6-cochete.png',
         materiales: ['Tapas', 'Pajillas', 'Motor', 'Cartón', 'Goma'],
         pasos: ['Pasa las pajillas por las tapas: ¡son tus ejes con ruedas!', 'Pega las pajillas debajo del cartón con cinta.', 'Pega el motor arriba y conéctalo a una rueda con la goma.', 'Conecta la pila y ¡a correr!'],
         mision: 'Gana la carrera: tu cochete debe llegar más lejos que los demás, ¡sin salirse del carril!',

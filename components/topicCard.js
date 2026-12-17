@@ -236,16 +236,17 @@ window.abrirModalTema = function(temaId, moduloId, level, trimestre) {
     secciones += renderDisenoRob(tema.diseno || ve.diseno);
     secciones += renderMaterialesRob(tema.materiales || ve.materiales);
 
-    // 🎬 Videos complementarios (igual que los temas de gen-001)
+    // 🎬 Videos complementarios (con botón de respaldo "Ver en YouTube")
     if (tema.videos && tema.videos.length) {
       const vids = tema.videos.map(v => {
         const id = (v.url || '').match(/(?:youtu\.be\/|v=|embed\/)([^#\&\?]{11})/);
         const embed = id ? `https://www.youtube.com/embed/${id[1]}` : '';
-        return `<div style="margin-bottom:1rem;">
+        return `<div style="margin-bottom:1.1rem;">
           <p style="font-weight:600; margin:0 0 0.4rem 0; color:#1e293b; font-size:0.9rem;">${v.titulo || 'Video'} <span style="color:#64748b; font-weight:400;">⏱️ ${v.duracion || ''}</span></p>
           <div style="position:relative; padding-bottom:56.25%; height:0; border-radius:8px; overflow:hidden; background:#000;">
             <iframe src="${embed}" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allowfullscreen></iframe>
           </div>
+          <a href="${v.url}" target="_blank" rel="noopener" style="display:inline-block; margin-top:0.4rem; font-size:0.8rem; color:#1e40af; font-weight:600; text-decoration:none;">▶ Ver en YouTube (si no carga arriba)</a>
         </div>`;
       }).join('');
       secciones += `<div style="margin-bottom:1.25rem; padding:1rem; background:#f8fafc; border-radius:8px;">

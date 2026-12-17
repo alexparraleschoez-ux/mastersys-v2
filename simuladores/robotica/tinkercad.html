@@ -1,23 +1,24 @@
 ﻿<!DOCTYPE html>
-<html lang='es'>
+<html lang="es">
 <head>
-  <meta charset='UTF-8'>
+  <meta charset="UTF-8">
   <title>Simulador Tinkercad - Robótica</title>
   <style>
-    body{margin:0;font-family:sans-serif;background:#0f172a;color:#fff}
-    .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:9999}
-    .modal-box{width:95%;height:92%;background:#fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-    .modal-head{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#1e293b}
-    .modal-head button{background:#ef4444;color:#fff;border:none;padding:6px 14px;border-radius:6px;cursor:pointer}
-    iframe{flex:1;border:0;width:100%}
+    body{margin:0;font-family:sans-serif;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh}
+    .box{text-align:center;padding:2rem;max-width:520px}
+    .box h1{color:#5eead4;margin-bottom:0.5rem}
+    .box p{color:#cbd5e1;line-height:1.6;margin-bottom:1.5rem}
+    .btn{display:inline-block;background:#1e40af;color:#fff;padding:0.9rem 1.8rem;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem}
+    .btn:hover{background:#1e3a8a}
+    .close{position:fixed;top:1rem;right:1rem;background:#ef4444;color:#fff;border:none;padding:0.5rem 1rem;border-radius:8px;cursor:pointer;font-weight:700}
   </style>
 </head>
 <body>
-  <div class='modal'>
-    <div class='modal-box'>
-      <div class='modal-head'><strong>🤖 Tinkercad Circuits</strong><button onclick='window.close()'>✕ Cerrar</button></div>
-      <iframe src='https://www.tinkercad.com/embed' allow='fullscreen'></iframe>
-    </div>
+  <button class="close" onclick="window.close()">✕ Cerrar</button>
+  <div class="box">
+    <h1>🤖 Tinkercad Circuits</h1>
+    <p>Tinkercad no permite verse dentro de esta página por seguridad.<br>Haz clic para abrirlo en una pestaña nueva y simula circuitos y Arduino.</p>
+    <a class="btn" href="https://www.tinkercad.com" target="_blank" rel="noopener">🚀 Abrir Tinkercad</a>
   </div>
 </body>
 </html>
