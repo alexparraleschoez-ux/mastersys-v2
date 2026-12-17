@@ -1,6 +1,6 @@
 // ============================================================
 // REGISTRY.JS — Registro central de contenido
-// Incluye módulos legacy (BTI) + Robótica (bas-02, bas-03)
+// Incluye módulos legacy (BTI) + Robótica (bas-02, bas-03, bas-04)
 // ============================================================
 
 // ---------- IMPORTS LEGACY (BTI) ----------
@@ -62,15 +62,11 @@ import { temasEsp005_3ro_T3 } from './contenido/esp-005/3ro-ano-T3.js';
 // ---------- IMPORTS ROBÓTICA ----------
 import { robotica_bas_02 } from './contenido/robotica/bas-02.js';
 import { robotica_bas_03 } from './contenido/robotica/bas-03.js';
+import { robotica_bas_04 } from './contenido/robotica/bas-04.js';
 
 // ============================================================
-// 🔄 NORMALIZADORES
+// 🔄 NORMALIZADOR DE PROYECTOS ROBÓTICA (formato MIXTO)
 // ============================================================
-
-/**
- * Normaliza un proyecto de Robótica (bas-02, bas-03, ...)
- * al formato "tema" que usa TopicCard y el resto del sistema.
- */
 function normalizarProyectoRobotica(proyecto, nivel, trimestre) {
   const matchNum = String(proyecto.id).match(/p(\d+)$/);
   const numTema = matchNum ? parseInt(matchNum[1]) : 1;
@@ -107,9 +103,6 @@ function normalizarProyectoRobotica(proyecto, nivel, trimestre) {
   };
 }
 
-/**
- * Agrupa proyectos de un nivel por trimestre y los normaliza.
- */
 function agruparRoboticaPorTrimestre(data, nivel) {
   const res = {};
   const proyectos = (data && data.proyectos) ? data.proyectos : [];
@@ -234,13 +227,13 @@ export const CONTENT_REGISTRY = {
   },
 
   // ============================================================
-  // 🤖 ROBÓTICA — bas-02 y bas-03 (formato proyectos)
+  // 🤖 ROBÓTICA — bas-02, bas-03, bas-04 (formato proyectos MIXTO)
   // ============================================================
   "robotica": {
     "bas-02": agruparRoboticaPorTrimestre(robotica_bas_02, 'bas-02'),
     "bas-03": agruparRoboticaPorTrimestre(robotica_bas_03, 'bas-03'),
+    "bas-04": agruparRoboticaPorTrimestre(robotica_bas_04, 'bas-04'),
     // Placeholders para futuros grados
-    "bas-04": {},
     "bas-05": {},
     "bas-06": {},
     "bas-07": {},

@@ -201,6 +201,35 @@ const SIMULADORES_DISPONIBLES = [
         color: 'linear-gradient(135deg, #f59e0b, #ef4444)',
         tipo: 'interactivo',
         url: 'simuladores/robotica/wokwi.html'
+    },
+        // ============================================================
+    // 🎮 SIMULADORES ESPECÍFICOS PARA 4TO EGB (bas-04)
+    // ============================================================
+    {
+      id: 'rob-circuitos-serie-paralelo',
+      modulo: 'robotica',
+      moduloNombre: 'Robótica',
+      niveles: ['bas-04', 'bas-05', 'bas-06'],
+      trimestre: 1,
+      titulo: 'Laboratorio de Circuitos',
+      descripcion: 'Arma circuitos en serie y paralelo con LEDs y pilas.',
+      icono: '⚡',
+      color: 'linear-gradient(135deg, #f59e0b, #ef4444)',
+      tipo: 'interactivo',
+      url: 'simuladores/robotica/circuitos-serie-paralelo.html'
+    },
+    {
+      id: 'rob-scratch-animaciones',
+      modulo: 'robotica',
+      moduloNombre: 'Robótica',
+      niveles: ['bas-04', 'bas-05', 'bas-06'],
+      trimestre: 2,
+      titulo: 'Scratch: Animaciones Avanzadas',
+      descripcion: 'Crea animaciones complejas con bucles y eventos.',
+      icono: '🎨',
+      color: 'linear-gradient(135deg, #a855f7, #ec4899)',
+      tipo: 'interactivo',
+      url: 'simuladores/robotica/scratch-avanzado.html'
     }
 ];
 
