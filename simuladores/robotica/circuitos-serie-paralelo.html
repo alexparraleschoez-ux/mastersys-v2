@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Laboratorio de Circuitos - Serie y Paralelo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #1e293b; color: white; min-height: 100vh; }
+  header { background: #0f172a; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #f59e0b; }
+  header h1 { color: #f59e0b; font-size: 1.3rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  main { padding: 2rem; max-width: 1000px; margin: 0 auto; }
+  .intro { background: #334155; padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; border-left: 5px solid #f59e0b; }
+  .experimento { background: #334155; padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; }
+  .experimento h3 { color: #38bdf8; margin-bottom: 1rem; }
+  .circuito-container { display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; }
+  .circuito { background: #1e293b; padding: 1.5rem; border-radius: 12px; flex: 1; min-width: 300px; }
+  .circuito h4 { color: #10b981; margin-bottom: 1rem; text-align: center; }
+  .componentes { display: flex; flex-direction: column; gap: 0.5rem; margin: 1rem 0; }
+  .componente { background: #475569; padding: 0.7rem; border-radius: 8px; display: flex; align-items: center; gap: 0.7rem; }
+  .componente .icono { font-size: 1.5rem; }
+  .cable { width: 100%; height: 4px; background: #64748b; margin: 0.5rem 0; border-radius: 2px; }
+  .cable.activo { background: #fbbf24; box-shadow: 0 0 10px #fbbf24; }
+  .led { width: 40px; height: 40px; border-radius: 50%; background: #475569; margin: 0.5rem auto; transition: all 0.3s; }
+  .led.encendido { background: #fbbf24; box-shadow: 0 0 20px #fbbf24; }
+  .controles { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
+  .btn { padding: 0.6rem 1.2rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  .btn-conectar { background: #10b981; color: white; }
+  .btn-desconectar { background: #ef4444; color: white; }
+  .estado { background: #1e293b; padding: 1rem; border-radius: 8px; margin-top: 1rem; text-align: center; min-height: 50px; display: flex; align-items: center; justify-content: center; }
+  .info-box { background: #334155; padding: 1rem; border-radius: 12px; margin-top: 1.5rem; border-left: 5px solid #38bdf8; }
+  .info-box h4 { color: #38bdf8; margin-bottom: 0.5rem; }
+  .info-box ul { padding-left: 1.5rem; margin-top: 0.5rem; }
+  .info-box li { margin-bottom: 0.3rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚡ Laboratorio de Circuitos: Serie y Paralelo</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="intro">
+    <h2>🎯 Experimento</h2>
+    <p>Construye un circuito en SERIE y otro en PARALELO. Observa la diferencia en el brillo de los LEDs.</p>
+  </div>
+
+  <div class="experimento">
+    <h3>🔌 Circuito en SERIE</h3>
+    <div class="circuito-container">
+      <div class="circuito">
+        <h4>Serie</h4>
+        <div class="componentes">
+          <div class="componente"><span class="icono">🔋</span> Pila 3V</div>
+          <div class="cable" id="cable-s1"></div>
+          <div class="componente"><span class="icono">💡</span> LED 1</div>
+          <div class="cable" id="cable-s2"></div>
+          <div class="componente"><span class="icono">💡</span> LED 2</div>
+          <div class="cable" id="cable-s3"></div>
+          <div class="componente"><span class="icono">↩️</span> Retorno</div>
+        </div>
+        <div class="led" id="led-s1"></div>
+        <div class="led" id="led-s2"></div>
+        <div class="controles">
+          <button class="btn btn-conectar" onclick="conectarSerie()">🔗 Conectar</button>
+          <button class="btn btn-desconectar" onclick="desconectarSerie()">✂️ Desconectar</button>
+        </div>
+        <div class="estado" id="estado-serie">Circuito desconectado</div>
+      </div>
+
+      <div class="circuito">
+        <h4>Paralelo</h4>
+        <div class="componentes">
+          <div class="componente"><span class="icono">🔋</span> Pila 3V</div>
+          <div class="cable" id="cable-p1"></div>
+          <div style="display: flex; gap: 1rem; justify-content: center;">
+            <div>
+              <div class="componente"><span class="icono">💡</span> LED 1</div>
+              <div class="led" id="led-p1"></div>
+            </div>
+            <div>
+              <div class="componente"><span class="icono">💡</span> LED 2</div>
+              <div class="led" id="led-p2"></div>
+            </div>
+          </div>
+          <div class="cable" id="cable-p2"></div>
+          <div class="componente"><span class="icono">↩️</span> Retorno</div>
+        </div>
+        <div class="controles">
+          <button class="btn btn-conectar" onclick="conectarParalelo()">🔗 Conectar</button>
+          <button class="btn btn-desconectar" onclick="desconectarParalelo()">✂️ Desconectar</button>
+        </div>
+        <div class="estado" id="estado-paralelo">Circuito desconectado</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <h4>🧠 ¿Qué aprendimos?</h4>
+    <ul>
+      <li><strong>Serie:</strong> Un solo camino. Si un LED falla, todos se apagan. Brillo menor.</li>
+      <li><strong>Paralelo:</strong> Múltiples caminos. Si un LED falla, los demás siguen. Brillo mayor.</li>
+      <li><strong>Aplicación real:</strong> Las casas usan circuitos en paralelo para que cada foco sea independiente.</li>
+    </ul>
+  </div>
+</main>
+
+<script>
+  let serieConectado = false;
+  let paraleloConectado = false;
+
+  function conectarSerie() {
+    serieConectado = true;
+    document.getElementById('cable-s1').classList.add('activo');
+    document.getElementById('cable-s2').classList.add('activo');
+    document.getElementById('cable-s3').classList.add('activo');
+    document.getElementById('led-s1').classList.add('encendido');
+    document.getElementById('led-s2').classList.add('encendido');
+    document.getElementById('estado-serie').textContent = '✅ Circuito en SERIE conectado. LEDs encendidos (brillo tenue)';
+    document.getElementById('estado-serie').style.background = '#065f46';
+  }
+
+  function desconectarSerie() {
+    serieConectado = false;
+    document.getElementById('cable-s1').classList.remove('activo');
+    document.getElementById('cable-s2').classList.remove('activo');
+    document.getElementById('cable-s3').classList.remove('activo');
+    document.getElementById('led-s1').classList.remove('encendido');
+    document.getElementById('led-s2').classList.remove('encendido');
+    document.getElementById('estado-serie').textContent = 'Circuito desconectado';
+    document.getElementById('estado-serie').style.background = '#1e293b';
+  }
+
+  function conectarParalelo() {
+    paraleloConectado = true;
+    document.getElementById('cable-p1').classList.add('activo');
+    document.getElementById('cable-p2').classList.add('activo');
+    document.getElementById('led-p1').classList.add('encendido');
+    document.getElementById('led-p2').classList.add('encendido');
+    document.getElementById('estado-paralelo').textContent = '✅ Circuito en PARALELO conectado. LEDs encendidos (brillo fuerte)';
+    document.getElementById('estado-paralelo').style.background = '#065f46';
+  }
+
+  function desconectarParalelo() {
+    paraleloConectado = false;
+    document.getElementById('cable-p1').classList.remove('activo');
+    document.getElementById('cable-p2').classList.remove('activo');
+    document.getElementById('led-p1').classList.remove('encendido');
+    document.getElementById('led-p2').classList.remove('encendido');
+    document.getElementById('estado-paralelo').textContent = 'Circuito desconectado';
+    document.getElementById('estado-paralelo').style.background = '#1e293b';
+  }
+</script>
+</body>
+</html>

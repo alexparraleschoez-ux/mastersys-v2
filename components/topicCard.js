@@ -51,7 +51,19 @@ export class TopicCard {
 
   checkIfActive() {
     const temasActivos = JSON.parse(localStorage.getItem('temas_activos_docente') || '{}');
-    return this.variantesDeClave().some(k => temasActivos[k] === true);
+    const match = this.data.id.match(/(\d+)$/);
+    const numTema = match ? match[1] : '1';
+    
+    // Generar TODAS las variantes posibles de la clave
+    const variantes = [
+      `${this.moduleId}-${this.level}-t${this.data.trimestre}-tema${numTema}`,
+      `${this.moduleId}-${this.level}-t${this.data.trimestre}-${numTema}`,
+      `${this.moduleId}-${this.level}-trimestre-${this.data.trimestre}-tema${numTema}`,
+      this.data.id
+    ].map(k => String(k).toLowerCase());
+    
+    // ✅ Activo si CUALQUIERA variante está marcada
+    return variantes.some(k => temasActivos[k] === true);
   }
 
   // ¿El docente ya activó el proceso (pasos) para los estudiantes?

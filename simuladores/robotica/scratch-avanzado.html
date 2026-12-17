@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Scratch Avanzado - Animaciones con Bucles</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #1e293b; color: white; min-height: 100vh; }
+  header { background: #0f172a; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #a855f7; }
+  header h1 { color: #a855f7; font-size: 1.3rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  main { padding: 2rem; max-width: 1200px; margin: 0 auto; }
+  .intro { background: #334155; padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; border-left: 5px solid #a855f7; }
+  .workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+  @media (max-width: 768px) { .workspace { grid-template-columns: 1fr; } }
+  .panel { background: #334155; padding: 1rem; border-radius: 12px; }
+  .panel h3 { color: #38bdf8; margin-bottom: 1rem; }
+  .bloque { background: #f59e0b; color: #1e293b; padding: 0.7rem 1rem; margin: 0.5rem 0; border-radius: 8px; cursor: pointer; font-weight: 700; transition: transform 0.2s; }
+  .bloque:hover { transform: scale(1.03); }
+  .bloque.verde { background: #10b981; color: white; }
+  .bloque.azul { background: #3b82f6; color: white; }
+  .bloque.morado { background: #a855f7; color: white; }
+  .bloque.rosa { background: #ec4899; color: white; }
+  .zona-programa { min-height: 200px; background: #1e293b; border: 2px dashed #64748b; border-radius: 8px; padding: 1rem; }
+  .zona-programa .bloque { margin: 0.3rem 0; cursor: pointer; }
+  .escenario { background: white; border-radius: 12px; padding: 1rem; min-height: 300px; position: relative; overflow: hidden; }
+  .personaje { font-size: 4rem; position: absolute; transition: all 0.5s ease; }
+  .controles { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
+  .btn { padding: 0.7rem 1.2rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  .btn-ejecutar { background: #10b981; color: white; }
+  .btn-limpiar { background: #ef4444; color: white; }
+  .btn-ejemplo { background: #3b82f6; color: white; }
+  .mensaje { background: #1e293b; padding: 0.8rem; border-radius: 8px; margin-top: 1rem; text-align: center; min-height: 50px; display: flex; align-items: center; justify-content: center; }
+  .mensaje.exito { background: #065f46; color: #d1fae5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎨 Scratch Avanzado: Animaciones con Bucles</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="intro">
+    <h2>🎯 Misión</h2>
+    <p>Crea una animación donde el personaje 🐱 baile en círculos usando bucles (REPETIR).</p>
+  </div>
+
+  <div class="workspace">
+    <div class="panel">
+      <h3>📦 Bloques disponibles</h3>
+      <div class="bloque verde" onclick="agregarBloque('inicio')">🟢 INICIO</div>
+      <div class="bloque azul" onclick="agregarBloque('mover')">👣 MOVER 10 pasos</div>
+      <div class="bloque azul" onclick="agregarBloque('girar')">↪️ GIRAR 15°</div>
+      <div class="bloque morado" onclick="agregarBloque('repetir4')">🔁 REPETIR 4 veces</div>
+      <div class="bloque morado" onclick="agregarBloque('repetir10')">🔁🔁 REPETIR 10 veces</div>
+      <div class="bloque rosa" onclick="agregarBloque('decir')">💬 DECIR "¡Hola!"</div>
+      <div class="bloque verde" onclick="agregarBloque('fin')">🔴 FIN</div>
+    </div>
+
+    <div class="panel">
+      <h3>📝 Tu programa (clic para quitar)</h3>
+      <div class="zona-programa" id="programa"></div>
+      <div class="controles">
+        <button class="btn btn-ejecutar" onclick="ejecutar()">▶ Ejecutar</button>
+        <button class="btn btn-limpiar" onclick="limpiar()">🗑️ Limpiar</button>
+        <button class="btn btn-ejemplo" onclick="cargarEjemplo()">💡 Ejemplo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>🎬 Escenario</h3>
+    <div class="escenario" id="escenario">
+      <div class="personaje" id="personaje" style="left: 50%; top: 50%; transform: translate(-50%, -50%);">🐱</div>
+    </div>
+    <div class="mensaje" id="mensaje">Presiona ▶ Ejecutar para ver tu animación</div>
+  </div>
+</main>
+
+<script>
+  let programa = [];
+  let pos = { x: 50, y: 50, angulo: 0 };
+  const personaje = document.getElementById('personaje');
+  const mensaje = document.getElementById('mensaje');
+
+  function agregarBloque(tipo) {
+    const textos = {
+      inicio: '🟢 INICIO',
+      mover: '👣 MOVER 10 pasos',
+      girar: '↪️ GIRAR 15°',
+      repetir4: '🔁 REPETIR 4 veces',
+      repetir10: '2 veces',
+      decir: '💬 DECIR "¡Hola!"',
+      fin: '🔴 FIN'
+    };
+    programa.push({ tipo, texto: textos[tipo] });
+    renderPrograma();
+  }
+
+  function renderPrograma() {
+    const zona = document.getElementById('programa');
+    zona.innerHTML = programa.map((b, i) =>
+      `<div class="bloque ${getColor(b.tipo)}" onclick="quitarBloque(${i})">${b.texto} ✕</div>`
+    ).join('');
+  }
+
+  function getColor(tipo) {
+    const colores = { inicio: 'verde', mover: 'azul', girar: 'azul', repetir4: 'morado', repetir10: 'morado', decir: 'rosa', fin: 'verde' };
+    return colores[tipo] || 'azul';
+  }
+
+  function quitarBloque(i) {
+    programa.splice(i, 1);
+    renderPrograma();
+  }
+
+  function limpiar() {
+    programa = [];
+    renderPrograma();
+    resetPersonaje();
+    mensaje.textContent = 'Programa limpiado. ¡Agrega bloques!';
+    mensaje.className = 'mensaje';
+  }
+
+  function cargarEjemplo() {
+    programa = [
+      { tipo: 'inicio', texto: '🟢 INICIO' },
+      { tipo: 'repetir10', texto: '🔁🔁 REPETIR 10 veces' },
+      { tipo: 'mover', texto: '👣 MOVER 10 pasos' },
+      { tipo: 'girar', texto: '↪️ GIRAR 15°' },
+      { tipo: 'decir', texto: '💬 DECIR "¡Hola!"' },
+      { tipo: 'fin', texto: '🔴 FIN' }
+    ];
+    renderPrograma();
+    mensaje.textContent = '💡 Ejemplo cargado: el gato girará en círculo 10 veces';
+    mensaje.className = 'mensaje';
+  }
+
+  function resetPersonaje() {
+    pos = { x: 50, y: 50, angulo: 0 };
+    personaje.style.left = pos.x + '%';
+    personaje.style.top = pos.y + '%';
+    personaje.style.transform = `translate(-50%, -50%) rotate(${pos.angulo}deg)`;
+  }
+
+  async function ejecutar() {
+    if (programa.length === 0) {
+      mensaje.textContent = '⚠️ Agrega al menos un bloque';
+      mensaje.className = 'mensaje';
+      return;
+    }
+
+    resetPersonaje();
+    mensaje.textContent = '🔄 Ejecutando...';
+    mensaje.className = 'mensaje';
+
+    let repeticiones = 1;
+    let dentroBucle = false;
+    let contadorBucle = 0;
+
+    for (let i = 0; i < programa.length; i++) {
+      const bloque = programa[i];
+      await esperar(500);
+
+      if (bloque.tipo === 'repetir4' || bloque.tipo === 'repetir10') {
+        repeticiones = bloque.tipo === 'repetir4' ? 4 : 10;
+        dentroBucle = true;
+        contadorBucle = 0;
+        mensaje.textContent = `🔁 Iniciando bucle de ${repeticiones} repeticiones`;
+        continue;
+      }
+
+      if (bloque.tipo === 'fin') {
+        mensaje.textContent = '🔴 Fin del programa';
+        break;
+      }
+
+      const ejecutarAccion = async () => {
+        switch (bloque.tipo) {
+          case 'inicio':
+            mensaje.textContent = '▶ Inicio';
+            break;
+          case 'mover':
+            pos.x += 5;
+            if (pos.x > 90) pos.x = 10;
+            personaje.style.left = pos.x + '%';
+            mensaje.textContent = `👣 Moviendo... x=${pos.x}%`;
+            break;
+          case 'girar':
+            pos.angulo += 15;
+            personaje.style.transform = `translate(-50%, -50%) rotate(${pos.angulo}deg)`;
+            mensaje.textContent = `↪️ Girando... ${pos.angulo}°`;
+            break;
+          case 'decir':
+            personaje.textContent = '🐱💬';
+            await esperar(400);
+            personaje.textContent = '🐱';
+            mensaje.textContent = '💬 ¡Hola!';
+            break;
+        }
+      };
+
+      if (dentroBucle) {
+        for (let r = 0; r < repeticiones; r++) {
+          await ejecutarAccion();
+          contadorBucle++;
+        }
+        dentroBucle = false;
+        mensaje.textContent = `✅ Bucle completado (${contadorBucle} iteraciones)`;
+        mensaje.className = 'mensaje exito';
+      } else {
+        await ejecutarAccion();
+      }
+    }
+
+    if (!dentroBucle && programa[programa.length - 1]?.tipo !== 'fin') {
+      mensaje.textContent = '🎉 ¡Animación completada!';
+      mensaje.className = 'mensaje exito';
+    }
+  }
+
+  function esperar(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+</script>
+</body>
+</html>
