@@ -317,16 +317,12 @@
 
     <!-- ===== LEVEL SELECTOR ===== -->
     <div class="level-selector">
-        <div class="level-selector-inner">
-            <label for="nivel-select">📊 Nivel:</label>
-            <select id="nivel-select" onchange="cambiarNivel(this.value)">
-                <option value="1ero">1ero BTI</option>
-                <option value="2do">2do BTI</option>
-                <option value="3ro">3ro BTI</option>
-            </select>
-            <span id="nivel-info" class="nivel-info">Mostrando 1ero BTI</span>
-            <span id="sync-status" class="sync-status">En vivo</span>
-        </div>
+    <div class="level-selector-inner">
+        <label>📊 Nivel:</label>
+        <select id="nivel-select" style="display:none;"></select>
+        <span id="nivel-fijo" class="nivel-info" style="font-size:0.85rem; color:#5eead4; font-weight:700;">—</span>
+        <span id="sync-status" class="sync-status">En vivo</span>
+    </div>
     </div>
 
     <!-- ===== SIDEBAR ===== -->
@@ -451,153 +447,88 @@
     });
     </script>
 
-    <!-- 🌐 INYECTOR AUTOMÁTICO DE "SIMULADORES EXTERNOS" -->
-    <script>
-    (function inyectarSimuladoresExternos() {
-        function agregarEnlace() {
-            const sidebar = document.getElementById('sidebar-student');
-            if (!sidebar) return;
-            
-            // Evitar duplicados
-            if (document.getElementById('link-simuladores-externos')) return;
-            
-            // Buscar el item de "Simuladores" para insertar DESPUÉS de él
-            const items = sidebar.querySelectorAll('.sidebar-item');
-            let simuladoresItem = null;
-            
-            items.forEach(item => {
-                const texto = item.textContent.trim();
-                if (texto === 'Simuladores' || (texto.includes('Simuladores') && !texto.includes('Externos'))) {
-                    simuladoresItem = item;
-                }
-            });
-            
-            // Crear el nuevo enlace
-            const nuevoEnlace = document.createElement('a');
-            nuevoEnlace.id = 'link-simuladores-externos';
-            nuevoEnlace.href = 'simuladores-externos.html';
-            nuevoEnlace.className = 'sidebar-item';
-            nuevoEnlace.innerHTML = '<span class="sidebar-icon">🌐</span> Simuladores Externos';
-            
-            // Insertar después de "Simuladores" o al final del sidebar
-            if (simuladoresItem && simuladoresItem.parentNode) {
-                simuladoresItem.parentNode.insertBefore(nuevoEnlace, simuladoresItem.nextSibling);
-            } else {
-                sidebar.appendChild(nuevoEnlace);
-            }
+<!-- ============================================================ -->
+<!-- 🌐 INYECTOR DE SIMULADORES EXTERNOS (🔒 con guard por nivel)   -->
+<!--    - BTI (1ero/2do/3ro): inyecta los 7 enlaces de siempre     -->
+<!--    - Básica (bas-02…bas-10): NO inyecta nada. El estudiante   -->
+<!--      usa "Simuladores", que ya filtra por nivel y muestra     -->
+<!--      Tinkercad + Wokwi de Robótica.                           -->
+<!-- ============================================================ -->
+<script>
+(function inyectarSimuladoresExternos() {
+    // 🔒 Leer nivel del perfil del estudiante
+    let perfil = {};
+    try { perfil = JSON.parse(localStorage.getItem('usuario_actual') || '{}'); } catch (e) {}
+    const nivelRaw = String(perfil.nivel || '').trim().toLowerCase();
 
-            // Agregar enlace de Pensamiento Computacional
-            const enlacePC = document.createElement('a');
-            enlacePC.id = 'link-pensamiento-computacional';
-            enlacePC.href = 'simuladores-pc.html';
-            enlacePC.className = 'sidebar-item';
-            enlacePC.innerHTML = '<span class="sidebar-icon">🧠</span> Pensamiento Computacional';
+    // ¿Es básica? (canónico 'bas-XX' o etiquetas '2do EGB', etc.)
+    const esBasica = nivelRaw.startsWith('bas') ||
+        ['2do egb','3ro egb','4to egb','5to egb','6to egb','7mo egb','8vo egb','9no egb','10mo egb']
+            .includes(nivelRaw);
 
-            // Insertar después de "Simuladores Externos"
-            const linkExternos = document.getElementById('link-simuladores-externos');
-            if (linkExternos && linkExternos.parentNode) {
-                linkExternos.parentNode.insertBefore(enlacePC, linkExternos.nextSibling);
-            } else {
-                sidebar.appendChild(enlacePC);
-            }
+    // 🔒 En básica NO se inyectan simuladores de BTI
+    if (esBasica) {
+        console.log('🔒 Nivel básica (' + nivelRaw + '): simuladores de BTI ocultos. Solo Robótica vía "Simuladores".');
+        return;
+    }
 
-            // Agregar enlace de Fundamentos de las TIC
-            const enlaceTIC = document.createElement('a');
-            enlaceTIC.id = 'link-fundamentos-tic';
-            enlaceTIC.href = 'simuladores-tic.html';
-            enlaceTIC.className = 'sidebar-item';
-            enlaceTIC.innerHTML = '<span class="sidebar-icon">🌐</span> Fundamentos de las TIC';
-
-            // Insertar después de "Pensamiento Computacional"
-            const linkPC = document.getElementById('link-pensamiento-computacional');
-            if (linkPC && linkPC.parentNode) {
-                linkPC.parentNode.insertBefore(enlaceTIC, linkPC.nextSibling);
-            } else {
-                sidebar.appendChild(enlaceTIC);
-            }
-
-            // Agregar enlace de Redes y Conectividad
-            const enlaceRedes = document.createElement('a');
-            enlaceRedes.id = 'link-redes-conectividad';
-            enlaceRedes.href = 'simuladores-redes.html';
-            enlaceRedes.className = 'sidebar-item';
-            enlaceRedes.innerHTML = '<span class="sidebar-icon">🌐</span> Redes y Conectividad';
-
-            // Insertar después de "Fundamentos de las TIC"
-            const linkTIC = document.getElementById('link-fundamentos-tic');
-            if (linkTIC && linkTIC.parentNode) {
-                linkTIC.parentNode.insertBefore(enlaceRedes, linkTIC.nextSibling);
-            } else {
-                sidebar.appendChild(enlaceRedes);
-            }
-
-            // Agregar enlace de Sistemas Operativos y Aplicaciones
-            const enlaceSO = document.createElement('a');
-            enlaceSO.id = 'link-sistemas-operativos';
-            enlaceSO.href = 'simuladores-so.html';
-            enlaceSO.className = 'sidebar-item';
-            enlaceSO.innerHTML = '<span class="sidebar-icon">🖥️</span> Sistemas Operativos';
-
-            // Insertar después de "Redes y Conectividad"
-            const linkRedes = document.getElementById('link-redes-conectividad');
-            if (linkRedes && linkRedes.parentNode) {
-                linkRedes.parentNode.insertBefore(enlaceSO, linkRedes.nextSibling);
-            } else {
-                sidebar.appendChild(enlaceSO);
-            }
-
-            // Agregar enlace de Soporte Técnico Informático
-            const enlaceSTI = document.createElement('a');
-            enlaceSTI.id = 'link-soporte-tecnico';
-            enlaceSTI.href = 'simuladores-sti.html';
-            enlaceSTI.className = 'sidebar-item';
-            enlaceSTI.innerHTML = '<span class="sidebar-icon">🔧</span> Soporte Técnico';
-
-            // Insertar después de "Sistemas Operativos"
-            const linkSO = document.getElementById('link-sistemas-operativos');
-            if (linkSO && linkSO.parentNode) {
-                linkSO.parentNode.insertBefore(enlaceSTI, linkSO.nextSibling);
-            } else {
-                sidebar.appendChild(enlaceSTI);
-            }
-
-            // Agregar enlace de Ética y Ciudadanía Digital
-            const enlaceEtica = document.createElement('a');
-            enlaceEtica.id = 'link-etica-ciudadania';
-            enlaceEtica.href = 'simuladores-etica.html';
-            enlaceEtica.className = 'sidebar-item';
-            enlaceEtica.innerHTML = '<span class="sidebar-icon">🛡️</span> Ética y Ciudadanía Digital';
-
-            // Insertar después de "Soporte Técnico"
-            const linkSTI = document.getElementById('link-soporte-tecnico');
-            if (linkSTI && linkSTI.parentNode) {
-                linkSTI.parentNode.insertBefore(enlaceEtica, linkSTI.nextSibling);
-            } else {
-                sidebar.appendChild(enlaceEtica);
-            }
-        }
-        
-        // Ejecutar cuando el DOM esté listo (con un pequeño retraso para asegurar que estudiante.js terminó)
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', () => setTimeout(agregarEnlace, 500));
-        } else {
-            setTimeout(agregarEnlace, 500);
-        }
-        
-        // Observar cambios en el sidebar por si estudiante.js lo reconstruye
+    function agregarEnlace() {
         const sidebar = document.getElementById('sidebar-student');
-        if (sidebar && window.MutationObserver) {
-            const observer = new MutationObserver(() => {
-                setTimeout(() => {
-                    if (!document.getElementById('link-simuladores-externos')) {
-                        agregarEnlace();
-                    }
-                }, 100);
-            });
-            observer.observe(sidebar, { childList: true, subtree: true });
-        }
-    })();
-    </script>
+        if (!sidebar) return;
+        if (document.getElementById('link-simuladores-externos')) return;
+
+        const items = sidebar.querySelectorAll('.sidebar-item');
+        let simuladoresItem = null;
+        items.forEach(item => {
+            const texto = item.textContent.trim();
+            if (texto === 'Simuladores' || (texto.includes('Simuladores') && !texto.includes('Externos'))) {
+                simuladoresItem = item;
+            }
+        });
+
+        const enlaces = [
+            { id: 'link-simuladores-externos',      href: 'simuladores-externos.html', icono: '🌐', texto: 'Simuladores Externos' },
+            { id: 'link-pensamiento-computacional', href: 'simuladores-pc.html',       icono: '🧠', texto: 'Pensamiento Computacional' },
+            { id: 'link-fundamentos-tic',           href: 'simuladores-tic.html',      icono: '💼', texto: 'Fundamentos de las TIC' },
+            { id: 'link-redes-conectividad',        href: 'simuladores-redes.html',    icono: '🔌', texto: 'Redes y Conectividad' },
+            { id: 'link-sistemas-operativos',       href: 'simuladores-so.html',       icono: '🖥️', texto: 'Sistemas Operativos' },
+            { id: 'link-soporte-tecnico',           href: 'simuladores-sti.html',      icono: '🔧', texto: 'Soporte Técnico' },
+            { id: 'link-etica-ciudadania',          href: 'simuladores-etica.html',    icono: '🛡️', texto: 'Ética y Ciudadanía Digital' }
+        ];
+
+        let anchor = simuladoresItem;
+        enlaces.forEach(e => {
+            const a = document.createElement('a');
+            a.id = e.id;
+            a.href = e.href;
+            a.className = 'sidebar-item';
+            a.innerHTML = '<span class="sidebar-icon">' + e.icono + '</span> ' + e.texto;
+            if (anchor && anchor.parentNode) {
+                anchor.parentNode.insertBefore(a, anchor.nextSibling);
+            } else {
+                sidebar.appendChild(a);
+            }
+            anchor = a;
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(agregarEnlace, 500));
+    } else {
+        setTimeout(agregarEnlace, 500);
+    }
+
+    const sidebar = document.getElementById('sidebar-student');
+    if (sidebar && window.MutationObserver && !esBasica) {
+        const observer = new MutationObserver(() => {
+            setTimeout(() => {
+                if (!document.getElementById('link-simuladores-externos')) agregarEnlace();
+            }, 100);
+        });
+        observer.observe(sidebar, { childList: true, subtree: true });
+    }
+})();
+</script>
 
     <!-- ============================================================ -->
     <!-- 🎬 MODAL DE INSTRUCCIONES DE INSTALACIÓN + VIDEO DE YOUTUBE  -->
@@ -815,6 +746,31 @@
             });
         })();
     </script>
+
+    <script type="module">
+(function bloquearNivelEstudiante() {
+    const ETIQUETAS = {
+        'bas-02':'2do EGB','bas-03':'3ro EGB','bas-04':'4to EGB','bas-05':'5to EGB',
+        'bas-06':'6to EGB','bas-07':'7mo EGB','bas-08':'8vo EGB','bas-09':'9no EGB',
+        'bas-10':'10mo EGB','bgu-01':'1ero BTI','bgu-02':'2do BTI','bgu-03':'3ro BTI',
+        '1ero':'1ero BTI','2do':'2do BTI','3ro':'3ro BTI'
+    };
+    function aplicar() {
+        let perfil = {};
+        try { perfil = JSON.parse(localStorage.getItem('usuario_actual') || '{}'); } catch(e) {}
+        const nivel = perfil.nivel || 'bgu-01';
+        const etiqueta = ETIQUETAS[nivel] || nivel;
+        const sel = document.getElementById('nivel-select');
+        if (sel) { sel.innerHTML = '<option value="'+nivel+'">'+etiqueta+'</option>'; sel.value = nivel; sel.disabled = true; }
+        const fijo = document.getElementById('nivel-fijo');
+        if (fijo) fijo.textContent = 'Mostrando ' + etiqueta;
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aplicar);
+    else aplicar();
+    setTimeout(aplicar, 800); // por si estudiante.js re-renderiza
+})();
+</script>
+
 </body>
 </html>
 

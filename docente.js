@@ -318,7 +318,7 @@ window.renderizarGestionPorTema = function() {
     var trimestres = getAvailableTrimesters(moduloId, currentDocenteLevel);
     if (trimestres.length === 0) {
         filtroTrim.innerHTML = '<option value="">— Sin temas registrados —</option>';
-        container.innerHTML = '<div class="card" style="text-align:center; padding:2rem;"><h3>⚠️ Sin temas registrados</h3><p class="text-muted">No hay temas en <code>data/modules/</code> para <strong>' + moduloId + '</strong> en nivel <strong>' + currentDocenteLevel + ' BTI</strong>.<br>Crea primero los temas de este módulo/nivel.</p></div>';
+        container.innerHTML = '<div class="card" style="text-align:center; padding:2rem;"><h3>⚠️ Sin temas registrados</h3><p class="text-muted">No hay temas para <strong>' + moduloId + '</strong> en nivel <strong>' + currentDocenteLevel + '</strong>.</p></div>';
         return;
     }
     filtroTrim.innerHTML = trimestres.map(function(t) {
@@ -340,25 +340,82 @@ window.renderizarGestionPorTema = function() {
     if (temas.length === 0) { container.innerHTML = '<p class="text-muted">No hay temas registrados en este trimestre.</p>'; return; }
 
     var temasActivos = JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEYS.TEMAS_ACTIVOS_DOCENTE) || '{}');
+    
+    // 🔑 Función que verifica si CUALQUIER variante está activa
+    function estaActivoCualquierVariante(temaId, numTema) {
+        const niv = currentDocenteLevel;
+        const tr = trimestre;
+        const tm = numTema;
+        const variantes = [
+            `${moduloId}-${niv}-t${tr}-tema${tm}`,
+            `${moduloId}-${niv}-t${tr}-${tm}`,
+            `${moduloId}-${niv}-trimestre-${tr}-tema${tm}`,
+            `${moduloId}-${niv}-trimestre-${tr}-${tm}`,
+            `${moduloId}-${niv}-t${tr}-tema-${tm}`,
+            `${moduloId}-${niv}-t${tr}-p${tm}`,
+            `${moduloId}-${niv}-${tr}-${tm}`,
+            `${moduloId}-${niv}-${tr}-tema${tm}`,
+            `${niv}-t${tr}-${tm}`,
+            `${niv}-t${tr}-tema${tm}`,
+            `${moduloId}-t${tr}-${tm}`,
+            `${moduloId}-t${tr}-tema${tm}`,
+            temaId.toLowerCase()
+        ];
+        return variantes.some(v => temasActivos[v] === true);
+    }
+    
     container.innerHTML = temas.map(function(tema, idx) {
         var match = tema.id.match(/(\d+)$/);
         var numTema = match ? match[1] : '1';
-        var key = (moduloId + '-' + currentDocenteLevel + '-t' + trimestre + '-tema' + numTema).toLowerCase();
-        var estaActivo = temasActivos[key] === true;
+        var keyLegacy = (moduloId + '-' + currentDocenteLevel + '-t' + trimestre + '-tema' + numTema).toLowerCase();
+        var keyDirecta = tema.id.toLowerCase();
+        var estaActivo = estaActivoCualquierVariante(tema.id, numTema);
         return '<label style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: ' + (estaActivo ? '#f0fdf4' : '#fef2f2') + '; border: 2px solid ' + (estaActivo ? '#bbf7d0' : '#fecaca') + '; border-radius: 8px; cursor: pointer;">' +
-            '<input type="checkbox" class="check-tema" data-key="' + key + '" ' + (estaActivo ? 'checked' : '') + ' onchange="cambiarEstadoTema(this)" style="width: 22px; height: 22px; accent-color: #1e40af; cursor: pointer; flex-shrink: 0;">' +
+            '<input type="checkbox" class="check-tema" data-key="' + keyLegacy + '" data-key-directa="' + keyDirecta + '" ' + (estaActivo ? 'checked' : '') + ' onchange="cambiarEstadoTema(this)" style="width: 22px; height: 22px; accent-color: #1e40af; cursor: pointer; flex-shrink: 0;">' +
             '<div style="flex: 1; min-width: 0;"><div style="font-weight: 700; color: #1e293b; font-size: 1rem;">TEMA ' + (idx + 1) + ': ' + tema.titulo + '</div><div style="font-size: 0.85rem; color: #64748b; margin-top: 0.25rem;">' + tema.id + ' · Unidad ' + tema.unidad + ' · ~45 min</div></div>' +
             '<span style="padding: 0.3rem 0.8rem; background: ' + (estaActivo ? '#10b981' : '#ef4444') + '; color: white; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; flex-shrink: 0;">' + (estaActivo ? 'ACTIVO' : 'BLOQUEADO') + '</span></label>';
     }).join('');
 };
 
 window.cambiarEstadoTema = function(checkbox) {
-    const key = checkbox.dataset.key.toLowerCase();
+    const keyLegacy = checkbox.dataset.key.toLowerCase();
+    const keyDirecta = (checkbox.dataset.keyDirecta || '').toLowerCase();
     const temasActivos = JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEYS.TEMAS_ACTIVOS_DOCENTE) || '{}');
-    temasActivos[key] = checkbox.checked;
+    
+    // 🔑 Generar TODAS las variantes posibles de la clave
+    // Ejemplo: robotica / bas-02 / trimestre 1 / tema 1
+    const match = keyLegacy.match(/^(.+)-([a-z0-9-]+)-t(\d+)-tema(\d+)$/i);
+    const variantes = new Set();
+    if (match) {
+        const mod = match[1];      // robotica
+        const niv = match[2];      // bas-02
+        const tr  = match[3];      // 1
+        const tm  = match[4];      // 1
+        variantes.add(`${mod}-${niv}-t${tr}-tema${tm}`);
+        variantes.add(`${mod}-${niv}-t${tr}-${tm}`);
+        variantes.add(`${mod}-${niv}-trimestre-${tr}-tema${tm}`);
+        variantes.add(`${mod}-${niv}-trimestre-${tr}-${tm}`);
+        variantes.add(`${mod}-${niv}-t${tr}-tema-${tm}`);
+        variantes.add(`${mod}-${niv}-t${tr}-p${tm}`);
+        variantes.add(`${mod}-${niv}-${tr}-${tm}`);
+        variantes.add(`${mod}-${niv}-${tr}-tema${tm}`);
+        variantes.add(`${niv}-t${tr}-${tm}`);
+        variantes.add(`${niv}-t${tr}-tema${tm}`);
+        variantes.add(`${mod}-t${tr}-${tm}`);
+        variantes.add(`${mod}-t${tr}-tema${tm}`);
+    }
+    variantes.add(keyLegacy);
+    if (keyDirecta) variantes.add(keyDirecta);
+    
+    // ✍️ Escribir TODAS las variantes con el mismo estado
+    variantes.forEach(v => {
+        temasActivos[v] = checkbox.checked;
+        Sync.guardarTema(v, checkbox.checked);
+    });
+    
     localStorage.setItem(CONFIG.STORAGE_KEYS.TEMAS_ACTIVOS_DOCENTE, JSON.stringify(temasActivos));
-    bc.postMessage({ tipo: 'ACTUALIZACION', key: key, value: checkbox.checked, ts: Date.now() });
-    Sync.guardarTema(key, checkbox.checked);
+    bc.postMessage({ tipo: 'ACTUALIZACION', key: keyLegacy, value: checkbox.checked, ts: Date.now() });
+    
     const label = checkbox.closest('label');
     if (label) {
         label.style.background = checkbox.checked ? '#f0fdf4' : '#fef2f2';

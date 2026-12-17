@@ -9,15 +9,53 @@ window.getTopics = getTopics;
 window.getAvailableTrimesters = getAvailableTrimesters;
 
 // ============================================================
-// 🧷 NORMALIZADOR DE NIVEL (acepta 1ERO/1ero/1/2DO/3RO, etc.)
+// 🏷️ MAPAS DE NIVEL (K-12) — alineados con docente.js y registry.js
 // ============================================================
+const ETIQUETAS_NIVEL = {
+    'bas-02': '2do EGB', 'bas-03': '3ro EGB', 'bas-04': '4to EGB', 'bas-05': '5to EGB',
+    'bas-06': '6to EGB', 'bas-07': '7mo EGB', 'bas-08': '8vo EGB', 'bas-09': '9no EGB',
+    'bas-10': '10mo EGB', 'bgu-01': '1ero BTI', 'bgu-02': '2do BTI', 'bgu-03': '3ro BTI',
+    '1ero': '1ero BTI', '2do': '2do BTI', '3ro': '3ro BTI'
+};
+const CANON_TO_LEGACY = { 'bgu-01': '1ero', 'bgu-02': '2do', 'bgu-03': '3ro' };
+const LEGACY_TO_CANON = { '1ero': 'bgu-01', '2do': 'bgu-02', '3ro': 'bgu-03' };
+
+function etiquetaNivel(n) { return ETIQUETAS_NIVEL[n] || n; }
+
+// 🧷 NORMALIZADOR K-12: acepta 'bas-02', '2do EGB', '1ero', 'bgu-01', etc. → ID canónico
 function normalizarNivel(n) {
-    if (!n) return '1ero';
+    if (!n) return 'bgu-01';
     const s = String(n).trim().toLowerCase();
-    if (s.startsWith('1')) return '1ero';
-    if (s.startsWith('2')) return '2do';
-    if (s.startsWith('3')) return '3ro';
-    return '1ero';
+    const mapa = {
+        'bas-02':'bas-02','2do egb':'bas-02',
+        'bas-03':'bas-03','3ro egb':'bas-03',
+        'bas-04':'bas-04','4to egb':'bas-04',
+        'bas-05':'bas-05','5to egb':'bas-05',
+        'bas-06':'bas-06','6to egb':'bas-06',
+        'bas-07':'bas-07','7mo egb':'bas-07',
+        'bas-08':'bas-08','8vo egb':'bas-08',
+        'bas-09':'bas-09','9no egb':'bas-09',
+        'bas-10':'bas-10','10mo egb':'bas-10',
+        'bgu-01':'bgu-01','1ero bti':'bgu-01','1ero':'bgu-01',
+        'bgu-02':'bgu-02','2do bti':'bgu-02',
+        'bgu-03':'bgu-03','3ro bti':'bgu-03','3ro':'bgu-03'
+    };
+    return mapa[s] || 'bgu-01';
+}
+
+// 🔑 NIVEL DE TRABAJO: igual que el docente (canónico para básica, legacy para BTI)
+//    → alinea claves de activación, rutas y filtrado de módulos
+function nivelTrabajo(n) {
+    const can = normalizarNivel(n);
+    return CANON_TO_LEGACY[can] || can;
+}
+
+// 📂 Nivel para RUTAS de evaluación (los archivos de Robótica se crearon con IDs canónicos)
+function nivelRutaEvaluacion(moduloId, nivelTrab) {
+    if (moduloId === 'robotica') {
+        return LEGACY_TO_CANON[nivelTrab] || nivelTrab; // '1ero'→'bgu-01', 'bas-02'→'bas-02'
+    }
+    return nivelTrab; // legacy usa '1ero','2do','3ro'
 }
 
 // ============================================================
@@ -38,20 +76,20 @@ if (!storedUser || !rolActual) {
 }
 
 const userData = JSON.parse(storedUser || '{}');
-// 🔧 CORREGIDO: era 'user-name-display', ahora 'estudiante-nombre' + protección null
 const nombreEl = document.getElementById('estudiante-nombre');
-if (nombreEl) nombreEl.textContent = userData.nombre || 'Estudiante BTI';
+if (nombreEl) nombreEl.textContent = userData.nombre || 'Estudiante';
 
 // ============================================================
 // 🔐 CANDADO DE NIVEL
 // ============================================================
 const esDocente = (userData.tipoReal === 'docente');
-const nivelRealEstudiante = normalizarNivel(userData.nivel);
-let currentModuleLevel = esDocente ? normalizarNivel(localStorage.getItem('nivelActual') || '1ero') : nivelRealEstudiante;
+const nivelRealEstudiante = nivelTrabajo(userData.nivel);
+let currentModuleLevel = esDocente
+    ? nivelTrabajo(localStorage.getItem('nivelActual') || '1ero')
+    : nivelRealEstudiante;
 
 let currentModuleId = null;
-let quizPreguntasMostradasEst = null; // 🔧 preguntas realmente mostradas
-// ⏱️ Variables del temporizador
+let quizPreguntasMostradasEst = null;
 let timerInterval = null;
 let tiempoRestante = 0;
 let totalTiempoQuiz = 0;
@@ -91,9 +129,8 @@ const SIMULADORES_DISPONIBLES = [
     { id: 'esp005-3ro-t1-7', modulo: 'esp-005', moduloNombre: 'Control Avanzado', niveles: ['3ro'], trimestre: 1, tema: 7, titulo: 'Control PID de Temperatura', descripcion: 'Ajusta Kp, Ki, Kd.', icono: '🌡️', color: 'linear-gradient(135deg, #e74c3c, #c0392b)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t1-tema7-pid.html' },
     { id: 'esp005-3ro-t1-8', modulo: 'esp-005', moduloNombre: 'Robótica', niveles: ['3ro'], trimestre: 1, tema: 8, titulo: 'Robot Diferencial Virtual', descripcion: 'Cinemática de 2 ruedas.', icono: '🤖', color: 'linear-gradient(135deg, #3498db, #2980b9)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t1-tema8-robotica.html' },
     { id: 'esp005-3ro-t1-9', modulo: 'esp-005', moduloNombre: 'Diseño de PCBs', niveles: ['3ro'], trimestre: 1, tema: 9, titulo: 'Editor de PCB Virtual', descripcion: 'Trazado de pistas y DRC.', icono: '🔧', color: 'linear-gradient(135deg, #16a085, #27ae60)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t1-tema9-pcb.html' },
-    { id: 'esp005-3ro-t1-10', modulo: 'esp-005', moduloNombre: 'Proyecto Integrador', niveles: ['3ro'], trimestre: 1, tema: 10, titulo: 'Planificador de Proyecto', descripcion: 'Genera BOM automático.', icono: '📋', color: 'linear-gradient(135deg, #8e44ad, #9b59b6)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t1-tema10-proyecto.html' }
+    { id: 'esp005-3ro-t1-10', modulo: 'esp-005', moduloNombre: 'Proyecto Integrador', niveles: ['3ro'], trimestre: 1, tema: 10, titulo: 'Planificador de Proyecto', descripcion: 'Genera BOM automático.', icono: '📋', color: 'linear-gradient(135deg, #8e44ad, #9b59b6)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t1-tema10-proyecto.html' },
 
-        ,
     // ============================================================
     // 🎮 SIMULADORES TRIMESTRE 2 - 1ERO BTI
     // ============================================================
@@ -176,7 +213,37 @@ const SIMULADORES_DISPONIBLES = [
     { id: 'esp005-3ro-t3-7', modulo: 'esp-005', moduloNombre: 'Proyecto Integrador', niveles: ['3ro'], trimestre: 3, tema: 7, titulo: 'IoT Avanzado', descripcion: 'Cloud y MQTT.', icono: '☁️', color: 'linear-gradient(135deg, #ff9a9e, #fad0c4)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t3-tema7-iot-avanzado.html' },
     { id: 'esp005-3ro-t3-8', modulo: 'esp-005', moduloNombre: 'Proyecto Integrador', niveles: ['3ro'], trimestre: 3, tema: 8, titulo: 'Robótica Avanzada', descripcion: 'Cinemática y control.', icono: '🤖', color: 'linear-gradient(135deg, #a18cd1, #fbc2eb)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t3-tema8-robotica-avanzada.html' },
     { id: 'esp005-3ro-t3-9', modulo: 'esp-005', moduloNombre: 'Proyecto Integrador', niveles: ['3ro'], trimestre: 3, tema: 9, titulo: 'IA en Sistemas Embebidos', descripcion: 'Machine learning en edge.', icono: '🧠', color: 'linear-gradient(135deg, #84fab0, #8fd3f4)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t3-tema9-inteligencia-artificial.html' },
-    { id: 'esp005-3ro-t3-10', modulo: 'esp-005', moduloNombre: 'Proyecto Integrador', niveles: ['3ro'], trimestre: 3, tema: 10, titulo: 'Proyecto Final de Grado', descripcion: 'Sistema completo e innovador.', icono: '🏆', color: 'linear-gradient(135deg, #cfd9df, #e2ebf0)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t3-tema10-proyecto-final.html' }
+    { id: 'esp005-3ro-t3-10', modulo: 'esp-005', moduloNombre: 'Proyecto Integrador', niveles: ['3ro'], trimestre: 3, tema: 10, titulo: 'Proyecto Final de Grado', descripcion: 'Sistema completo e innovador.', icono: '🏆', color: 'linear-gradient(135deg, #cfd9df, #e2ebf0)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t3-tema10-proyecto-final.html' },
+
+    // ============================================================
+    // 🤖 SIMULADORES DE ROBÓTICA (transversales, todos los niveles)
+    // ============================================================
+    {
+        id: 'rob-tinkercad',
+        modulo: 'robotica',
+        moduloNombre: 'Robótica',
+        niveles: ['bas-02','bas-03','bas-04','bas-05','bas-06','bas-07','bas-08','bas-09','bas-10','1ero','2do','3ro'],
+        trimestre: 1,
+        titulo: 'Tinkercad Circuits',
+        descripcion: 'Simula circuitos y Arduino en el navegador.',
+        icono: '🤖',
+        color: 'linear-gradient(135deg, #06b6d4, #3b82f6)',
+        tipo: 'interactivo',
+        url: 'simuladores/robotica/tinkercad.html'
+    },
+    {
+        id: 'rob-wokwi',
+        modulo: 'robotica',
+        moduloNombre: 'Robótica',
+        niveles: ['bas-02','bas-03','bas-04','bas-05','bas-06','bas-07','bas-08','bas-09','bas-10','1ero','2do','3ro'],
+        trimestre: 1,
+        titulo: 'Wokwi (Arduino/ESP32)',
+        descripcion: 'Simula microcontroladores en tiempo real.',
+        icono: '⚡',
+        color: 'linear-gradient(135deg, #f59e0b, #ef4444)',
+        tipo: 'interactivo',
+        url: 'simuladores/robotica/wokwi.html'
+    }
 ];
 
 window.SIMULADORES_DISPONIBLES = SIMULADORES_DISPONIBLES;
@@ -221,19 +288,16 @@ Sync.iniciarPolling(() => {
         sync.textContent = 'Actualizado';
         setTimeout(() => sync.textContent = 'En vivo', 2000);
     }
-    // Refrescar la vista activa
     const viewModulos = document.getElementById('view-modulos');
     if (currentModuleId && viewModulos && !viewModulos.classList.contains('hidden')) {
         window.actualizarVistaEstudiante();
     }
-    // Si está viendo Tareas, refrescar también
     const viewTareas = document.getElementById('view-tareas');
     if (viewTareas && !viewTareas.classList.contains('hidden')) {
         if (typeof window.renderizarTareasEst === 'function') {
             window.renderizarTareasEst();
         }
     }
-    // Si está viendo Evaluaciones, refrescar también
     const viewEval = document.getElementById('view-evaluaciones');
     if (viewEval && !viewEval.classList.contains('hidden')) {
         if (typeof window.renderizarEvaluacionesEst === 'function') {
@@ -249,11 +313,10 @@ window.cambiarNivel = function(nivel) {
     if (!esDocente) {
         nivel = nivelRealEstudiante;
     }
-    currentModuleLevel = normalizarNivel(nivel);
+    currentModuleLevel = nivelTrabajo(nivel);
     localStorage.setItem('nivelActual', currentModuleLevel);
-    // 🔧 CORREGIDO: protección null
     const nivelInfoEl = document.getElementById('nivel-info');
-    if (nivelInfoEl) nivelInfoEl.textContent = 'Mostrando ' + currentModuleLevel + ' BTI';
+    if (nivelInfoEl) nivelInfoEl.textContent = 'Mostrando ' + etiquetaNivel(currentModuleLevel);
     generarSidebar();
     const viewModulos = document.getElementById('view-modulos');
     const viewSimuladores = document.getElementById('view-simuladores');
@@ -265,7 +328,7 @@ window.cambiarNivel = function(nivel) {
 
 function generarSidebar() {
     const sidebar = document.getElementById('sidebar-student');
-    if (!sidebar) return; // 🔧 CORREGIDO: protección null
+    if (!sidebar) return;
     let html = `
         <div class="sidebar-section">
             <div class="sidebar-title">Navegación Rápida</div>
@@ -290,22 +353,25 @@ function generarSidebar() {
     sidebar.innerHTML = html;
 
     const modulosVisibles = [...CONFIG.MODULOS_GENERICOS, ...CONFIG.MODULOS_ESPECIALIZACION].filter(m => m.niveles && m.niveles.includes(currentModuleLevel));
-    // 🔧 CORREGIDO: protecciones null
     const countModulos = document.getElementById('count-modulos');
     if (countModulos) countModulos.textContent = modulosVisibles.length;
     const simuladoresNivel = SIMULADORES_DISPONIBLES.filter(s => s.niveles.includes(currentModuleLevel)).length;
     const countSimuladores = document.getElementById('count-simuladores');
     if (countSimuladores) countSimuladores.textContent = simuladoresNivel;
 
+    // 🔒 Badge del navbar con la etiqueta del nivel
+    const badgeNav = document.querySelector('.badge-student');
+    if (badgeNav) badgeNav.textContent = etiquetaNivel(currentModuleLevel);
+
     const sel = document.getElementById('nivel-select');
     if (sel) {
         if (!esDocente) {
-            sel.innerHTML = '<option value="' + nivelRealEstudiante + '">' + nivelRealEstudiante + ' BTI</option>';
+            sel.innerHTML = '<option value="' + nivelRealEstudiante + '">' + etiquetaNivel(nivelRealEstudiante) + '</option>';
             sel.value = nivelRealEstudiante;
             sel.disabled = true;
             sel.style.cursor = 'not-allowed';
             sel.style.opacity = '0.85';
-            sel.title = 'Tu nivel es ' + nivelRealEstudiante + ' BTI';
+            sel.title = 'Tu nivel es ' + etiquetaNivel(nivelRealEstudiante);
         } else {
             sel.disabled = false;
             sel.style.cursor = 'pointer';
@@ -313,12 +379,15 @@ function generarSidebar() {
             sel.value = currentModuleLevel;
         }
     }
+    // 🔒 Etiqueta fija (si existe el span del parche de estudiante.html)
+    const fijo = document.getElementById('nivel-fijo');
+    if (fijo) fijo.textContent = 'Mostrando ' + etiquetaNivel(currentModuleLevel);
 }
 
 window.cambiarVista = function(vistaId, elementoMenu) {
     document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
     const vista = document.getElementById('view-' + vistaId);
-    if (vista) vista.classList.remove('hidden'); // 🔧 CORREGIDO: protección null
+    if (vista) vista.classList.remove('hidden');
     document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
     if(elementoMenu) elementoMenu.classList.add('active');
 
@@ -338,11 +407,11 @@ window.cambiarVista = function(vistaId, elementoMenu) {
 // ============================================================
 window.renderizarModulos = function() {
     const container = document.getElementById('modules-container');
-    if (!container) return; // 🔧 CORREGIDO: protección null
+    if (!container) return;
     const todosModulos = [...CONFIG.MODULOS_GENERICOS, ...CONFIG.MODULOS_ESPECIALIZACION];
     const modulosNivel = todosModulos.filter(mod => mod.niveles && mod.niveles.includes(currentModuleLevel));
     if (modulosNivel.length === 0) {
-        container.innerHTML = `<div class="card" style="text-align: center; grid-column: 1/-1;"><h3>⏳ Contenido en desarrollo</h3><p>No hay módulos registrados para ${currentModuleLevel} BTI.</p></div>`;
+        container.innerHTML = `<div class="card" style="text-align: center; grid-column: 1/-1;"><h3>⏳ Contenido en desarrollo</h3><p>No hay módulos registrados para ${etiquetaNivel(currentModuleLevel)}.</p></div>`;
         return;
     }
     container.innerHTML = modulosNivel.map(mod => `
@@ -350,7 +419,6 @@ window.renderizarModulos = function() {
             <div class="topic-header" style="flex-direction: column; align-items: flex-start;">
                 <span class="badge badge-primary" style="margin-bottom: 0.5rem;">${mod.id.toUpperCase()}</span>
                 <h3 class="topic-title">${mod.nombre}</h3>
-                <div class="topic-meta"><span>📅 Niveles: ${mod.niveles.join(', ')}</span></div>
             </div>
             <div style="padding-top: 0.75rem;">
                 <p style="font-size: 0.9rem; color: #64748b;">Haz clic para explorar las unidades y temas.</p>
@@ -361,11 +429,10 @@ window.renderizarModulos = function() {
 };
 
 window.volverAModulos = function() {
-    // 🔧 CORREGIDO: protecciones null
     const titulo = document.getElementById('modulo-titulo-vista');
     if (titulo) titulo.textContent = 'Mis Módulos de Estudio 📚';
     const desc = document.getElementById('modulo-desc-vista');
-    if (desc) desc.textContent = `Selecciona un módulo para ver sus unidades y temas (${currentModuleLevel} BTI).`;
+    if (desc) desc.textContent = `Selecciona un módulo para ver sus unidades y temas (${etiquetaNivel(currentModuleLevel)}).`;
     const btnVolver = document.getElementById('btn-volver-modulos');
     if (btnVolver) btnVolver.style.display = 'none';
     const btnActualizar = document.getElementById('btn-actualizar');
@@ -391,12 +458,12 @@ window.verDetalleModulo = function(moduloId, nombreModulo) {
     if (btnActualizar) btnActualizar.style.display = 'inline-block';
     const trimestresDisponibles = getAvailableTrimesters(moduloId, currentModuleLevel);
     if (trimestresDisponibles.length === 0) {
-        if (desc) desc.textContent = `No hay contenido para ${currentModuleLevel} BTI.`;
+        if (desc) desc.textContent = `No hay contenido para ${etiquetaNivel(currentModuleLevel)}.`;
         container.innerHTML = `<div class="card" style="text-align: center; grid-column: 1/-1;"><h3>⏳ Contenido en desarrollo</h3></div>`;
         return;
     }
     const primerTrimestre = trimestresDisponibles[0];
-    if (desc) desc.textContent = `Temas del Trimestre ${primerTrimestre} - Nivel ${currentModuleLevel} BTI`;
+    if (desc) desc.textContent = `Temas del Trimestre ${primerTrimestre} - Nivel ${etiquetaNivel(currentModuleLevel)}`;
     const tabsHTML = `
         <div class="trimester-tabs">
             ${trimestresDisponibles.map(t => `
@@ -423,7 +490,7 @@ window.cambiarTrimestre = function(trimestre) {
         }
     });
     const desc = document.getElementById('modulo-desc-vista');
-    if (desc) desc.textContent = `Temas del Trimestre ${trimestre} - Nivel ${currentModuleLevel} BTI`;
+    if (desc) desc.textContent = `Temas del Trimestre ${trimestre} - Nivel ${etiquetaNivel(currentModuleLevel)}`;
     const container = document.getElementById('modules-container');
     const temas = getTopics(currentModuleId, currentModuleLevel, trimestre);
     const tabsEl = container.querySelector('.trimester-tabs');
@@ -515,7 +582,7 @@ window.renderizarEvaluacionesEst = function() {
     const evalMod = document.getElementById('eval-modulo-est');
     const evalTrim = document.getElementById('eval-trimestre-est');
     const container = document.getElementById('lista-evaluaciones-est');
-    if (!evalMod || !evalTrim || !container) return; // 🔧 CORREGIDO: protección null
+    if (!evalMod || !evalTrim || !container) return;
     const moduloId = evalMod.value;
     if (!moduloId) { container.innerHTML = '<p class="text-muted">Selecciona un módulo.</p>'; return; }
 
@@ -534,8 +601,9 @@ window.renderizarEvaluacionesEst = function() {
     const temasActivosFiltrados = temas.filter(tema => {
         const match = tema.id.match(/(\d+)$/);
         const numTema = match ? match[1] : '1';
-        const key = `${moduloId}-${currentModuleLevel}-t${trimestre}-tema${numTema}`.toLowerCase();
-        return temasActivos[key] === true;
+        const keyLegacy = `${moduloId}-${currentModuleLevel}-t${trimestre}-tema${numTema}`.toLowerCase();
+        const keyDirecta = String(tema.id).toLowerCase();
+        return temasActivos[keyLegacy] === true || temasActivos[keyDirecta] === true;
     });
 
     if (temasActivosFiltrados.length === 0) {
@@ -577,7 +645,6 @@ window.abrirQuizEst = async function(temaId, moduloId, trimestre) {
     const tema = getTopics(moduloId, currentModuleLevel, trimestre).find(t => t.id === temaId);
     if (!tema) { alert('Tema no encontrado'); return; }
 
-        // 🔧 Registrar contexto para el reporte
     const modInfo = [...CONFIG.MODULOS_GENERICOS, ...CONFIG.MODULOS_ESPECIALIZACION].find(m => m.id === moduloId);
     quizContextoActual = {
         tipo: 'mini',
@@ -592,7 +659,8 @@ window.abrirQuizEst = async function(temaId, moduloId, trimestre) {
 
     const match = temaId.match(/(\d+)$/);
     const numTema = match ? match[1] : '1';
-    const ruta = `./evaluaciones/por-tema/${moduloId}/${currentModuleLevel}-trimestre-${trimestre}-tema${numTema}.js`;
+    const nivelRuta = nivelRutaEvaluacion(moduloId, currentModuleLevel);
+    const ruta = `./evaluaciones/por-tema/${moduloId}/${nivelRuta}-trimestre-${trimestre}-tema${numTema}.js`;
 
     console.log('🔍 Buscando banco en:', ruta);
 
@@ -625,12 +693,10 @@ window.abrirQuizEst = async function(temaId, moduloId, trimestre) {
         window.quizBancoActualEst = banco;
 
         const preguntas = banco.preguntas.slice(0, tema.evaluacion.preguntasAMostrar);
-        quizPreguntasMostradasEst = preguntas; // 🔧 guardar las mostradas
-                // 🔧 Tiempo fijo: 1:50 (110s) por pregunta
-        document.getElementById('quizInfoEst').textContent = 
+        quizPreguntasMostradasEst = preguntas;
+        document.getElementById('quizInfoEst').textContent =
             `${preguntas.length} preguntas · 110s por pregunta · Puntaje máximo: ${tema.evaluacion.puntajeTotal} pts`;
 
-                    // ⏱️ Iniciar temporizador (5 preguntas × 110s = 550s = 9:10)
         const tiempoTotal = preguntas.length * 110;
         setTimeout(() => window.iniciarTemporizador(tiempoTotal), 100);
 
@@ -670,7 +736,7 @@ window.abrirQuizEst = async function(temaId, moduloId, trimestre) {
 };
 
 window.calificarQuizEst = function() {
-window.detenerTemporizador(); // ⏱️ Detener el timer al calificar (ya no tapa el resultado)
+    window.detenerTemporizador();
     if (!window.quizBancoActualEst) return;
 
     const preguntas = quizPreguntasMostradasEst || window.quizBancoActualEst.preguntas;
@@ -713,7 +779,6 @@ window.detenerTemporizador(); // ⏱️ Detener el timer al calificar (ya no tap
     `;
     document.getElementById('btnCalificarEst').style.display = 'none';
 
-        // 🔧 GUARDAR RESULTADO PARA REPORTES
     if (quizContextoActual) {
         guardarResultadoQuiz({
             ...quizContextoActual,
@@ -733,20 +798,17 @@ window.detenerTemporizador(); // ⏱️ Detener el timer al calificar (ya no tap
 // ⏱️ TEMPORIZADOR REAL CON CUENTA REGRESIVA
 // ============================================================
 window.iniciarTemporizador = function(segundosTotales) {
-    // Detener cualquier timer anterior
     window.detenerTemporizador();
-    
+
     tiempoRestante = segundosTotales;
     totalTiempoQuiz = segundosTotales;
-    
-    // Crear o actualizar el elemento del timer en el modal
+
     let timerEl = document.getElementById('quiz-timer-bar');
     if (!timerEl) {
         timerEl = document.createElement('div');
         timerEl.id = 'quiz-timer-bar';
         timerEl.style.cssText = 'position:sticky; top:0; left:0; right:0; padding:0.75rem 1.25rem; border-radius:10px; margin-bottom:1rem; display:flex; align-items:center; justify-content:space-between; font-weight:700; font-size:1.05rem; z-index:10; box-shadow:0 2px 8px rgba(0,0,0,0.1); transition:all 0.3s;';
-        
-        // Insertar después del título del quiz
+
         const quizOverlay = document.getElementById('quizOverlayEst');
         const quizModal = quizOverlay ? quizOverlay.querySelector('.quiz-modal') : null;
         if (quizModal) {
@@ -754,15 +816,13 @@ window.iniciarTemporizador = function(segundosTotales) {
             if (h2) h2.insertAdjacentElement('afterend', timerEl);
         }
     }
-    
-    // Iniciar el intervalo
+
     timerInterval = setInterval(() => {
         tiempoRestante--;
         actualizarDisplayTimer(timerEl);
-        
+
         if (tiempoRestante <= 0) {
             window.detenerTemporizador();
-            // Auto-enviar el quiz
             const btnCalificar = document.getElementById('btnCalificarEst');
             if (btnCalificar && btnCalificar.style.display !== 'none') {
                 alert('⏰ ¡Se acabó el tiempo! Tu evaluación se enviará automáticamente.');
@@ -770,19 +830,18 @@ window.iniciarTemporizador = function(segundosTotales) {
             }
         }
     }, 1000);
-    
+
     actualizarDisplayTimer(timerEl);
 };
 
 function actualizarDisplayTimer(timerEl) {
     if (!timerEl) return;
-    
+
     const minutos = Math.floor(tiempoRestante / 60);
     const segundos = tiempoRestante % 60;
     const texto = `${String(minutos).padStart(2,'0')}:${String(segundos).padStart(2,'0')}`;
     const porcentaje = (tiempoRestante / totalTiempoQuiz) * 100;
-    
-    // Colores según tiempo restante
+
     let bg, color, borderColor;
     if (tiempoRestante > 120) {
         bg = '#d1fae5'; color = '#065f46'; borderColor = '#10b981';
@@ -793,7 +852,7 @@ function actualizarDisplayTimer(timerEl) {
         bg = '#fee2e2'; color = '#991b1b'; borderColor = '#ef4444';
         timerEl.style.animation = 'pulse 0.5s ease-in-out infinite';
     }
-    
+
     timerEl.style.background = bg;
     timerEl.style.color = color;
     timerEl.style.border = `2px solid ${borderColor}`;
@@ -826,7 +885,7 @@ window.cerrarQuizEst = function() {
     window.quizBancoActualEst = null;
     window.esEvaluacionUnidad = false;
     quizPreguntasMostradasEst = null;
-    window.detenerTemporizador(); // ⏱️ Detener timer al cerrar
+    window.detenerTemporizador();
 };
 
 // ============================================================
@@ -842,11 +901,12 @@ window.iniciarEvaluacionUnidad = async function(moduloId, trimestre, unidad) {
     }
 
     const preguntasPorTema = [];
+    const nivelRuta = nivelRutaEvaluacion(moduloId, currentModuleLevel);
 
     for (const tema of temasUnidad) {
         const match = tema.id.match(/(\d+)$/);
         const numTema = match ? match[1] : '1';
-        const ruta = `./evaluaciones/por-tema/${moduloId}/${currentModuleLevel}-trimestre-${trimestre}-tema${numTema}.js`;
+        const ruta = `./evaluaciones/por-tema/${moduloId}/${nivelRuta}-trimestre-${trimestre}-tema${numTema}.js`;
 
         try {
             const mod = await import(ruta);
@@ -908,7 +968,6 @@ window.iniciarEvaluacionUnidad = async function(moduloId, trimestre, unidad) {
 
     preguntasSeleccionadas.sort(() => Math.random() - 0.5);
 
-        // 🔧 Registrar contexto para el reporte
     const modInfo = [...CONFIG.MODULOS_GENERICOS, ...CONFIG.MODULOS_ESPECIALIZACION].find(m => m.id === moduloId);
     quizContextoActual = {
         tipo: 'unidad',
@@ -965,10 +1024,9 @@ window.iniciarEvaluacionUnidad = async function(moduloId, trimestre, unidad) {
     `).join('');
 
     window.quizBancoActualEst = { preguntas: preguntasSeleccionadas };
-    quizPreguntasMostradasEst = preguntasSeleccionadas; // 🔧 guardar las mostradas
+    quizPreguntasMostradasEst = preguntasSeleccionadas;
     window.esEvaluacionUnidad = true;
 
-        // ⏱️ Iniciar temporizador (10 preguntas × 110s = 1100s = 18:20)
     const tiempoTotalUnidad = preguntasSeleccionadas.length * 110;
     setTimeout(() => window.iniciarTemporizador(tiempoTotalUnidad), 100);
 
@@ -986,23 +1044,23 @@ window.iniciarEvaluacionUnidad = async function(moduloId, trimestre, unidad) {
 // ============================================================
 window.renderizarTareasEst = function() {
     const container = document.getElementById('tareas-est-container');
-    if (!container) return; // 🔧 CORREGIDO: protección null
+    if (!container) return;
     const tareasAsignadas = JSON.parse(localStorage.getItem('tareas_asignadas') || '{}');
     const tareasNivel = TAREAS_PREDEFINIDAS.filter(t => t.nivel === currentModuleLevel);
-    
+
     const tareasActivas = tareasNivel.filter(t => tareasAsignadas[t.id]);
-    
+
     if (tareasActivas.length === 0) {
         container.innerHTML = '<div class="card" style="text-align: center; padding: 2rem;"><h3>📭 No hay tareas asignadas</h3><p class="text-muted">Tu docente aún no ha asignado tareas para tu nivel.</p></div>';
         return;
     }
-    
+
     let html = '<div style="display: grid; gap: 1rem;">';
     tareasActivas.forEach(tarea => {
         const asignacion = tareasAsignadas[tarea.id];
         const diasRestantes = Math.ceil((new Date(asignacion.fechaLimite) - new Date()) / (1000 * 60 * 60 * 24));
         const urgente = diasRestantes <= 2;
-        
+
         html += `
             <div class="card" style="border-left: 4px solid ${urgente ? '#ef4444' : '#10b981'};">
                 <div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 1rem;">
@@ -1090,8 +1148,7 @@ window.verRubricaTarea = function(tareaId) {
 // PUENTE: Iniciar Quiz desde la Tarjeta de Tema
 // ==========================================
 window.iniciarQuizDesdeTema = async function(temaId, moduloId, trimestre) {
-  // Esta función reutiliza el modal de evaluaciones que YA funciona perfectamente
-  await window.abrirQuizEst(temaId, moduloId, trimestre);
+    await window.abrirQuizEst(temaId, moduloId, trimestre);
 };
 
 // ============================================================
@@ -1106,14 +1163,12 @@ window.cerrarSesion = function() {
 // ============================================================
 // 🚀 INICIALIZACIÓN (con carga desde la nube)
 // ============================================================
-// 🔧 CORREGIDO: protección null
 const nivelInfoInit = document.getElementById('nivel-info');
-if (nivelInfoInit) nivelInfoInit.textContent = 'Mostrando ' + currentModuleLevel + ' BTI';
+if (nivelInfoInit) nivelInfoInit.textContent = 'Mostrando ' + etiquetaNivel(currentModuleLevel);
 generarSidebar();
 renderizarModulos();
 poblarSelectsEval();
 
-// ☁️ Cargar temas y tareas desde Google Sheets al iniciar
 (async function() {
     try {
         const [temasNube, tareasNube] = await Promise.all([
@@ -1121,8 +1176,7 @@ poblarSelectsEval();
             Sync.cargarTareas()
         ]);
         console.log('☁️ Nube conectada. Temas:', Object.keys(temasNube).length, '| Tareas:', Object.keys(tareasNube).length);
-        
-        // Refrescar vistas con los datos de la nube
+
         if (currentModuleId) {
             window.actualizarVistaEstudiante();
         }

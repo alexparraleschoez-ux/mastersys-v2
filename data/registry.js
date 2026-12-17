@@ -73,25 +73,31 @@ import { robotica_bgu_03 } from './contenido/robotica/bgu-03.js';
 // 🔄 NORMALIZADOR: proyecto Robótica → tema compatible docente.js
 // ============================================================
 function normalizarProyectoRobotica(proyecto, nivel, trimestre) {
-  // Extrae el número de proyecto del id (ej. 'rob-bas02-t1-p1' → 1)
   const matchNum = String(proyecto.id).match(/p(\d+)$/);
   const numTema = matchNum ? parseInt(matchNum[1]) : 1;
 
   return {
-    // id con el patrón que docente.js espera: robotica-<nivel>-t<trim>-<num>
     id: `robotica-${nivel}-t${trimestre}-${numTema}`,
     titulo: proyecto.titulo,
     unidad: proyecto.unidad || 1,
+    trimestre: trimestre,
     tiempo: proyecto.tiempoMin || 45,
     duracion: '~' + (proyecto.tiempoMin || 45) + ' min',
-    // Campos propios de Robótica (se usan en la vista diferenciada)
     objetivo: proyecto.objetivo || '',
     materiales: proyecto.materiales || [],
     diseno: proyecto.diseno || '',
     codigoCurricular: proyecto.codigoCurricular || '',
+    // ✨ NUEVO: contenido pedagógico
+    introduccion: proyecto.introduccion || '',
+    sabiasQue: proyecto.sabiasQue || null,
+    paraQueSirve: proyecto.paraQueSirve || '',
+    glosario: proyecto.glosario || [],
+    conclusion: proyecto.conclusion || '',
+    preguntasGuia: proyecto.preguntasGuia || [],
+    datosCuriosos: proyecto.datosCuriosos || [],
+    simuladorExterno: proyecto.simuladorExterno || '',
     vistaDocente: proyecto.vistaDocente || null,
     vistaEstudiante: proyecto.vistaEstudiante || null,
-    // Bloque evaluacion que docente.js/TopicCard leen
     evaluacion: {
       preguntasAMostrar: 5,
       tiempoPorPregunta: 110,

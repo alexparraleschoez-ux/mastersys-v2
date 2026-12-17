@@ -68,7 +68,7 @@
     <main style="min-height: calc(100vh - 70px); padding: 2rem;">
         <div class="registro-container animate-fade-in">
             <div class="registro-header">
-                <!-- ===== LOGO REGISTRO (tamaño controlado, inline para no depender de CSS externo) ===== -->
+                <!-- ===== LOGO REGISTRO ===== -->
                 <div style="display:flex; justify-content:center; margin-bottom:0.75rem;">
                     <img src="assets/img/MasterSys.jpg" alt="MasterSys Logo" style="height:90px; width:auto; max-width:160px; object-fit:contain; border-radius:8px; background:white;">
                 </div>
@@ -115,17 +115,30 @@
                     </div>
                 </div>
 
-                <!-- ✅ Campo Nivel -->
+                <!-- ✅ Campo Nivel (12 niveles K-12: 2do EGB → 3ro BTI) -->
                 <div class="form-row">
                     <div class="form-group full">
-                        <label>Año de Bachillerato <span class="required">*</span></label>
+                        <label>Nivel / Curso <span class="required">*</span></label>
                         <select id="nivel" name="nivel" required>
                             <option value="">Seleccionar...</option>
-                            <option value="1ero">1ero BTI</option>
-                            <option value="2do">2do BTI</option>
-                            <option value="3ro">3ro BTI</option>
+                            <optgroup label="🧒 Educación Básica">
+                                <option value="bas-02">2do EGB</option>
+                                <option value="bas-03">3ro EGB</option>
+                                <option value="bas-04">4to EGB</option>
+                                <option value="bas-05">5to EGB</option>
+                                <option value="bas-06">6to EGB</option>
+                                <option value="bas-07">7mo EGB</option>
+                                <option value="bas-08">8vo EGB</option>
+                                <option value="bas-09">9no EGB</option>
+                                <option value="bas-10">10mo EGB</option>
+                            </optgroup>
+                            <optgroup label="🎓 Bachillerato Técnico (BTI)">
+                                <option value="bgu-01">1ero BTI</option>
+                                <option value="bgu-02">2do BTI</option>
+                                <option value="bgu-03">3ro BTI</option>
+                            </optgroup>
                         </select>
-                        <div class="error-msg" id="err-nivel">Selecciona tu año de bachillerato</div>
+                        <div class="error-msg" id="err-nivel">Selecciona tu nivel</div>
                     </div>
                 </div>
 
@@ -151,6 +164,16 @@
 
         let submitted = false;
         let submitTime = 0;
+
+        // 🏷️ Mapa de etiquetas legibles (para el mensaje de éxito)
+        const ETIQUETAS_NIVEL = {
+            'bas-02':'2do EGB','bas-03':'3ro EGB','bas-04':'4to EGB','bas-05':'5to EGB',
+            'bas-06':'6to EGB','bas-07':'7mo EGB','bas-08':'8vo EGB','bas-09':'9no EGB',
+            'bas-10':'10mo EGB','bgu-01':'1ero BTI','bgu-02':'2do BTI','bgu-03':'3ro BTI',
+            // legacy (por si algún valor viejo llega)
+            '1ero':'1ero BTI','2do':'2do BTI','3ro':'3ro BTI'
+        };
+        function etiquetaNivel(n) { return ETIQUETAS_NIVEL[n] || n; }
 
         function validarEmail(email) {
             const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -180,12 +203,14 @@
             const nombres = document.getElementById('nombres').value.trim();
             const apellidos = document.getElementById('apellidos').value.trim();
             const nivel = document.getElementById('nivel').value;
+            const nivelLabel = etiquetaNivel(nivel);
 
             msg.className = 'mensaje show success';
-            msg.innerHTML = '✅ <strong>¡Registro exitoso!</strong><br>Tu usuario es tu cédula: <strong>' + cedula + '</strong><br>Nivel asignado: <strong>' + nivel + ' BTI</strong><br><br>Ya puedes <a href="index.html" style="color:#065f46; font-weight:700;">iniciar sesión aquí</a>';
+            msg.innerHTML = '✅ <strong>¡Registro exitoso!</strong><br>Tu usuario es tu cédula: <strong>' + cedula + '</strong><br>Nivel asignado: <strong>' + nivelLabel + '</strong><br><br>Ya puedes <a href="index.html" style="color:#065f46; font-weight:700;">iniciar sesión aquí</a>';
             btn.innerHTML = '✅ Registrado';
             btn.disabled = true;
 
+            // 🔑 Se guarda el ID canónico (bas-02, bgu-01...) para el bloqueo por nivel
             localStorage.setItem('estudiante_pendiente', JSON.stringify({
                 cedula: cedula, nombre: nombres + ' ' + apellidos, nivel: nivel
             }));

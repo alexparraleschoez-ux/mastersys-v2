@@ -73,15 +73,20 @@
         window.APP_CONFIG = CONFIG;
 
         // ============================================================
-        // 🧷 NORMALIZADOR DE NIVEL
+        // 🏷️ NORMALIZADOR DE NIVEL (12 niveles K-12)
+        // Acepta: 'bas-02', '2do EGB', '2do', 'bgu-01', '1ero BTI', etc.
+        // Devuelve ID canónico: 'bas-02', 'bgu-01', etc.
         // ============================================================
         function normalizarNivel(n) {
-            if (!n) return '1ero';
+            if (!n) return 'bgu-01';
             const s = String(n).trim().toLowerCase();
-            if (s.startsWith('1')) return '1ero';
-            if (s.startsWith('2')) return '2do';
-            if (s.startsWith('3')) return '3ro';
-            return '1ero';
+            const mapa = {
+                'bas-02':'bas-02','bas-03':'bas-03','bas-04':'bas-04','bas-05':'bas-05',
+                'bas-06':'bas-06','bas-07':'bas-07','bas-08':'bas-08','bas-09':'bas-09',
+                'bas-10':'bas-10','bgu-01':'bgu-01','bgu-02':'bgu-02','bgu-03':'bgu-03',
+                '1ero':'bgu-01','2do':'bgu-02','3ro':'bgu-03'
+            };
+            return mapa[s] || 'bgu-01';
         }
 
         const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyHqAjNBRR7tTAD0u9S2cEOfCZE72T-dc3ExhzbLspfWtwI2pDkFI9J8hEYs6dSi00hFQ/exec';
