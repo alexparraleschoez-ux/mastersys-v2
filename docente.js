@@ -40,6 +40,19 @@ let evaluacionTrimData = null;
 let filasGeneradas = [];
 
 // ============================================================
+// 🏷️ HELPER: etiqueta legible del nivel (evita "bas-02 BTI")
+// ============================================================
+const ETIQUETAS_NIVEL = {
+    'bas-02': '2do EGB', 'bas-03': '3ro EGB', 'bas-04': '4to EGB',
+    'bas-05': '5to EGB', 'bas-06': '6to EGB', 'bas-07': '7mo EGB',
+    'bas-08': '8vo EGB', 'bas-09': '9no EGB', 'bas-10': '10mo EGB',
+    '1ero': '1ero BTI', '2do': '2do BTI', '3ro': '3ro BTI'
+};
+function etiquetaNivel(nivel) {
+    return ETIQUETAS_NIVEL[nivel] || nivel;
+}
+
+// ============================================================
 // 🎮 SIMULADORES DISPONIBLES
 // ============================================================
 const SIMULADORES_DISPONIBLES = [
@@ -158,8 +171,39 @@ const SIMULADORES_DISPONIBLES = [
     { id: 'esp005-3ro-t3-7', modulo: 'esp-005', moduloNombre: 'Proyecto Integrador', niveles: ['3ro'], trimestre: 3, tema: 7, titulo: 'IoT Avanzado', descripcion: 'Cloud y MQTT.', icono: '☁️', color: 'linear-gradient(135deg, #ff9a9e, #fad0c4)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t3-tema7-iot-avanzado.html' },
     { id: 'esp005-3ro-t3-8', modulo: 'esp-005', moduloNombre: 'Proyecto Integrador', niveles: ['3ro'], trimestre: 3, tema: 8, titulo: 'Robótica Avanzada', descripcion: 'Cinemática y control.', icono: '🤖', color: 'linear-gradient(135deg, #a18cd1, #fbc2eb)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t3-tema8-robotica-avanzada.html' },
     { id: 'esp005-3ro-t3-9', modulo: 'esp-005', moduloNombre: 'Proyecto Integrador', niveles: ['3ro'], trimestre: 3, tema: 9, titulo: 'IA en Sistemas Embebidos', descripcion: 'Machine learning en edge.', icono: '🧠', color: 'linear-gradient(135deg, #84fab0, #8fd3f4)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t3-tema9-inteligencia-artificial.html' },
-    { id: 'esp005-3ro-t3-10', modulo: 'esp-005', moduloNombre: 'Proyecto Integrador', niveles: ['3ro'], trimestre: 3, tema: 10, titulo: 'Proyecto Final de Grado', descripcion: 'Sistema completo e innovador.', icono: '🏆', color: 'linear-gradient(135deg, #cfd9df, #e2ebf0)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t3-tema10-proyecto-final.html' }
+    { id: 'esp005-3ro-t3-10', modulo: 'esp-005', moduloNombre: 'Proyecto Integrador', niveles: ['3ro'], trimestre: 3, tema: 10, titulo: 'Proyecto Final de Grado', descripcion: 'Sistema completo e innovador.', icono: '🏆', color: 'linear-gradient(135deg, #cfd9df, #e2ebf0)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t3-tema10-proyecto-final.html' },
+
+        // ============================================================
+    // 🤖 SIMULADORES DE ROBÓTICA (transversales, todos los niveles)
+    // ============================================================
+    {
+        id: 'rob-tinkercad',
+        modulo: 'robotica',
+        moduloNombre: 'Robótica',
+        niveles: ['bas-02','bas-03','bas-04','bas-05','bas-06','bas-07','bas-08','bas-09','bas-10','1ero','2do','3ro'],
+        trimestre: 1,
+        titulo: 'Tinkercad Circuits',
+        descripcion: 'Simula circuitos y Arduino en el navegador.',
+        icono: '🤖',
+        color: 'linear-gradient(135deg, #06b6d4, #3b82f6)',
+        tipo: 'interactivo',
+        url: 'simuladores/robotica/tinkercad.html'
+    },
+    {
+        id: 'rob-wokwi',
+        modulo: 'robotica',
+        moduloNombre: 'Robótica',
+        niveles: ['bas-02','bas-03','bas-04','bas-05','bas-06','bas-07','bas-08','bas-09','bas-10','1ero','2do','3ro'],
+        trimestre: 1,
+        titulo: 'Wokwi (Arduino/ESP32)',
+        descripcion: 'Simula microcontroladores en tiempo real.',
+        icono: '⚡',
+        color: 'linear-gradient(135deg, #f59e0b, #ef4444)',
+        tipo: 'interactivo',
+        url: 'simuladores/robotica/wokwi.html'
+    }
 ];
+
 window.SIMULADORES_DISPONIBLES = SIMULADORES_DISPONIBLES;
 
 // ============================================================
@@ -184,9 +228,9 @@ window.cambiarNivelDocente = function(nivel) {
     currentDocenteLevel = nivel;
     localStorage.setItem('nivelActual', nivel);
     const nivelInfo = document.getElementById('nivel-info-doc');
-    if (nivelInfo) nivelInfo.textContent = 'Gestionando ' + nivel + ' BTI';
+    if (nivelInfo) nivelInfo.textContent = 'Gestionando ' + etiquetaNivel(nivel);
     const modulosLabel = document.getElementById('modulos-nivel-label');
-    if (modulosLabel) modulosLabel.textContent = 'En ' + nivel + ' BTI';
+    if (modulosLabel) modulosLabel.textContent = 'En ' + etiquetaNivel(nivel);
 
     generarSidebarDocente();
 
@@ -443,7 +487,7 @@ window.verDetalleModuloDoc = function(moduloId, nombreModulo) {
         return;
     }
     const primerTrimestre = trimestresDisponibles[0];
-    if (desc) desc.textContent = 'Temas del Trimestre ' + primerTrimestre + ' - Nivel ' + currentDocenteLevel + ' BTI';
+    if (desc) desc.textContent = 'Temas del Trimestre ' + primerTrimestre + ' - Nivel ' + etiquetaNivel(currentDocenteLevel);
     const tabsHTML = '<div class="trimester-tabs">' +
         trimestresDisponibles.map(t =>
             '<button onclick="cambiarTrimestreDoc(' + t + ')" id="tab-trimestre-doc-' + t + '" class="trimester-tab" style="background: ' + (t === primerTrimestre ? '#1e40af' : '#f1f5f9') + '; color: ' + (t === primerTrimestre ? 'white' : '#1e293b') + ';">Trimestre ' + t + '</button>'
@@ -464,7 +508,7 @@ window.cambiarTrimestreDoc = function(trimestre) {
         }
     });
     const desc = document.getElementById('modulo-desc-vista-doc');
-    if (desc) desc.textContent = 'Temas del Trimestre ' + trimestre + ' - Nivel ' + currentDocenteLevel + ' BTI';
+    if (desc) desc.textContent = 'Temas del Trimestre ' + trimestre + ' - Nivel ' + etiquetaNivel(currentDocenteLevel);
     const container = document.getElementById('modules-container-doc');
     if (!container) return;
     const temas = getTopics(currentModuloDoc, currentDocenteLevel, trimestre);
@@ -1584,9 +1628,9 @@ window.confirmarEliminacion = async function() {
 const nivelSelectDoc = document.getElementById('nivel-select-doc');
 if (nivelSelectDoc) nivelSelectDoc.value = currentDocenteLevel;
 const nivelInfoDoc = document.getElementById('nivel-info-doc');
-if (nivelInfoDoc) nivelInfoDoc.textContent = 'Gestionando ' + currentDocenteLevel + ' BTI';
+if (nivelInfoDoc) nivelInfoDoc.textContent = 'Gestionando ' + etiquetaNivel(currentDocenteLevel);
 const modulosNivelLabel = document.getElementById('modulos-nivel-label');
-if (modulosNivelLabel) modulosNivelLabel.textContent = 'En ' + currentDocenteLevel + ' BTI';
+if (modulosNivelLabel) modulosNivelLabel.textContent = 'En ' + etiquetaNivel(currentDocenteLevel);
 
 generarSidebarDocente();
 renderizarGestionPorTema();

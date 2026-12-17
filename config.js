@@ -55,10 +55,10 @@ export const CONFIG = {
       id: "robotica",
       nombre: "Robótica",
       // 🔒 IDs canónicos: 2do EGB → 3ro BGU
-      niveles: [
+        niveles: [
         "bas-02", "bas-03", "bas-04", "bas-05", "bas-06",
         "bas-07", "bas-08", "bas-09", "bas-10",
-        "bgu-01", "bgu-02", "bgu-03"
+        "1ero", "2do", "3ro"
       ],
       rutaContenido: "./data/contenido/robotica/",
       rutaEvaluaciones: "./evaluaciones/por-tema/robotica/",

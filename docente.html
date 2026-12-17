@@ -248,11 +248,7 @@
     <div class="level-selector">
         <div class="level-selector-inner">
             <label for="nivel-select-doc">📊 Nivel:</label>
-            <select id="nivel-select-doc" onchange="cambiarNivelDocente(this.value)">
-                <option value="1ero">1ero BTI</option>
-                <option value="2do">2do BTI</option>
-                <option value="3ro">3ro BTI</option>
-            </select>
+            <select id="nivel-select-doc" onchange="cambiarNivelDocente(this.value)"></select>
             <span id="nivel-info-doc" class="nivel-info">Gestionando 1ero BTI</span>
         </div>
     </div>
@@ -608,6 +604,58 @@
 
     <!-- ===== SCRIPT EXTERNO ===== -->
     <script type="module" src="docente.js"></script>
+
+    <!-- ============================================================ -->
+    <!-- 🤖 POBLADOR DINÁMICO DEL SELECTOR DE NIVEL (básica + BTI)     -->
+    <!--    value = canónico para básica, legacy para BTI → no rompe   -->
+    <!--    el flujo actual del docente. Robótica aparece en TODOS.    -->
+    <!-- ============================================================ -->
+    <script type="module">
+    (function poblarSelectorNivelDocente() {
+        const NIVELES = [
+            { value: 'bas-02', etiqueta: '2do EGB' },
+            { value: 'bas-03', etiqueta: '3ro EGB' },
+            { value: 'bas-04', etiqueta: '4to EGB' },
+            { value: 'bas-05', etiqueta: '5to EGB' },
+            { value: 'bas-06', etiqueta: '6to EGB' },
+            { value: 'bas-07', etiqueta: '7mo EGB' },
+            { value: 'bas-08', etiqueta: '8vo EGB' },
+            { value: 'bas-09', etiqueta: '9no EGB' },
+            { value: 'bas-10', etiqueta: '10mo EGB' },
+            { value: '1ero',   etiqueta: '1ero BTI' },
+            { value: '2do',    etiqueta: '2do BTI' },
+            { value: '3ro',    etiqueta: '3ro BTI' }
+        ];
+
+        function run() {
+            const sel = document.getElementById('nivel-select-doc');
+            if (!sel) return;
+            sel.innerHTML = '';
+            NIVELES.forEach(n => {
+                const opt = document.createElement('option');
+                opt.value = n.value;
+                opt.textContent = n.etiqueta;
+                sel.appendChild(opt);
+            });
+
+            // Mantener el nivel que ya tenía el docente (default: 1ero BTI, como hoy)
+            const guardado = localStorage.getItem('nivel_docente_actual') || '1ero';
+            sel.value = NIVELES.some(n => n.value === guardado) ? guardado : '1ero';
+
+            // Re-disparar el cambio para que docente.js re-renderice tarjetas/módulos
+            setTimeout(() => {
+                if (typeof window.cambiarNivelDocente === 'function') {
+                    window.cambiarNivelDocente(sel.value);
+                } else {
+                    sel.dispatchEvent(new Event('change'));
+                }
+            }, 50);
+        }
+
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+        else run();
+    })();
+    </script>
 
     <!-- ===== SIDEBAR MÓVIL ===== -->
     <script>
