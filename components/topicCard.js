@@ -236,6 +236,31 @@ window.abrirModalTema = function(temaId, moduloId, level, trimestre) {
     secciones += renderDisenoRob(tema.diseno || ve.diseno);
     secciones += renderMaterialesRob(tema.materiales || ve.materiales);
 
+    // 🎬 Videos complementarios (igual que los temas de gen-001)
+    if (tema.videos && tema.videos.length) {
+      const vids = tema.videos.map(v => {
+        const id = (v.url || '').match(/(?:youtu\.be\/|v=|embed\/)([^#\&\?]{11})/);
+        const embed = id ? `https://www.youtube.com/embed/${id[1]}` : '';
+        return `<div style="margin-bottom:1rem;">
+          <p style="font-weight:600; margin:0 0 0.4rem 0; color:#1e293b; font-size:0.9rem;">${v.titulo || 'Video'} <span style="color:#64748b; font-weight:400;">⏱️ ${v.duracion || ''}</span></p>
+          <div style="position:relative; padding-bottom:56.25%; height:0; border-radius:8px; overflow:hidden; background:#000;">
+            <iframe src="${embed}" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allowfullscreen></iframe>
+          </div>
+        </div>`;
+      }).join('');
+      secciones += `<div style="margin-bottom:1.25rem; padding:1rem; background:#f8fafc; border-radius:8px;">
+        <h4 style="color:#1e40af; margin:0 0 0.75rem 0; font-size:1rem;">🎥 Videos para la clase</h4>${vids}
+      </div>`;
+    }
+
+    // 🌐 Simulador externo (code.org, Tinkercad, etc.) si el proyecto lo define
+    if (tema.simuladorExterno) {
+      secciones += `<div style="margin-bottom:1.25rem; padding:1rem; background:#ecfeff; border:1px solid #a5f3fc; border-radius:8px; text-align:center;">
+        <h4 style="color:#0e7490; margin:0 0 0.5rem 0; font-size:1rem;">🕹️ Simulador interactivo</h4>
+        <button class="btn btn-primary" style="padding:0.6rem 1.5rem;" onclick="window.open('${tema.simuladorExterno}','_blank')">🚀 Abrir simulador</button>
+      </div>`;
+    }
+
     if (esEstudiante) {
       // 👀 ESTUDIANTE: pasos simplificados solo si el docente los activó
       const tc = new TopicCard(tema, moduloId, level);

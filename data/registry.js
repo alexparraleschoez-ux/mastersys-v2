@@ -87,6 +87,8 @@ function normalizarProyectoRobotica(proyecto, nivel, trimestre) {
     materiales: proyecto.materiales || [],
     diseno: proyecto.diseno || '',
     codigoCurricular: proyecto.codigoCurricular || '',
+    videos: proyecto.videos || [],
+    simuladorExterno: proyecto.simuladorExterno || '',
     // ✨ NUEVO: contenido pedagógico
     introduccion: proyecto.introduccion || '',
     sabiasQue: proyecto.sabiasQue || null,
