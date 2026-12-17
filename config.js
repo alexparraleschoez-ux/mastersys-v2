@@ -1,12 +1,15 @@
 /**
  * CONFIGURACIÓN GLOBAL DEL SISTEMA
  * Centraliza rutas, metadatos, parámetros y usuarios de la plataforma.
+ *
+ * 🤖 v2 — Agregado módulo de Robótica (2do EGB → 3ro BGU)
+ * 🔒 v2 — Niveles canónicos para bloqueo por estudiante
  */
 
 export const CONFIG = {
   // Información general
   APP_NAME: "Soporte Informático BTI",
-  VERSION: "1.1.2",
+  VERSION: "1.2.0", // 🤖 Actualizado para incluir Robótica
 
   // Configuración de evaluaciones
   EVALUACIONES: {
@@ -18,12 +21,15 @@ export const CONFIG = {
     PREGUNTAS_UNIDAD_QUIZ: 10
   },
 
-  // Definición de Módulos Genéricos
+  // ============================================================
+  // 🤖 DEFINICIÓN DE MÓDULOS GENÉRICOS
+  // Incluye Robótica como módulo transversal (2do EGB → 3ro BGU)
+  // ============================================================
   MODULOS_GENERICOS: [
     {
       id: "gen-001",
       nombre: "Fundamentos de las TIC",
-      niveles: ["1ero", "2do"],
+      niveles: ["1ero", "2do"], // Legacy BTI
       rutaContenido: "./data/contenido/gen-001/",
       rutaEvaluaciones: "./evaluaciones/por-tema/gen-001/",
       rutaQuizUnidad: "./evaluaciones/por-unidad/gen-001/"
@@ -43,10 +49,25 @@ export const CONFIG = {
       rutaContenido: "./data/contenido/gen-003/",
       rutaEvaluaciones: "./evaluaciones/por-tema/gen-003/",
       rutaQuizUnidad: "./evaluaciones/por-unidad/gen-003/"
+    },
+    // 🤖 NUEVO: Robótica (transversal a todos los niveles K-12)
+    {
+      id: "robotica",
+      nombre: "Robótica",
+      // 🔒 IDs canónicos: 2do EGB → 3ro BGU
+      niveles: [
+        "bas-02", "bas-03", "bas-04", "bas-05", "bas-06",
+        "bas-07", "bas-08", "bas-09", "bas-10",
+        "bgu-01", "bgu-02", "bgu-03"
+      ],
+      rutaContenido: "./data/contenido/robotica/",
+      rutaEvaluaciones: "./evaluaciones/por-tema/robotica/",
+      rutaQuizUnidad: "./evaluaciones/por-unidad/robotica/",
+      rutaSimuladores: "./simuladores/robotica/"
     }
   ],
 
-  // Definición de Módulos de Especialización
+  // Definición de Módulos de Especialización (BTI)
   MODULOS_ESPECIALIZACION: [
     {
       id: "esp-001",
@@ -107,6 +128,8 @@ export const CONFIG = {
   // ⚠️ IMPORTANTE: Tu cédula es tu código maestro.
   // NUNCA la compartas con estudiantes.
   // Los códigos de estudiantes se los entregas individualmente.
+  // 🔒 Cada estudiante debe tener un campo 'nivel' con ID canónico
+  //    (ej. 'bas-02', 'bgu-01') para el bloqueo por nivel.
   // ============================================================
   USUARIOS_AUTORIZADOS: {
     docentes: [
@@ -114,11 +137,12 @@ export const CONFIG = {
       { codigo: 'msys-doc-2024', nombre: 'Profesor Colaborador' }
     ],
     estudiantes: [
-      { codigo: 'estudiante',   nombre: 'Juan Pérez' },
-      { codigo: 'est-maria-2024',  nombre: 'María García' },
-      { codigo: 'est-carlos-2024', nombre: 'Carlos Rodríguez' },
-      { codigo: 'est-ana-2024',    nombre: 'Ana López' },
-      { codigo: 'est-luis-2024',   nombre: 'Luis Martínez' }
+      // 🔒 Ejemplo: agregar campo 'nivel' a cada estudiante
+      { codigo: 'estudiante',   nombre: 'Juan Pérez',       nivel: 'bgu-01' },
+      { codigo: 'est-maria-2024',  nombre: 'María García',  nivel: 'bgu-01' },
+      { codigo: 'est-carlos-2024', nombre: 'Carlos Rodríguez', nivel: 'bgu-02' },
+      { codigo: 'est-ana-2024',    nombre: 'Ana López',     nivel: 'bas-02' },
+      { codigo: 'est-luis-2024',   nombre: 'Luis Martínez', nivel: 'bas-05' }
     ]
   },
 

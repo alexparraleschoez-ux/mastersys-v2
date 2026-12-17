@@ -2,12 +2,92 @@
  * ☁️ SYNC.JS — Puente entre localStorage y Google Sheets
  * Todo se guarda LOCAL (instantáneo) + NUBE (asíncrono).
  * Si no hay internet, la app sigue funcionando con el último estado local.
+ *
+ * 🔒 v2 — Bloqueo por nivel del estudiante:
+ *   - Si el usuario tiene perfil de estudiante (perfil_estudiante.nivel),
+ *     solo ve temas y tareas de SU nivel.
+ *   - El docente (sin perfil) ve todo sin filtro.
  */
 export const SYNC_URL = 'https://script.google.com/macros/s/AKfycbyHqAjNBRR7tTAD0u9S2cEOfCZE72T-dc3ExhzbLspfWtwI2pDkFI9J8hEYs6dSi00hFQ/exec';
 
 // Claves locales (deben coincidir con config.js y tareas.js)
 const KEY_TEMAS = 'temas_activos_docente';
 const KEY_TAREAS = 'tareas_asignadas';
+
+// ============================================================
+// 🔒 HELPERS DE BLOQUEO POR NIVEL
+// ============================================================
+
+/**
+ * Devuelve el nivel canónico del estudiante (ej. 'bas-02', 'bgu-01').
+ * Si no hay perfil, devuelve null → es docente → no se filtra nada.
+ */
+function getNivelEstudiante() {
+  try {
+    const perfil = JSON.parse(localStorage.getItem('perfil_estudiante') || '{}');
+    return perfil.nivel || null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Extrae el nivel de una clave de tema.
+ * Formato clave: "gen-001-t1-t1" → nivel = "gen-001"
+ * Formato clave: "bas-02-t1-t1" → nivel = "bas-02"
+ * Si no se puede extraer, devuelve null (no se filtra).
+ */
+function extraerNivelDeClave(clave) {
+  if (!clave) return null;
+  const partes = String(clave).split('-');
+  // Patrón: xxx-NNN-...  →  tomamos las 2 primeras partes
+  if (partes.length >= 2) {
+    return `${partes[0]}-${partes[1]}`;
+  }
+  return null;
+}
+
+/**
+ * Filtra un objeto de temas por nivel del estudiante.
+ * - Si no hay nivel (docente) → devuelve el objeto tal cual.
+ * - Si hay nivel → solo conserva temas cuyo nivel coincida.
+ */
+function filtrarTemasPorNivel(temas) {
+  const nivel = getNivelEstudiante();
+  if (!nivel) return temas; // docente → sin filtro
+
+  const filtrados = {};
+  Object.entries(temas).forEach(([clave, valor]) => {
+    const nivelTema = extraerNivelDeClave(clave);
+    // Si el nivel del tema coincide con el del estudiante, lo incluimos
+    if (nivelTema === nivel || clave.startsWith(nivel)) {
+      filtrados[clave] = valor;
+    }
+  });
+  return filtrados;
+}
+
+/**
+ * Filtra un objeto de tareas por nivel del estudiante.
+ * Las tareas tienen campo 'nivel' explícito (ej. 'bgu-01', 'bas-02').
+ */
+function filtrarTareasPorNivel(tareas) {
+  const nivel = getNivelEstudiante();
+  if (!nivel) return tareas; // docente → sin filtro
+
+  const filtradas = {};
+  Object.entries(tareas).forEach(([id, t]) => {
+    // Coincidencia directa o por alias legacy ('1ero' → 'bgu-01')
+    const nivelTarea = t.nivel || '';
+    const coincide =
+      nivelTarea === nivel ||
+      (nivel === 'bgu-01' && nivelTarea === '1ero') ||
+      (nivel === 'bgu-02' && nivelTarea === '2do') ||
+      (nivel === 'bgu-03' && nivelTarea === '3ro');
+    if (coincide) filtradas[id] = t;
+  });
+  return filtradas;
+}
 
 // ============================================================
 // COMUNICACIÓN CON GOOGLE
@@ -53,13 +133,18 @@ export const Sync = {
     return post_({ action: 'guardarTema', clave, activo });
   },
 
+  // 🔒 MODIFICADO: ahora filtra por nivel del estudiante
   async cargarTemas() {
     const res = await get_('temas');
     if (res.success && res.temas) {
-      localStorage.setItem(KEY_TEMAS, JSON.stringify(res.temas));
-      return res.temas;
+      // 🔒 Filtrar antes de guardar en localStorage
+      const filtrados = filtrarTemasPorNivel(res.temas);
+      localStorage.setItem(KEY_TEMAS, JSON.stringify(filtrados));
+      return filtrados;
     }
-    return JSON.parse(localStorage.getItem(KEY_TEMAS) || '{}');
+    // Si falla la nube, leer local y filtrar también
+    const local = JSON.parse(localStorage.getItem(KEY_TEMAS) || '{}');
+    return filtrarTemasPorNivel(local);
   },
 
   // ---------- TAREAS ----------
@@ -98,6 +183,7 @@ export const Sync = {
     });
   },
 
+  // 🔒 MODIFICADO: ahora filtra por nivel del estudiante
   async cargarTareas() {
     const res = await get_('tareas');
     if (res.success && res.tareas) {
@@ -106,10 +192,14 @@ export const Sync = {
         const on = t.asignada === true || t.asignada === 'TRUE' || t.asignada === 'true';
         if (on) activas[id] = t;
       });
-      localStorage.setItem(KEY_TAREAS, JSON.stringify(activas));
-      return activas;
+      // 🔒 Filtrar por nivel antes de guardar
+      const filtradas = filtrarTareasPorNivel(activas);
+      localStorage.setItem(KEY_TAREAS, JSON.stringify(filtradas));
+      return filtradas;
     }
-    return JSON.parse(localStorage.getItem(KEY_TAREAS) || '{}');
+    // Si falla la nube, leer local y filtrar
+    const local = JSON.parse(localStorage.getItem(KEY_TAREAS) || '{}');
+    return filtrarTareasPorNivel(local);
   },
 
   // ---------- ENTREGAS / CALIFICACIONES ----------
@@ -138,7 +228,8 @@ export const Sync = {
     });
   },
 
-    // ---------- LECTURA SIN DESTRUIR LOCAL (para migración) ----------
+  // ---------- LECTURA SIN DESTRUIR LOCAL (para migración / docente) ----------
+  // 🔒 NO se filtran: son herramientas del docente
   async leerTemas() {
     const res = await get_('temas');
     return (res.success && res.temas) ? res.temas : null;
@@ -157,7 +248,7 @@ export const Sync = {
     return null;
   },
 
-    // ---------- ELIMINAR ESTUDIANTE ----------
+  // ---------- ELIMINAR ESTUDIANTE ----------
   async eliminarEstudiante(cedula) {
     return post_({
       action: 'eliminarEstudiante',
@@ -165,7 +256,7 @@ export const Sync = {
     });
   },
 
-  // ---------- POLLING (solo lo usa el estudiante) ----------
+  // 🔒 MODIFICADO: polling con filtro por nivel
   iniciarPolling(callback, intervaloMs = 5000) {
     let activo = true;
     const poll = async () => {
@@ -174,7 +265,9 @@ export const Sync = {
       let changed = false;
 
       if (temasRes.success && temasRes.temas) {
-        const nuevo = JSON.stringify(temasRes.temas);
+        // 🔒 Filtrar temas por nivel del estudiante
+        const filtrados = filtrarTemasPorNivel(temasRes.temas);
+        const nuevo = JSON.stringify(filtrados);
         if (nuevo !== (localStorage.getItem(KEY_TEMAS) || '{}')) {
           localStorage.setItem(KEY_TEMAS, nuevo);
           changed = true;
@@ -186,7 +279,9 @@ export const Sync = {
           const on = t.asignada === true || t.asignada === 'TRUE' || t.asignada === 'true';
           if (on) activas[id] = t;
         });
-        const nuevo = JSON.stringify(activas);
+        // 🔒 Filtrar tareas por nivel del estudiante
+        const filtradas = filtrarTareasPorNivel(activas);
+        const nuevo = JSON.stringify(filtradas);
         if (nuevo !== (localStorage.getItem(KEY_TAREAS) || '{}')) {
           localStorage.setItem(KEY_TAREAS, nuevo);
           changed = true;
