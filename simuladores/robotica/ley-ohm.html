@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Simulador Ley de Ohm</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #1e293b; color: white; min-height: 100vh; }
+  header { background: #0f172a; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #f59e0b; }
+  header h1 { color: #f59e0b; font-size: 1.3rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  main { padding: 2rem; max-width: 1000px; margin: 0 auto; }
+  .formula-box { background: linear-gradient(135deg, #f59e0b, #ef4444); padding: 2rem; border-radius: 16px; text-align: center; margin-bottom: 2rem; }
+  .formula-box h2 { font-size: 3rem; margin-bottom: 0.5rem; }
+  .formula-box p { font-size: 1.2rem; }
+  .calculator { background: #334155; padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; }
+  .calculator h3 { color: #38bdf8; margin-bottom: 1rem; }
+  .input-group { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  @media (max-width: 768px) { .input-group { grid-template-columns: 1fr; } }
+  .input-field { background: #1e293b; padding: 1rem; border-radius: 8px; }
+  .input-field label { display: block; color: #94a3b8; font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .input-field input { width: 100%; padding: 0.5rem; border: 2px solid #475569; border-radius: 6px; background: #0f172a; color: white; font-size: 1.1rem; }
+  .input-field input:focus { outline: none; border-color: #f59e0b; }
+  .resultado { background: #065f46; padding: 1.5rem; border-radius: 12px; text-align: center; margin-top: 1rem; }
+  .resultado h4 { color: #10b981; margin-bottom: 0.5rem; }
+  .resultado .valor { font-size: 2.5rem; font-weight: 700; color: #d1fae5; }
+  .experimento { background: #334155; padding: 1.5rem; border-radius: 12px; }
+  .experimento h3 { color: #38bdf8; margin-bottom: 1rem; }
+  .circuito { display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 2rem; background: #1e293b; border-radius: 12px; margin-bottom: 1rem; }
+  .componente { text-align: center; }
+  .componente .icono { font-size: 3rem; margin-bottom: 0.5rem; }
+  .componente .nombre { font-weight: 700; font-size: 0.9rem; }
+  .componente .valor { color: #fbbf24; font-size: 1.1rem; }
+  .cable { width: 80px; height: 6px; background: #64748b; border-radius: 3px; }
+  .cable.activo { background: #fbbf24; box-shadow: 0 0 10px #fbbf24; }
+  .led { width: 60px; height: 60px; border-radius: 50%; background: #475569; transition: all 0.3s; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+  .led.encendido { background: #fbbf24; box-shadow: 0 0 30px #fbbf24; }
+  .controles { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+  .btn { padding: 0.7rem 1.2rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.95rem; }
+  .btn-calcular { background: #10b981; color: white; }
+  .btn-reset { background: #ef4444; color: white; }
+  .info-box { background: #334155; padding: 1rem; border-radius: 12px; margin-top: 1.5rem; border-left: 5px solid #38bdf8; }
+  .info-box h4 { color: #38bdf8; margin-bottom: 0.5rem; }
+  .info-box ul { padding-left: 1.5rem; margin-top: 0.5rem; }
+  .info-box li { margin-bottom: 0.3rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚡ Simulador Ley de Ohm</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="formula-box">
+    <h2>V = I × R</h2>
+    <p>Voltaje = Corriente × Resistencia</p>
+  </div>
+
+  <div class="calculator">
+    <h3>🧮 Calculadora de la Ley de Ohm</h3>
+    <p style="color: #94a3b8; margin-bottom: 1rem;">Ingresa 2 valores y calcula el tercero:</p>
+    
+    <div class="input-group">
+      <div class="input-field">
+        <label>Voltaje (V)</label>
+        <input type="number" id="voltaje" placeholder="Ej: 9" step="0.1">
+      </div>
+      <div class="input-field">
+        <label>Corriente (A)</label>
+        <input type="number" id="corriente" placeholder="Ej: 0.02" step="0.001">
+      </div>
+      <div class="input-field">
+        <label>Resistencia (Ω)</label>
+        <input type="number" id="resistencia" placeholder="Ej: 450" step="1">
+      </div>
+    </div>
+
+    <div class="controles">
+      <button class="btn btn-calcular" onclick="calcular()">🔢 Calcular</button>
+      <button class="btn btn-reset" onclick="resetear()">🔄 Resetear</button>
+    </div>
+
+    <div class="resultado" id="resultado" style="display: none;">
+      <h4 id="resultado-titulo">Resultado</h4>
+      <div class="valor" id="resultado-valor">-</div>
+    </div>
+  </div>
+
+  <div class="experimento">
+    <h3>🔬 Experimento Virtual: Circuito con LED</h3>
+    <p style="color: #94a3b8; margin-bottom: 1rem;">Ajusta los valores y observa cómo cambia el brillo del LED:</p>
+    
+    <div class="circuito">
+      <div class="componente">
+        <div class="icono">🔋</div>
+        <div class="nombre">PILA</div>
+        <div class="valor" id="v-pila">9V</div>
+      </div>
+      <div class="cable" id="cable1"></div>
+      <div class="componente">
+        <div class="icono">🎨</div>
+        <div class="nombre">RESISTENCIA</div>
+        <div class="valor" id="v-res">470Ω</div>
+      </div>
+      <div class="cable" id="cable2"></div>
+      <div class="led" id="led">💡</div>
+      <div class="cable" id="cable3"></div>
+      <div class="componente">
+        <div class="icono">↩️</div>
+        <div class="nombre">RETORNO</div>
+        <div class="valor">GND</div>
+      </div>
+    </div>
+
+    <div class="controles">
+      <button class="btn btn-calcular" onclick="simularCircuito()">⚡ Simular Circuito</button>
+    </div>
+
+    <div class="resultado" id="circuito-resultado" style="display: none; margin-top: 1rem;">
+      <h4>Corriente en el circuito</h4>
+      <div class="valor" id="corriente-circuito">-</div>
+      <p style="margin-top: 0.5rem; color: #94a3b8;" id="brillo-led">Brillo del LED: -</p>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <h4>🧠 ¿Qué aprendimos?</h4>
+    <ul>
+      <li><strong>Voltaje (V):</strong> La "presión" que empuja los electrones. Se mide en voltios.</li>
+      <li><strong>Corriente (I):</strong> El flujo de electrones. Se mide en amperios (A).</li>
+      <li><strong>Resistencia (R):</strong> La oposición al flujo. Se mide en ohmios (Ω).</li>
+      <li><strong>Ley de Ohm:</strong> V = I × R. Si conoces 2 valores, puedes calcular el tercero.</li>
+      <li><strong>LED:</strong> Necesita una resistencia para no quemarse. Típicamente 220Ω a 470Ω.</li>
+    </ul>
+  </div>
+</main>
+
+<script>
+  function calcular() {
+    const v = parseFloat(document.getElementById('voltaje').value);
+    const i = parseFloat(document.getElementById('corriente').value);
+    const r = parseFloat(document.getElementById('resistencia').value);
+    
+    const resultado = document.getElementById('resultado');
+    const titulo = document.getElementById('resultado-titulo');
+    const valor = document.getElementById('resultado-valor');
+    
+    resultado.style.display = 'block';
+    
+    if (!isNaN(v) && !isNaN(i) && isNaN(r)) {
+      // Calcular resistencia: R = V / I
+      const rCalc = v / i;
+      titulo.textContent = 'Resistencia calculada';
+      valor.textContent = rCalc.toFixed(2) + ' Ω';
+    } else if (!isNaN(v) && isNaN(i) && !isNaN(r)) {
+      // Calcular corriente: I = V / R
+      const iCalc = v / r;
+      titulo.textContent = 'Corriente calculada';
+      valor.textContent = iCalc.toFixed(4) + ' A';
+    } else if (isNaN(v) && !isNaN(i) && !isNaN(r)) {
+      // Calcular voltaje: V = I × R
+      const vCalc = i * r;
+      titulo.textContent = 'Voltaje calculado';
+      valor.textContent = vCalc.toFixed(2) + ' V';
+    } else {
+      titulo.textContent = '⚠️ Error';
+      valor.textContent = 'Ingresa exactamente 2 valores';
+      resultado.style.background = '#991b1b';
+      setTimeout(() => { resultado.style.background = '#065f46'; }, 2000);
+    }
+  }
+
+  function resetear() {
+    document.getElementById('voltaje').value = '';
+    document.getElementById('corriente').value = '';
+    document.getElementById('resistencia').value = '';
+    document.getElementById('resultado').style.display = 'none';
+    document.getElementById('circuito-resultado').style.display = 'none';
+    document.getElementById('led').classList.remove('encendido');
+    document.querySelectorAll('.cable').forEach(c => c.classList.remove('activo'));
+  }
+
+  function simularCircuito() {
+    const v = parseFloat(document.getElementById('voltaje').value) || 9;
+    const r = parseFloat(document.getElementById('resistencia').value) || 470;
+    
+    document.getElementById('v-pila').textContent = v + 'V';
+    document.getElementById('v-res').textContent = r + 'Ω';
+    
+    const i = v / r;
+    
+    document.querySelectorAll('.cable').forEach(c => c.classList.add('activo'));
+    document.getElementById('led').classList.add('encendido');
+    
+    const resultado = document.getElementById('circuito-resultado');
+    resultado.style.display = 'block';
+    document.getElementById('corriente-circuito').textContent = i.toFixed(4) + ' A';
+    
+    let brillo = '';
+    if (i < 0.005) brillo = '💡 Muy tenue (casi apagado)';
+    else if (i < 0.015) brillo = '💡💡 Brillo normal';
+    else if (i < 0.025) brillo = '💡💡💡 Brillo fuerte';
+    else brillo = '⚠️ ¡Cuidado! Corriente muy alta, el LED puede quemarse';
+    
+    document.getElementById('brillo-led').textContent = 'Brillo del LED: ' + brillo;
+  }
+</script>
+</body>
+</html>

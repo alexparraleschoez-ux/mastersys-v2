@@ -259,6 +259,35 @@ const SIMULADORES_DISPONIBLES = [
       color: 'linear-gradient(135deg, #a855f7, #ec4899)',
       tipo: 'interactivo',
       url: 'simuladores/robotica/scratch-juegos.html'
+    },
+        // ============================================================
+    // 🎮 SIMULADORES ESPECÍFICOS PARA 6TO EGB (bas-06)
+    // ============================================================
+    {
+      id: 'rob-transistor',
+      modulo: 'robotica',
+      moduloNombre: 'Robótica',
+      niveles: ['bas-06', 'bas-07', 'bas-08'],
+      trimestre: 1,
+      titulo: 'Simulador de Transistores',
+      descripcion: 'Arma circuitos con transistores NPN y PNP. ¡Aprende cómo funcionan como interruptores!',
+      icono: '⚡',
+      color: 'linear-gradient(135deg, #f59e0b, #ef4444)',
+      tipo: 'interactivo',
+      url: 'simuladores/robotica/transistor.html'
+    },
+    {
+      id: 'rob-bluetooth',
+      modulo: 'robotica',
+      moduloNombre: 'Robótica',
+      niveles: ['bas-06', 'bas-07', 'bas-08'],
+      trimestre: 3,
+      titulo: 'Simulador Bluetooth HC-05',
+      descripcion: 'Conecta un módulo Bluetooth a Arduino y envía comandos. ¡Controla un robot virtual!',
+      icono: '📡',
+      color: 'linear-gradient(135deg, #3b82f6, #06b6d4)',
+      tipo: 'interactivo',
+      url: 'simuladores/robotica/bluetooth-hc05.html'
     }
 ];
 
