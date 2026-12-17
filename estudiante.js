@@ -301,6 +301,35 @@ const SIMULADORES_DISPONIBLES = [
       color: 'linear-gradient(135deg, #a855f7, #ec4899)',
       tipo: 'interactivo',
       url: 'simuladores/robotica/scratch-avanzado.html'
+    },
+        // ============================================================
+    // 🎮 SIMULADORES ESPECÍFICOS PARA 5TO EGB (bas-05)
+    // ============================================================
+    {
+      id: 'rob-ley-ohm',
+      modulo: 'robotica',
+      moduloNombre: 'Robótica',
+      niveles: ['bas-05', 'bas-06'],
+      trimestre: 1,
+      titulo: 'Simulador Ley de Ohm',
+      descripcion: 'Calcula voltaje, corriente y resistencia. ¡Prueba diferentes valores!',
+      icono: '⚡',
+      color: 'linear-gradient(135deg, #f59e0b, #ef4444)',
+      tipo: 'interactivo',
+      url: 'simuladores/robotica/ley-ohm.html'
+    },
+    {
+      id: 'rob-scratch-juegos',
+      modulo: 'robotica',
+      moduloNombre: 'Robótica',
+      niveles: ['bas-05', 'bas-06'],
+      trimestre: 2,
+      titulo: 'Scratch: Juegos con Variables',
+      descripcion: 'Crea juegos con puntaje, vidas y niveles usando variables.',
+      icono: '🎮',
+      color: 'linear-gradient(135deg, #a855f7, #ec4899)',
+      tipo: 'interactivo',
+      url: 'simuladores/robotica/scratch-juegos.html'
     }
 ];
 
