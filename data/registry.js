@@ -1,3 +1,9 @@
+// ============================================================
+// REGISTRY.JS — Registro central de contenido
+// Incluye módulos legacy (BTI) + Robótica (bas-02, bas-03, ...)
+// ============================================================
+
+// ---------- IMPORTS LEGACY (BTI) ----------
 import { temasGen001_1ero_T1 } from './contenido/gen-001/1ero-bti.js';
 import { temasGen001_1ero_T2 } from './contenido/gen-001/2do-bti.js';
 import { temasGen001_1ero_T3 } from './contenido/gen-001/3ro-bti.js';
@@ -53,25 +59,18 @@ import { temasEsp005_3ro_T1 } from './contenido/esp-005/3ro-ano-T1.js';
 import { temasEsp005_3ro_T2 } from './contenido/esp-005/3ro-ano-T2.js';
 import { temasEsp005_3ro_T3 } from './contenido/esp-005/3ro-ano-T3.js';
 
-// ============================================================
-// 🤖 IMPORTS DE CONTENIDO DE ROBÓTICA (12 niveles)
-// ============================================================
+// ---------- IMPORTS ROBÓTICA ----------
 import { robotica_bas_02 } from './contenido/robotica/bas-02.js';
 import { robotica_bas_03 } from './contenido/robotica/bas-03.js';
-import { robotica_bas_04 } from './contenido/robotica/bas-04.js';
-import { robotica_bas_05 } from './contenido/robotica/bas-05.js';
-import { robotica_bas_06 } from './contenido/robotica/bas-06.js';
-import { robotica_bas_07 } from './contenido/robotica/bas-07.js';
-import { robotica_bas_08 } from './contenido/robotica/bas-08.js';
-import { robotica_bas_09 } from './contenido/robotica/bas-09.js';
-import { robotica_bas_10 } from './contenido/robotica/bas-10.js';
-import { robotica_bgu_01 } from './contenido/robotica/bgu-01.js';
-import { robotica_bgu_02 } from './contenido/robotica/bgu-02.js';
-import { robotica_bgu_03 } from './contenido/robotica/bgu-03.js';
 
 // ============================================================
-// 🔄 NORMALIZADOR: proyecto Robótica → tema compatible docente.js
+// 🔄 NORMALIZADORES DE CONTENIDO
 // ============================================================
+
+/**
+ * Normaliza un proyecto de Robótica bas-02 (formato "proyecto")
+ * al formato "tema" que usa TopicCard y el resto del sistema.
+ */
 function normalizarProyectoRobotica(proyecto, nivel, trimestre) {
   const matchNum = String(proyecto.id).match(/p(\d+)$/);
   const numTema = matchNum ? parseInt(matchNum[1]) : 1;
@@ -87,20 +86,20 @@ function normalizarProyectoRobotica(proyecto, nivel, trimestre) {
     materiales: proyecto.materiales || [],
     diseno: proyecto.diseno || '',
     codigoCurricular: proyecto.codigoCurricular || '',
-    videos: proyecto.videos || [],
-    simuladorExterno: proyecto.simuladorExterno || '',
-    // ✨ NUEVO: contenido pedagógico
+    // Campos académicos (nuevos)
     introduccion: proyecto.introduccion || '',
     sabiasQue: proyecto.sabiasQue || null,
     paraQueSirve: proyecto.paraQueSirve || '',
-    glosario: proyecto.glosario || [],
-    conclusion: proyecto.conclusion || '',
-    preguntasGuia: proyecto.preguntasGuia || [],
-    datosCuriosos: proyecto.datosCuriosos || [],
-    simuladorExterno: proyecto.simuladorExterno || '',
+    desarrollo: proyecto.desarrollo || null,
+    caracteristicas: proyecto.caracteristicas || [],
+    ventajasDesventajas: proyecto.ventajasDesventajas || null,
+    cuadroComparativo: proyecto.cuadroComparativo || null,
+    videos: proyecto.videos || [],
+    // Campos de proyecto práctico
     vistaDocente: proyecto.vistaDocente || null,
     vistaEstudiante: proyecto.vistaEstudiante || null,
-    evaluacion: {
+    simuladorExterno: proyecto.simuladorExterno || '',
+    evaluacion: proyecto.evaluacion || {
       preguntasAMostrar: 5,
       tiempoPorPregunta: 110,
       puntajeTotal: 10
@@ -108,7 +107,9 @@ function normalizarProyectoRobotica(proyecto, nivel, trimestre) {
   };
 }
 
-// Agrupa los proyectos de un nivel por trimestre y normaliza
+/**
+ * Agrupa proyectos de un nivel por trimestre y los normaliza.
+ */
 function agruparRoboticaPorTrimestre(data, nivel) {
   const res = {};
   const proyectos = (data && data.proyectos) ? data.proyectos : [];
@@ -121,10 +122,47 @@ function agruparRoboticaPorTrimestre(data, nivel) {
   return res;
 }
 
+/**
+ * Normaliza un tema de Robótica bas-03+ (formato "tema académico completo").
+ * Solo agrega los campos faltantes para compatibilidad con TopicCard.
+ */
+function normalizarTemaRobotica(tema) {
+  return {
+    ...tema,
+    tiempo: 45,
+    duracion: '~45 min',
+    materiales: tema.materiales || [],
+    diseno: tema.diseno || '',
+    vistaDocente: tema.vistaDocente || null,
+    vistaEstudiante: tema.vistaEstudiante || null,
+    evaluacion: tema.evaluacion || {
+      preguntasAMostrar: 5,
+      tiempoPorPregunta: 110,
+      puntajeTotal: 10
+    }
+  };
+}
+
+/**
+ * Agrupa temas de bas-03+ por trimestre.
+ */
+function agruparTemasRobotica(data, nivel) {
+  const res = {};
+  const temas = (data && data.temas) ? data.temas : [];
+  temas.forEach(t => {
+    const tr = t.trimestre || 1;
+    const key = `trimestre-${tr}`;
+    if (!res[key]) res[key] = [];
+    res[key].push(normalizarTemaRobotica(t));
+  });
+  return res;
+}
+
 // ============================================================
 // 📚 REGISTRO DE CONTENIDO
 // ============================================================
 export const CONTENT_REGISTRY = {
+  // ---------- MÓDULOS LEGACY (BTI) ----------
   "gen-001": {
     "1ero": {
       "trimestre-1": temasGen001_1ero_T1,
@@ -232,46 +270,34 @@ export const CONTENT_REGISTRY = {
     }
   },
 
-    // ============================================================
-  // 🤖 ROBÓTICA — 12 niveles (bas-02 a bgu-03)
-  // bas-02 usa formato "proyectos", bas-03+ usa formato "temas"
+  // ============================================================
+  // 🤖 ROBÓTICA — 12 niveles K-12
+  // bas-02: formato "proyectos" (proyectos prácticos)
+  // bas-03+: formato "temas" (estructura académica completa)
+  // BTI (1ero/2do/3ro): se mapean a bgu-01/02/03 cuando existan
   // ============================================================
   "robotica": {
-    "bas-02": {
-      "trimestre-1": (typeof robotica_bas_02 !== 'undefined' ? robotica_bas_02.proyectos.filter(p => p.trimestre === 1) : []),
-      "trimestre-2": (typeof robotica_bas_02 !== 'undefined' ? robotica_bas_02.proyectos.filter(p => p.trimestre === 2) : []),
-      "trimestre-3": (typeof robotica_bas_02 !== 'undefined' ? robotica_bas_02.proyectos.filter(p => p.trimestre === 3) : [])
-    },
-    "bas-03": (typeof robotica_bas_03 !== 'undefined' ? {
-      "trimestre-1": robotica_bas_03.temas.filter(t => t.trimestre === 1),
-      "trimestre-2": robotica_bas_03.temas.filter(t => t.trimestre === 2),
-      "trimestre-3": robotica_bas_03.temas.filter(t => t.trimestre === 3)
-    } : {}),
-    // Agregar bas-04 a bgu-03 aquí cuando los crees
-  },
-
-  // ============================================================
-  // 🤖 ROBÓTICA — 12 niveles (básica canónica + BTI legacy)
-  // ============================================================
-  "robotica": {
+    // Básica Elemental
     "bas-02": agruparRoboticaPorTrimestre(robotica_bas_02, 'bas-02'),
-    "bas-03": agruparRoboticaPorTrimestre(robotica_bas_03, 'bas-03'),
-    "bas-04": agruparRoboticaPorTrimestre(robotica_bas_04, 'bas-04'),
-    "bas-05": agruparRoboticaPorTrimestre(robotica_bas_05, 'bas-05'),
-    "bas-06": agruparRoboticaPorTrimestre(robotica_bas_06, 'bas-06'),
-    "bas-07": agruparRoboticaPorTrimestre(robotica_bas_07, 'bas-07'),
-    "bas-08": agruparRoboticaPorTrimestre(robotica_bas_08, 'bas-08'),
-    "bas-09": agruparRoboticaPorTrimestre(robotica_bas_09, 'bas-09'),
-    "bas-10": agruparRoboticaPorTrimestre(robotica_bas_10, 'bas-10'),
-    // BTI usa keys legacy porque el select del docente emite '1ero/2do/3ro'
-    "1ero": agruparRoboticaPorTrimestre(robotica_bgu_01, '1ero'),
-    "2do": agruparRoboticaPorTrimestre(robotica_bgu_02, '2do'),
-    "3ro": agruparRoboticaPorTrimestre(robotica_bgu_03, '3ro')
+    "bas-03": agruparTemasRobotica(robotica_bas_03, 'bas-03'),
+    // Básica Media (placeholders — crear cuando haya contenido)
+    "bas-04": {},
+    "bas-05": {},
+    "bas-06": {},
+    // Básica Superior (placeholders)
+    "bas-07": {},
+    "bas-08": {},
+    "bas-09": {},
+    "bas-10": {},
+    // Bachillerato (legacy keys para compatibilidad con docente.js)
+    "1ero": {},
+    "2do": {},
+    "3ro": {}
   }
 };
 
 // ============================================================
-// 🔍 API DE CONSULTA (sin cambios)
+// 🔍 API DE CONSULTA
 // ============================================================
 export function getTopics(moduleId, level, trimester) {
   const key = `trimestre-${trimester}`;
@@ -293,7 +319,7 @@ export function getAvailableTrimesters(moduleId, level) {
 }
 
 // ============================================================
-// 🛠️ DIAGNÓSTICO (agrega Robótica al reporte)
+// 🛠️ DIAGNÓSTICO
 // ============================================================
 window.verificarEstadoRegistro = function() {
   console.log('📊 ═══════════════════════════════════');
