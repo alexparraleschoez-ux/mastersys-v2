@@ -708,6 +708,11 @@ window.abrirQuiz = async function(temaId, moduloId, trimestre) {
     try {
         const mod = await import(ruta);
         const banco = Object.values(mod)[0];
+        if (!banco.preguntas || banco.preguntas.length === 0) {
+            document.getElementById('quizInfoEst').innerHTML = '<div style="background:#fef3c7; border:1px solid #f59e0b; border-radius:8px; padding:1rem; color:#92400e;"><strong>⚠️ Banco vacío</strong><br>Este tema aún no tiene preguntas cargadas.</div>';
+            document.getElementById('btnCalificarEst').style.display = 'none';
+            return;
+        }
         quizBancoActual = banco;
         const preguntas = banco.preguntas.slice(0, tema.evaluacion.preguntasAMostrar);
         quizPreguntasMostradas = preguntas; // 🔧 guardar las mostradas
