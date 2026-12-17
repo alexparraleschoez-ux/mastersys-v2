@@ -232,6 +232,24 @@ export const CONTENT_REGISTRY = {
     }
   },
 
+    // ============================================================
+  // 🤖 ROBÓTICA — 12 niveles (bas-02 a bgu-03)
+  // bas-02 usa formato "proyectos", bas-03+ usa formato "temas"
+  // ============================================================
+  "robotica": {
+    "bas-02": {
+      "trimestre-1": (typeof robotica_bas_02 !== 'undefined' ? robotica_bas_02.proyectos.filter(p => p.trimestre === 1) : []),
+      "trimestre-2": (typeof robotica_bas_02 !== 'undefined' ? robotica_bas_02.proyectos.filter(p => p.trimestre === 2) : []),
+      "trimestre-3": (typeof robotica_bas_02 !== 'undefined' ? robotica_bas_02.proyectos.filter(p => p.trimestre === 3) : [])
+    },
+    "bas-03": (typeof robotica_bas_03 !== 'undefined' ? {
+      "trimestre-1": robotica_bas_03.temas.filter(t => t.trimestre === 1),
+      "trimestre-2": robotica_bas_03.temas.filter(t => t.trimestre === 2),
+      "trimestre-3": robotica_bas_03.temas.filter(t => t.trimestre === 3)
+    } : {}),
+    // Agregar bas-04 a bgu-03 aquí cuando los crees
+  },
+
   // ============================================================
   // 🤖 ROBÓTICA — 12 niveles (básica canónica + BTI legacy)
   // ============================================================
