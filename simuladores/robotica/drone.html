@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Drone - Vuelo Autónomo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+  header { background: #1e293b; padding: 0.9rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #06b6d4; position: sticky; top: 0; z-index: 10; }
+  header h1 { color: #06b6d4; font-size: 1.25rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  main { padding: 1.5rem; max-width: 1400px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: 300px 1fr 300px; gap: 1.2rem; }
+  @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 1.2rem; }
+  .card h3 { color: #06b6d4; margin-bottom: 0.8rem; font-size: 1.05rem; }
+  .drone-area { background: linear-gradient(180deg, #87ceeb 0%, #e0f6ff 100%); border-radius: 14px; border: 3px solid #334155; position: relative; height: 500px; overflow: hidden; }
+  .ground { position: absolute; bottom: 0; left: 0; right: 0; height: 60px; background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%); border-top: 4px solid #166534; }
+  .obstacle { position: absolute; background: #7f1d1d; border: 2px solid #ef4444; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; }
+  .waypoint { position: absolute; width: 32px; height: 32px; background: #fbbf24; border: 3px solid #f59e0b; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #1e293b; font-size: 0.9rem; cursor: pointer; transition: all 0.3s; }
+  .waypoint:hover { transform: scale(1.2); }
+  .waypoint.active { background: #10b981; border-color: #059669; }
+  .drone { position: absolute; width: 50px; height: 50px; background: radial-gradient(circle at 30% 30%, #93c5fd, #1d4ed8); border: 3px solid #60a5fa; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; transition: all 0.5s ease; box-shadow: 0 0 20px rgba(59,130,246,0.6); z-index: 5; }
+  .drone.flying { animation: hover 0.6s ease-in-out infinite; }
+  @keyframes hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .drone.crashed { background: radial-gradient(circle at 30% 30%, #fca5a5, #dc2626); border-color: #ef4444; animation: shake 0.5s; }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+  .ruta-linea { position: absolute; height: 3px; background: #fbbf24; transform-origin: left center; z-index: 2; }
+  .controls { display: flex; flex-direction: column; gap: 0.6rem; }
+  .btn { padding: 0.7rem; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; transition: all 0.2s; font-size: 0.95rem; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  .btn-primary { background: #06b6d4; color: white; }
+  .btn-success { background: #10b981; color: white; }
+  .btn-danger { background: #ef4444; color: white; }
+  .btn-warning { background: #f59e0b; color: white; }
+  .status { background: #0f172a; padding: 0.8rem; border-radius: 10px; margin-top: 0.8rem; text-align: center; font-weight: 700; font-size: 0.9rem; }
+  .status.vuelo { background: #064e3b; color: #6ee7b7; }
+  .status.error { background: #7f1d1d; color: #fca5a5; }
+  .status.exito { background: #1e3a8a; color: #93c5fd; }
+  .info-panel { background: #0f172a; padding: 0.8rem; border-radius: 10px; margin-top: 0.8rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #334155; font-size: 0.85rem; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row b { color: #fbbf24; }
+  .instrucciones { background: #1e293b; border-left: 4px solid #06b6d4; padding: 0.8rem; border-radius: 0 10px 10px 0; margin-top: 0.8rem; font-size: 0.82rem; line-height: 1.5; color: #cbd5e1; }
+  .instrucciones strong { color: #06b6d4; }
+  .modo-edicion { position: absolute; top: 10px; right: 10px; background: #fbbf24; color: #1e293b; padding: 0.4rem 0.8rem; border-radius: 8px; font-weight: 700; font-size: 0.8rem; z-index: 10; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🚁 Simulador de Drone - Vuelo Autónomo con Waypoints</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>🎛️ Controles de Vuelo</h3>
+      <div class="controls">
+        <button class="btn btn-success" id="btnDespegar" onclick="despegar()">🛫 Despegar</button>
+        <button class="btn btn-primary" id="btnEjecutar" onclick="ejecutarRuta()" disabled>▶️ Ejecutar Ruta</button>
+        <button class="btn btn-warning" id="btnAterrizar" onclick="aterrizar()" disabled>🛬 Aterrizar</button>
+        <button class="btn btn-danger" id="btnReset" onclick="resetear()">🔄 Resetear</button>
+      </div>
+      <div class="status" id="status">⏸️ En tierra - Modo edición</div>
+      <div class="info-panel">
+        <div class="info-row"><span>Altitud:</span><b id="altitud">0 m</b></div>
+        <div class="info-row"><span>Velocidad:</span><b id="velocidad">0 m/s</b></div>
+        <div class="info-row"><span>Batería:</span><b id="bateria">100%</b></div>
+        <div class="info-row"><span>Waypoints:</span><b id="nWaypoints">0/5</b></div>
+        <div class="info-row"><span>Distancia:</span><b id="distancia">0 m</b></div>
+      </div>
+      <div class="instrucciones">
+        <strong>📋 Instrucciones:</strong><br>
+        1. Haz clic en el área de vuelo para colocar waypoints (máximo 5).<br>
+        2. Presiona "Despegar" para elevar el drone.<br>
+        3. Presiona "Ejecutar Ruta" para que el drone visite todos los waypoints automáticamente.<br>
+        4. ¡Evita los obstáculos rojos! Si chocas, el drone se daña.<br>
+        5. Presiona "Aterrizar" para regresar a la base.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🗺️ Área de Vuelo <span id="modoEdicion" class="modo-edicion">MODO EDICIÓN - Clic para agregar waypoints</span></h3>
+      <div class="drone-area" id="droneArea">
+        <div class="ground"></div>
+        <div class="drone" id="drone" style="left: 50px; bottom: 80px;">🚁</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📊 Telemetría</h3>
+      <div class="info-panel">
+        <div class="info-row"><span>Estado:</span><b id="estadoDrone">En tierra</b></div>
+        <div class="info-row"><span>Posición X:</span><b id="posX">50</b></div>
+        <div class="info-row"><span>Posición Y:</span><b id="posY">420</b></div>
+        <div class="info-row"><span>Rumbo:</span><b id="rumbo">Norte</b></div>
+        <div class="info-row"><span>Waypoint actual:</span><b id="wpActual">-</b></div>
+      </div>
+      <h3 style="margin-top: 1rem;">🧱 Obstáculos</h3>
+      <div class="instrucciones">
+        Los obstáculos rojos representan edificios, árboles o torres. El drone debe evitarlos usando sus sensores ultrasónicos y de colisión.
+      </div>
+      <h3 style="margin-top: 1rem;">🎯 Misión</h3>
+      <div class="instrucciones">
+        <strong>Objetivo:</strong> Programa una ruta de 5 waypoints que visite todas las zonas marcadas sin chocar con obstáculos. ¡Completa la misión en menos de 30 segundos!
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+  const AREA_W = 800, AREA_H = 500;
+  let waypoints = [];
+  let dronePos = { x: 50, y: 420 };
+  let estado = 'tierra'; // tierra, volando, aterrizando, chocado
+  let wpIndex = 0;
+  let bateria = 100;
+  let distanciaTotal = 0;
+  let intervaloVuelo = null;
+  const obstaculos = [
+    { x: 200, y: 300, w: 60, h: 80, emoji: '🏢' },
+    { x: 400, y: 250, w: 50, h: 100, emoji: '🌲' },
+    { x: 600, y: 320, w: 70, h: 70, emoji: '🗼' },
+    { x: 300, y: 180, w: 55, h: 90, emoji: '🏗️' }
+  ];
+
+  function init() {
+    const area = document.getElementById('droneArea');
+    area.style.width = '100%';
+    area.style.height = '500px';
+    area.style.position = 'relative';
+    
+    obstaculos.forEach(obs => {
+      const el = document.createElement('div');
+      el.className = 'obstacle';
+      el.style.left = obs.x + 'px';
+      el.style.top = obs.y + 'px';
+      el.style.width = obs.w + 'px';
+      el.style.height = obs.h + 'px';
+      el.textContent = obs.emoji;
+      area.appendChild(el);
+    });
+
+    area.addEventListener('click', (e) => {
+      if (estado !== 'tierra') return;
+      const rect = area.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      if (y > 440) return; // No en el suelo
+      if (waypoints.length >= 5) {
+        alert('Máximo 5 waypoints. Elimina uno para agregar otro.');
+        return;
+      }
+      agregarWaypoint(x, y);
+    });
+  }
+
+  function agregarWaypoint(x, y) {
+    const area = document.getElementById('droneArea');
+    const wp = document.createElement('div');
+    wp.className = 'waypoint';
+    wp.style.left = (x - 16) + 'px';
+    wp.style.top = (y - 16) + 'px';
+    wp.textContent = waypoints.length + 1;
+    wp.onclick = (e) => {
+      e.stopPropagation();
+      if (estado !== 'tierra') return;
+      wp.remove();
+      waypoints = waypoints.filter((_, i) => i !== waypoints.length - 1);
+      actualizarWaypoints();
+    };
+    area.appendChild(wp);
+    waypoints.push({ x, y });
+    actualizarWaypoints();
+    dibujarRuta();
+  }
+
+  function actualizarWaypoints() {
+    document.getElementById('nWaypoints').textContent = waypoints.length + '/5';
+    waypoints.forEach((wp, i) => {
+      const el = document.querySelectorAll('.waypoint')[i];
+      if (el) el.textContent = i + 1;
+    });
+  }
+
+  function dibujarRuta() {
+    document.querySelectorAll('.ruta-linea').forEach(e => e.remove());
+    if (waypoints.length < 2) return;
+    const area = document.getElementById('droneArea');
+    for (let i = 0; i < waypoints.length - 1; i++) {
+      const w1 = waypoints[i], w2 = waypoints[i + 1];
+      const dx = w2.x - w1.x, dy = w2.y - w1.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+      const linea = document.createElement('div');
+      linea.className = 'ruta-linea';
+      linea.style.width = dist + 'px';
+      linea.style.left = w1.x + 'px';
+      linea.style.top = w1.y + 'px';
+      linea.style.transform = `rotate(${angle}deg)`;
+      area.appendChild(linea);
+    }
+  }
+
+  function despegar() {
+    if (waypoints.length === 0) {
+      alert('Agrega al menos 1 waypoint antes de despegar.');
+      return;
+    }
+    estado = 'volando';
+    document.getElementById('btnDespegar').disabled = true;
+    document.getElementById('btnEjecutar').disabled = false;
+    document.getElementById('btnAterrizar').disabled = false;
+    document.getElementById('modoEdicion').style.display = 'none';
+    document.getElementById('drone').classList.add('flying');
+    document.getElementById('status').textContent = '🛫 Despegando...';
+    document.getElementById('status').className = 'status vuelo';
+    document.getElementById('estadoDrone').textContent = 'Volando';
+    document.getElementById('altitud').textContent = '50 m';
+    document.getElementById('velocidad').textContent = '5 m/s';
+  }
+
+  function ejecutarRuta() {
+    if (estado !== 'volando') return;
+    wpIndex = 0;
+    document.getElementById('btnEjecutar').disabled = true;
+    document.getElementById('btnAterrizar').disabled = true;
+    document.getElementById('status').textContent = '▶️ Ejecutando ruta autónoma...';
+    
+    intervaloVuelo = setInterval(() => {
+      if (wpIndex >= waypoints.length) {
+        clearInterval(intervaloVuelo);
+        document.getElementById('status').textContent = '✅ Ruta completada. Presiona Aterrizar.';
+        document.getElementById('status').className = 'status exito';
+        document.getElementById('btnAterrizar').disabled = false;
+        return;
+      }
+      
+      const wp = waypoints[wpIndex];
+      const drone = document.getElementById('drone');
+      const dx = wp.x - dronePos.x;
+      const dy = wp.y - dronePos.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      
+      if (dist < 10) {
+        document.querySelectorAll('.waypoint')[wpIndex].classList.add('active');
+        wpIndex++;
+        distanciaTotal += 10;
+        document.getElementById('distancia').textContent = distanciaTotal + ' m';
+        document.getElementById('wpActual').textContent = wpIndex < waypoints.length ? wpIndex + 1 : 'Completado';
+        return;
+      }
+      
+      // Verificar colisión con obstáculos
+      const nuevaX = dronePos.x + (dx / dist) * 5;
+      const nuevaY = dronePos.y + (dy / dist) * 5;
+      
+      for (let obs of obstaculos) {
+        if (nuevaX > obs.x && nuevaX < obs.x + obs.w && nuevaY > obs.y && nuevaY < obs.y + obs.h) {
+          clearInterval(intervaloVuelo);
+          estado = 'chocado';
+          drone.classList.add('crashed');
+          document.getElementById('status').textContent = '💥 ¡COLISIÓN! El drone chocó con un obstáculo.';
+          document.getElementById('status').className = 'status error';
+          document.getElementById('estadoDrone').textContent = '¡CHOCADO!';
+          document.getElementById('btnReset').disabled = false;
+          return;
+        }
+      }
+      
+      dronePos.x = nuevaX;
+      dronePos.y = nuevaY;
+      drone.style.left = dronePos.x + 'px';
+      drone.style.top = dronePos.y + 'px';
+      
+      bateria -= 0.5;
+      document.getElementById('bateria').textContent = Math.max(0, bateria.toFixed(1)) + '%';
+      document.getElementById('posX').textContent = Math.round(dronePos.x);
+      document.getElementById('posY').textContent = Math.round(dronePos.y);
+      
+      const angulo = Mathatan2(dy, dx) * 180 / Math.PI;
+      const
+</thinking>
+
+# 🚁 Simulador de Drone - Vuelo Autónomo con Waypoints
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Drone - Vuelo Autónomo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+  header { background: #1e293b; padding: 0.9rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #06b6d4; position: sticky; top: 0; z-index: 10; }
+  header h1 { color: #06b6d4; font-size: 1.25rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  main { padding: 1.5rem; max-width: 1400px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: 300px 1fr 300px; gap: 1.2rem; }
+  @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 1.2rem; }
+  .card h3 { color: #06b6d4; margin-bottom: 0.8rem; font-size: 1.05rem; }
+  .drone-area { background: linear-gradient(180deg, #87ceeb 0%, #e0f6ff 100%); border-radius: 14px; border: 3px solid #334155; position: relative; height: 500px; overflow: hidden; }
+  .ground { position: absolute; bottom: 0; left: 0; right: 0; height: 60px; background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%); border-top: 4px solid #166534; }
+  .obstacle { position: absolute; background: #7f1d1d; border: 2px solid #ef4444; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; }
+  .waypoint { position: absolute; width: 32px; height: 32px; background: #fbbf24; border: 3px solid #f59e0b; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #1e293b; font-size: 0.9rem; cursor: pointer; transition: all 0.3s; }
+  .waypoint:hover { transform: scale(1.2); }
+  .waypoint.active { background: #10b981; border-color: #059669; }
+  .drone { position: absolute; width: 50px; height: 50px; background: radial-gradient(circle at 30% 30%, #93c5fd, #1d4ed8); border: 3px solid #60a5fa; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; transition: all 0.5s ease; box-shadow: 0 0 20px rgba(59,130,246,0.6); z-index: 5; }
+  .drone.flying { animation: hover 0.6s ease-in-out infinite; }
+  @keyframes hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .drone.crashed { background: radial-gradient(circle at 30% 30%, #fca5a5, #dc2626); border-color: #ef4444; animation: shake 0.5s; }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+  .ruta-linea { position: absolute; height: 3px; background: #fbbf24; transform-origin: left center; z-index: 2; }
+  .controls { display: flex; flex-direction: column; gap: 0.6rem; }
+  .btn { padding: 0.7rem; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; transition: all 0.2s; font-size: 0.95rem; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  .btn-primary { background: #06b6d4; color: white; }
+  .btn-success { background: #10b981; color: white; }
+  .btn-danger { background: #ef4444; color: white; }
+  .btn-warning { background: #f59e0b; color: white; }
+  .status { background: #0f172a; padding: 0.8rem; border-radius: 10px; margin-top: 0.8rem; text-align: center; font-weight: 700; font-size: 0.9rem; }
+  .status.vuelo { background: #064e3b; color: #6ee7b7; }
+  .status.error { background: #7f1d1d; color: #fca5a5; }
+  .status.exito { background: #1e3a8a; color: #93c5fd; }
+  .info-panel { background: #0f172a; padding: 0.8rem; border-radius: 10px; margin-top: 0.8rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #334155; font-size: 0.85rem; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row b { color: #fbbf24; }
+  .instrucciones { background: #1e293b; border-left: 4px solid #06b6d4; padding: 0.8rem; border-radius: 0 10px 10px 0; margin-top: 0.8rem; font-size: 0.82rem; line-height: 1.5; color: #cbd5e1; }
+  .instrucciones strong { color: #06b6d4; }
+  .modo-edicion { position: absolute; top: 10px; right: 10px; background: #fbbf24; color: #1e293b; padding: 0.4rem 0.8rem; border-radius: 8px; font-weight: 700; font-size: 0.8rem; z-index: 10; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🚁 Simulador de Drone - Vuelo Autónomo con Waypoints</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>🎛️ Controles de Vuelo</h3>
+      <div class="controls">
+        <button class="btn btn-success" id="btnDespegar" onclick="despegar()">🛫 Despegar</button>
+        <button class="btn btn-primary" id="btnEjecutar" onclick="ejecutarRuta()" disabled>▶️ Ejecutar Ruta</button>
+        <button class="btn btn-warning" id="btnAterrizar" onclick="aterrizar()" disabled>🛬 Aterrizar</button>
+        <button class="btn btn-danger" id="btnReset" onclick="resetear()">🔄 Resetear</button>
+      </div>
+      <div class="status" id="status">⏸️ En tierra - Modo edición</div>
+      <div class="info-panel">
+        <div class="info-row"><span>Altitud:</span><b id="altitud">0 m</b></div>
+        <div class="info-row"><span>Velocidad:</span><b id="velocidad">0 m/s</b></div>
+        <div class="info-row"><span>Batería:</span><b id="bateria">100%</b></div>
+        <div class="info-row"><span>Waypoints:</span><b id="nWaypoints">0/5</b></div>
+        <div class="info-row"><span>Distancia:</span><b id="distancia">0 m</b></div>
+      </div>
+      <div class="instrucciones">
+        <strong>📋 Instrucciones:</strong><br>
+        1. Haz clic en el área de vuelo para colocar waypoints (máximo 5).<br>
+        2. Presiona "Despegar" para elevar el drone.<br>
+        3. Presiona "Ejecutar Ruta" para que el drone visite todos los waypoints automáticamente.<br>
+        4. ¡Evita los obstáculos rojos! Si chocas, el drone se daña.<br>
+        5. Presiona "Aterrizar" para regresar a la base.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🗺️ Área de Vuelo <span id="modoEdicion" class="modo-edicion">MODO EDICIÓN - Clic para agregar waypoints</span></h3>
+      <div class="drone-area" id="droneArea">
+        <div class="ground"></div>
+        <div class="drone" id="drone" style="left: 50px; bottom: 80px;">🚁</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📊 Telemetría</h3>
+      <div class="info-panel">
+        <div class="info-row"><span>Estado:</span><b id="estadoDrone">En tierra</b></div>
+        <div class="info-row"><span>Posición X:</span><b id="posX">50</b></div>
+        <div class="info-row"><span>Posición Y:</span><b id="posY">420</b></div>
+        <div class="info-row"><span>Rumbo:</span><b id="rumbo">Norte</b></div>
+        <div class="info-row"><span>Waypoint actual:</span><b id="wpActual">-</b></div>
+      </div>
+      <h3 style="margin-top: 1rem;">🧱 Obstáculos</h3>
+      <div class="instrucciones">
+        Los obstáculos rojos representan edificios, árboles o torres. El drone debe evitarlos usando sus sensores ultrasónicos y de colisión.
+      </div>
+      <h3 style="margin-top: 1rem;">🎯 Misión</h3>
+      <div class="instrucciones">
+        <strong>Objetivo:</strong> Programa una ruta de 5 waypoints que visite todas las zonas marcadas sin chocar con obstáculos. ¡Completa la misión en menos de 30 segundos!
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+  const AREA_W = 800, AREA_H = 500;
+  let waypoints = [];
+  let dronePos = { x: 50, y: 420 };
+  let estado = 'tierra';
+  let wpIndex = 0;
+  let bateria = 100;
+  let distanciaTotal = 0;
+  let intervaloVuelo = null;
+  const obstaculos = [
+    { x: 200, y: 300, w: 60, h: 80, emoji: '🏢' },
+    { x: 400, y: 250, w: 50, h: 100, emoji: '🌲' },
+    { x: 600, y: 320, w: 70, h: 70, emoji: '🗼' },
+    { x: 300, y: 180, w: 55, h: 90, emoji: '🏗️' }
+  ];
+
+  function init() {
+    const area = document.getElementById('droneArea');
+    area.style.width = '100%';
+    area.style.height = '500px';
+    area.style.position = 'relative';
+    
+    obstaculos.forEach(obs => {
+      const el = document.createElement('div');
+      el.className = 'obstacle';
+      el.style.left = obs.x + 'px';
+      el.style.top = obs.y + 'px';
+      el.style.width = obs.w + 'px';
+      el.style.height = obs.h + 'px';
+      el.textContent = obs.emoji;
+      area.appendChild(el);
+    });
+
+    area.addEventListener('click', (e) => {
+      if (estado !== 'tierra') return;
+      const rect = area.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      if (y > 440) return;
+      if (waypoints.length >= 5) {
+        alert('Máximo 5 waypoints. Elimina uno para agregar otro.');
+        return;
+      }
+      agregarWaypoint(x, y);
+    });
+  }
+
+  function agregarWaypoint(x, y) {
+    const area = document.getElementById('droneArea');
+    const wp = document.createElement('div');
+    wp.className = 'waypoint';
+    wp.style.left = (x - 16) + 'px';
+    wp.style.top = (y - 16) + 'px';
+    wp.textContent = waypoints.length + 1;
+    wp.onclick = (e) => {
+      e.stopPropagation();
+      if (estado !== 'tierra') return;
+      wp.remove();
+      waypoints = waypoints.filter((_, i) => i !== waypoints.length - 1);
+      actualizarWaypoints();
+    };
+    area.appendChild(wp);
+    waypoints.push({ x, y });
+    actualizarWaypoints();
+    dibujarRuta();
+  }
+
+  function actualizarWaypoints() {
+    document.getElementById('nWaypoints').textContent = waypoints.length + '/5';
+    waypoints.forEach((wp, i) => {
+      const el = document.querySelectorAll('.waypoint')[i];
+      if (el) el.textContent = i + 1;
+    });
+  }
+
+  function dibujarRuta() {
+    document.querySelectorAll('.ruta-linea').forEach(e => e.remove());
+    if (waypoints.length < 2) return;
+    const area = document.getElementById('droneArea');
+    for (let i = 0; i < waypoints.length - 1; i++) {
+      const w1 = waypoints[i], w2 = waypoints[i + 1];
+      const dx = w2.x - w1.x, dy = w2.y - w1.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+      const linea = document.createElement('div');
+      linea.className = 'ruta-linea';
+      linea.style.width = dist + 'px';
+      linea.style.left = w1.x + 'px';
+      linea.style.top = w1.y + 'px';
+      linea.style.transform = `rotate(${angle}deg)`;
+      area.appendChild(linea);
+    }
+  }
+
+  function despegar() {
+    if (waypoints.length === 0) {
+      alert('Agrega al menos 1 waypoint antes de despegar.');
+      return;
+    }
+    estado = 'volando';
+    document.getElementById('btnDespegar').disabled = true;
+    document.getElementById('btnEjecutar').disabled = false;
+    document.getElementById('btnAterrizar').disabled = false;
+    document.getElementById('modoEdicion').style.display = 'none';
+    document.getElementById('drone').classList.add('flying');
+    document.getElementById('status').textContent = '🛫 Despegando...';
+    document.getElementById('status').className = 'status vuelo';
+    document.getElementById('estadoDrone').textContent = 'Volando';
+    document.getElementById('altitud').textContent = '50 m';
+    document.getElementById('velocidad').textContent = '5 m/s';
+  }
+
+  function ejecutarRuta() {
+    if (estado !== 'volando') return;
+    wpIndex = 0;
+    document.getElementById('btnEjecutar').disabled = true;
+    document.getElementById('btnAterrizar').disabled = true;
+    document.getElementById('status').textContent = '▶️ Ejecutando ruta autónoma...';
+    
+    intervaloVuelo = setInterval(() => {
+      if (wpIndex >= waypoints.length) {
+        clearInterval(intervaloVuelo);
+        document.getElementById('status').textContent = '✅ Ruta completada. Presiona Aterrizar.';
+        document.getElementById('status').className = 'status exito';
+        document.getElementById('btnAterrizar').disabled = false;
+        return;
+      }
+      
+      const wp = waypoints[wpIndex];
+      const drone = document.getElementById('drone');
+      const dx = wp.x - dronePos.x;
+      const dy = wp.y - dronePos.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      
+      if (dist < 10) {
+        document.querySelectorAll('.waypoint')[wpIndex].classList.add('active');
+        wpIndex++;
+        distanciaTotal += 10;
+        document.getElementById('distancia').textContent = distanciaTotal + ' m';
+        document.getElementById('wpActual').textContent = wpIndex < waypoints.length ? wpIndex + 1 : 'Completado';
+        return;
+      }
+      
+      const nuevaX = dronePos.x + (dx / dist) * 5;
+      const nuevaY = dronePos.y + (dy / dist) * 5;
+      
+      for (let obs of obstaculos) {
+        if (nuevaX > obs.x && nuevaX < obs.x + obs.w && nuevaY > obs.y && nuevaY < obs.y + obs.h) {
+          clearInterval(intervaloVuelo);
+          estado = 'chocado';
+          drone.classList.add('crashed');
+          document.getElementById('status').textContent = '💥 ¡COLISIÓN! El drone chocó con un obstáculo.';
+          document.getElementById('status').className = 'status error';
+          document.getElementById('estadoDrone').textContent = '¡CHOCADO!';
+          document.getElementById('btnReset').disabled = false;
+          return;
+        }
+      }
+      
+      dronePos.x = nuevaX;
+      dronePos.y = nuevaY;
+      drone.style.left = dronePos.x + 'px';
+      drone.style.top = dronePos.y + 'px';
+      
+      bateria -= 0.5;
+      document.getElementById('bateria').textContent = Math.max(0, bateria.toFixed(1)) + '%';
+      document.getElementById('posX').textContent = Math.round(dronePos.x);
+      document.getElementById('posY').textContent = Math.round(dronePos.y);
+      
+      const angulo = Math.atan2(dy, dx) * 180 / Math.PI;
+      const rumbos = ['Norte', 'Noreste', 'Este', 'Sureste', 'Sur', 'Suroeste', 'Oeste', 'Noroeste'];
+      const rumboIdx = Math.round((angulo + 180) / 45) % 8;
+      document.getElementById('rumbo').textContent = rumbos[rumboIdx];
+    }, 50);
+  }
+
+  function aterrizar() {
+    if (estado !== 'volando') return;
+    clearInterval(intervaloVuelo);
+    estado = 'aterrizando';
+    document.getElementById('drone').classList.remove('flying');
+    document.getElementById('status').textContent = '🛬 Aterrizando...';
+    document.getElementById('estadoDrone').textContent = 'Aterrizando';
+    document.getElementById('altitud').textContent = '0 m';
+    document.getElementById('velocidad').textContent = '0 m/s';
+    
+    setTimeout(() => {
+      estado = 'tierra';
+      document.getElementById('status').textContent = '✅ Aterrizaje exitoso. Misión completada.';
+      document.getElementById('status').className = 'status exito';
+      document.getElementById('estadoDrone').textContent = 'En tierra';
+      document.getElementById('btnDespegar').disabled = false;
+      document.getElementById('btnEjecutar').disabled = true;
+      document.getElementById('btnAterrizar').disabled = true;
+      document.getElementById('modoEdicion').style.display = 'block';
+    }, 2000);
+  }
+
+  function resetear() {
+    clearInterval(intervaloVuelo);
+    estado = 'tierra';
+    dronePos = { x: 50, y: 420 };
+    wpIndex = 0;
+    bateria = 100;
+    distanciaTotal = 0;
+    waypoints = [];
+    
+    document.getElementById('drone').classList.remove('flying', 'crashed');
+    document.getElementById('drone').style.left = '50px';
+    document.getElementById('drone').style.top = '420px';
+    document.querySelectorAll('.waypoint, .ruta-linea').forEach(e => e.remove());
+    
+    document.getElementById('btnDespegar').disabled = false;
+    document.getElementById('btnEjecutar').disabled = true;
+    document.getElementById('btnAterrizar').disabled = true;
+    document.getElementById('btnReset').disabled = false;
+    document.getElementById('modoEdicion').style.display = 'block';
+    document.getElementById('status').textContent = '⏸️ En tierra - Modo edición';
+    document.getElementById('status').className = 'status';
+    document.getElementById('estadoDrone').textContent = 'En tierra';
+    document.getElementById('altitud').textContent = '0 m';
+    document.getElementById('velocidad').textContent = '0 m/s';
+    document.getElementById('bateria').textContent = '100%';
+    document.getElementById('nWaypoints').textContent = '0/5';
+    document.getElementById('distancia').textContent = '0 m';
+    document.getElementById('posX').textContent = '50';
+    document.getElementById('posY').textContent = '420';
+    document.getElementById('rumbo').textContent = 'Norte';
+    document.getElementById('wpActual').textContent = '-';
+  }
+
+  init();
+</script>
+</body>
+</html>
