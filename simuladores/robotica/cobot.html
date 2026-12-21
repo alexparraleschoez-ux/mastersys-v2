@@ -43,6 +43,98 @@
   .tarea-item.completada { background: #064e3b; }
   .tarea-item .check { color: #10b981; font-weight: 700; }
   .zona-seguridad { position: absolute; border: 2px dashed #10b981; border-radius: 50%; background: rgba(16, 185, 129, 0.1); pointer-events: none; }
+
+  /* ============================================================ */
+  /* 🎨 MODAL PERSONALIZADO (reemplaza al alert() feo)            */
+  /* ============================================================ */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.25s ease-out;
+  }
+  .modal-overlay.activo { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideIn {
+    from { opacity: 0; transform: scale(0.85) translateY(-20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-box {
+    background: #1e293b;
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 440px;
+    width: 90%;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    animation: slideIn 0.3s ease-out;
+    position: relative;
+    border: 3px solid #334155;
+  }
+  .modal-box.tipo-error { border-color: #ef4444; }
+  .modal-box.tipo-exito { border-color: #10b981; }
+  .modal-box.tipo-info { border-color: #3b82f6; }
+  .modal-box.tipo-warning { border-color: #f59e0b; }
+
+  .modal-icono {
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+  .modal-titulo {
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 0.8rem;
+    color: #f1f5f9;
+  }
+  .modal-mensaje {
+    font-size: 0.95rem;
+    text-align: center;
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+  .modal-cerrar-x {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 1.5rem;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .modal-cerrar-x:hover { background: #334155; color: #fff; }
+  .modal-btn {
+    display: block;
+    width: 100%;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: white;
+  }
+  .modal-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(0,0,0,0.3); }
+  .modal-btn.btn-error { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .modal-btn.btn-exito { background: linear-gradient(135deg, #10b981, #059669); }
+  .modal-btn.btn-info { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .modal-btn.btn-warning { background: linear-gradient(135deg, #f59e0b, #d97706); }
 </style>
 </head>
 <body>
@@ -118,11 +210,24 @@
         2. Ajusta la velocidad máxima (los cobots son lentos por seguridad: máx 250 mm/s).<br>
         3. Define la zona de seguridad: si el humano entra, el cobot se detiene.<br>
         4. Presiona "Iniciar Tarea" y observa cómo el cobot trabaja.<br>
-        5. Mueve al humano (clic en el canvas) cerca del cobot para ver la detección de seguridad.
+        5. <strong>Haz clic en el canvas</strong> para mover al humano cerca del cobot y ver la detección de seguridad.
       </div>
     </div>
   </div>
 </main>
+
+<!-- ============================================================ -->
+<!-- 🎨 MODAL PERSONALIZADO (reemplaza al alert())                -->
+<!-- ============================================================ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-cerrar-x" onclick="cerrarModal()">✕</button>
+    <div class="modal-icono" id="modalIcono">⚠️</div>
+    <div class="modal-titulo" id="modalTitulo">Título</div>
+    <div class="modal-mensaje" id="modalMensaje">Mensaje</div>
+    <button class="modal-btn" id="modalBtn" onclick="cerrarModal()">Aceptar</button>
+  </div>
+</div>
 
 <script>
   const canvas = document.getElementById('canvas');
@@ -138,6 +243,53 @@
     { nombre: 'Inspección de calidad', completada: false }
   ];
 
+  // ============================================================
+  // 🎨 FUNCIONES DEL MODAL PERSONALIZADO
+  // ============================================================
+  function mostrarModal(titulo, mensaje, tipo = 'info') {
+    const overlay = document.getElementById('modalOverlay');
+    const box = document.getElementById('modalBox');
+    const icono = document.getElementById('modalIcono');
+    const tituloEl = document.getElementById('modalTitulo');
+    const mensajeEl = document.getElementById('modalMensaje');
+    const btn = document.getElementById('modalBtn');
+
+    const configModal = {
+      error:   { icono: '⚠️', btn: 'Entendido',   btnClass: 'btn-error' },
+      exito:   { icono: '🏆', btn: '¡Genial!',     btnClass: 'btn-exito' },
+      info:    { icono: 'ℹ️', btn: 'Aceptar',      btnClass: 'btn-info' },
+      warning: { icono: '⚡', btn: 'De acuerdo',   btnClass: 'btn-warning' }
+    };
+
+    const cfg = configModal[tipo] || configModal.info;
+
+    icono.textContent = cfg.icono;
+    tituloEl.textContent = titulo;
+    mensajeEl.textContent = mensaje;
+    btn.textContent = cfg.btn;
+    btn.className = 'modal-btn ' + cfg.btnClass;
+
+    box.className = 'modal-box tipo-' + tipo;
+    overlay.classList.add('activo');
+  }
+
+  function cerrarModal() {
+    document.getElementById('modalOverlay').classList.remove('activo');
+  }
+
+  // Cerrar con click fuera del modal
+  document.getElementById('modalOverlay').addEventListener('click', (e) => {
+    if (e.target.id === 'modalOverlay') cerrarModal();
+  });
+
+  // Cerrar con tecla Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') cerrarModal();
+  });
+
+  // ============================================================
+  // 🎮 LÓGICA DEL SIMULADOR
+  // ============================================================
   function resizeCanvas() {
     const container = document.getElementById('canvasContainer');
     canvas.width = container.offsetWidth - 32;
@@ -219,25 +371,27 @@
     const dy = cobot.objetivoY - cobot.y;
     const distancia = Math.sqrt(dx * dx + dy * dy);
 
-    // Calcular distancia al humano
     const distHumano = Math.sqrt(Math.pow(humano.x - cobot.x, 2) + Math.pow(humano.y - cobot.y, 2));
     document.getElementById('distanciaHumano').textContent = distHumano.toFixed(0) + ' px';
 
-    // Verificar si el humano está en zona de seguridad
     if (distHumano < config.zonaSeguridad) {
       const fuerza = Math.max(0, (config.zonaSeguridad - distHumano) * 0.5);
       document.getElementById('fuerzaDetectada').textContent = fuerza.toFixed(1) + ' N';
-      
+
       if (fuerza > 20) {
         detenerEmergencia();
-        alert('⚠️ ¡COLISIÓN DETECTADA! El cobot se detuvo automáticamente por seguridad.');
+        // ✅ AQUÍ el cambio: modal personalizado en vez de alert()
+        mostrarModal(
+          '¡COLISIÓN DETECTADA!',
+          'El cobot se detuvo automáticamente por seguridad. El humano ingresó a la zona de trabajo. Presiona "Resetear" para reanudar.',
+          'error'
+        );
         return;
       }
-      
-      // Reducir velocidad cerca del humano
+
       const velocidadReducida = config.velocidad * (distHumano / config.zonaSeguridad);
       document.getElementById('velocidadCobot').textContent = velocidadReducida.toFixed(0) + ' mm/s';
-      
+
       if (distancia > 5) {
         cobot.x += (dx / distancia) * (velocidadReducida * 0.1);
         cobot.y += (dy / distancia) * (velocidadReducida * 0.1);
@@ -245,36 +399,39 @@
     } else {
       document.getElementById('fuerzaDetectada').textContent = '0 N';
       document.getElementById('velocidadCobot').textContent = config.velocidad + ' mm/s';
-      
+
       if (distancia > 5) {
         cobot.x += (dx / distancia) * (config.velocidad * 0.1);
         cobot.y += (dy / distancia) * (config.velocidad * 0.1);
       }
     }
 
-    // Verificar si llegó al objetivo
     if (distancia < 10 && !tareas[cobot.tareaActual].completada) {
       tareas[cobot.tareaActual].completada = true;
       tareasCompletadas++;
       document.getElementById('tareasCompletadas').textContent = tareasCompletadas + '/3';
       document.getElementById('check' + (cobot.tareaActual + 1)).textContent = '✅';
       document.querySelectorAll('.tarea-item')[cobot.tareaActual].classList.add('completada');
-      
+
       cobot.tareaActual++;
       if (cobot.tareaActual < tareas.length) {
-        // Siguiente tarea: nuevo objetivo aleatorio
         cobot.objetivoX = 150 + Math.random() * 300;
         cobot.objetivoY = 100 + Math.random() * 250;
         document.getElementById('sliderX').value = cobot.objetivoX;
         document.getElementById('sliderY').value = cobot.objetivoY;
         actualizarObjetivo();
       } else {
-        // Todas las tareas completadas
         cobot.trabajando = false;
         document.getElementById('estado').textContent = '✅ ¡Todas las tareas completadas!';
         document.getElementById('estado').className = 'estado trabajando';
         document.getElementById('btnIniciar').disabled = false;
         document.getElementById('btnDetener').disabled = true;
+        // ✅ Modal de éxito al completar todas las tareas
+        mostrarModal(
+          '🏆 ¡Misión Completada!',
+          'El cobot realizó las 3 tareas de forma segura, sin colisiones con el humano. ¡Excelente programación!',
+          'exito'
+        );
         return;
       }
     }
@@ -287,33 +444,23 @@
   function dibujar() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Fondo de fábrica
     ctx.fillStyle = '#1e293b';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    
-    // Líneas de cuadrícula
+
     ctx.strokeStyle = '#334155';
     ctx.lineWidth = 1;
     for (let i = 0; i < canvas.width; i += 50) {
-      ctx.beginPath();
-      ctx.moveTo(i, 0);
-      ctx.lineTo(i, canvas.height);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height); ctx.stroke();
     }
     for (let i = 0; i < canvas.height; i += 50) {
-      ctx.beginPath();
-      ctx.moveTo(0, i);
-      ctx.lineTo(canvas.width, i);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(canvas.width, i); ctx.stroke();
     }
 
-    // Mesa de trabajo
     ctx.fillStyle = '#475569';
     ctx.fillRect(100, 350, 400, 20);
     ctx.fillStyle = '#64748b';
     ctx.fillRect(100, 370, 400, 10);
 
-    // Objetivo
     ctx.fillStyle = '#fbbf24';
     ctx.beginPath();
     ctx.arc(cobot.objetivoX, cobot.objetivoY, 15, 0, Math.PI * 2);
@@ -326,7 +473,6 @@
     ctx.textAlign = 'center';
     ctx.fillText('OBJ', cobot.objetivoX, cobot.objetivoY + 4);
 
-    // Línea de trayectoria
     if (cobot.trabajando) {
       ctx.strokeStyle = 'rgba(16, 185, 129, 0.3)';
       ctx.lineWidth = 2;
@@ -338,7 +484,6 @@
       ctx.setLineDash([]);
     }
 
-    // Cobot (brazo robótico)
     ctx.fillStyle = '#10b981';
     ctx.beginPath();
     ctx.arc(cobot.x, cobot.y, 25, 0, Math.PI * 2);
@@ -346,8 +491,7 @@
     ctx.strokeStyle = '#059669';
     ctx.lineWidth = 3;
     ctx.stroke();
-    
-    // Brazo del cobot
+
     const angulo = Math.atan2(cobot.objetivoY - cobot.y, cobot.objetivoX - cobot.x);
     ctx.strokeStyle = '#10b981';
     ctx.lineWidth = 8;
@@ -356,17 +500,15 @@
     ctx.moveTo(cobot.x, cobot.y);
     ctx.lineTo(cobot.x + Math.cos(angulo) * 40, cobot.y + Math.sin(angulo) * 40);
     ctx.stroke();
-    
-    // Pinza
+
     ctx.fillStyle = '#fbbf24';
     ctx.fillRect(cobot.x + Math.cos(angulo) * 40 - 8, cobot.y + Math.sin(angulo) * 40 - 8, 16, 16);
-    
+
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px Arial';
     ctx.textAlign = 'center';
     ctx.fillText('COBOT', cobot.x, cobot.y + 5);
 
-    // Humano (avatar)
     ctx.fillStyle = '#3b82f6';
     ctx.beginPath();
     ctx.arc(humano.x, humano.y - 30, 15, 0, Math.PI * 2);
@@ -378,7 +520,6 @@
     ctx.textAlign = 'center';
     ctx.fillText('HUMANO', humano.x, humano.y + 35);
 
-    // Zona de seguridad (círculo alrededor del cobot)
     ctx.strokeStyle = 'rgba(16, 185, 129, 0.5)';
     ctx.lineWidth = 2;
     ctx.setLineDash([5, 5]);
@@ -387,7 +528,6 @@
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Indicador de fuerza
     const distHumano = Math.sqrt(Math.pow(humano.x - cobot.x, 2) + Math.pow(humano.y - cobot.y, 2));
     if (distHumano < config.zonaSeguridad) {
       const fuerza = Math.max(0, (config.zonaSeguridad - distHumano) * 0.5);
@@ -397,7 +537,6 @@
     }
   }
 
-  // Mover humano con clic
   canvas.addEventListener('click', (e) => {
     const rect = canvas.getBoundingClientRect();
     humano.x = e.clientX - rect.left;

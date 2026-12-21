@@ -41,6 +41,126 @@
   .problema { background: #7f1d1d; padding: 0.6rem; border-radius: 8px; margin-bottom: 0.5rem; font-size: 0.85rem; }
   .problema.resuelto { background: #064e3b; }
   .problema .icono { margin-right: 0.5rem; }
+
+  /* ============================================================ */
+  /* 🎨 MODAL PERSONALIZADO (reemplaza al alert() feo)            */
+  /* ============================================================ */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.25s ease-out;
+  }
+  .modal-overlay.activo { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideIn {
+    from { opacity: 0; transform: scale(0.85) translateY(-20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-box {
+    background: #1e293b;
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 460px;
+    width: 90%;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    animation: slideIn 0.3s ease-out;
+    position: relative;
+    border: 3px solid #334155;
+  }
+  .modal-box.tipo-error { border-color: #ef4444; }
+  .modal-box.tipo-exito { border-color: #10b981; }
+  .modal-box.tipo-info { border-color: #3b82f6; }
+  .modal-box.tipo-warning { border-color: #f59e0b; }
+  .modal-box.tipo-smart { border-color: #8b5cf6; }
+
+  .modal-icono {
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+  .modal-titulo {
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 0.8rem;
+    color: #f1f5f9;
+  }
+  .modal-contenido {
+    background: #0f172a;
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    border: 1px solid #334155;
+  }
+  .modal-fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #1e293b;
+    font-size: 0.95rem;
+  }
+  .modal-fila:last-child { border-bottom: none; }
+  .modal-fila .etiqueta { color: #94a3b8; }
+  .modal-fila .dato { font-weight: 700; font-family: monospace; font-size: 1rem; }
+  .modal-fila .dato.bueno { color: #10b981; }
+  .modal-fila .dato.malo { color: #ef4444; }
+  .modal-fila .dato.neutro { color: #fbbf24; }
+
+  .modal-mensaje {
+    font-size: 0.95rem;
+    text-align: center;
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    padding: 0.8rem;
+    border-radius: 8px;
+    background: #0f172a;
+    border-left: 4px solid #8b5cf6;
+  }
+  .modal-cerrar-x {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 1.5rem;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .modal-cerrar-x:hover { background: #334155; color: #fff; }
+  .modal-btn {
+    display: block;
+    width: 100%;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: white;
+  }
+  .modal-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(0,0,0,0.3); }
+  .modal-btn.btn-error { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .modal-btn.btn-exito { background: linear-gradient(135deg, #10b981, #059669); }
+  .modal-btn.btn-info { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .modal-btn.btn-warning { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .modal-btn.btn-smart { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
 </style>
 </head>
 <body>
@@ -142,6 +262,20 @@
   </div>
 </main>
 
+<!-- ============================================================ -->
+<!-- 🎨 MODAL PERSONALIZADO (reemplaza al alert())                -->
+<!-- ============================================================ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-cerrar-x" onclick="cerrarModal()">✕</button>
+    <div class="modal-icono" id="modalIcono">📊</div>
+    <div class="modal-titulo" id="modalTitulo">Resultados</div>
+    <div class="modal-contenido" id="modalContenido" style="display:none;"></div>
+    <div class="modal-mensaje" id="modalMensaje">Mensaje</div>
+    <button class="modal-btn" id="modalBtn" onclick="cerrarModal()">Aceptar</button>
+  </div>
+</div>
+
 <script>
   const canvas = document.getElementById('canvas');
   const ctx = canvas.getContext('2d');
@@ -200,7 +334,6 @@
     
     document.getElementById('metricaSensores').textContent = sensores.length;
     
-    // Tráfico
     if (conteo.semaforo >= 3) {
       problemas.trafico.resuelto = true;
       document.getElementById('metricaTrafico').textContent = 'Bajo ✅';
@@ -209,9 +342,9 @@
     } else {
       document.getElementById('metricaTrafico').textContent = 'Alto';
       document.getElementById('metricaTrafico').className = 'valor malo';
+      document.getElementById('prob1').classList.remove('resuelto');
     }
     
-    // Aire
     if (conteo.aire >= 2) {
       problemas.aire.resuelto = true;
       document.getElementById('metricaAire').textContent = 'Buena (PM2.5: 25) ✅';
@@ -220,9 +353,9 @@
     } else {
       document.getElementById('metricaAire').textContent = 'Mala (PM2.5: 85)';
       document.getElementById('metricaAire').className = 'valor malo';
+      document.getElementById('prob2').classList.remove('resuelto');
     }
     
-    // Basura
     if (conteo.basura >= 4) {
       problemas.basura.resuelto = true;
       document.getElementById('metricaBasura').textContent = '95% ✅';
@@ -231,9 +364,9 @@
     } else {
       document.getElementById('metricaBasura').textContent = '60%';
       document.getElementById('metricaBasura').className = 'valor neutro';
+      document.getElementById('prob3').classList.remove('resuelto');
     }
     
-    // Energía
     if (conteo.luz >= 3) {
       problemas.energia.resuelto = true;
       document.getElementById('metricaEnergia').textContent = 'Baja ✅';
@@ -242,9 +375,9 @@
     } else {
       document.getElementById('metricaEnergia').textContent = 'Alta';
       document.getElementById('metricaEnergia').className = 'valor malo';
+      document.getElementById('prob4').classList.remove('resuelto');
     }
     
-    // Seguridad
     if (conteo.camara >= 2) {
       problemas.seguridad.resuelto = true;
       document.getElementById('metricaSeguridad').textContent = 'Alta ✅';
@@ -253,12 +386,107 @@
     } else {
       document.getElementById('metricaSeguridad').textContent = 'Media';
       document.getElementById('metricaSeguridad').className = 'valor neutro';
+      document.getElementById('prob5').classList.remove('resuelto');
     }
   }
 
+  // ============================================================
+  // 🎨 MODAL PERSONALIZADO - Funciones
+  // ============================================================
+  function mostrarModal(titulo, mensaje, tipo = 'smart', datosExtra = null) {
+    const overlay = document.getElementById('modalOverlay');
+    const box = document.getElementById('modalBox');
+    const icono = document.getElementById('modalIcono');
+    const tituloEl = document.getElementById('modalTitulo');
+    const mensajeEl = document.getElementById('modalMensaje');
+    const btn = document.getElementById('modalBtn');
+    const contenido = document.getElementById('modalContenido');
+
+    const configModal = {
+      error:   { icono: '⚠️', btn: 'Entendido',   btnClass: 'btn-error' },
+      exito:   { icono: '🏆', btn: '¡Excelente!',  btnClass: 'btn-exito' },
+      info:    { icono: '📊', btn: 'Aceptar',      btnClass: 'btn-info' },
+      warning: { icono: '💪', btn: 'Seguir',       btnClass: 'btn-warning' },
+      smart:   { icono: '🏙️', btn: 'Cerrar',      btnClass: 'btn-smart' }
+    };
+
+    const cfg = configModal[tipo] || configModal.smart;
+
+    icono.textContent = cfg.icono;
+    tituloEl.textContent = titulo;
+    mensajeEl.textContent = mensaje;
+    btn.textContent = cfg.btn;
+    btn.className = 'modal-btn ' + cfg.btnClass;
+    box.className = 'modal-box tipo-' + tipo;
+
+    // Si hay datos extra (tabla de métricas), mostrarlos
+    if (datosExtra && Array.isArray(datosExtra)) {
+      contenido.style.display = 'block';
+      contenido.innerHTML = datosExtra.map(d => `
+        <div class="modal-fila">
+          <span class="etiqueta">${d.etiqueta}</span>
+          <span class="dato ${d.clase || ''}">${d.valor}</span>
+        </div>
+      `).join('');
+    } else {
+      contenido.style.display = 'none';
+    }
+
+    overlay.classList.add('activo');
+  }
+
+  function cerrarModal() {
+    document.getElementById('modalOverlay').classList.remove('activo');
+  }
+
+  // Cerrar con click fuera del modal
+  document.getElementById('modalOverlay').addEventListener('click', (e) => {
+    if (e.target.id === 'modalOverlay') cerrarModal();
+  });
+
+  // Cerrar con tecla Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') cerrarModal();
+  });
+
   function simularCiudad() {
     const resueltos = Object.values(problemas).filter(p => p.resuelto).length;
-    alert(`📊 Resultados después de 24 horas:\n\n✅ Problemas resueltos: ${resueltos}/5\n🎯 Sensores instalados: ${sensores.length}\n\n${resueltos >= 4 ? '🏆 ¡Excelente! Tu ciudad es inteligente.' : '💪 Sigue intentando. Instala más sensores estratégicamente.'}`);
+    const total = Object.keys(problemas).length;
+    const sensoresInstalados = sensores.length;
+
+    // Construir tabla de métricas para el modal
+    const datosExtra = [
+      { etiqueta: '✅ Problemas resueltos:', valor: `${resueltos}/${total}`, clase: resueltos >= 4 ? 'bueno' : 'malo' },
+      { etiqueta: '📡 Sensores instalados:', valor: `${sensoresInstalados}`, clase: sensoresInstalados > 0 ? 'bueno' : 'neutro' },
+      { etiqueta: '🚦 Semáforos inteligentes:', valor: `${sensores.filter(s => s.tipo === 'semaforo').length}`, clase: 'neutro' },
+      { etiqueta: '🌬️ Sensores de aire:', valor: `${sensores.filter(s => s.tipo === 'aire').length}`, clase: 'neutro' },
+      { etiqueta: '🗑️ Contenedores inteligentes:', valor: `${sensores.filter(s => s.tipo === 'basura').length}`, clase: 'neutro' },
+      { etiqueta: '💡 Iluminación adaptativa:', valor: `${sensores.filter(s => s.tipo === 'luz').length}`, clase: 'neutro' },
+      { etiqueta: '📹 Cámaras de seguridad:', valor: `${sensores.filter(s => s.tipo === 'camara').length}`, clase: 'neutro' }
+    ];
+
+    if (resueltos >= 4) {
+      mostrarModal(
+        '🏆 ¡Ciudad Inteligente Lograda!',
+        `Después de 24 horas de simulación, tu ciudad mejoró significativamente. Resolviste ${resueltos} de ${total} problemas con ${sensoresInstalados} sensores IoT.`,
+        'exito',
+        datosExtra
+      );
+    } else if (resueltos >= 2) {
+      mostrarModal(
+        '💪 Buen progreso, pero falta más',
+        `Tu ciudad mejoró parcialmente. Resolviste ${resueltos} de ${total} problemas. Instala más sensores estratégicamente para alcanzar el objetivo de 4/5.`,
+        'warning',
+        datosExtra
+      );
+    } else {
+      mostrarModal(
+        '📊 Resultados después de 24 horas',
+        `Aún no hay mejoras significativas. Resolviste ${resueltos} de ${total} problemas. Necesitas instalar más sensores IoT estratégicamente.`,
+        'info',
+        datosExtra
+      );
+    }
   }
 
   function resetearCiudad() {
@@ -274,11 +502,9 @@
   function dibujar() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Fondo de ciudad
     ctx.fillStyle = '#1e293b';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Calles
     ctx.strokeStyle = '#475569';
     ctx.lineWidth = 20;
     ctx.beginPath();
@@ -290,7 +516,6 @@
     ctx.lineTo(canvas.width / 2, canvas.height);
     ctx.stroke();
 
-    // Edificios
     ctx.fillStyle = '#334155';
     const edificios = [
       { x: 50, y: 50, w: 80, h: 100 },
@@ -308,7 +533,6 @@
       ctx.strokeRect(ed.x, ed.y, ed.w, ed.h);
     });
 
-    // Sensores
     sensores.forEach(s => {
       ctx.fillStyle = s.color;
       ctx.beginPath();
@@ -323,7 +547,6 @@
       ctx.fillText(s.icono, s.x, s.y + 7);
     });
 
-    // Leyenda
     ctx.fillStyle = '#fff';
     ctx.font = '14px Arial';
     ctx.textAlign = 'left';
