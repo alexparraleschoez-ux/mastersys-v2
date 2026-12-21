@@ -346,6 +346,35 @@ const SIMULADORES_DISPONIBLES = [
       color: 'linear-gradient(135deg, #3b82f6, #06b6d4)',
       tipo: 'interactivo',
       url: 'simuladores/robotica/vehiculo-autonomo.html'
+    },
+        // ============================================================
+    // 🎮 SIMULADORES ESPECÍFICOS PARA 9NO EGB (bas-09)
+    // ============================================================
+    {
+      id: 'rob-cobot',
+      modulo: 'robotica',
+      moduloNombre: 'Robótica',
+      niveles: ['bas-09', 'bas-10'],
+      trimestre: 1,
+      titulo: 'Simulador de Cobot (Robot Colaborativo)',
+      descripcion: 'Programa un cobot que trabaje junto a humanos de forma segura. ¡Evita colisiones!',
+      icono: '🤝',
+      color: 'linear-gradient(135deg, #10b981, #06b6d4)',
+      tipo: 'interactivo',
+      url: 'simuladores/robotica/cobot.html'
+    },
+    {
+      id: 'rob-smart-city',
+      modulo: 'robotica',
+      moduloNombre: 'Robótica',
+      niveles: ['bas-09', 'bas-10'],
+      trimestre: 3,
+      titulo: 'Simulador de Smart City',
+      descripcion: 'Diseña una ciudad inteligente con sensores IoT. ¡Optimiza tráfico y contaminación!',
+      icono: '🏙️',
+      color: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
+      tipo: 'interactivo',
+      url: 'simuladores/robotica/smart-city.html'
     }
 ];
 

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Smart City - Ciudad Inteligente</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+  header { background: #1e293b; padding: 0.9rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #8b5cf6; position: sticky; top: 0; z-index: 10; }
+  header h1 { color: #8b5cf6; font-size: 1.25rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  main { padding: 1.5rem; max-width: 1400px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 1.2rem; }
+  .card h3 { color: #8b5cf6; margin-bottom: 1rem; font-size: 1.05rem; }
+  .canvas-container { background: #0f172a; border-radius: 12px; padding: 1rem; position: relative; height: 600px; overflow: hidden; border: 2px solid #334155; }
+  canvas { width: 100%; height: 100%; display: block; }
+  .controles { display: flex; flex-direction: column; gap: 1rem; }
+  .sensor-btn { padding: 0.8rem; border: 2px solid #334155; border-radius: 10px; background: #0f172a; color: #e2e8f0; cursor: pointer; font-weight: 700; transition: all 0.2s; display: flex; align-items: center; gap: 0.5rem; }
+  .sensor-btn:hover { border-color: #8b5cf6; background: #1e1b4b; }
+  .sensor-btn.activo { border-color: #8b5cf6; background: #8b5cf6; color: white; }
+  .sensor-btn .icono { font-size: 1.5rem; }
+  .dashboard { background: #0f172a; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .metrica { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #334155; }
+  .metrica:last-child { border-bottom: none; }
+  .metrica .label { color: #94a3b8; font-size: 0.9rem; }
+  .metrica .valor { font-weight: 700; font-family: monospace; }
+  .metrica .valor.bueno { color: #10b981; }
+  .metrica .valor.malo { color: #ef4444; }
+  .metrica .valor.neutro { color: #fbbf24; }
+  .btn { padding: 0.7rem 1.2rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.95rem; transition: all 0.2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: #8b5cf6; color: white; }
+  .btn-success { background: #10b981; color: white; }
+  .btn-danger { background: #ef4444; color: white; }
+  .btn-group { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+  .instrucciones { background: #1e293b; border-left: 4px solid #8b5cf6; padding: 0.8rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.82rem; line-height: 1.5; color: #cbd5e1; }
+  .instrucciones strong { color: #8b5cf6; }
+  .problema { background: #7f1d1d; padding: 0.6rem; border-radius: 8px; margin-bottom: 0.5rem; font-size: 0.85rem; }
+  .problema.resuelto { background: #064e3b; }
+  .problema .icono { margin-right: 0.5rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏙️ Simulador de Smart City - Ciudad Inteligente con IoT</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>🗺️ Mapa de la Ciudad</h3>
+      <div class="canvas-container">
+        <canvas id="canvas"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📡 Sensores IoT Disponibles</h3>
+      <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 1rem;">Haz clic en un sensor y luego en el mapa para colocarlo.</p>
+      <div class="controles">
+        <button class="sensor-btn" id="btnSemaforo" onclick="seleccionarSensor('semaforo')">
+          <span class="icono">🚦</span>
+          <span>Semáforo Inteligente ($500)</span>
+        </button>
+        <button class="sensor-btn" id="btnAire" onclick="seleccionarSensor('aire')">
+          <span class="icono">🌬️</span>
+          <span>Sensor de Calidad de Aire ($200)</span>
+        </button>
+        <button class="sensor-btn" id="btnBasura" onclick="seleccionarSensor('basura')">
+          <span class="icono">🗑️</span>
+          <span>Contenedor Inteligente ($300)</span>
+        </button>
+        <button class="sensor-btn" id="btnLuz" onclick="seleccionarSensor('luz')">
+          <span class="icono">💡</span>
+          <span>Iluminación Adaptativa ($150)</span>
+        </button>
+        <button class="sensor-btn" id="btnCamara" onclick="seleccionarSensor('camara')">
+          <span class="icono">📹</span>
+          <span>Cámara de Seguridad ($400)</span>
+        </button>
+      </div>
+
+      <div class="dashboard">
+        <h3 style="margin-bottom: 0.8rem;">📊 Dashboard de la Ciudad</h3>
+        <div class="metrica">
+          <span class="label">Tráfico promedio:</span>
+          <span class="valor neutro" id="metricaTrafico">Alto</span>
+        </div>
+        <div class="metrica">
+          <span class="label">Calidad del aire:</span>
+          <span class="valor malo" id="metricaAire">Mala (PM2.5: 85)</span>
+        </div>
+        <div class="metrica">
+          <span class="label">Basura recolectada:</span>
+          <span class="valor neutro" id="metricaBasura">60%</span>
+        </div>
+        <div class="metrica">
+          <span class="label">Energía consumida:</span>
+          <span class="valor malo" id="metricaEnergia">Alta</span>
+        </div>
+        <div class="metrica">
+          <span class="label">Seguridad:</span>
+          <span class="valor neutro" id="metricaSeguridad">Media</span>
+        </div>
+        <div class="metrica">
+          <span class="label">Sensores instalados:</span>
+          <span class="valor bueno" id="metricaSensores">0</span>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 1.5rem;">🎯 Problemas a Resolver</h3>
+      <div id="listaProblemas">
+        <div class="problema" id="prob1">
+          <span class="icono">🚗</span> Tráfico congestionado en zona centro
+        </div>
+        <div class="problema" id="prob2">
+          <span class="icono">🌫️</span> Alta contaminación del aire
+        </div>
+        <div class="problema" id="prob3">
+          <span class="icono">🗑️</span> Basura acumulada en calles
+        </div>
+        <div class="problema" id="prob4">
+          <span class="icono">💡</span> Alto consumo de energía en iluminación
+        </div>
+        <div class="problema" id="prob5">
+          <span class="icono">🔒</span> Zonas con baja seguridad
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-success" onclick="simularCiudad()">▶️ Simular 24 horas</button>
+        <button class="btn btn-danger" onclick="resetearCiudad()">🔄 Resetear</button>
+      </div>
+
+      <div class="instrucciones">
+        <strong>📋 Misión:</strong> Instala sensores IoT estratégicamente para resolver los 5 problemas de la ciudad. Luego presiona "Simular 24 horas" para ver si mejoraron los indicadores. ¡Objetivo: resolver al menos 4 de 5 problemas!
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  let sensorSeleccionado = null;
+  let sensores = [];
+  let problemas = {
+    trafico: { resuelto: false, sensoresNecesarios: 3 },
+    aire: { resuelto: false, sensoresNecesarios: 2 },
+    basura: { resuelto: false, sensoresNecesarios: 4 },
+    energia: { resuelto: false, sensoresNecesarios: 3 },
+    seguridad: { resuelto: false, sensoresNecesarios: 2 }
+  };
+
+  const tiposSensor = {
+    semaforo: { icono: '🚦', color: '#fbbf24', resuelve: ['trafico'] },
+    aire: { icono: '🌬️', color: '#10b981', resuelve: ['aire'] },
+    basura: { icono: '🗑️', color: '#8b5cf6', resuelve: ['basura'] },
+    luz: { icono: '💡', color: '#f59e0b', resuelve: ['energia'] },
+    camara: { icono: '📹', color: '#3b82f6', resuelve: ['seguridad'] }
+  };
+
+  function resizeCanvas() {
+    const container = canvas.parentElement;
+    canvas.width = container.offsetWidth - 32;
+    canvas.height = container.offsetHeight - 32;
+    dibujar();
+  }
+  window.addEventListener('resize', resizeCanvas);
+
+  function seleccionarSensor(tipo) {
+    sensorSeleccionado = tipo;
+    document.querySelectorAll('.sensor-btn').forEach(btn => btn.classList.remove('activo'));
+    document.getElementById('btn' + tipo.charAt(0).toUpperCase() + tipo.slice(1)).classList.add('activo');
+  }
+
+  canvas.addEventListener('click', (e) => {
+    if (!sensorSeleccionado) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    sensores.push({
+      tipo: sensorSeleccionado,
+      x: x,
+      y: y,
+      ...tiposSensor[sensorSeleccionado]
+    });
+    
+    actualizarMetricas();
+    dibujar();
+  });
+
+  function actualizarMetricas() {
+    const conteo = { semaforo: 0, aire: 0, basura: 0, luz: 0, camara: 0 };
+    sensores.forEach(s => conteo[s.tipo]++);
+    
+    document.getElementById('metricaSensores').textContent = sensores.length;
+    
+    // Tráfico
+    if (conteo.semaforo >= 3) {
+      problemas.trafico.resuelto = true;
+      document.getElementById('metricaTrafico').textContent = 'Bajo ✅';
+      document.getElementById('metricaTrafico').className = 'valor bueno';
+      document.getElementById('prob1').classList.add('resuelto');
+    } else {
+      document.getElementById('metricaTrafico').textContent = 'Alto';
+      document.getElementById('metricaTrafico').className = 'valor malo';
+    }
+    
+    // Aire
+    if (conteo.aire >= 2) {
+      problemas.aire.resuelto = true;
+      document.getElementById('metricaAire').textContent = 'Buena (PM2.5: 25) ✅';
+      document.getElementById('metricaAire').className = 'valor bueno';
+      document.getElementById('prob2').classList.add('resuelto');
+    } else {
+      document.getElementById('metricaAire').textContent = 'Mala (PM2.5: 85)';
+      document.getElementById('metricaAire').className = 'valor malo';
+    }
+    
+    // Basura
+    if (conteo.basura >= 4) {
+      problemas.basura.resuelto = true;
+      document.getElementById('metricaBasura').textContent = '95% ✅';
+      document.getElementById('metricaBasura').className = 'valor bueno';
+      document.getElementById('prob3').classList.add('resuelto');
+    } else {
+      document.getElementById('metricaBasura').textContent = '60%';
+      document.getElementById('metricaBasura').className = 'valor neutro';
+    }
+    
+    // Energía
+    if (conteo.luz >= 3) {
+      problemas.energia.resuelto = true;
+      document.getElementById('metricaEnergia').textContent = 'Baja ✅';
+      document.getElementById('metricaEnergia').className = 'valor bueno';
+      document.getElementById('prob4').classList.add('resuelto');
+    } else {
+      document.getElementById('metricaEnergia').textContent = 'Alta';
+      document.getElementById('metricaEnergia').className = 'valor malo';
+    }
+    
+    // Seguridad
+    if (conteo.camara >= 2) {
+      problemas.seguridad.resuelto = true;
+      document.getElementById('metricaSeguridad').textContent = 'Alta ✅';
+      document.getElementById('metricaSeguridad').className = 'valor bueno';
+      document.getElementById('prob5').classList.add('resuelto');
+    } else {
+      document.getElementById('metricaSeguridad').textContent = 'Media';
+      document.getElementById('metricaSeguridad').className = 'valor neutro';
+    }
+  }
+
+  function simularCiudad() {
+    const resueltos = Object.values(problemas).filter(p => p.resuelto).length;
+    alert(`📊 Resultados después de 24 horas:\n\n✅ Problemas resueltos: ${resueltos}/5\n🎯 Sensores instalados: ${sensores.length}\n\n${resueltos >= 4 ? '🏆 ¡Excelente! Tu ciudad es inteligente.' : '💪 Sigue intentando. Instala más sensores estratégicamente.'}`);
+  }
+
+  function resetearCiudad() {
+    sensores = [];
+    Object.keys(problemas).forEach(k => problemas[k].resuelto = false);
+    document.querySelectorAll('.problema').forEach(el => el.classList.remove('resuelto'));
+    document.querySelectorAll('.sensor-btn').forEach(btn => btn.classList.remove('activo'));
+    sensorSeleccionado = null;
+    actualizarMetricas();
+    dibujar();
+  }
+
+  function dibujar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Fondo de ciudad
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Calles
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 20;
+    ctx.beginPath();
+    ctx.moveTo(0, canvas.height / 2);
+    ctx.lineTo(canvas.width, canvas.height / 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(canvas.width / 2, 0);
+    ctx.lineTo(canvas.width / 2, canvas.height);
+    ctx.stroke();
+
+    // Edificios
+    ctx.fillStyle = '#334155';
+    const edificios = [
+      { x: 50, y: 50, w: 80, h: 100 },
+      { x: 200, y: 80, w: 100, h: 120 },
+      { x: 400, y: 60, w: 90, h: 110 },
+      { x: 600, y: 70, w: 110, h: 130 },
+      { x: 100, y: 400, w: 120, h: 100 },
+      { x: 300, y: 420, w: 100, h: 90 },
+      { x: 500, y: 410, w: 130, h: 110 }
+    ];
+    edificios.forEach(ed => {
+      ctx.fillRect(ed.x, ed.y, ed.w, ed.h);
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(ed.x, ed.y, ed.w, ed.h);
+    });
+
+    // Sensores
+    sensores.forEach(s => {
+      ctx.fillStyle = s.color;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, 20, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.fillStyle = '#fff';
+      ctx.font = '20px Arial';
+      ctx.textAlign = 'center';
+      ctx.fillText(s.icono, s.x, s.y + 7);
+    });
+
+    // Leyenda
+    ctx.fillStyle = '#fff';
+    ctx.font = '14px Arial';
+    ctx.textAlign = 'left';
+    ctx.fillText('Haz clic en un sensor y luego en el mapa para instalarlo', 10, 30);
+  }
+
+  resizeCanvas();
+</script>
+</body>
+</html>
