@@ -359,6 +359,35 @@ const SIMULADORES_DISPONIBLES = [
       color: 'linear-gradient(135deg, #3b82f6, #06b6d4)',
       tipo: 'interactivo',
       url: 'simuladores/robotica/bluetooth-hc05.html'
+    },
+        // ============================================================
+    // 🎮 SIMULADORES ESPECÍFICOS PARA 7MO EGB (bas-07)
+    // ============================================================
+    {
+      id: 'rob-drone',
+      modulo: 'robotica',
+      moduloNombre: 'Robótica',
+      niveles: ['bas-07', 'bas-08', 'bas-09', 'bas-10'],
+      trimestre: 2,
+      titulo: 'Simulador de Drone',
+      descripcion: 'Programa una ruta autónoma con waypoints. ¡Vuela sin chocar!',
+      icono: '🚁',
+      color: 'linear-gradient(135deg, #06b6d4, #3b82f6)',
+      tipo: 'interactivo',
+      url: 'simuladores/robotica/drone.html'
+    },
+    {
+      id: 'rob-ia-clasificador',
+      modulo: 'robotica',
+      moduloNombre: 'Robótica',
+      niveles: ['bas-07', 'bas-08', 'bas-09', 'bas-10'],
+      trimestre: 3,
+      titulo: 'Entrenador de IA',
+      descripcion: 'Entrena un modelo de Machine Learning para clasificar imágenes.',
+      icono: '🧠',
+      color: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
+      tipo: 'interactivo',
+      url: 'simuladores/robotica/ia-clasificador.html'
     }
 ];
 
