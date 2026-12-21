@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Vehículo Autónomo - LIDAR</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+  header { background: #1e293b; padding: 0.9rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #3b82f6; position: sticky; top: 0; z-index: 10; }
+  header h1 { color: #60a5fa; font-size: 1.25rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  main { padding: 1.5rem; max-width: 1400px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 1.2rem; }
+  .card h3 { color: #60a5fa; margin-bottom: 1rem; font-size: 1.05rem; }
+  .canvas-container { background: #0f172a; border-radius: 12px; padding: 1rem; position: relative; height: 600px; overflow: hidden; border: 2px solid #334155; }
+  canvas { width: 100%; height: 100%; display: block; border-radius: 8px; }
+  .controles { display: flex; flex-direction: column; gap: 1rem; }
+  .slider-group { background: #0f172a; padding: 1rem; border-radius: 10px; }
+  .slider-group label { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 700; font-size: 0.9rem; }
+  .slider-group label span { color: #fbbf24; font-family: monospace; }
+  .slider-group input[type=range] { width: 100%; accent-color: #3b82f6; height: 8px; cursor: pointer; }
+  .btn { padding: 0.7rem 1.2rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.95rem; transition: all 0.2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: #3b82f6; color: white; }
+  .btn-success { background: #10b981; color: white; }
+  .btn-danger { background: #ef4444; color: white; }
+  .btn-warning { background: #f59e0b; color: white; }
+  .btn-group { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .info-box { background: #0f172a; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #334155; font-size: 0.85rem; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row b { color: #fbbf24; font-family: monospace; }
+  .estado { padding: 0.8rem; border-radius: 10px; text-align: center; font-weight: 700; margin-top: 1rem; font-size: 0.95rem; }
+  .estado.deteniendo { background: #7f1d1d; color: #fca5a5; }
+  .estado.avanzando { background: #064e3b; color: #6ee7b7; }
+  .estado.girando { background: #1e3a8a; color: #93c5fd; }
+  .instrucciones { background: #1e293b; border-left: 4px solid #3b82f6; padding: 0.8rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.82rem; line-height: 1.5; color: #cbd5e1; }
+  .instrucciones strong { color: #3b82f6; }
+  .log { background: #000; padding: 0.8rem; border-radius: 8px; font-family: monospace; font-size: 0.8rem; height: 150px; overflow-y: auto; margin-top: 1rem; }
+  .log-entry { margin-bottom: 0.3rem; }
+  .log-entry.info { color: #60a5fa; }
+  .log-entry.warn { color: #fbbf24; }
+  .log-entry.error { color: #ef4444; }
+  .log-entry.success { color: #10b981; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🚗 Simulador de Vehículo Autónomo - LIDAR 360°</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>🛣️ Circuito de Prueba con LIDAR</h3>
+      <div class="canvas-container">
+        <canvas id="canvas"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🎛️ Configuración del Vehículo</h3>
+      <div class="controles">
+        <div class="slider-group">
+          <label><span>📡 Distancia de Detección LIDAR</span><span id="valDist">2.0 m</span></label>
+          <input type="range" id="sliderDist" min="1" max="5" step="0.1" value="2" oninput="actualizarConfig()">
+        </div>
+        <div class="slider-group">
+          <label><span>⚡ Velocidad Máxima</span><span id="valVel">5 m/s</span></label>
+          <input type="range" id="sliderVel" min="1" max="10" step="0.5" value="5" oninput="actualizarConfig()">
+        </div>
+        <div class="slider-group">
+          <label><span>🔄 Ángulo de Giro</span><span id="valAng">45°</span></label>
+          <input type="range" id="sliderAng" min="15" max="90" step="5" value="45" oninput="actualizarConfig()">
+        </div>
+      </div>
+
+      <div class="btn-group" style="margin-top: 1rem;">
+        <button class="btn btn-success" id="btnIniciar" onclick="iniciarSimulacion()">▶️ Iniciar</button>
+        <button class="btn btn-danger" id="btnDetener" onclick="detenerSimulacion()" disabled>⏹️ Detener</button>
+        <button class="btn btn-warning" onclick="resetearSimulacion()">🔄 Resetear</button>
+      </div>
+
+      <div class="estado avanzando" id="estado">⏸️ Detenido</div>
+
+      <div class="info-box">
+        <h3 style="margin-bottom: 0.5rem;">📊 Telemetría</h3>
+        <div class="info-row"><span>Velocidad actual:</span><b id="velActual">0 m/s</b></div>
+        <div class="info-row"><span>Distancia al obstáculo:</span><b id="distObs">∞ m</b></div>
+        <div class="info-row"><span>Posición X:</span><b id="posX">0 m</b></div>
+        <div class="info-row"><span>Posición Y:</span><b id="posY">0 m</b></div>
+        <div class="info-row"><span>Colisiones:</span><b id="colisiones">0</b></div>
+        <div class="info-row"><span>Tiempo:</span><b id="tiempo">0.0 s</b></div>
+      </div>
+
+      <div class="log" id="log"></div>
+
+      <div class="instrucciones">
+        <strong>📋 Cómo funciona:</strong><br>
+        1. Configura la distancia de detección del LIDAR (1-5 metros).<br>
+        2. Ajusta la velocidad máxima del vehículo.<br>
+        3. Presiona "Iniciar" para que el auto comience a moverse.<br>
+        4. El LIDAR escanea 360° y detecta obstáculos automáticamente.<br>
+        5. El vehículo frena y gira para evitar colisiones.
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  let config = { distancia: 2, velocidad: 5, anguloGiro: 45 };
+  let auto = { x: 100, y: 300, angulo: 0, velocidad: 0 };
+  let obstaculos = [];
+  let simulacionActiva = false;
+  let colisiones = 0;
+  let tiempoInicio = 0;
+  let animFrame;
+  let trayectoria = [];
+
+  const obstaculosInit = [
+    { x: 400, y: 200, w: 60, h: 80, tipo: '🏢', nombre: 'edificio' },
+    { x: 600, y: 350, w: 50, h: 50, tipo: '🚧', nombre: 'cono' },
+    { x: 300, y: 450, w: 80, h: 40, tipo: '🚫', nombre: 'barrera' },
+    { x: 700, y: 150, w: 40, h: 100, tipo: '📡', nombre: 'poste' },
+    { x: 500, y: 500, w: 70, h: 60, tipo: '🚗', nombre: 'vehículo' }
+  ];
+
+  function resizeCanvas() {
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+    if (!simulacionActiva) dibujar();
+  }
+  window.addEventListener('resize', resizeCanvas);
+
+  function actualizarConfig() {
+    config.distancia = parseFloat(document.getElementById('sliderDist').value);
+    config.velocidad = parseFloat(document.getElementById('sliderVel').value);
+    config.anguloGiro = parseInt(document.getElementById('sliderAng').value);
+    document.getElementById('valDist').textContent = config.distancia.toFixed(1) + ' m';
+    document.getElementById('valVel').textContent = config.velocidad.toFixed(1) + ' m/s';
+    document.getElementById('valAng').textContent = config.anguloGiro + '°';
+  }
+
+  function iniciarSimulacion() {
+    if (simulacionActiva) return;
+    simulacionActiva = true;
+    tiempoInicio = Date.now();
+    obstaculos = obstaculosInit.map(o => ({ ...o }));
+    document.getElementById('btnIniciar').disabled = true;
+    document.getElementById('btnDetener').disabled = false;
+    log('🚗 Simulación iniciada', 'success');
+    loop();
+  }
+
+  function detenerSimulacion() {
+    simulacionActiva = false;
+    cancelAnimationFrame(animFrame);
+    document.getElementById('btnIniciar').disabled = false;
+    document.getElementById('btnDetener').disabled = true;
+    document.getElementById('estado').textContent = '⏸️ Detenido';
+    document.getElementById('estado').className = 'estado';
+    log('⏹️ Simulación detenida', 'warn');
+  }
+
+  function resetearSimulacion() {
+    detenerSimulacion();
+    auto = { x: 100, y: 300, angulo: 0, velocidad: 0 };
+    colisiones = 0;
+    trayectoria = [];
+    document.getElementById('colisiones').textContent = '0';
+    document.getElementById('velActual').textContent = '0 m/s';
+    document.getElementById('distObs').textContent = '∞ m';
+    document.getElementById('posX').textContent = '0 m';
+    document.getElementById('posY').textContent = '0 m';
+    document.getElementById('tiempo').textContent = '0.0 s';
+    document.getElementById('log').innerHTML = '';
+    dibujar();
+  }
+
+  function log(msg, tipo) {
+    const logEl = document.getElementById('log');
+    const entry = document.createElement('div');
+    entry.className = 'log-entry ' + tipo;
+    const time = simulacionActiva ? ((Date.now() - tiempoInicio) / 1000).toFixed(1) : '0.0';
+    entry.textContent = `[${time}s] ${msg}`;
+    logEl.appendChild(entry);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function detectarObstaculo() {
+    const radarLength = config.distancia * 50;
+    const rad = auto.angulo * Math.PI / 180;
+    const endX = auto.x + Math.cos(rad) * radarLength;
+    const endY = auto.y + Math.sin(rad) * radarLength;
+
+    let obstaculoMasCercano = null;
+    let distanciaMinima = Infinity;
+
+    for (let obs of obstaculos) {
+      if (lineIntersectsRect(auto.x, auto.y, endX, endY, obs.x, obs.y, obs.w, obs.h)) {
+        const dist = Math.sqrt(Math.pow(obs.x + obs.w/2 - auto.x, 2) + Math.pow(obs.y + obs.h/2 - auto.y, 2)) / 50;
+        if (dist < distanciaMinima) {
+          distanciaMinima = dist;
+          obstaculoMasCercano = obs;
+        }
+      }
+    }
+
+    if (obstaculoMasCercano) {
+      return { detectado: true, distancia: distanciaMinima, obstaculo: obstaculoMasCercano };
+    }
+    return { detectado: false, distancia: Infinity };
+  }
+
+  function lineIntersectsRect(x1, y1, x2, y2, rx, ry, rw, rh) {
+    const left = lineLine(x1, y1, x2, y2, rx, ry, rx, ry + rh);
+    const right = lineLine(x1, y1, x2, y2, rx + rw, ry, rx + rw, ry + rh);
+    const top = lineLine(x1, y1, x2, y2, rx, ry, rx + rw, ry);
+    const bottom = lineLine(x1, y1, x2, y2, rx, ry + rh, rx + rw, ry + rh);
+    return left || right || top || bottom;
+  }
+
+  function lineLine(x1, y1, x2, y2, x3, y3, x4, y4) {
+    const uA = ((x4 - x3) * (y1 - y3) - (y4 - y3) * (x1 - x3)) / ((y4 - y3) * (x2 - x1) - (x4 - x3) * (y2 - y1));
+    const uB = ((x2 - x1) * (y1 - y3) - (y2 - y1) * (x1 - x3)) / ((y4 - y3) * (x2 - x1) - (x4 - x3) * (y2 - y1));
+    return uA >= 0 && uA <= 1 && uB >= 0 && uB <= 1;
+  }
+
+  function loop() {
+    if (!simulacionActiva) return;
+
+    const deteccion = detectarObstaculo();
+    document.getElementById('distObs').textContent = deteccion.distancia === Infinity ? '∞ m' : deteccion.distancia.toFixed(2) + ' m';
+
+    if (deteccion.detectado && deteccion.distancia < config.distancia) {
+      auto.velocidad = 0;
+      document.getElementById('estado').textContent = '🛑 FRENANDO - Obstáculo detectado';
+      document.getElementById('estado').className = 'estado deteniendo';
+      log(`⚠️ ${deteccion.obstaculo.nombre} a ${deteccion.distancia.toFixed(2)}m - Frenando`, 'warn');
+
+      setTimeout(() => {
+        if (!simulacionActiva) return;
+        const giro = Math.random() > 0.5 ? config.anguloGiro : -config.anguloGiro;
+        auto.angulo += giro;
+        document.getElementById('estado').textContent = '🔄 GIRANDO - Evadiendo obstáculo';
+        document.getElementById('estado').className = 'estado girando';
+        log(`🔄 Girando ${giro}° para evadir ${deteccion.obstaculo.nombre}`, 'info');
+
+        setTimeout(() => {
+          if (!simulacionActiva) return;
+          auto.velocidad = config.velocidad;
+          document.getElementById('estado').textContent = '▶️ AVANZANDO';
+          document.getElementById('estado').className = 'estado avanzando';
+          log('✅ Obstáculo evadido - Reanudando', 'success');
+        }, 1000);
+      }, 500);
+    } else {
+      auto.velocidad = config.velocidad;
+      document.getElementById('estado').textContent = '▶️ AVANZANDO';
+      document.getElementById('estado').className = 'estado avanzando';
+    }
+
+    const rad = auto.angulo * Math.PI / 180;
+    const prevX = auto.x;
+    const prevY = auto.y;
+    auto.x += Math.cos(rad) * auto.velocidad * 0.5;
+    auto.y += Math.sin(rad) * auto.velocidad * 0.5;
+
+    trayectoria.push({ x: prevX, y: prevY });
+    if (trayectoria.length > 100) trayectoria.shift();
+
+    document.getElementById('velActual').textContent = auto.velocidad.toFixed(1) + ' m/s';
+    document.getElementById('posX').textContent = (auto.x / 50).toFixed(1) + ' m';
+    document.getElementById('posY').textContent = (auto.y / 50).toFixed(1) + ' m';
+    document.getElementById('tiempo').textContent = ((Date.now() - tiempoInicio) / 1000).toFixed(1) + ' s';
+
+    for (let obs of obstaculos) {
+      if (auto.x > obs.x && auto.x < obs.x + obs.w && auto.y > obs.y && auto.y < obs.y + obs.h) {
+        colisiones++;
+        document.getElementById('colisiones').textContent = colisiones;
+        log(`💥 COLISIÓN con ${obs.nombre}!`, 'error');
+        auto.x = prevX;
+        auto.y = prevY;
+        auto.angulo += 90;
+        auto.velocidad = 0;
+      }
+    }
+
+    if (auto.x > canvas.width || auto.x < 0 || auto.y > canvas.height || auto.y < 0) {
+      auto.x = 100;
+      auto.y = 300;
+      auto.angulo = 0;
+      log('🔄 Auto reiniciado (fuera de límites)', 'warn');
+    }
+
+    dibujar();
+    animFrame = requestAnimationFrame(loop);
+  }
+
+  function dibujar() {
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Grid
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1;
+    for (let i = 0; i < canvas.width; i += 50) {
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i, canvas.height);
+      ctx.stroke();
+    }
+    for (let i = 0; i < canvas.height; i += 50) {
+      ctx.beginPath();
+      ctx.moveTo(0, i);
+      ctx.lineTo(canvas.width, i);
+      ctx.stroke();
+    }
+
+    // Trayectoria
+    if (trayectoria.length > 1) {
+      ctx.strokeStyle = 'rgba(59, 130, 246, 0.3)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(trayectoria[0].x, trayectoria[0].y);
+      for (let i = 1; i < trayectoria.length; i++) {
+        ctx.lineTo(trayectoria[i].x, trayectoria[i].y);
+      }
+      ctx.stroke();
+    }
+
+    // Obstáculos
+    for (let obs of obstaculos) {
+      ctx.fillStyle = '#7f1d1d';
+      ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(obs.x, obs.y, obs.w, obs.h);
+      ctx.fillStyle = '#fff';
+      ctx.font = '24px Arial';
+      ctx.fillText(obs.tipo, obs.x + obs.w/2 - 12, obs.y + obs.h/2 + 8);
+    }
+
+    // LIDAR 360°
+    const radarLength = config.distancia * 50;
+    for (let i = 0; i < 360; i += 15) {
+      const rad = i * Math.PI / 180;
+      const endX = auto.x + Math.cos(rad) * radarLength;
+      const endY = auto.y + Math.sin(rad) * radarLength;
+      
+      ctx.strokeStyle = i % 90 === 0 ? 'rgba(59, 130, 246, 0.6)' : 'rgba(59, 130, 246, 0.2)';
+      ctx.lineWidth = i % 90 === 0 ? 2 : 1;
+      ctx.beginPath();
+      ctx.moveTo(auto.x, auto.y);
+      ctx.lineTo(endX, endY);
+      ctx.stroke();
+    }
+
+    // Auto
+    ctx.save();
+    ctx.translate(auto.x, auto.y);
+    ctx.rotate(auto.angulo * Math.PI / 180);
+    
+    // Cuerpo del auto
+    ctx.fillStyle = '#3b82f6';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 30, 20, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#60a5fa';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    
+    // Dirección (flecha)
+    ctx.fillStyle = '#fbbf24';
+    ctx.beginPath();
+    ctx.moveTo(25, 0);
+    ctx.lineTo(15, -8);
+    ctx.lineTo(15, 8);
+    ctx.closePath();
+    ctx.fill();
+    
+    ctx.restore();
+
+    // Etiqueta del auto
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 12px Arial';
+    ctx.fillText('AUTO', auto.x - 15, auto.y - 30);
+  }
+
+  resizeCanvas();
+  actualizarConfig();
+  dibujar();
+</script>
+</body>
+</html>

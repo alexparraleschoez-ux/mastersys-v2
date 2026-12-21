@@ -388,6 +388,35 @@ const SIMULADORES_DISPONIBLES = [
       color: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
       tipo: 'interactivo',
       url: 'simuladores/robotica/ia-clasificador.html'
+    },
+        // ============================================================
+    // 🎮 SIMULADORES ESPECÍFICOS PARA 8VO EGB (bas-08)
+    // ============================================================
+    {
+      id: 'rob-brazo-industrial',
+      modulo: 'robotica',
+      moduloNombre: 'Robótica',
+      niveles: ['bas-08', 'bas-09', 'bas-10'],
+      trimestre: 1,
+      titulo: 'Simulador de Brazo Robótico Industrial',
+      descripcion: 'Controla un brazo de 3 DOF con cinemática inversa. ¡Lleva la pinza a la posición exacta!',
+      icono: '🦾',
+      color: 'linear-gradient(135deg, #f59e0b, #ef4444)',
+      tipo: 'interactivo',
+      url: 'simuladores/robotica/brazo-industrial.html'
+    },
+    {
+      id: 'rob-vehiculo-autonomo',
+      modulo: 'robotica',
+      moduloNombre: 'Robótica',
+      niveles: ['bas-08', 'bas-09', 'bas-10'],
+      trimestre: 2,
+      titulo: 'Simulador de Vehículo Autónomo',
+      descripcion: 'Programa un auto con LIDAR que evita obstáculos. ¡Completa el circuito sin chocar!',
+      icono: '🚗',
+      color: 'linear-gradient(135deg, #3b82f6, #06b6d4)',
+      tipo: 'interactivo',
+      url: 'simuladores/robotica/vehiculo-autonomo.html'
     }
 ];
 

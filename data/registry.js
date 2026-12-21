@@ -1,6 +1,6 @@
 // ============================================================
 // REGISTRY.JS — Registro central de contenido
-// Incluye módulos legacy (BTI) + Robótica (bas-02 a bas-07)
+// Incluye módulos legacy (BTI) + Robótica (bas-02 a bas-08)
 // ============================================================
 
 // ---------- IMPORTS LEGACY (BTI) ----------
@@ -66,6 +66,7 @@ import { robotica_bas_04 } from './contenido/robotica/bas-04.js';
 import { robotica_bas_05 } from './contenido/robotica/bas-05.js';
 import { robotica_bas_06 } from './contenido/robotica/bas-06.js';
 import { robotica_bas_07 } from './contenido/robotica/bas-07.js';
+import { robotica_bas_08 } from './contenido/robotica/bas-08.js';
 
 // ============================================================
 // 🔄 NORMALIZADOR DE PROYECTOS ROBÓTICA (formato MIXTO)
@@ -230,7 +231,7 @@ export const CONTENT_REGISTRY = {
   },
 
   // ============================================================
-  // 🤖 ROBÓTICA — bas-02 a bas-07 (formato proyectos MIXTO)
+  // 🤖 ROBÓTICA — bas-02 a bas-08 (formato proyectos MIXTO)
   // ============================================================
   "robotica": {
     "bas-02": agruparRoboticaPorTrimestre(robotica_bas_02, 'bas-02'),
@@ -239,8 +240,8 @@ export const CONTENT_REGISTRY = {
     "bas-05": agruparRoboticaPorTrimestre(robotica_bas_05, 'bas-05'),
     "bas-06": agruparRoboticaPorTrimestre(robotica_bas_06, 'bas-06'),
     "bas-07": agruparRoboticaPorTrimestre(robotica_bas_07, 'bas-07'),
+    "bas-08": agruparRoboticaPorTrimestre(robotica_bas_08, 'bas-08'),
     // Placeholders para futuros grados
-    "bas-08": {},
     "bas-09": {},
     "bas-10": {},
     "1ero": {},

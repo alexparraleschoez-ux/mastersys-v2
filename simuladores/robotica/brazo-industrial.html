@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Brazo Robótico Industrial - Cinemática</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+  header { background: #1e293b; padding: 0.9rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #f59e0b; position: sticky; top: 0; z-index: 10; }
+  header h1 { color: #f59e0b; font-size: 1.25rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  main { padding: 1.5rem; max-width: 1400px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 1.2rem; }
+  .card h3 { color: #f59e0b; margin-bottom: 1rem; font-size: 1.05rem; }
+  .canvas-container { background: #0f172a; border-radius: 12px; padding: 1rem; position: relative; height: 500px; overflow: hidden; border: 2px solid #334155; }
+  canvas { width: 100%; height: 100%; display: block; }
+  .controles { display: flex; flex-direction: column; gap: 1rem; }
+  .slider-group { background: #0f172a; padding: 1rem; border-radius: 10px; }
+  .slider-group label { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 700; font-size: 0.9rem; }
+  .slider-group label span { color: #fbbf24; font-family: monospace; }
+  .slider-group input[type=range] { width: 100%; accent-color: #f59e0b; height: 8px; cursor: pointer; }
+  .info-box { background: #0f172a; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #334155; font-size: 0.85rem; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row b { color: #fbbf24; font-family: monospace; }
+  .btn { padding: 0.7rem 1.2rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.95rem; transition: all 0.2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: #f59e0b; color: white; }
+  .btn-success { background: #10b981; color: white; }
+  .btn-danger { background: #ef4444; color: white; }
+  .btn-info { background: #3b82f6; color: white; }
+  .btn-group { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+  .secuencia { background: #0f172a; padding: 1rem; border-radius: 10px; margin-top: 1rem; max-height: 200px; overflow-y: auto; }
+  .secuencia-item { background: #1e293b; padding: 0.5rem; border-radius: 6px; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; }
+  .secuencia-item .num { color: #fbbf24; font-weight: 700; margin-right: 0.5rem; }
+  .secuencia-item .btn-small { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
+  .instrucciones { background: #1e293b; border-left: 4px solid #f59e0b; padding: 0.8rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.82rem; line-height: 1.5; color: #cbd5e1; }
+  .instrucciones strong { color: #f59e0b; }
+  .modo { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+  .modo-btn { flex: 1; padding: 0.6rem; border: 2px solid #334155; border-radius: 8px; background: #0f172a; color: #e2e8f0; cursor: pointer; font-weight: 700; transition: all 0.2s; }
+  .modo-btn.active { border-color: #f59e0b; background: #f59e0b; color: #0f172a; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🦾 Simulador de Brazo Robótico Industrial - Cinemática 3 DOF</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>🎨 Visualización del Brazo (3 Segmentos)</h3>
+      <div class="canvas-container">
+        <canvas id="canvas"></canvas>
+      </div>
+      <div class="info-box">
+        <div class="info-row"><span>Posición X (pinza):</span><b id="posX">0 cm</b></div>
+        <div class="info-row"><span>Posición Y (pinza):</span><b id="posY">0 cm</b></div>
+        <div class="info-row"><span>Ángulo Base (θ1):</span><b id="ang1">0°</b></div>
+        <div class="info-row"><span>Ángulo Hombro (θ2):</span><b id="ang2">45°</b></div>
+        <div class="info-row"><span>Ángulo Codo (θ3):</span><b id="ang3">-45°</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🎛️ Controles</h3>
+      <div class="modo">
+        <button class="modo-btn active" id="modoManual" onclick="setModo('manual')">🎮 Manual</button>
+        <button class="modo-btn" id="modoPrograma" onclick="setModo('programa')">💻 Programar</button>
+      </div>
+
+      <div id="controlesManuales">
+        <div class="controles">
+          <div class="slider-group">
+            <label><span>🔄 Base (θ1)</span><span id="val1">0°</span></label>
+            <input type="range" id="slider1" min="-90" max="90" value="0" oninput="actualizarAngulos()">
+          </div>
+          <div class="slider-group">
+            <label><span>💪 Hombro (θ2)</span><span id="val2">45°</span></label>
+            <input type="range" id="slider2" min="-45" max="90" value="45" oninput="actualizarAngulos()">
+          </div>
+          <div class="slider-group">
+            <label><span>🦾 Codo (θ3)</span><span id="val3">-45°</span></label>
+            <input type="range" id="slider3" min="-90" max="45" value="-45" oninput="actualizarAngulos()">
+          </div>
+        </div>
+      </div>
+
+      <div id="controlesPrograma" style="display:none;">
+        <div class="btn-group">
+          <button class="btn btn-success" onclick="agregarPosicion()">➕ Agregar Posición Actual</button>
+          <button class="btn btn-primary" onclick="ejecutarSecuencia()">▶️ Ejecutar Secuencia</button>
+          <button class="btn btn-danger" onclick="limpiarSecuencia()">🗑️ Limpiar</button>
+        </div>
+        <div class="secuencia" id="secuencia">
+          <p style="color: #94a3b8; text-align: center;">No hay posiciones en la secuencia</p>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-info" onclick="cargarEjemplo()">📋 Cargar Ejemplo</button>
+        <button class="btn btn-primary" onclick="resetearBrazo()">🔄 Resetear</button>
+      </div>
+
+      <div class="instrucciones">
+        <strong>📋 Modo Manual:</strong> Mueve los 3 sliders para controlar cada articulación (Base, Hombro, Codo). Observa cómo la pinza se mueve en el espacio (cinemática directa).<br><br>
+        <strong>💻 Modo Programar:</strong> Coloca el brazo en una posición, presiona "Agregar Posición" para guardarla. Repite para crear una secuencia de movimientos. Luego presiona "Ejecutar Secuencia" para ver el movimiento automático.
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  let angulos = { base: 0, hombro: 45, codo: -45 };
+  let modo = 'manual';
+  let secuencia = [];
+  let ejecutando = false;
+  const L1 = 100, L2 = 80, L3 = 60;
+
+  function resizeCanvas() {
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+    dibujar();
+  }
+  window.addEventListener('resize', resizeCanvas);
+
+  function setModo(m) {
+    modo = m;
+    document.getElementById('modoManual').classList.toggle('active', m === 'manual');
+    document.getElementById('modoPrograma').classList.toggle('active', m === 'programa');
+    document.getElementById('controlesManuales').style.display = m === 'manual' ? 'block' : 'none';
+    document.getElementById('controlesPrograma').style.display = m === 'programa' ? 'block' : 'none';
+  }
+
+  function actualizarAngulos() {
+    angulos.base = parseInt(document.getElementById('slider1').value);
+    angulos.hombro = parseInt(document.getElementById('slider2').value);
+    angulos.codo = parseInt(document.getElementById('slider3').value);
+    document.getElementById('val1').textContent = angulos.base + '°';
+    document.getElementById('val2').textContent = angulos.hombro + '°';
+    document.getElementById('val3').textContent = angulos.codo + '°';
+    dibujar();
+    calcularPosicion();
+  }
+
+  function calcularPosicion() {
+    const cx = canvas.width / 2;
+    const cy = canvas.height - 80;
+    const scale = 1.8;
+    
+    const rad1 = angulos.base * Math.PI / 180;
+    const rad2 = (angulos.base + angulos.hombro) * Math.PI / 180;
+    const rad3 = (angulos.base + angulos.hombro + angulos.codo) * Math.PI / 180;
+    
+    const x1 = cx + L1 * Math.cos(rad1) * scale;
+    const y1 = cy - L1 * Math.sin(rad1) * scale;
+    const x2 = x1 + L2 * Math.cos(rad2) * scale;
+    const y2 = y1 - L2 * Math.sin(rad2) * scale;
+    const x3 = x2 + L3 * Math.cos(rad3) * scale;
+    const y3 = y2 - L3 * Math.sin(rad3) * scale;
+    
+    const posX = ((x3 - cx) / scale / 10).toFixed(1);
+    const posY = (-(y3 - cy) / scale / 10).toFixed(1);
+    
+    document.getElementById('posX').textContent = posX + ' cm';
+    document.getElementById('posY').textContent = posY + ' cm';
+    document.getElementById('ang1').textContent = angulos.base + '°';
+    document.getElementById('ang2').textContent = angulos.hombro + '°';
+    document.getElementById('ang3').textContent = angulos.codo + '°';
+  }
+
+  function dibujar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    const cx = canvas.width / 2;
+    const cy = canvas.height - 80;
+    const scale = 1.8;
+
+    // Grid de coordenadas
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1;
+    for (let i = 0; i < canvas.width; i += 50) {
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i, canvas.height);
+      ctx.stroke();
+    }
+    for (let i = 0; i < canvas.height; i += 50) {
+      ctx.beginPath();
+      ctx.moveTo(0, i);
+      ctx.lineTo(canvas.width, i);
+      ctx.stroke();
+    }
+
+    // Base del robot
+    ctx.fillStyle = '#475569';
+    ctx.fillRect(cx - 50, cy - 10, 100, 20);
+    ctx.fillStyle = '#64748b';
+    ctx.fillRect(cx - 40, cy - 30, 80, 20);
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillRect(cx - 30, cy - 50, 60, 20);
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 14px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText('BASE', cx, cy + 25);
+
+    // Brazo 1 (Base - Naranja)
+    const rad1 = angulos.base * Math.PI / 180;
+    const x1 = cx + L1 * Math.cos(rad1) * scale;
+    const y1 = cy - L1 * Math.sin(rad1) * scale;
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 24;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 50);
+    ctx.lineTo(x1, y1);
+    ctx.stroke();
+
+    // Articulación 1 (Hombro - Rojo)
+    ctx.fillStyle = '#ef4444';
+    ctx.beginPath();
+    ctx.arc(x1, y1, 18, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 12px Arial';
+    ctx.fillText('θ1', x1 + 25, y1);
+
+    // Brazo 2 (Hombro - Azul)
+    const rad2 = (angulos.base + angulos.hombro) * Math.PI / 180;
+    const x2 = x1 + L2 * Math.cos(rad2) * scale;
+    const y2 = y1 - L2 * Math.sin(rad2) * scale;
+    ctx.strokeStyle = '#3b82f6';
+    ctx.lineWidth = 20;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+
+    // Articulación 2 (Codo - Verde)
+    ctx.fillStyle = '#10b981';
+    ctx.beginPath();
+    ctx.arc(x2, y2, 15, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 12px Arial';
+    ctx.fillText('θ2', x2 + 20, y2);
+
+    // Brazo 3 (Codo - Morado)
+    const rad3 = (angulos.base + angulos.hombro + angulos.codo) * Math.PI / 180;
+    const x3 = x2 + L3 * Math.cos(rad3) * scale;
+    const y3 = y2 - L3 * Math.sin(rad3) * scale;
+    ctx.strokeStyle = '#8b5cf6';
+    ctx.lineWidth = 16;
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x3, y3);
+    ctx.stroke();
+
+    // Pinza (Roja)
+    ctx.fillStyle = '#ef4444';
+    ctx.beginPath();
+    ctx.arc(x3, y3, 12, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    
+    // Dedos de la pinza
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillRect(x3 - 10, y3 - 25, 6, 20);
+    ctx.fillRect(x3 + 4, y3 - 25, 6, 20);
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 12px Arial';
+    ctx.fillText('θ3', x3 + 20, y3);
+
+    // Etiquetas de segmentos
+    ctx.fillStyle = '#f59e0b';
+    ctx.font = 'bold 14px Arial';
+    ctx.fillText('Segmento 1', (cx + x1) / 2, (cy + y1) / 2 - 15);
+    ctx.fillStyle = '#3b82f6';
+    ctx.fillText('Segmento 2', (x1 + x2) / 2, (y1 + y2) / 2 - 15);
+    ctx.fillStyle = '#8b5cf6';
+    ctx.fillText('Segmento 3', (x2 + x3) / 2, (y2 + y3) / 2 - 15);
+
+    // Coordenadas de la pinza
+    ctx.fillStyle = '#10b981';
+    ctx.font = 'bold 13px Arial';
+    const posX = ((x3 - cx) / scale / 10).toFixed(1);
+    const posY = (-(y3 - cy) / scale / 10).toFixed(1);
+    ctx.fillText(`Pinza: (${posX}, ${posY}) cm`, cx, 30);
+  }
+
+  function agregarPosicion() {
+    secuencia.push({ ...angulos });
+    renderSecuencia();
+  }
+
+  function renderSecuencia() {
+    const cont = document.getElementById('secuencia');
+    if (secuencia.length === 0) {
+      cont.innerHTML = '<p style="color: #94a3b8; text-align: center;">No hay posiciones en la secuencia</p>';
+      return;
+    }
+    cont.innerHTML = secuencia.map((pos, i) => `
+      <div class="secuencia-item">
+        <span><span class="num">${i + 1}.</span> Base: ${pos.base}°, Hombro: ${pos.hombro}°, Codo: ${pos.codo}°</span>
+        <button class="btn btn-danger btn-small" onclick="eliminarPosicion(${i})">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function eliminarPosicion(i) {
+    secuencia.splice(i, 1);
+    renderSecuencia();
+  }
+
+  function limpiarSecuencia() {
+    secuencia = [];
+    renderSecuencia();
+  }
+
+  async function ejecutarSecuencia() {
+    if (secuencia.length === 0 || ejecutando) return;
+    ejecutando = true;
+    for (let pos of secuencia) {
+      await animarBrazo(pos);
+      await esperar(500);
+    }
+    ejecutando = false;
+  }
+
+  function animarBrazo(target) {
+    return new Promise(resolve => {
+      const start = { ...angulos };
+      const duration = 1000;
+      const startTime = Date.now();
+      function animate() {
+        const elapsed = Date.now() - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        angulos.base = start.base + (target.base - start.base) * progress;
+        angulos.hombro = start.hombro + (target.hombro - start.hombro) * progress;
+        angulos.codo = start.codo + (target.codo - start.codo) * progress;
+        document.getElementById('slider1').value = angulos.base;
+        document.getElementById('slider2').value = angulos.hombro;
+        document.getElementById('slider3').value = angulos.codo;
+        actualizarAngulos();
+        if (progress < 1) requestAnimationFrame(animate);
+        else resolve();
+      }
+      animate();
+    });
+  }
+
+  function esperar(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  function cargarEjemplo() {
+    secuencia = [
+      { base: 0, hombro: 45, codo: -45 },
+      { base: 30, hombro: 60, codo: -30 },
+      { base: -30, hombro: 30, codo: -60 },
+      { base: 0, hombro: 45, codo: -45 }
+    ];
+    renderSecuencia();
+    alert('✅ Secuencia de ejemplo cargada (4 posiciones). Presiona "Ejecutar Secuencia" para ver el movimiento.');
+  }
+
+  function resetearBrazo() {
+    angulos = { base: 0, hombro: 45, codo: -45 };
+    document.getElementById('slider1').value = 0;
+    document.getElementById('slider2').value = 45;
+    document.getElementById('slider3').value = -45;
+    actualizarAngulos();
+  }
+
+  resizeCanvas();
+  actualizarAngulos();
+</script>
+</body>
+</html>
