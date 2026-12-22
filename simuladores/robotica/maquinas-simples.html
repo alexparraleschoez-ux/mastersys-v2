@@ -12,41 +12,61 @@
   .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 1rem; }
   main { flex: 1; padding: 2rem; max-width: 1400px; margin: 0 auto; width: 100%; }
   .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-  .tab { padding: 0.8rem 1.5rem; border: 3px solid #e2e8f0; border-radius: 12px; background: white; cursor: pointer; font-weight: 700; transition: all 0.3s; }
+  .tab { padding: 0.8rem 1.5rem; border: 3px solid #e2e8f0; border-radius: 12px; background: white; cursor: pointer; font-weight: 700; transition: all 0.3s; font-size: 1rem; }
   .tab:hover { border-color: #8b5cf6; }
   .tab.activo { border-color: #8b5cf6; background: #8b5cf6; color: white; }
   .simulador-container { background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: none; }
   .simulador-container.activo { display: block; }
   .simulador-container h3 { color: #1e293b; margin-bottom: 1rem; font-size: 1.3rem; }
-  .area-simulacion { background: #f8fafc; border: 3px solid #e2e8f0; border-radius: 12px; padding: 2rem; min-height: 400px; position: relative; display: flex; align-items: center; justify-content: center; }
-  .engranaje { width: 100px; height: 100px; border: 8px solid #f59e0b; border-radius: 50%; position: relative; display: inline-block; margin: 0 20px; }
+  .area-simulacion { background: #f8fafc; border: 3px solid #e2e8f0; border-radius: 12px; padding: 2rem; min-height: 400px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  
+  /* ENGRANAJES */
+  .engranaje { width: 100px; height: 100px; border: 8px solid #f59e0b; border-radius: 50%; position: relative; display: inline-block; margin: 0 30px; background: rgba(245, 158, 11, 0.1); }
   .engranaje::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; background: #1e293b; border-radius: 50%; }
-  .engranaje.diente { border-style: dashed; }
-  .engranaje.grande { width: 150px; height: 150px; }
+  .engranaje.dientes::after { content: '⚙️'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 4rem; }
+  .engranaje.grande { width: 140px; height: 140px; }
+  .engranaje.grande::after { font-size: 5.5rem; }
   .engranaje.girando { animation: girar 2s linear infinite; }
-  .engranaje.girando-reverso { animation: girarReverso 2s linear infinite; }
+  .engranaje.girando-reverso { animation: girarReverso 1s linear infinite; }
   @keyframes girar { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   @keyframes girarReverso { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-  .polea { width: 80px; height: 80px; border: 6px solid #3b82f6; border-radius: 50%; position: relative; display: inline-block; margin: 0 50px; }
+  
+  /* POLEAS */
+  .polea-container { display: flex; align-items: center; gap: 80px; position: relative; }
+  .polea { width: 80px; height: 80px; border: 6px solid #3b82f6; border-radius: 50%; position: relative; background: rgba(59, 130, 246, 0.1); display: flex; align-items: center; justify-content: center; }
   .polea::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 15px; height: 15px; background: #1e293b; border-radius: 50%; }
+  .polea::after { content: '🔵'; position: absolute; font-size: 2rem; }
+  .polea.grande { width: 100px; height: 100px; }
+  .polea.grande::after { font-size: 2.5rem; }
   .polea.girando { animation: girar 1.5s linear infinite; }
-  .cuerda { position: absolute; height: 4px; background: #64748b; top: 50%; }
+  .correa { position: absolute; top: 50%; left: 80px; right: 80px; height: 6px; background: #64748b; transform: translateY(-50%); }
+  .correa::before { content: ''; position: absolute; top: -3px; left: 0; right: 0; height: 12px; background: repeating-linear-gradient(90deg, #64748b 0, #64748b 10px, transparent 10px, transparent 15px); }
+  
+  /* PUENTE */
+  .puente-container { position: relative; width: 400px; height: 300px; }
+  .torre { width: 50px; height: 200px; background: linear-gradient(180deg, #64748b 0%, #475569 100%); position: absolute; bottom: 0; border-radius: 4px 4px 0 0; }
+  .torre.izq { left: 50px; }
+  .torre.der { right: 50px; }
+  .torre::before { content: '🏰'; position: absolute; top: -30px; left: 50%; transform: translateX(-50%); font-size: 2rem; }
+  .puente { width: 300px; height: 20px; background: linear-gradient(90deg, #8b5cf6 0%, #7c3aed 100%); position: absolute; bottom: 100px; left: 50px; border-radius: 4px; transition: transform 1s ease; transform-origin: left center; }
+  .puente.levantado { transform: rotate(-45deg); }
+  .cuerda-puente { position: absolute; top: 50px; left: 75px; width: 4px; height: 100px; background: #64748b; transition: all 1s; }
+  .manivela-puente { width: 60px; height: 60px; border: 6px solid #f59e0b; border-radius: 50%; position: absolute; bottom: 20px; right: 20px; background: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; cursor: pointer; transition: transform 0.3s; }
+  .manivela-puente.girando { animation: girar 1s linear infinite; }
+  
   .controles { display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
   .btn { padding: 0.8rem 1.5rem; border: none; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 1rem; color: white; transition: all 0.2s; }
-  .btn:hover { transform: translateY(-2px); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
   .btn-activar { background: linear-gradient(135deg, #10b981, #059669); }
   .btn-detener { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .btn-levantar { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+  .btn-bajar { background: linear-gradient(135deg, #f59e0b, #d97706); }
   .info-box { background: #f3e8ff; border-left: 4px solid #8b5cf6; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; }
   .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #e9d5ff; }
   .info-row:last-child { border-bottom: none; }
   .info-row b { color: #8b5cf6; font-family: monospace; }
   .instrucciones { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.9rem; line-height: 1.6; color: #92400e; }
   .instrucciones strong { color: #78350f; }
-  .puente { width: 300px; height: 20px; background: #8b5cf6; position: relative; transition: transform 1s; transform-origin: left center; }
-  .puente.levantado { transform: rotate(-45deg); }
-  .torre { width: 40px; height: 200px; background: #64748b; position: absolute; bottom: 0; }
-  .torre.izq { left: 50px; }
-  .torre.der { right: 50px; }
 </style>
 </head>
 <body>
@@ -56,16 +76,17 @@
 </header>
 <main>
   <div class="tabs">
-    <button class="tab activo" onclick="cambiarTab('engranajes')">⚙️ Engranajes</button>
-    <button class="tab" onclick="cambiarTab('poleas')">🔵 Poleas</button>
-    <button class="tab" onclick="cambiarTab('puente')">🌉 Puente Levadizo</button>
+    <button class="tab activo" onclick="cambiarTab('engranajes', this)">⚙️ Engranajes</button>
+    <button class="tab" onclick="cambiarTab('poleas', this)">🔵 Poleas</button>
+    <button class="tab" onclick="cambiarTab('puente', this)">🌉 Puente Levadizo</button>
   </div>
 
+  <!-- ENGRANAJES -->
   <div class="simulador-container activo" id="tab-engranajes">
     <h3>⚙️ Sistema de Engranajes</h3>
     <div class="area-simulacion">
-      <div class="engranaje grande diente" id="engranaje1"></div>
-      <div class="engranaje diente" id="engranaje2"></div>
+      <div class="engranaje grande dientes" id="engranaje1"></div>
+      <div class="engranaje dientes" id="engranaje2"></div>
     </div>
     <div class="controles">
       <button class="btn btn-activar" onclick="activarEngranajes()">🔄 Activar</button>
@@ -82,12 +103,15 @@
     </div>
   </div>
 
+  <!-- POLEAS -->
   <div class="simulador-container" id="tab-poleas">
     <h3>🔵 Sistema de Poleas</h3>
     <div class="area-simulacion">
-      <div class="polea" id="polea1"></div>
-      <div class="polea" id="polea2"></div>
-      <div class="cuerda" style="width: 150px; left: 50%; transform: translateX(-50%);"></div>
+      <div class="polea-container">
+        <div class="polea grande" id="polea1"></div>
+        <div class="polea" id="polea2"></div>
+        <div class="correa"></div>
+      </div>
     </div>
     <div class="controles">
       <button class="btn btn-activar" onclick="activarPoleas()">🔄 Activar</button>
@@ -104,16 +128,21 @@
     </div>
   </div>
 
+  <!-- PUENTE -->
   <div class="simulador-container" id="tab-puente">
     <h3>🌉 Puente Levadizo</h3>
     <div class="area-simulacion">
-      <div class="torre izq"></div>
-      <div class="torre der"></div>
-      <div class="puente" id="puente"></div>
+      <div class="puente-container">
+        <div class="torre izq"></div>
+        <div class="torre der"></div>
+        <div class="cuerda-puente" id="cuerda"></div>
+        <div class="puente" id="puente"></div>
+        <div class="manivela-puente" id="manivelaPuente" onclick="togglePuente()">🔄</div>
+      </div>
     </div>
     <div class="controles">
-      <button class="btn btn-activar" onclick="levantarPuente()">⬆️ Levantar Puente</button>
-      <button class="btn btn-detener" onclick="bajarPuente()">⬇️ Bajar Puente</button>
+      <button class="btn btn-levantar" onclick="levantarPuente()">⬆️ Levantar Puente</button>
+      <button class="btn btn-bajar" onclick="bajarPuente()">⬇️ Bajar Puente</button>
     </div>
     <div class="info-box">
       <div class="info-row"><span>Máquina 1:</span><b>Palanca (el puente)</b></div>
@@ -128,10 +157,10 @@
 </main>
 
 <script>
-  function cambiarTab(tab) {
+  function cambiarTab(tab, btn) {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('activo'));
     document.querySelectorAll('.simulador-container').forEach(c => c.classList.remove('activo'));
-    event.target.classList.add('activo');
+    btn.classList.add('activo');
     document.getElementById('tab-' + tab).classList.add('activo');
   }
 
@@ -161,12 +190,25 @@
 
   function levantarPuente() {
     document.getElementById('puente').classList.add('levantado');
+    document.getElementById('manivelaPuente').classList.add('girando');
     document.getElementById('estadoPuente').textContent = 'Levantado ⬆️';
+    setTimeout(() => document.getElementById('manivelaPuente').classList.remove('girando'), 1000);
   }
 
   function bajarPuente() {
     document.getElementById('puente').classList.remove('levantado');
+    document.getElementById('manivelaPuente').classList.add('girando');
     document.getElementById('estadoPuente').textContent = 'Bajado ⬇️';
+    setTimeout(() => document.getElementById('manivelaPuente').classList.remove('girando'), 1000);
+  }
+
+  function togglePuente() {
+    const puente = document.getElementById('puente');
+    if (puente.classList.contains('levantado')) {
+      bajarPuente();
+    } else {
+      levantarPuente();
+    }
   }
 </script>
 </body>

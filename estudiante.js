@@ -199,12 +199,12 @@ const SIMULADORES_DISPONIBLES = [
     // 🤖 SIMULADORES DE ROBÓTICA — FILTRADOS POR EDAD
     // ============================================================
 
-    // 🟢 TRANSVERSALES (bas-04 en adelante — NO para 2do/3ro EGB)
+    // 🟢 TRANSVERSALES (bas-08 en adelante — NO para 2do/3ro EGB)
     {
         id: 'rob-tinkercad',
         modulo: 'robotica',
         moduloNombre: 'Robótica',
-        niveles: ['bas-04','bas-05','bas-06','bas-07','bas-08','bas-09','bas-10','1ero','2do','3ro'],
+        niveles: ['bas-08','bas-09','bas-10','1ero','2do','3ro'],
         trimestre: 1,
         titulo: 'Tinkercad Circuits',
         descripcion: 'Simula circuitos y Arduino en el navegador.',
@@ -217,7 +217,7 @@ const SIMULADORES_DISPONIBLES = [
         id: 'rob-wokwi',
         modulo: 'robotica',
         moduloNombre: 'Robótica',
-        niveles: ['bas-04','bas-05','bas-06','bas-07','bas-08','bas-09','bas-10','1ero','2do','3ro'],
+        niveles: ['bas-08','bas-09','bas-10','1ero','2do','3ro'],
         trimestre: 1,
         titulo: 'Wokwi (Arduino/ESP32)',
         descripcion: 'Simula microcontroladores en tiempo real.',

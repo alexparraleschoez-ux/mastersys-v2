@@ -19,32 +19,50 @@
   .modo-btn { flex: 1; padding: 1rem; border: 3px solid #e2e8f0; border-radius: 12px; background: white; cursor: pointer; font-weight: 700; transition: all 0.3s; }
   .modo-btn:hover { border-color: #3b82f6; }
   .modo-btn.activo { border-color: #3b82f6; background: #dbeafe; }
-  .simulador-area { background: #f8fafc; border: 3px solid #e2e8f0; border-radius: 12px; padding: 2rem; min-height: 400px; position: relative; display: flex; align-items: center; justify-content: center; }
-  .bobina { width: 120px; height: 120px; border: 8px solid #f59e0b; border-radius: 50%; position: relative; transition: transform 0.1s; }
-  .bobina.girando { animation: girar 0.5s linear infinite; }
-  @keyframes girar { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-  .iman { width: 80px; height: 40px; background: linear-gradient(90deg, #ef4444 50%, #3b82f6 50%); border-radius: 8px; position: absolute; bottom: 50px; left: 50%; transform: translateX(-50%); }
-  .iman::before { content: 'N'; position: absolute; left: 20px; top: 10px; color: white; font-weight: 700; }
-  .iman::after { content: 'S'; position: absolute; right: 20px; top: 10px; color: white; font-weight: 700; }
-  .pila-sim { width: 100px; height: 60px; background: linear-gradient(180deg, #10b981 0%, #059669 100%); border-radius: 8px; position: absolute; top: 50px; right: 50px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; }
-  .led-sim { width: 40px; height: 40px; border-radius: 50%; background: #475569; position: absolute; top: 50px; left: 50px; transition: all 0.3s; }
-  .led-sim.encendido { background: #fbbf24; box-shadow: 0 0 30px #fbbf24; }
-  .manivela { width: 60px; height: 60px; border: 6px solid #64748b; border-radius: 50%; position: absolute; bottom: 50px; right: 50px; cursor: pointer; transition: transform 0.3s; }
-  .manivela::after { content: ''; position: absolute; top: 50%; left: 50%; width: 30px; height: 6px; background: #64748b; transform-origin: left center; }
-  .manivela.girando { animation: girarManivela 1s linear infinite; }
+  .simulador-area { background: #f8fafc; border: 3px solid #e2e8f0; border-radius: 12px; padding: 2rem; min-height: 400px; position: relative; overflow: hidden; }
+  
+  /* BOBINA que gira */
+  .bobina-container { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  .bobina { width: 120px; height: 120px; border: 10px solid #f59e0b; border-radius: 50%; position: relative; background: rgba(245, 158, 11, 0.1); }
+  .bobina::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 30px; height: 30px; background: #1e293b; border-radius: 50%; }
+  .bobina::after { content: ''; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 4px; height: 100px; background: #f59e0b; }
+  .bobina.girando { animation: girarBobina 0.3s linear infinite; }
+  @keyframes girarBobina { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  
+  /* IMÁN */
+  .iman { width: 100px; height: 50px; background: linear-gradient(90deg, #ef4444 50%, #3b82f6 50%); border-radius: 8px; position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; justify-content: space-around; color: white; font-weight: 700; font-size: 1.2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+  
+  /* PILA */
+  .pila-sim { width: 80px; height: 120px; background: linear-gradient(180deg, #10b981 0%, #059669 100%); border-radius: 8px; position: absolute; top: 30px; right: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 0.9rem; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+  .pila-sim .polo-positivo { width: 30px; height: 10px; background: #94a3b8; border-radius: 2px 2px 0 0; position: absolute; top: -10px; }
+  
+  /* LED */
+  .led-sim { width: 60px; height: 60px; border-radius: 50%; background: #475569; position: absolute; top: 30px; left: 30px; display: flex; align-items: center; justify-content: center; font-size: 2rem; transition: all 0.3s; border: 3px solid #1e293b; }
+  .led-sim.encendido { background: #fbbf24; box-shadow: 0 0 30px #fbbf24, 0 0 60px #f59e0b; }
+  
+  /* MANIVELA */
+  .manivela { width: 80px; height: 80px; border: 6px solid #64748b; border-radius: 50%; position: absolute; bottom: 30px; right: 30px; cursor: pointer; background: white; display: flex; align-items: center; justify-content: center; font-size: 2rem; transition: transform 0.3s; }
+  .manivela::after { content: '🔄'; }
+  .manivela.girando { animation: girarManivela 0.5s linear infinite; }
   @keyframes girarManivela { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  
+  /* CABLES */
+  .cable { position: absolute; background: #ef4444; height: 4px; }
+  
   .controles { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
-  .slider-group { background: #f1f5f9; padding: 1rem; border-radius: 10px; }
-  .slider-group label { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 700; }
-  .slider-group input[type=range] { width: 100%; accent-color: #3b82f6; }
   .btn { padding: 1rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 1.1rem; color: white; transition: all 0.2s; }
-  .btn:hover { transform: translateY(-2px); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
   .btn-motor { background: linear-gradient(135deg, #10b981, #059669); }
   .btn-generador { background: linear-gradient(135deg, #f59e0b, #d97706); }
   .btn-detener { background: linear-gradient(135deg, #ef4444, #dc2626); }
   .info-box { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
   .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #cbd5e1; }
+  .info-row:last-child { border-bottom: none; }
   .info-row b { color: #3b82f6; font-family: monospace; }
+  .slider-group { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .slider-group label { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 700; }
+  .slider-group input[type=range] { width: 100%; accent-color: #3b82f6; height: 10px; cursor: pointer; }
   .instrucciones { background: #dbeafe; border-left: 4px solid #3b82f6; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.9rem; line-height: 1.6; color: #1e40af; }
   .instrucciones strong { color: #1e3a8a; }
 </style>
@@ -64,10 +82,18 @@
       </div>
 
       <div class="simulador-area" id="simulador">
-        <div class="bobina" id="bobina"></div>
-        <div class="iman"></div>
-        <div class="pila-sim" id="pilaSim">PILA<br>1.5V</div>
-        <div class="led-sim" id="ledSim"></div>
+        <div class="bobina-container">
+          <div class="bobina" id="bobina"></div>
+        </div>
+        <div class="iman">
+          <span>N</span>
+          <span>S</span>
+        </div>
+        <div class="pila-sim" id="pilaSim">
+          <div class="polo-positivo"></div>
+          PILA<br>1.5V
+        </div>
+        <div class="led-sim" id="ledSim">💡</div>
         <div class="manivela" id="manivela" onclick="girarManivela()"></div>
       </div>
 
@@ -114,6 +140,7 @@
   let voltajePila = 1.5;
   let fuerzaIman = 50;
   let animFrame;
+  let vueltasManivela = 0;
 
   function cambiarModo(nuevoModo) {
     modo = nuevoModo;
@@ -125,8 +152,8 @@
     document.getElementById('infoModo').textContent = modo === 'motor' ? 'Motor' : 'Generador';
     document.getElementById('infoEnergia').textContent = modo === 'motor' ? 'Eléctrica → Mecánica' : 'Mecánica → Eléctrica';
     document.getElementById('pilaSim').style.display = modo === 'motor' ? 'flex' : 'none';
-    document.getElementById('ledSim').style.display = modo === 'generador' ? 'block' : 'none';
-    document.getElementById('manivela').style.display = modo === 'generador' ? 'block' : 'none';
+    document.getElementById('ledSim').style.display = modo === 'generador' ? 'flex' : 'none';
+    document.getElementById('manivela').style.display = modo === 'generador' ? 'flex' : 'none';
   }
 
   function actualizarVoltaje() {
@@ -146,38 +173,52 @@
     velocidad = (voltajePila / 1.5) * (fuerzaIman / 50) * 60;
     document.getElementById('infoVelocidad').textContent = velocidad.toFixed(0) + ' RPM';
     document.getElementById('infoVoltaje').textContent = voltajePila.toFixed(1) + ' V';
+    document.getElementById('btnMotor').disabled = true;
   }
 
   function activarGenerador() {
-    if (modo !== 'generador') return;
+    if (modo !== 'generador' || activo) return;
+    activo = true;
     girarManivela();
+    document.getElementById('btnGenerador').disabled = true;
   }
 
   function girarManivela() {
     if (modo !== 'generador') return;
     document.getElementById('manivela').classList.add('girando');
     document.getElementById('bobina').classList.add('girando');
+    vueltasManivela++;
     velocidad = 120;
-    const voltajeGenerado = (velocidad / 120) * (fuerzaIman / 50) * 3;
+    const voltajeGenerado = (vueltasManivela / 10) * (fuerzaIman / 50) * 3;
+    const voltajeFinal = Math.min(voltajeGenerado, 3);
     document.getElementById('infoVelocidad').textContent = velocidad + ' RPM';
-    document.getElementById('infoVoltaje').textContent = voltajeGenerado.toFixed(2) + ' V';
+    document.getElementById('infoVoltaje').textContent = voltajeFinal.toFixed(2) + ' V';
     
-    if (voltajeGenerado > 1.5) {
+    if (voltajeFinal > 1.5) {
       document.getElementById('ledSim').classList.add('encendido');
       document.getElementById('infoLED').textContent = 'Encendido 💡';
+    } else {
+      document.getElementById('ledSim').classList.remove('encendido');
+      document.getElementById('infoLED').textContent = 'Tenue (voltaje bajo)';
     }
   }
 
   function detener() {
     activo = false;
     velocidad = 0;
+    vueltasManivela = 0;
     document.getElementById('bobina').classList.remove('girando');
     document.getElementById('manivela').classList.remove('girando');
     document.getElementById('ledSim').classList.remove('encendido');
     document.getElementById('infoVelocidad').textContent = '0 RPM';
     document.getElementById('infoVoltaje').textContent = '0 V';
     document.getElementById('infoLED').textContent = 'Apagado';
+    document.getElementById('btnMotor').disabled = false;
+    document.getElementById('btnGenerador').disabled = false;
   }
+
+  // Inicializar
+  cambiarModo('motor');
 </script>
 </body>
 </html>
