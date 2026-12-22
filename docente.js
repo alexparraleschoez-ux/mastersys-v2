@@ -321,34 +321,48 @@ const SIMULADORES_DISPONIBLES = [
     tipo: 'interactivo',
     url: 'simuladores/robotica/motor-homopolar.html'
     },
-    // 🔬 6TO EGB
+    // ============================================================
+    // 🎮 SIMULADORES ESPECÍFICOS PARA 6TO EGB (bas-06)
+    // ============================================================
     {
-      id: 'rob-transistor',
-      modulo: 'robotica',
-      moduloNombre: 'Robótica',
-      niveles: ['bas-06', 'bas-07', 'bas-08'],
-      trimestre: 1,
-      titulo: 'Simulador de Transistores',
-      descripcion: 'Arma circuitos con transistores NPN y PNP. ¡Aprende cómo funcionan como interruptores!',
-      icono: '⚡',
-      color: 'linear-gradient(135deg, #f59e0b, #ef4444)',
-      tipo: 'interactivo',
-      url: 'simuladores/robotica/transistor.html'
+    id: 'rob-detector-metales',
+    modulo: 'robotica',
+    moduloNombre: 'Robótica',
+    niveles: ['bas-06'],
+    trimestre: 1,
+    titulo: 'Simulador de Detector de Metales',
+    descripcion: 'Detecta objetos metálicos con una bobina electromagnética. ¡Encuentra monedas escondidas!',
+    icono: '🔍',
+    color: 'linear-gradient(135deg, #6366f1, #4f46e5)',
+    tipo: 'interactivo',
+    url: 'simuladores/robotica/detector-metales.html'
     },
     {
-      id: 'rob-bluetooth',
-      modulo: 'robotica',
-      moduloNombre: 'Robótica',
-      niveles: ['bas-06', 'bas-07', 'bas-08'],
-      trimestre: 3,
-      titulo: 'Simulador Bluetooth HC-05',
-      descripcion: 'Conecta un módulo Bluetooth a Arduino y envía comandos. ¡Controla un robot virtual!',
-      icono: '📡',
-      color: 'linear-gradient(135deg, #3b82f6, #06b6d4)',
-      tipo: 'interactivo',
-      url: 'simuladores/robotica/bluetooth-hc05.html'
+    id: 'rob-juego-habilidad',
+    modulo: 'robotica',
+    moduloNombre: 'Robótica',
+    niveles: ['bas-06'],
+    trimestre: 2,
+    titulo: 'Juego de Habilidad Eléctrica',
+    descripcion: 'Pasa el aro por el alambre sin tocarlo. ¡Si tocas, suena el buzzer!',
+    icono: '🎮',
+    color: 'linear-gradient(135deg, #f97316, #ea580c)',
+    tipo: 'interactivo',
+    url: 'simuladores/robotica/juego-habilidad.html'
     },
-
+    {
+    id: 'rob-piano-vasos',
+    modulo: 'robotica',
+    moduloNombre: 'Robótica',
+    niveles: ['bas-06'],
+    trimestre: 3,
+    titulo: 'Piano de Vasos de Agua',
+    descripcion: 'Toca música con vasos de agua. ¡Cada nivel produce una nota diferente!',
+    icono: '🎹',
+    color: 'linear-gradient(135deg, #10b981, #059669)',
+    tipo: 'interactivo',
+    url: 'simuladores/robotica/piano-vasos.html'
+    },
     // 🚁 7MO EGB
     {
       id: 'rob-drone',

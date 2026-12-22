@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Detector de Metales</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Comic Sans MS', cursive, sans-serif; background: linear-gradient(135deg, #c7d2fe 0%, #a5b4fc 100%); min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: #1e293b; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #6366f1; }
+  header h1 { color: #a5b4fc; font-size: 1.4rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 1rem; }
+  main { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+  .card h3 { color: #1e293b; margin-bottom: 1rem; font-size: 1.2rem; }
+  .detector-area { background: #f8fafc; border: 3px solid #e2e8f0; border-radius: 12px; padding: 2rem; min-height: 400px; position: relative; display: flex; align-items: center; justify-content: center; }
+  .bobina { width: 120px; height: 120px; border: 8px solid #f59e0b; border-radius: 50%; position: relative; background: rgba(245, 158, 11, 0.1); }
+  .bobina::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 30px; height: 30px; background: #1e293b; border-radius: 50%; }
+  .objeto { position: absolute; width: 60px; height: 60px; border-radius: 8px; cursor: move; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+  .objeto.metal { background: #94a3b8; border: 3px solid #64748b; }
+  .objeto.no-metal { background: #d1d5db; border: 3px solid #9ca3af; }
+  .led-indicator { position: absolute; top: 20px; right: 20px; width: 60px; height: 60px; border-radius: 50%; background: #475569; border: 5px solid #1e293b; transition: all 0.3s; }
+  .led-indicator.encendido { background: #ef4444; box-shadow: 0 0 30px #ef4444; }
+  .controles { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+  .btn { padding: 1rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 1.1rem; color: white; transition: all 0.2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+  .btn-metal { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+  .btn-no-metal { background: linear-gradient(135deg, #10b981, #059669); }
+  .btn-reset { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .info-box { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #cbd5e1; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row b { color: #6366f1; font-family: monospace; font-size: 1.1rem; }
+  .slider-group { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .slider-group label { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 700; }
+  .slider-group input[type=range] { width: 100%; accent-color: #6366f1; }
+  .instrucciones { background: #c7d2fe; border-left: 4px solid #6366f1; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.9rem; line-height: 1.6; color: #3730a3; }
+  .instrucciones strong { color: #312e81; }
+  .sensibilidad-bar { width: 100%; height: 20px; background: #e2e8f0; border-radius: 10px; overflow: hidden; margin-top: 0.5rem; }
+  .sensibilidad-fill { height: 100%; background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444); width: 50%; transition: width 0.5s; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🔍 Simulador de Detector de Metales</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>🔍 Zona de Detección</h3>
+      <div class="detector-area" id="detectorArea">
+        <div class="bobina" id="bobina"></div>
+        <div class="led-indicator" id="led"></div>
+      </div>
+      <div class="controles">
+        <button class="btn btn-metal" onclick="agregarObjeto('metal')">➕ Agregar Objeto Metálico</button>
+        <button class="btn btn-no-metal" onclick="agregarObjeto('no-metal')">➕ Agregar Objeto No Metálico</button>
+        <button class="btn btn-reset" onclick="resetear()">🔄 Resetear</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📊 Mediciones</h3>
+      <div class="info-box">
+        <div class="info-row"><span>Estado:</span><b id="infoEstado">Buscando...</b></div>
+        <div class="info-row"><span>Objeto detectado:</span><b id="infoObjeto">Ninguno</b></div>
+        <div class="info-row"><span>Distancia:</span><b id="infoDistancia">0 cm</b></div>
+        <div class="info-row"><span>Sensibilidad:</span><b id="infoSensibilidad">50%</b></div>
+      </div>
+
+      <div class="slider-group">
+        <label><span>🔧 Sensibilidad del detector:</span><span id="valSensibilidad">50%</span></label>
+        <input type="range" id="sliderSensibilidad" min="10" max="100" value="50" oninput="actualizarSensibilidad()">
+        <div class="sensibilidad-bar"><div class="sensibilidad-fill" id="sensibilidadFill"></div></div>
+      </div>
+
+      <div class="slider-group">
+        <label><span>📏 Distancia de detección:</span><span id="valDistancia">10 cm</span></label>
+        <input type="range" id="sliderDistancia" min="5" max="30" value="10" oninput="actualizarDistancia()">
+      </div>
+
+      <div class="instrucciones">
+        <strong>📋 Cómo usar:</strong><br>
+        1. Agrega objetos metálicos (monedas, llaves) o no metálicos (plástico, madera).<br>
+        2. Arrastra los objetos cerca de la bobina.<br>
+        3. Si es metal y está dentro del rango, ¡el LED se enciende!<br>
+        4. Ajusta la sensibilidad y distancia para experimentar.<br><br>
+        <strong>🔬 Aprende:</strong> Los detectores de metales usan campos electromagnéticos. Los metales alteran el campo y son detectados.
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  let sensibilidad = 50;
+  let distanciaMax = 10;
+  let objetos = [];
+  let objetoArrastrado = null;
+  let offset = { x: 0, y: 0 };
+
+  function agregarObjeto(tipo) {
+    const area = document.getElementById('detectorArea');
+    const objeto = document.createElement('div');
+    objeto.className = 'objeto ' + tipo;
+    objeto.textContent = tipo === 'metal' ? '🪙' : '🪵';
+    objeto.style.left = (Math.random() * 200 + 100) + 'px';
+    objeto.style.top = (Math.random() * 200 + 100) + 'px';
+    objeto.dataset.tipo = tipo;
+    
+    objeto.addEventListener('mousedown', (e) => iniciarArrastre(e, objeto));
+    objeto.addEventListener('touchstart', (e) => iniciarArrastre(e, objeto));
+    
+    area.appendChild(objeto);
+    objetos.push(objeto);
+  }
+
+  function iniciarArrastre(e, objeto) {
+    e.preventDefault();
+    objetoArrastrado = objeto;
+    const rect = objeto.getBoundingClientRect();
+    const clientX = e.clientX || e.touches[0].clientX;
+    const clientY = e.clientY || e.touches[0].clientY;
+    offset.x = clientX - rect.left;
+    offset.y = clientY - rect.top;
+  }
+
+  document.addEventListener('mousemove', (e) => {
+    if (!objetoArrastrado) return;
+    const area = document.getElementById('detectorArea');
+    const areaRect = area.getBoundingClientRect();
+    const x = e.clientX - areaRect.left - offset.x;
+    const y = e.clientY - areaRect.top - offset.y;
+    objetoArrastrado.style.left = x + 'px';
+    objetoArrastrado.style.top = y + 'px';
+    detectar();
+  });
+
+  document.addEventListener('touchmove', (e) => {
+    if (!objetoArrastrado) return;
+    const area = document.getElementById('detectorArea');
+    const areaRect = area.getBoundingClientRect();
+    const x = e.touches[0].clientX - areaRect.left - offset.x;
+    const y = e.touches[0].clientY - areaRect.top - offset.y;
+    objetoArrastrado.style.left = x + 'px';
+    objetoArrastrado.style.top = y + 'px';
+    detectar();
+  });
+
+  document.addEventListener('mouseup', () => { objetoArrastrado = null; });
+  document.addEventListener('touchend', () => { objetoArrastrado = null; });
+
+  function detectar() {
+    const bobina = document.getElementById('bobina');
+    const led = document.getElementById('led');
+    const bobinaRect = bobina.getBoundingClientRect();
+    const bobinaX = bobinaRect.left + bobinaRect.width / 2;
+    const bobinaY = bobinaRect.top + bobinaRect.height / 2;
+
+    let metalCercano = false;
+    let distanciaMin = Infinity;
+
+    objetos.forEach(obj => {
+      const objRect = obj.getBoundingClientRect();
+      const objX = objRect.left + objRect.width / 2;
+      const objY = objRect.top + objRect.height / 2;
+      const distancia = Math.sqrt(Math.pow(objX - bobinaX, 2) + Math.pow(objY - bobinaY, 2));
+
+      if (obj.dataset.tipo === 'metal' && distancia < distanciaMax * 10) {
+        metalCercano = true;
+        if (distancia < distanciaMin) distanciaMin = distancia;
+      }
+    });
+
+    const umbral = (100 - sensibilidad) * 2;
+    if (metalCercano && distanciaMin < umbral * 10) {
+      led.classList.add('encendido');
+      document.getElementById('infoEstado').textContent = '⚠️ ¡Metal detectado!';
+      document.getElementById('infoObjeto').textContent = '🪙 Metal';
+      document.getElementById('infoDistancia').textContent = (distanciaMin / 10).toFixed(1) + ' cm';
+    } else {
+      led.classList.remove('encendido');
+      document.getElementById('infoEstado').textContent = 'Buscando...';
+      document.getElementById('infoObjeto').textContent = 'Ninguno';
+      document.getElementById('infoDistancia').textContent = '0 cm';
+    }
+  }
+
+  function actualizarSensibilidad() {
+    sensibilidad = parseInt(document.getElementById('sliderSensibilidad').value);
+    document.getElementById('valSensibilidad').textContent = sensibilidad + '%';
+    document.getElementById('infoSensibilidad').textContent = sensibilidad + '%';
+    document.getElementById('sensibilidadFill').style.width = sensibilidad + '%';
+    detectar();
+  }
+
+  function actualizarDistancia() {
+    distanciaMax = parseInt(document.getElementById('sliderDistancia').value);
+    document.getElementById('valDistancia').textContent = distanciaMax + ' cm';
+    detectar();
+  }
+
+  function resetear() {
+    objetos.forEach(obj => obj.remove());
+    objetos = [];
+    document.getElementById('led').classList.remove('encendido');
+    document.getElementById('infoEstado').textContent = 'Buscando...';
+    document.getElementById('infoObjeto').textContent = 'Ninguno';
+    document.getElementById('infoDistancia').textContent = '0 cm';
+  }
+</script>
+</body>
+</html>

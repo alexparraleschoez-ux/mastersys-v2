@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Piano con Vasos de Agua</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Comic Sans MS', cursive, sans-serif; background: linear-gradient(135deg, #a7f3d0 0%, #6ee7b7 100%); min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: #1e293b; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #10b981; }
+  header h1 { color: #6ee7b7; font-size: 1.4rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 1rem; }
+  main { flex: 1; padding: 2rem; max-width: 1400px; margin: 0 auto; width: 100%; }
+  .piano-container { background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-bottom: 1.5rem; }
+  .piano-container h3 { color: #1e293b; margin-bottom: 1rem; font-size: 1.3rem; text-align: center; }
+  .vasos { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 2rem 0; }
+  .vaso { width: 80px; height: 120px; background: rgba(255,255,255,0.3); border: 3px solid #10b981; border-radius: 8px 8px 20px 20px; position: relative; cursor: pointer; transition: all 0.3s; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+  .vaso:hover { transform: scale(1.1); box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3); }
+  .vaso.tocando { background: rgba(16, 185, 129, 0.3); animation: vibrar 0.2s; }
+  @keyframes vibrar { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  .agua { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(59, 130, 246, 0.5); transition: height 0.3s; }
+  .nota { position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%); font-weight: 700; color: #1e293b; font-size: 1.1rem; }
+  .controles { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+  .btn { padding: 1rem 2rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 1.1rem; color: white; transition: all 0.2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+  .btn-cancion { background: linear-gradient(135deg, #10b981, #059669); }
+  .btn-libre { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .btn-reset { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .info-box { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #cbd5e1; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row b { color: #10b981; font-family: monospace; font-size: 1.1rem; }
+  .cancion-selector { margin-top: 1rem; text-align: center; }
+  .cancion-selector select { padding: 0.8rem; border: 3px solid #10b981; border-radius: 8px; font-size: 1rem; font-weight: 700; }
+  .instrucciones { background: #d1fae5; border-left: 4px solid #10b981; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.9rem; line-height: 1.6; color: #065f46; }
+  .instrucciones strong { color: #064e3b; }
+  .buzzer { position: fixed; bottom: 20px; right: 20px; width: 80px; height: 80px; border-radius: 50%; background: #475569; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; transition: all 0.1s; border: 5px solid #1e293b; }
+  .buzzer.sonando { background: #10b981; box-shadow: 0 0 30px #10b981; animation: vibrar 0.1s infinite; }
+  @keyframes vibrar { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎹 Simulador de Piano con Vasos de Agua</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="piano-container">
+    <h3>🎵 Tu Piano de Vasos</h3>
+    <div class="vasos" id="vasos"></div>
+    <div class="cancion-selector">
+      <label for="cancion"><strong>🎼 Canción:</strong></label>
+      <select id="cancion">
+        <option value="cumpleanos">🎂 Cumpleaños Feliz</option>
+        <option value="estrellita">⭐ Estrellita</option>
+        <option value="libre">🎹 Modo Libre (toca los vasos)</option>
+      </select>
+    </div>
+    <div class="controles">
+      <button class="btn btn-cancion" onclick="tocarCancion()">🎵 Tocar Canción</button>
+      <button class="btn btn-libre" onclick="modoLibre()">🎹 Modo Libre</button>
+      <button class="btn btn-reset" onclick="resetear()">🔄 Resetear</button>
+    </div>
+    <div class="info-box">
+      <div class="info-row"><span>Nota actual:</span><b id="infoNota">-</b></div>
+      <div class="info-row"><span>Frecuencia:</span><b id="infoFrecuencia">0 Hz</b></div>
+      <div class="info-row"><span>Nivel de agua:</span><b id="infoAgua">0 ml</b></div>
+      <div class="info-row"><span>Modo:</span><b id="infoModo">Libre</b></div>
+    </div>
+    <div class="instrucciones">
+      <strong>📋 Cómo usar:</strong><br>
+      1. Haz clic en los vasos para tocar notas (modo libre).<br>
+      2. Selecciona una canción y presiona "Tocar Canción".<br>
+      3. Observa cómo diferentes niveles de agua producen diferentes notas.<br><br>
+      <strong>🔬 Aprende:</strong> Más agua = sonido más grave (menor frecuencia). Menos agua = sonido más agudo (mayor frecuencia). ¡El agua cambia la resonancia del vaso!
+    </div>
+  </div>
+</main>
+
+<div class="buzzer" id="buzzer">🔔</div>
+
+<script>
+  const notas = [
+    { nota: 'Do', frecuencia: 261, agua: 50 },
+    { nota: 'Re', frecuencia: 293, agua: 100 },
+    { nota: 'Mi', frecuencia: 329, agua: 150 },
+    { nota: 'Fa', frecuencia: 349, agua: 200 },
+    { nota: 'Sol', frecuencia: 392, agua: 250 },
+    { nota: 'La', frecuencia: 440, agua: 300 },
+    { nota: 'Si', frecuencia: 493, agua: 350 }
+  ];
+
+  const canciones = {
+    cumpleanos: [
+      { nota: 0, duracion: 400 }, { nota: 0, duracion: 400 }, { nota: 2, duracion: 800 },
+      { nota: 0, duracion: 800 }, { nota: 4, duracion: 800 }, { nota: 3, duracion: 1600 },
+      { nota: 0, duracion: 400 }, { nota: 0, duracion: 400 }, { nota: 2, duracion: 800 },
+      { nota: 0, duracion: 800 }, { nota: 5, duracion: 800 }, { nota: 4, duracion: 1600 }
+    ],
+    estrellita: [
+      { nota: 0, duracion: 400 }, { nota: 0, duracion: 400 }, { nota: 4, duracion: 400 }, { nota: 4, duracion: 400 },
+      { nota: 5, duracion: 400 }, { nota: 5, duracion: 400 }, { nota: 4, duracion: 800 },
+      { nota: 3, duracion: 400 }, { nota: 3, duracion: 400 }, { nota: 2, duracion: 400 }, { nota: 2, duracion: 400 },
+      { nota: 1, duracion: 400 }, { nota: 1, duracion: 400 }, { nota: 0, duracion: 800 }
+    ]
+  };
+
+  function crearVasos() {
+    const contenedor = document.getElementById('vasos');
+    notas.forEach((nota, i) => {
+      const vaso = document.createElement('div');
+      vaso.className = 'vaso';
+      vaso.innerHTML = `
+        <div class="agua" style="height: ${nota.agua / 5}px;"></div>
+        <div class="nota">${nota.nota}</div>
+      `;
+      vaso.onclick = () => tocarNota(i);
+      contenedor.appendChild(vaso);
+    });
+  }
+
+  function tocarNota(indice) {
+    const nota = notas[indice];
+    const vasos = document.querySelectorAll('.vaso');
+    const buzzer = document.getElementById('buzzer');
+    
+    vasos[indice].classList.add('tocando');
+    buzzer.classList.add('sonando');
+    
+    document.getElementById('infoNota').textContent = nota.nota;
+    document.getElementById('infoFrecuencia').textContent = nota.frecuencia + ' Hz';
+    document.getElementById('infoAgua').textContent = nota.agua + ' ml';
+    
+    setTimeout(() => {
+      vasos[indice].classList.remove('tocando');
+      buzzer.classList.remove('sonando');
+    }, 300);
+  }
+
+  async function tocarCancion() {
+    const cancionId = document.getElementById('cancion').value;
+    if (cancionId === 'libre') {
+      alert('Selecciona una canción o usa el Modo Libre');
+      return;
+    }
+    
+    document.getElementById('infoModo').textContent = 'Tocando: ' + cancionId;
+    const cancion = canciones[cancionId];
+    
+    for (let paso of cancion) {
+      tocarNota(paso.nota);
+      await esperar(paso.duracion);
+    }
+    
+    document.getElementById('infoModo').textContent = 'Libre';
+  }
+
+  function modoLibre() {
+    document.getElementById('cancion').value = 'libre';
+    document.getElementById('infoModo').textContent = 'Libre';
+  }
+
+  function resetear() {
+    document.getElementById('infoNota').textContent = '-';
+    document.getElementById('infoFrecuencia').textContent = '0 Hz';
+    document.getElementById('infoAgua').textContent = '0 ml';
+    document.getElementById('infoModo').textContent = 'Libre';
+    document.getElementById('cancion').value = 'libre';
+  }
+
+  function esperar(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  crearVasos();
+</script>
+</body>
+</html>

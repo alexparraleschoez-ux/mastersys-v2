@@ -1,8 +1,8 @@
 ﻿// ============================================================
-// 🤖 ROBÓTICA — 6to EGB (bas-06) — Formato MIXTO
-// Teoría académica + Proyecto práctico
-// 2 proyectos por trimestre (6 al año)
-// Edad: 11-12 años
+// 🤖 ROBÓTICA — 6to EGB (bas-06) — Formato MIXTO REALIZABLE
+// Proyectos únicos (no repetidos con grados anteriores)
+// Materiales reciclados - Presupuesto máximo $20
+// Edad: 11-12 años — Electrónica avanzada y mecánica
 // ============================================================
 
 export const robotica_bas_06 = {
@@ -11,782 +11,942 @@ export const robotica_bas_06 = {
   etiqueta: '6to EGB',
   proyectos: [
 
-    // ==================== TRIMESTRE 1 ====================
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 1 - PROYECTO 1
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas06-t1-p1',
-      titulo: 'Transistores: el interruptor electrónico',
+      titulo: 'Detector de metales simple',
       trimestre: 1,
       unidad: 1,
       codigoCurricular: 'R.6.1.1',
       tiempoMin: 45,
-      objetivo: 'Comprender el funcionamiento del transistor como interruptor y amplificador, y construir un circuito con transistor NPN.',
+      presupuestoEstimado: '$8 (transistor + bobina)',
+      objetivo: 'Construir un detector de metales funcional usando un transistor, una bobina y un LED, comprendiendo cómo los campos electromagnéticos detectan objetos metálicos.',
 
-      introduccion: `El transistor es el componente más importante de la electrónica moderna. Inventado en 1947, reemplazó a las grandes válvulas de vacío y permitió crear computadoras pequeñas. Hoy hay más de 100 mil millones de transistores en un solo chip de celular. Aprenderás cómo funciona y lo usarás para encender un LED con una señal pequeña.`,
+      introduccion: `Los detectores de metales se usan en aeropuertos, playas y arqueología para encontrar objetos ocultos. Funcionan creando un campo electromagnético que cambia cuando hay metal cerca. Hoy construirás el tuyo con componentes electrónicos básicos.`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'El procesador de tu celular tiene más de 15 mil millones de transistores, cada uno más pequeño que un virus. Si los alinearas, formarían una línea de apenas 2 cm.'
+        contenido: 'El detector de metales fue inventado en 1881 por Alexander Graham Bell (el mismo del teléfono) para buscar una bala en el cuerpo del presidente Garfield. ¡No la encontró porque usaron una cama con resortes metálicos que interfirieron!'
       },
-      paraQueSirve: `• Entender cómo funcionan los componentes electrónicos modernos.
-• Construir circuitos que amplifiquen señales.
-• Usar transistores como interruptores controlados.`,
+      paraQueSirve: `• Entender cómo funcionan los detectores de metales reales.
+• Aprender a usar transistores como interruptores sensibles.
+• Construir un dispositivo útil para buscar monedas perdidas.`
+      ,
       desarrollo: {
         subtemas: [
           {
-            titulo: '1.1 ¿Qué es un Transistor?',
-            contenido: `<p>Un transistor es un componente semiconductor con <strong>3 patas</strong>:</p>
+            titulo: '1.1 ¿Cómo Funciona un Detector de Metales?',
+            contenido: `<p>Un detector de metales tiene 3 partes:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Base (B):</strong> La "puerta" que controla el transistor. Una señal pequeña aquí controla una corriente grande.</li>
-                <li><strong>Colector (C):</strong> Por donde entra la corriente principal.</li>
-                <li><strong>Emisor (E):</strong> Por donde sale la corriente.</li>
+                <li><strong>Bobina transmisora:</strong> Genera un campo electromagnético.</li>
+                <li><strong>Objeto metálico:</strong> Altera el campo magnético.</li>
+                <li><strong>Bobina receptora (o circuito):</strong> Detecta el cambio y activa una señal (LED o sonido).</li>
               </ul>
-              <p>Tipos principales: <strong>NPN</strong> (el más común) y <strong>PNP</strong> (inverso).</p>`
+              <p><strong>Principio:</strong> Los metales conducen electricidad y afectan los campos magnéticos.</p>`
           },
           {
-            titulo: '1.2 Transistor como Interruptor',
-            contenido: `<p>Cuando aplicas un voltaje pequeño a la Base, el transistor "se abre" y deja pasar corriente grande del Colector al Emisor. Es como un grifo de agua: una pequeña fuerza en la manija controla un gran flujo.</p>
-              <p><strong>Aplicación:</strong> Encender un LED grande con una señal pequeña de un sensor.</p>`
-          },
-          {
-            titulo: '1.3 Transistor como Amplificador',
-            contenido: `<p>El transistor puede <strong>amplificar señales débiles</strong>. Una señal de 0.1V en la base puede controlar 5V en el colector. Por eso se usa en:</p>
+            titulo: '1.2 El Transistor como Sensor',
+            contenido: `<p>Usaremos un transistor NPN (2N2222 o BC547) como interruptor sensible:</p>
               <ul style="padding-left: 1.5rem;">
-                <li>Amplificadores de audio (parlantes)</li>
-                <li>Receptores de radio</li>
-                <li>Sensores de luz y temperatura</li>
-              </ul>`
+                <li><strong>Base (B):</strong> Recibe la señal débil de la bobina.</li>
+                <li><strong>Colector (C):</strong> Conectado al LED.</li>
+                <li><strong>Emisor (E):</strong> Conectado a tierra (negativo).</li>
+              </ul>
+              <p>Cuando el metal se acerca, la bobina genera una pequeña corriente que activa la base del transistor, encendiendo el LED.</p>`
+          },
+          {
+            titulo: '1.3 La Bobina',
+            contenido: `<p>La bobina es alambre de cobre enrollado muchas vueltas:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Más vueltas = más sensibilidad.</strong></li>
+                <li><strong>Diámetro grande = detecta a mayor distancia.</strong></li>
+                <li><strong>Alambre delgado = más vueltas en menos espacio.</strong></li>
+              </ul>
+              <p>Enrollaremos 50-100 vueltas de alambre de cobre esmaltado alrededor de un tubo de cartón.</p>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: '3 terminales', explicacion: 'Base, Colector y Emisor (B, C, E).' },
-        { titulo: 'Control por corriente', explicacion: 'Una corriente pequeña en la base controla una grande.' },
-        { titulo: 'Semiconductor', explicacion: 'Hecho de silicio o germanio.' },
-        { titulo: 'Rápido', explicacion: 'Puede encenderse y apagarse millones de veces por segundo.' },
-        { titulo: 'Pequeño', explicacion: 'Los modernos miden nanómetros (millonésimas de milímetro).' }
+        { titulo: 'Detecta metales', explicacion: 'Hierro, cobre, aluminio, etc.' },
+        { titulo: 'Señal visual', explicacion: 'LED se enciende al detectar metal.' },
+        { titulo: 'Portátil', explicacion: 'Funciona con pila de 9V.' },
+        { titulo: 'Sensible', explicacion: 'Detecta monedas a 2-5 cm.' },
+        { titulo: 'Económico', explicacion: 'Menos de $10 en componentes.' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'Amplifica señales', explicacion: 'Convierte señales débiles en fuertes.' },
-          { titulo: 'Interruptor rápido', explicacion: 'Más rápido que cualquier interruptor mecánico.' },
-          { titulo: 'Bajo consumo', explicacion: 'Usa muy poca energía en la base.' },
-          { titulo: 'Duradero', explicacion: 'No tiene partes móviles, no se desgasta.' }
+          { titulo: 'Útil en la vida real', explicacion: 'Puedes buscar monedas perdidas.' },
+          { titulo: 'Educativo', explicacion: 'Enseña electromagnetismo y transistores.' },
+          { titulo: 'Fácil de construir', explicacion: 'Pocos componentes.' },
+          { titulo: 'Funciona sin internet', explicacion: 'Solo necesita una pila.' }
         ],
         desventajas: [
-          { titulo: 'Sensible al calor', explicacion: 'Se daña con temperaturas altas.' },
-          { titulo: 'Polaridad estricta', explicacion: 'Si conectas mal las patas, se quema.' },
-          { titulo: 'Voltaje limitado', explicacion: 'Cada transistor soporta un voltaje máximo.' },
-          { titulo: 'Requiere resistencia en base', explicacion: 'Sin resistencia, se quema la base.' }
+          { titulo: 'Alcance limitado', explicacion: 'Solo detecta a pocos centímetros.' },
+          { titulo: 'No distingue metales', explicacion: 'Suena igual para hierro o cobre.' },
+          { titulo: 'Interferencias', explicacion: 'Metales grandes cercanos lo activan.' },
+          { titulo: 'Requiere calibración', explicacion: 'Ajustar sensibilidad puede ser difícil.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'Transistor NPN vs PNP',
-        columnas: ['Característica', 'NPN', 'PNP'],
+        titulo: 'Mi Detector vs Detector Profesional',
+        columnas: ['Característica', 'Mi Detector', 'Detector Profesional'],
         filas: [
-          ['Símbolo', 'Flecha hacia afuera', 'Flecha hacia adentro'],
-          ['Corriente de base', 'Positiva (+)', 'Negativa (-)'],
-          ['Uso más común', 'Sí (90% de circuitos)', 'Menos común'],
-          ['Encendido', 'Base alta (1)', 'Base baja (0)'],
-          ['Ejemplo', '2N2222, BC547', '2N2907, BC557']
+          ['Costo', '$8', '$100-1000'],
+          ['Alcance', '2-5 cm', '20-50 cm'],
+          ['Precisión', 'Baja (solo indica presencia)', 'Alta (identifica tipo de metal)'],
+          ['Peso', '100g', '1-2 kg'],
+          ['Uso', 'Educativo', 'Arqueología, seguridad']
         ]
       },
       videos: [
-        { titulo: '¿Cómo Funciona un Transistor?', url: 'https://www.youtube.com/watch?v=rw41W8crZ_Y', duracion: '10:18' },
-        { titulo: 'Transistor como Interruptor', url: 'https://www.youtube.com/watch?v=6DcGWI7Z3XE', duracion: '07:12' },
-        { titulo: 'Amplificador con Transistor', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' },
-        { titulo: 'Historia del Transistor', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' }
+        { titulo: 'Cómo Funciona un Detector de Metales', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '06:30' },
+        { titulo: 'Detector de Metales Casero con Transistor', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '08:15' },
+        { titulo: 'Transistores Explicados para Niños', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '05:40' }
       ],
 
-      materiales: ['1 transistor NPN (2N2222 o BC547)', '1 LED rojo', '1 resistencia 1kΩ (base)', '1 resistencia 220Ω (LED)', '1 pila 9V con conector', '1 protoboard', 'Cables jumper', '1 pulsador (botón)'],
-      diseno: 'assets/img/robotica/bas-06/p1-transistor.png',
+      materiales: [
+        '1 transistor NPN (2N2222 o BC547)',
+        '1 LED rojo',
+        '1 resistencia de 1kΩ (marrón-negro-rojo)',
+        '1 resistencia de 10kΩ (marrón-negro-naranja)',
+        '1 metro de alambre de cobre esmaltado (calibre 26-28)',
+        '1 tubo de cartón (de papel higiénico o de cocina)',
+        '1 pila de 9V con conector snap',
+        '1 protoboard pequeña (opcional)',
+        'Cables jumper',
+        'Cinta adhesiva',
+        'Monedas o llaves (para probar)',
+        'Multímetro (del docente, para verificar)'
+      ],
+      diseno: 'assets/img/robotica/bas-06/p1-detector-metales.png',
       vistaDocente: {
         preparacion: [
-          'Probar cada transistor antes de clase (algunos vienen defectuosos).',
-          'Imprimir diagrama de pines (Base, Colector, Emisor) para cada mesa.',
-          'Tener resistencias de repuesto (se queman con polaridad invertida).',
-          'Preparar video corto de cómo se fabrican los transistores.'
+          '⚠️ ANTES DE CLASE: Probar el detector modelo para verificar que funcione.',
+          '📦 PREPARAR KITS: Armar 5 kits con transistor, resistencias, LED, alambre de cobre, pila 9V.',
+          '🔧 BOBINAS PRE-ENROLLADAS: Enrollar 50 vueltas de alambre en tubos de cartón (1 por estudiante) para ahorrar tiempo.',
+          '📋 IMPRIMIR: Diagrama de circuito del detector y tabla de colores de resistencias.',
+          '🪙 PRUEBA: Tener monedas, llaves y objetos no metálicos (plástico, madera) para probar.',
+          '⚠️ SEGURIDAD: El transistor puede calentarse si hay cortocircuito. Enseñar a desconectar rápido.',
+          '🔍 MULTÍMETRO: Tener 2-3 multímetros para que los estudiantes verifiquen continuidad.'
         ],
         pasos: [
-          '⏱️ 5 min · Muestra un chip de computadora. Pregunta: ¿cuántos transistores crees que tiene? (Respuesta: miles de millones)',
-          '⏱️ 10 min · Explica las 3 patas del transistor con analogía del grifo de agua.',
-          '⏱️ 20 min · Los niños arman el circuito: pila → resistencia 1kΩ → base del transistor; colector → resistencia 220Ω → LED; emisor → negativo.',
-          '⏱️ 10 min · Prueban: al presionar el pulsador (conectado a la base), el LED se enciende. Explican por qué.'
+          '⏱️ 5 min · MOTIVACIÓN: Esconde una moneda en el aula. Usa tu detector modelo para encontrarla. Pregunta: "¿Cómo sabe dónde está el metal?"',
+          '⏱️ 10 min · EXPLICACIÓN: Dibuja en pizarra el circuito: pila → bobina → transistor (base) → LED. Explica que la bobina genera un campo magnético que cambia con el metal.',
+          '⏱️ 10 min · PASO 1 - IDENTIFICAR TRANSISTOR: Cada estudiante recibe su transistor. Identifica las 3 patas: Base (B), Colector (C), Emisor (E). Usa el diagrama.',
+          '⏱️ 10 min · PASO 2 - MONTAR CIRCUITO: En protoboard o con cables sueltos: conecta pila 9V → resistencia 10kΩ → base del transistor. Colector → resistencia 1kΩ → LED → emisor → negativo de pila. Bobina entre base y tierra.',
+          '⏱️ 5 min · PASO 3 - PROBAR: Acerca una moneda a la bobina. ¿El LED se enciende? Prueba con plástico, madera, papel (no deben encender).',
+          '⏱️ 5 min · PASO 4 - CALIBRAR: Si el LED siempre está encendido, aumenta la resistencia de base. Si nunca enciende, disminúyela.',
+          '⏱️ 5 min · CIERRE: Competencia: ¿quién detecta la moneda más pequeña? ¿A qué distancia máxima funciona? Reflexión: "¿Dónde se usan detectores de metales en la vida real?"'
         ],
         erroresComunes: [
-          '❌ Transistor al revés: las patas B, C, E tienen orden específico. Verificar con el diagrama.',
-          '❌ Sin resistencia en la base: el transistor se quema al instante.',
-          '❌ LED sin resistencia: se quema. Siempre usar 220Ω en serie.',
-          '❌ Confundir NPN con PNP: los PNP funcionan al revés (base baja = encendido).'
+          '❌ Transistor al revés: Las patas B, C, E tienen orden específico. Solución: verificar con diagrama del fabricante.',
+          '❌ Bobina con pocas vueltas: No genera campo suficiente. Solución: mínimo 50 vueltas.',
+          '❌ Resistencia de base incorrecta: LED siempre encendido o nunca. Solución: probar con 10kΩ, ajustar si es necesario.',
+          '❌ LED sin resistencia: Se quema. Solución: SIEMPRE usar resistencia en serie con LED.',
+          '❌ Alambre de bobina con aislante: No conduce. Solución: pelar extremos con lija.',
+          '❌ Pila agotada: No hay suficiente voltaje. Solución: usar pila nueva de 9V.',
+          '❌ Cortocircuito: El transistor se calienta. Solución: desconectar inmediatamente y revisar conexiones.'
         ],
-        evaluacion: 'Rúbrica: el circuito funciona con el pulsador (3 pts), identifica las 3 patas del transistor (2 pts). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): El detector enciende el LED al acercar metal (3 pts), el estudiante explica el principio de funcionamiento (2 pts). Total: 5 pts.'
       },
       vistaEstudiante: {
-        tema: 'Transistores: el interruptor electrónico que controla grandes corrientes.',
-        diseno: 'assets/img/robotica/bas-06/p1-transistor.png',
-        materiales: ['Transistor NPN', 'LED', '2 resistencias', 'Pila 9V', 'Protoboard', 'Pulsador'],
+        tema: 'Detector de metales: construyo un dispositivo que encuentra objetos metálicos.',
+        diseno: 'assets/img/robotica/bas-06/p1-detector-metales.png',
+        materiales: ['Transistor NPN', 'LED', '2 resistencias', 'Bobina de cobre', 'Pila 9V', 'Cables'],
         pasos: [
           'Identifica las 3 patas del transistor: Base, Colector, Emisor.',
-          'Conecta la pila a la base con resistencia de 1kΩ.',
-          'Conecta el LED al colector con resistencia de 220Ω.',
-          'Presiona el pulsador: ¡el LED se enciende!'
+          'Conecta el circuito: pila → resistencia → base del transistor.',
+          'Conecta el LED al colector con su resistencia.',
+          'Conecta la bobina entre la base y el negativo.',
+          'Acerca una moneda a la bobina: ¿el LED se enciende?',
+          'Prueba con otros objetos: ¿cuáles detecta?'
         ],
-        mision: 'Haz que tu transistor funcione como interruptor. ¡Explica a tu compañero cómo una señal pequeña controla una grande!',
+        mision: 'Tu detector debe encender el LED al acercar una moneda a 3 cm de distancia. ¡Busca monedas escondidas en el aula!',
         requiereActivacion: true
       },
       evaluacion: { bancoPreguntasId: 'rob-bas06-trimestre-1-tema1', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
     },
 
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 1 - PROYECTO 2
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas06-t1-p2',
-      titulo: 'Energía solar: panel fotovoltaico',
+      titulo: 'Termómetro electrónico con LED',
       trimestre: 1,
       unidad: 1,
       codigoCurricular: 'R.6.1.2',
       tiempoMin: 45,
-      objetivo: 'Construir un pequeño circuito alimentado por energía solar y comprender cómo los paneles fotovoltaicos convierten luz en electricidad.',
+      presupuestoEstimado: '$6 (termistor + LEDs)',
+      objetivo: 'Construir un termómetro electrónico que use un termistor y LEDs de colores para indicar temperatura fría, templada y caliente.',
 
-      introduccion: `El Sol envía a la Tierra suficiente energía en 1 hora para cubrir las necesidades de todo el planeta durante un año. Los paneles solares capturan esta energía y la convierten en electricidad. Hoy construirás un circuito alimentado por un pequeño panel solar.`,
+      introduccion: `Los termómetros digitales usan sensores llamados termistores que cambian su resistencia con la temperatura. Hoy construirás un termómetro visual con 3 LEDs: azul (frío), verde (templado) y rojo (caliente).`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'La Estación Espacial Internacional tiene paneles solares de 73 metros de ancho que generan 120 kW de energía, suficiente para 40 casas.'
+        contenido: 'El termistor fue inventado en 1930 por Samuel Ruben. Hoy está en tu celular, computadora y hasta en el horno de tu casa, midiendo temperatura para proteger los componentes.'
       },
-      paraQueSirve: `• Entender la energía renovable y su importancia.
-• Construir circuitos alimentados por energía solar.
-• Calcular la eficiencia de un panel solar.`
+      paraQueSirve: `• Aprender cómo los sensores miden temperatura.
+• Construir un indicador visual de temperatura.
+• Entender la relación entre resistencia y temperatura.`
       ,
       desarrollo: {
         subtemas: [
           {
-            titulo: '2.1 ¿Qué es la Energía Solar Fotovoltaica?',
-            contenido: `<p>La energía solar fotovoltaica convierte <strong>luz del sol directamente en electricidad</strong> usando celdas de silicio.</p>
+            titulo: '2.1 ¿Qué es un Termistor?',
+            contenido: `<p>Un termistor es una <strong>resistencia que cambia con la temperatura</strong>:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Foto:</strong> Luz.</li>
-                <li><strong>Voltaico:</strong> Electricidad (por Alessandro Volta, inventor de la pila).</li>
+                <li><strong>NTC (Negative Temperature Coefficient):</strong> La resistencia BAJA cuando la temperatura SUBE. (El más común).</li>
+                <li><strong>PTC (Positive Temperature Coefficient):</strong> La resistencia SUBE cuando la temperatura SUBE.</li>
               </ul>
-              <p>Cuando la luz golpea el silicio, libera electrones que fluyen como corriente eléctrica.</p>`
+              <p><strong>Usaremos NTC:</strong> Más calor = menos resistencia = más corriente = LED más brillante.</p>`
           },
           {
-            titulo: '2.2 Partes de un Panel Solar',
-            contenido: `<p>Un panel solar tiene:</p>
+            titulo: '2.2 Circuito Divisor de Voltaje',
+            contenido: `<p>Para medir el cambio de resistencia, usamos un <strong>divisor de voltaje</strong>:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Celdas fotovoltaicas:</strong> Pequeños cuadrados de silicio (cada una genera ~0.5V).</li>
-                <li><strong>Vidrio protector:</strong> Protege las celdas del clima.</li>
-                <li><strong>Marco de aluminio:</strong> Da estructura y rigidez.</li>
-                <li><strong>Caja de conexiones:</strong> Donde se conectan los cables.</li>
-              </ul>`
+                <li><strong>Resistencia fija (10kΩ):</strong> Valor constante.</li>
+                <li><strong>Termistor:</strong> Valor variable con temperatura.</li>
+                <li><strong>Punto medio:</strong> El voltaje cambia según la temperatura.</li>
+              </ul>
+              <p>Este voltaje variable lo usamos para encender diferentes LEDs.</p>`
           },
           {
-            titulo: '2.3 Aplicaciones de la Energía Solar',
-            contenido: `<p>La energía solar se usa en:</p>
+            titulo: '2.3 Comparador con Transistores',
+            contenido: `<p>Usaremos 3 transistores como "interruptores de temperatura":</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Casas:</strong> Paneles en el techo para electricidad.</li>
-                <li><strong>Calculadoras:</strong> Pequeña celda solar en la parte superior.</li>
-                <li><strong>Satélites:</strong> Paneles grandes en el espacio.</li>
-                <li><strong>Coches solares:</strong> Vehículos que corren solo con sol.</li>
-                <li><strong>Cargadores portátiles:</strong> Para cargar celulares en la montaña.</li>
-              </ul>`
+                <li><strong>Transistor 1 (azul):</strong> Se activa con poco voltaje (frío).</li>
+                <li><strong>Transistor 2 (verde):</strong> Se activa con voltaje medio (templado).</li>
+                <li><strong>Transistor 3 (rojo):</strong> Se activa con alto voltaje (caliente).</li>
+              </ul>
+              <p>Cada transistor tiene una resistencia de base diferente para activarse en distintos niveles.</p>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: 'Renovable', explicacion: 'El sol no se agota (por miles de millones de años).' },
-        { titulo: 'Limpia', explicacion: 'No produce contaminación ni CO2.' },
-        { titulo: 'Silenciosa', explicacion: 'No hace ruido al funcionar.' },
-        { titulo: 'Modular', explicacion: 'Puedes poner 1 panel o 1000.' },
-        { titulo: 'Bajo mantenimiento', explicacion: 'Solo limpiar el polvo ocasionalmente.' }
+        { titulo: 'Indicador visual', explicacion: 'LEDs de colores muestran la temperatura.' },
+        { titulo: 'Sin pantalla digital', explicacion: 'Solo LEDs, más simple.' },
+        { titulo: 'Rápido', explicacion: 'Responde en segundos.' },
+        { titulo: 'Económico', explicacion: 'Menos de $10 en componentes.' },
+        { titulo: 'Educativo', explicacion: 'Enseña sensores y comparadores.' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'Energía gratuita', explicacion: 'El sol no cobra factura.' },
-          { titulo: 'No contamina', explicacion: 'Ayuda a combatir el cambio climático.' },
-          { titulo: 'Funciona en lugares remotos', explicacion: 'Donde no llega la red eléctrica.' },
-          { titulo: 'Larga vida útil', explicacion: 'Los paneles duran 25-30 años.' }
+          { titulo: 'Fácil de leer', explicacion: 'Colores intuitivos (azul=frío, rojo=caliente).' },
+          { titulo: 'No necesita batería grande', explicacion: 'Funciona con pila de 9V.' },
+          { titulo: 'Robusto', explicacion: 'No se daña fácilmente.' },
+          { titulo: 'Económico', explicacion: 'Componentes baratos.' }
         ],
         desventajas: [
-          { titulo: 'Depende del clima', explicacion: 'No funciona de noche ni con nubes densas.' },
-          { titulo: 'Costo inicial alto', explicacion: 'Los paneles son caros de comprar.' },
-          { titulo: 'Ocupa espacio', explicacion: 'Necesitas área grande para muchos paneles.' },
-          { titulo: 'Eficiencia limitada', explicacion: 'Solo convierte 15-22% de la luz en electricidad.' }
+          { titulo: 'No es preciso', explicacion: 'Solo indica rangos, no grados exactos.' },
+          { titulo: 'Calibración difícil', explicacion: 'Ajustar los puntos de cambio es complicado.' },
+          { titulo: 'Rango limitado', explicacion: 'Solo mide temperatura ambiente (0-50°C).' },
+          { titulo: 'Lento', explicacion: 'Tarda segundos en responder.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'Energía Solar vs Energía de Pila',
-        columnas: ['Característica', 'Energía Solar', 'Pila/Batería'],
+        titulo: 'Tipos de Termómetros',
+        columnas: ['Tipo', 'Precisión', 'Costo', 'Uso'],
         filas: [
-          ['Fuente', 'Sol (renovable)', 'Química (agotable)'],
-          ['Costo operativo', 'Gratis', 'Comprar pilas'],
-          ['Contaminación', 'Ninguna', 'Residuos tóxicos'],
-          ['Disponibilidad', 'Solo de día', 'Siempre'],
-          ['Duración', '25-30 años', 'Horas a años']
+          ['De mercurio', 'Alta (±0.1°C)', '$5', 'Laboratorio'],
+          ['Digital (LCD)', 'Media (±0.5°C)', '$10-30', 'Hogar, médico'],
+          ['Infrarrojo', 'Media (±1°C)', '$30-100', 'Industrial, médico'],
+          ['Mi termómetro LED', 'Baja (rangos)', '$6', 'Educativo']
         ]
       },
       videos: [
-        { titulo: 'Cómo Funciona un Panel Solar', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '12:30' },
-        { titulo: 'Energía Solar para Niños', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Construye tu Circuito Solar', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'El Futuro de la Energía Solar', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
+        { titulo: 'Termistor Explicado', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '05:45' },
+        { titulo: 'Circuito Divisor de Voltaje', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '06:20' },
+        { titulo: 'Termómetro Electrónico Casero', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:30' }
       ],
 
-      materiales: ['1 panel solar pequeño (3V, 100mA)', '1 motor DC pequeño', '1 hélice de plástico', '1 LED', 'Cables con cocodrilo', 'Cartón para base', 'Cinta adhesiva', 'Multímetro (opcional)'],
-      diseno: 'assets/img/robotica/bas-06/p2-panel-solar.png',
+      materiales: [
+        '1 termistor NTC (10kΩ a 25°C)',
+        '3 LEDs (1 azul, 1 verde, 1 rojo)',
+        '3 resistencias de 220Ω (para LEDs)',
+        '1 resistencia de 10kΩ (fija, para divisor)',
+        '3 transistores NPN (2N2222 o BC547)',
+        '3 resistencias variables para base (1kΩ, 4.7kΩ, 10kΩ)',
+        '1 pila de 9V con conector snap',
+        '1 protoboard mediana',
+        'Cables jumper',
+        '1 vaso con agua caliente (para probar)',
+        '1 vaso con agua helada (para probar)',
+        'Termómetro real (del docente, para calibrar)'
+      ],
+      diseno: 'assets/img/robotica/bas-06/p2-termometro-led.png',
       vistaDocente: {
         preparacion: [
-          'Probar cada panel solar con multímetro antes de clase (debe dar ~3V bajo luz directa).',
-          'Tener lámparas potentes como respaldo si está nublado.',
-          'Preparar video de centrales solares grandes.',
-          'Imprimir diagrama de conexión para cada mesa.'
+          '⚠️ ANTES DE CLASE: Probar el termómetro modelo y calibrar los puntos de cambio (frío/templado/caliente).',
+          '📦 PREPARAR KITS: Armar 5 kits con termistor, 3 LEDs, 3 transistores, resistencias, pila 9V.',
+          '🌡️ AGUA: Preparar vasos con agua helada (5°C), ambiente (25°C) y caliente (50°C) para pruebas.',
+          '📋 IMPRIMIR: Diagrama de circuito completo y tabla de calibración.',
+          '🔍 TERMÓMETRO REAL: Tener 2-3 termómetros para que los estudiantes comparen lecturas.',
+          '⚠️ SEGURIDAD: El agua caliente NO debe hervir (máximo 50°C) para evitar quemaduras.',
+          '🔧 REPUESTOS: Tener termistores y transistores de repuesto (son sensibles).'
         ],
         pasos: [
-          '⏱️ 5 min · Muestra foto de una central solar gigante. Pregunta: ¿cómo convierte luz en electricidad?',
-          '⏱️ 10 min · Explica el efecto fotovoltaico: luz → electrones → corriente.',
-          '⏱️ 20 min · Los niños conectan el panel solar al motor con hélice. Prueban bajo luz directa.',
-          '⏱️ 10 min · Experimento: ¿qué pasa si cubres el panel con la mano? ¿Y con papel transparente?'
+          '⏱️ 5 min · MOTIVACIÓN: Muestra un termómetro digital. Pregunta: "¿Cómo sabe la temperatura? ¿Tiene un termómetro de mercurio adentro?" Explica que usa un termistor.',
+          '⏱️ 10 min · EXPLICACIÓN: Dibuja en pizarra el divisor de voltaje: pila → resistencia fija → termistor → tierra. El punto medio cambia con la temperatura.',
+          '⏱️ 15 min · PASO 1 - MONTAR DIVISOR: Cada estudiante conecta en protoboard: pila 9V → resistencia 10kΩ → termistor → tierra. Mide voltaje en punto medio con multímetro (docente ayuda).',
+          '⏱️ 10 min · PASO 2 - AGREGAR TRANSISTORES: Conecta 3 transistores al punto medio, cada uno con resistencia de base diferente (1kΩ, 4.7kΩ, 10kΩ). Cada transistor controla un LED.',
+          '⏱️ 5 min · PASO 3 - CALIBRAR: Prueba con agua helada: ¿se enciende el LED azul? Agua ambiente: ¿verde? Agua caliente: ¿rojo? Ajusta resistencias de base si es necesario.',
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué termómetro responde más rápido? Reflexión: "¿Dónde se usan termistores en la vida real? (celular, computadora, auto)"'
         ],
         erroresComunes: [
-          '❌ Panel en sombra: no genera suficiente energía. Usar luz directa.',
-          '❌ Polaridad invertida: el motor gira al revés. Intercambiar cables.',
-          '❌ Motor muy grande para el panel: no tiene fuerza. Usar motor pequeño.',
-          '❌ Cables flojos: no hacen contacto. Usar cocodrilos o soldar.'
+          '❌ Termistor al revés: No tiene polaridad, pero debe estar en contacto con el agua. Solución: sumergir solo la punta.',
+          '❌ Transistores mal conectados: Las patas B, C, E tienen orden específico. Solución: verificar con diagrama.',
+          '❌ Resistencias de base incorrectas: Los LEDs se encienden todos o ninguno. Solución: ajustar valores (1kΩ, 4.7kΩ, 10kΩ).',
+          '❌ LEDs sin resistencia: Se queman. Solución: SIEMPRE usar 220Ω en serie.',
+          '❌ Agua muy caliente: Daña el termistor. Solución: máximo 50°C.',
+          '❌ Protoboard con conexiones flojas: Circuito intermitente. Solución: presionar bien los componentes.',
+          '❌ Pila agotada: No hay suficiente voltaje. Solución: usar pila nueva.'
         ],
-        evaluacion: 'Rúbrica: el motor gira con luz solar (3 pts), explica el efecto fotovoltaico (2 pts). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): El termómetro indica 3 rangos de temperatura correctamente (3 pts), el estudiante explica cómo funciona el termistor (2 pts). Total: 5 pts.'
       },
       vistaEstudiante: {
-        tema: 'Energía solar: convierto luz del sol en electricidad para mover un motor.',
-        diseno: 'assets/img/robotica/bas-06/p2-panel-solar.png',
-        materiales: ['Panel solar 3V', 'Motor DC', 'Hélice', 'LED', 'Cables', 'Cartón'],
+        tema: 'Termómetro electrónico: construyo un indicador de temperatura con LEDs.',
+        diseno: 'assets/img/robotica/bas-06/p2-termometro-led.png',
+        materiales: ['Termistor NTC', '3 LEDs', '3 transistores', 'Resistencias', 'Pila 9V', 'Protoboard'],
         pasos: [
-          'Conecta el panel solar al motor con los cables.',
-          'Pega la hélice al eje del motor.',
-          'Coloca el panel bajo luz directa del sol (o lámpara potente).',
-          '¡Observa cómo gira la hélice solo con luz!'
+          'Monta el divisor de voltaje: resistencia fija + termistor.',
+          'Conecta 3 transistores con diferentes resistencias de base.',
+          'Conecta un LED a cada transistor (azul, verde, rojo).',
+          'Prueba con agua helada: ¿se enciende el azul?',
+          'Prueba con agua ambiente: ¿se enciende el verde?',
+          'Prueba con agua caliente: ¿se enciende el rojo?'
         ],
-        mision: 'Haz que tu motor solar gire lo más rápido posible. ¡Prueba con diferentes ángulos de luz!',
+        mision: 'Tu termómetro debe cambiar de color según la temperatura. ¡Calibra para que azul sea menos de 15°C, verde 15-30°C, y rojo más de 30°C!',
         requiereActivacion: true
       },
       evaluacion: { bancoPreguntasId: 'rob-bas06-trimestre-1-tema2', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
     },
 
-    // ==================== TRIMESTRE 2 ====================
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 2 - PROYECTO 3
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas06-t2-p3',
-      titulo: 'Programación con funciones y listas',
+      titulo: 'Radio de galena (detector de cristal)',
       trimestre: 2,
       unidad: 2,
       codigoCurricular: 'R.6.2.1',
       tiempoMin: 45,
-      objetivo: 'Usar funciones (bloques personalizados) y listas (arrays) en Scratch para crear un juego más complejo.',
+      presupuestoEstimado: '$10 (audífono + cristal)',
+      objetivo: 'Construir una radio simple sin electricidad que recepcione señales de radio AM usando un cristal detector y un audífono.',
 
-      introduccion: `Las funciones son como "recetas" que puedes reutilizar: las escribes una vez y las usas muchas veces. Las listas son como "cajas" que guardan varios datos juntos (nombres, puntajes, inventario). Combinando ambos, puedes crear juegos mucho más complejos. Hoy harás un juego de memoria con listas.`,
+      introduccion: `Antes de la electricidad en las casas, las personas escuchaban radio con "radios de galena" que no necesitaban pilas. Usaban un cristal especial (galena) que detectaba señales de radio. Hoy construirás tu propia radio que funciona sin electricidad.`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'El concepto de "función" en programación viene de las matemáticas. Ada Lovelace, la primera programadora de la historia (1843), ya usaba funciones en sus algoritmos.'
+        contenido: 'La radio de galena fue inventada en 1906 y fue muy popular hasta los años 1920. Los soldados en la Primera Guerra Mundial las usaban porque no necesitaban baterías y eran fáciles de esconder.'
       },
-      paraQueSirve: `• Organizar código en bloques reutilizables.
-• Manejar múltiples datos con listas.
-• Crear juegos más complejos en Scratch.`
+      paraQueSirve: `• Aprender sobre ondas de radio y recepción.
+• Construir un dispositivo que funciona sin electricidad.
+• Entender la historia de las comunicaciones.`
       ,
       desarrollo: {
         subtemas: [
           {
-            titulo: '3.1 ¿Qué es una Función?',
-            contenido: `<p>Una función es un <strong>bloque de código con nombre</strong> que realiza una tarea específica. En Scratch se llaman "bloques personalizados".</p>
+            titulo: '3.1 ¿Qué es una Radio de Galena?',
+            contenido: `<p>Una radio de galena es un <strong>receptor de radio simple</strong> que no necesita electricidad:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Ventaja:</strong> Escribes el código una vez, lo usas muchas veces.</li>
-                <li><strong>Ejemplo:</strong> Función "saltar" que hace que el personaje salte. La usas cada vez que presionas espacio.</li>
-                <li><strong>Parámetros:</strong> Datos que le das a la función. Ej: "saltar(altura)" donde altura = 50.</li>
-              </ul>`
+                <li><strong>Antena:</strong> Captura las ondas de radio del aire.</li>
+                <li><strong>Bobina sintonizadora:</strong> Selecciona la estación (frecuencia).</li>
+                <li><strong>Cristal detector:</strong> Convierte la señal de radio en sonido.</li>
+                <li><strong>Audífono:</strong> Transforma la señal eléctrica en sonido audible.</li>
+              </ul>
+              <p><strong>Magia:</strong> ¡Toda la energía viene de las ondas de radio! No necesita pila.</p>`
           },
           {
-            titulo: '3.2 ¿Qué es una Lista (Array)?',
-            contenido: `<p>Una lista es un <strong>conjunto ordenado de datos</strong>. En Scratch se llama "lista" y se ve como una tabla.</p>
+            titulo: '3.2 Ondas de Radio AM',
+            contenido: `<p>Las estaciones de radio AM emiten ondas electromagnéticas:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Ejemplo:</strong> lista "frutas" = [manzana, banana, cereza].</li>
-                <li><strong>Operaciones:</strong> agregar, eliminar, buscar, contar elementos.</li>
-                <li><strong>Índice:</strong> La posición de cada elemento (1, 2, 3...).</li>
-              </ul>`
+                <li><strong>Frecuencia:</strong> Cada estación tiene una frecuencia (ej: 980 kHz).</li>
+                <li><strong>Amplitud:</strong> La señal de audio "monta" la onda de radio.</li>
+                <li><strong>Alcance:</strong> Las ondas AM viajan cientos de kilómetros.</li>
+              </ul>
+              <p>Tu antena captura estas ondas y la bobina sintoniza la estación.</p>`
           },
           {
-            titulo: '3.3 Juego de Memoria',
-            contenido: `<p>Vamos a crear un juego donde:</p>
-              <ol style="padding-left: 1.5rem;">
-                <li>Una lista guarda los nombres de 6 animales.</li>
-                <li>El programa muestra un animal al azar.</li>
-                <li>El jugador debe recordarlo y escribirlo.</li>
-                <li>Una función "verificar" compara la respuesta con la lista.</li>
-              </ol>`
+            titulo: '3.3 El Cristal Detector',
+            contenido: `<p>El cristal de galena (sulfuro de plomo) es un <strong>semiconductor natural</strong>:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Función:</strong> Deja pasar corriente en una dirección (como un diodo).</li>
+                <li><strong>Alternativa moderna:</strong> Usamos un diodo 1N34A (más fácil de encontrar).</li>
+                <li><strong>Resultado:</strong> Convierte la señal de radio en corriente que el audífono puede reproducir.</li>
+              </ul>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: 'Reutilizable', explicacion: 'Las funciones se usan muchas veces sin reescribir código.' },
-        { titulo: 'Organizado', explicacion: 'El código queda limpio y fácil de entender.' },
-        { titulo: 'Modular', explicacion: 'Puedes cambiar una función sin afectar el resto.' },
-        { titulo: 'Con parámetros', explicacion: 'Las funciones pueden recibir datos diferentes cada vez.' },
-        { titulo: 'Almacena múltiples datos', explicacion: 'Las listas guardan muchos valores juntos.' }
+        { titulo: 'Sin electricidad', explicacion: 'Funciona solo con ondas de radio.' },
+        { titulo: 'Simple', explicacion: 'Pocos componentes.' },
+        { titulo: 'Histórica', explicacion: 'Tecnología de 1906.' },
+        { titulo: 'Educativa', explicacion: 'Enseña principios de radio.' },
+        { titulo: 'Funcional', explicacion: 'Realmente recibe estaciones.' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'Código más corto', explicacion: 'No repites el mismo código muchas veces.' },
-          { titulo: 'Fácil de mantener', explicacion: 'Cambias la función y se actualiza en todos lados.' },
-          { titulo: 'Menos errores', explicacion: 'Si funciona una vez, funciona siempre.' },
-          { titulo: 'Organización', explicacion: 'Cada función hace una cosa específica.' }
+          { titulo: 'No necesita pilas', explicacion: 'Energía gratis del aire.' },
+          { titulo: 'Fácil de construir', explicacion: 'Componentes simples.' },
+          { titulo: 'Histórica', explicacion: 'Conecta con la historia de la radio.' },
+          { titulo: 'Educativa', explicacion: 'Enseña electromagnetismo.' }
         ],
         desventajas: [
-          { titulo: 'Curva de aprendizaje', explicacion: 'Al principio es confuso entender funciones.' },
-          { titulo: 'Depuración compleja', explicacion: 'Si una función falla, afecta todo el programa.' },
-          { titulo: 'Memoria', explicacion: 'Las listas grandes consumen más memoria.' },
-          { titulo: 'Over-engineering', explicacion: 'A veces usas funciones cuando no las necesitas.' }
+          { titulo: 'Sonido débil', explicacion: 'Solo se escucha con audífono.' },
+          { titulo: 'Pocas estaciones', explicacion: 'Solo AM fuertes cercanas.' },
+          { titulo: 'Requiere antena larga', explicacion: 'Mínimo 5 metros de cable.' },
+          { titulo: 'Sintonización difícil', explicacion: 'Hay que ajustar la bobina con cuidado.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'Variable vs Lista vs Función',
-        columnas: ['Concepto', 'Guarda', 'Ejemplo en Scratch'],
+        titulo: 'Radio de Galena vs Radio Moderna',
+        columnas: ['Característica', 'Radio de Galena', 'Radio Moderna'],
         filas: [
-          ['Variable', 'Un solo valor', 'puntos = 5'],
-          ['Lista', 'Múltiples valores', 'frutas = [manzana, banana]'],
-          ['Función', 'Código reutilizable', 'definir saltar(altura)'],
-          ['Constante', 'Valor que no cambia', 'PI = 3.1416'],
-          ['Objeto', 'Datos + funciones', 'personaje (x, y, saltar)']
+          ['Energía', 'Ondas de radio', 'Pilas o enchufe'],
+          ['Componentes', '4 (antena, bobina, cristal, audífono)', 'Miles (chips, transistores)'],
+          ['Estaciones', '1-2 AM fuertes', 'Cientos (AM, FM, digital)'],
+          ['Volumen', 'Solo audífono', 'Altavoces potentes'],
+          ['Costo', '$10', '$20-200']
         ]
       },
       videos: [
-        { titulo: 'Funciones en Scratch Explicadas', url: 'https://www.youtube.com/watch?v=fsuroRYmagw', duracion: '08:37' },
-        { titulo: 'Listas y Arrays en Scratch', url: 'https://www.youtube.com/watch?v=GlneC5eA-ZA', duracion: '06:01' },
-        { titulo: 'Crear un Juego de Memoria', url: 'https://www.youtube.com/watch?v=4fvxluVqmMw', duracion: '10:20' },
-        { titulo: 'Funciones con Parámetros', url: 'https://www.youtube.com/watch?v=eVxFqq_3IQg', duracion: '09:42' }
+        { titulo: 'Radio de Galena Explicada', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '07:15' },
+        { titulo: 'Construye tu Radio sin Electricidad', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '09:30' },
+        { titulo: 'Historia de la Radio', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '06:45' }
       ],
 
-      materiales: ['1 tablet/PC por estudiante', 'Acceso a scratch.mit.edu', 'Proyector para demostración', 'Cuenta gratuita en Scratch', 'Guía impresa de funciones y listas'],
-      diseno: 'assets/img/robotica/bas-06/p3-scratch-funciones.png',
-      simuladorExterno: 'https://scratch.mit.edu/projects/editor/',
+      materiales: [
+        '1 audífono de alta impedancia (800Ω o más, de teléfono viejo)',
+        '1 diodo detector 1N34A (o cristal de galena)',
+        '1 metro de alambre de cobre esmaltado (calibre 22-26)',
+        '1 tubo de cartón (de papel higiénico, para bobina)',
+        '10 metros de cable largo (para antena)',
+        '1 cable a tierra (puede ser tubería de agua)',
+        '1 clip de papel (para sintonizar)',
+        'Cinta adhesiva',
+        'Lija (para pelar alambre)',
+        'Tijeras'
+      ],
+      diseno: 'assets/img/robotica/bas-06/p3-radio-galena.png',
       vistaDocente: {
         preparacion: [
-          'Crear proyecto ejemplo "Juego de memoria" en scratch.mit.edu.',
-          'Verificar que todas las tablets/PC tengan internet.',
-          'Imprimir guía de bloques de Funciones (Mis Bloques) y Listas.',
-          'Preparar lista de 6 animales para el juego.'
+          '⚠️ ANTES DE CLASE: Probar la radio modelo y verificar que reciba al menos 1 estación AM local.',
+          '📦 PREPARAR KITS: Armar 5 kits con audífono, diodo, alambre, tubo de cartón, cable largo.',
+          '📻 ANTENA: Preparar cables de antena de 10 metros (pueden ser cables de teléfono viejos).',
+          '🔧 BOBINAS PRE-ENROLLADAS: Enrollar 60-80 vueltas en tubos de cartón (1 por estudiante).',
+          '📋 IMPRIMIR: Diagrama de radio de galena y mapa de estaciones AM locales.',
+          '⚠️ SEGURIDAD: La antena debe estar LEJOS de cables eléctricos. NO usar cerca de enchufes.',
+          '🔍 AUDÍFONOS: Conseguir audífonos viejos de teléfono (alta impedancia). Los audífonos modernos NO funcionan.'
         ],
         pasos: [
-          '⏱️ 5 min · Abre tu proyecto ejemplo. Muestra cómo una función "mostrar animal" se usa varias veces.',
-          '⏱️ 10 min · Explica: funciones = recetas reutilizables, listas = cajas con varios datos.',
-          '⏱️ 20 min · Los niños crean su juego: lista "animales", función "mostrar al azar", función "verificar respuesta".',
-          '⏱️ 10 min · Prueban el juego: ¿funciona? ¿La lista se actualiza? ¿Las funciones se reutilizan?'
+          '⏱️ 5 min · MOTIVACIÓN: Muestra una radio de galena histórica (foto). Pregunta: "¿Cómo creen que funciona sin pilas ni enchufe?"',
+          '⏱️ 10 min · EXPLICACIÓN: Dibuja en pizarra: antena (captura ondas) → bobina (sintoniza) → diodo (detecta) → audífono (suena). Explica que la energía viene de las ondas de radio.',
+          '⏱️ 10 min · PASO 1 - PREPARAR BOBINA: Cada estudiante enrolla 60-80 vueltas de alambre de cobre en el tubo de cartón. Deja 20 cm libres en cada extremo. Pela los extremos con lija.',
+          '⏱️ 10 min · PASO 2 - CONECTAR CIRCUITO: Conecta antena (cable largo) a un extremo de la bobina. Conecta diodo entre el otro extremo de la bobina y el audífono. Conecta tierra al otro lado del audífono.',
+          '⏱️ 5 min · PASO 3 - SINTONIZAR: Desliza el clip a lo largo de la bobina (cambia el número de vueltas). Escucha en el audífono. ¿Encuentras una estación?',
+          '⏱️ 5 min · CIERRE: Competencia: ¿quién encuentra más estaciones? Reflexión: "¿Por qué las radios modernas son tan diferentes?" "¿Qué ventajas tenía la radio de galena?"'
         ],
         erroresComunes: [
-          '❌ Lista vacía: no agregaron elementos. Usar bloque "agregar [x] a [lista]".',
-          '❌ Función sin parámetros: no puede recibir datos diferentes.',
-          '❌ Índice fuera de rango: pedir elemento 7 de una lista de 6.',
-          '❌ Nombre de función confuso: usar nombres claros como "saltar" no "bloque1".'
+          '❌ Audífono de baja impedancia: No funciona. Solución: usar audífono de 800Ω o más (de teléfono viejo).',
+          '❌ Antena muy corta: No recibe señal. Solución: mínimo 5 metros, ideal 10 metros.',
+          '❌ Sin tierra: Señal débil. Solución: conectar a tubería de agua o clavo en tierra.',
+          '❌ Bobina con pocas vueltas: No sintoniza bien. Solución: 60-80 vueltas mínimo.',
+          '❌ Diodo al revés: No detecta. Solución: invertir el diodo (tiene polaridad).',
+          '❌ Alambre de bobina sin pelar: No hay contacto. Solución: lijar bien los extremos.',
+          '❌ Estaciones lejanas: No se reciben. Solución: buscar estaciones AM locales fuertes.',
+          '❌ Interferencias: Ruido eléctrico. Solución: alejar de computadoras y luces fluorescentes.'
         ],
-        evaluacion: 'Rúbrica: el juego funciona (2 pts), usa al menos 1 función (1 pt), usa lista (2 pts). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): La radio recibe al menos 1 estación (3 pts), el estudiante explica cómo funciona (2 pts). Total: 5 pts.'
       },
       vistaEstudiante: {
-        tema: 'Funciones y listas: creo un juego de memoria en Scratch.',
-        diseno: 'assets/img/robotica/bas-06/p3-scratch-funciones.png',
-        materiales: ['Tablet/PC', 'scratch.mit.edu', 'Guía de bloques'],
+        tema: 'Radio de galena: construyo una radio que funciona sin electricidad.',
+        diseno: 'assets/img/robotica/bas-06/p3-radio-galena.png',
+        materiales: ['Audífono', 'Diodo 1N34A', 'Alambre de cobre', 'Tubo de cartón', 'Cable largo (antena)'],
         pasos: [
-          'Crea una lista llamada "animales" con 6 nombres.',
-          'Crea una función "mostrar al azar" que elija un animal de la lista.',
-          'Crea una función "verificar" que compare la respuesta del jugador.',
-          'Prueba tu juego: ¿funciona correctamente?'
+          'Enrolla 60-80 vueltas de alambre en el tubo de cartón (bobina).',
+          'Conecta la antena (cable largo) a un extremo de la bobina.',
+          'Conecta el diodo entre la bobina y el audífono.',
+          'Conecta la tierra (cable a tubería) al otro lado del audífono.',
+          'Desliza el clip por la bobina para sintonizar.',
+          'Escucha: ¿encuentras una estación de radio?'
         ],
-        mision: 'Haz que tu juego de memoria tenga 3 niveles de dificultad (lista de 6, 10 y 15 animales).',
+        mision: 'Tu radio debe recibir al menos 1 estación de radio AM. ¡Intenta encontrar 2 o más estaciones moviendo el clip!',
         requiereActivacion: true
       },
       evaluacion: { bancoPreguntasId: 'rob-bas06-trimestre-2-tema3', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
     },
 
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 2 - PROYECTO 4
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas06-t2-p4',
-      titulo: 'Sensores avanzados: acelerómetro y giroscopio',
+      titulo: 'Juego de habilidad eléctrica',
       trimestre: 2,
       unidad: 2,
       codigoCurricular: 'R.6.2.2',
       tiempoMin: 45,
-      objetivo: 'Conocer los sensores acelerómetro y giroscopio, y construir un proyecto que detecte movimiento e inclinación.',
+      presupuestoEstimado: '$5 (alambre + buzzer)',
+      objetivo: 'Construir un juego de habilidad donde un aro metálico debe recorrer un alambre sin tocarlo, activando un buzzer si hay contacto.',
 
-      introduccion: `Tu celular sabe cuándo lo giras, cuándo caminas y cuándo lo agitas. Eso lo logra con 2 sensores: el acelerómetro (mide aceleración) y el giroscopio (mide rotación). Hoy aprenderás cómo funcionan y construirás un "nivel digital" que detecta inclinación.`,
+      introduccion: `Los juegos de habilidad eléctrica son clásicos en ferias y museos de ciencia. Consisten en un alambre con forma de recorrido y un aro metálico que debes mover sin tocar el alambre. Si lo tocas, ¡suena una alarma! Hoy construirás el tuyo.`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'El giroscopio fue inventado en 1852 por Léon Foucault para demostrar que la Tierra gira. Hoy está en tu celular, en aviones y en la Estación Espacial Internacional.'
+        contenido: 'El juego de habilidad eléctrica más famoso se llama "Steady Hand Game" y fue inventado en los años 1950. Se usa en museos de ciencia para enseñar sobre circuitos eléctricos.'
       },
-      paraQueSirve: `• Entender cómo los dispositivos detectan movimiento.
-• Construir un nivel digital con Arduino.
-• Conocer aplicaciones en celulares, drones y autos.`
+      paraQueSirve: `• Aprender sobre circuitos abiertos y cerrados.
+• Desarrollar coordinación motriz fina.
+• Construir un juego divertido y educativo.`
       ,
       desarrollo: {
         subtemas: [
           {
-            titulo: '4.1 Acelerómetro',
-            contenido: `<p>El acelerómetro mide la <strong>aceleración</strong> (cambio de velocidad) en 3 ejes: X (izquierda-derecha), Y (arriba-abajo), Z (adelante-atrás).</p>
+            titulo: '4.1 Circuito Abierto vs Cerrado',
+            contenido: `<p>El juego funciona con un <strong>circuito abierto</strong> que se cierra al tocar:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Aplicaciones:</strong> Contar pasos (podómetro), detectar caídas, controlar juegos moviendo el celular.</li>
-                <li><strong>Sensor común:</strong> MPU6050 (incluye acelerómetro + giroscopio).</li>
-              </ul>`
+                <li><strong>Circuito abierto:</strong> El aro NO toca el alambre. No hay corriente. Silencio.</li>
+                <li><strong>Circuito cerrado:</strong> El aro TOCA el alambre. Hay corriente. ¡Suena el buzzer!</li>
+              </ul>
+              <p><strong>Analogía:</strong> Como un puente levadizo. Cuando está levantado (abierto), no pasan autos. Cuando baja (cerrado), pasan.</p>`
           },
           {
-            titulo: '4.2 Giroscopio',
-            contenido: `<p>El giroscopio mide la <strong>velocidad de rotación</strong> en 3 ejes. Detecta cuánto y qué tan rápido giras.</p>
+            titulo: '4.2 Diseño del Recorrido',
+            contenido: `<p>El alambre debe tener una forma desafiante:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Aplicaciones:</strong> Estabilizar drones, navegación de aviones, realidad virtual.</li>
-                <li><strong>Combinación:</strong> Acelerómetro + Giroscopio = IMU (Unidad de Medición Inercial).</li>
-              </ul>`
+                <li><strong>Curvas:</strong> Difíciles de navegar.</li>
+                <li><strong>Estrechamientos:</strong> Requieren precisión.</li>
+                <li><strong>Loopings:</strong> Desafíos avanzados.</li>
+              </ul>
+              <p>Puedes usar alambre grueso (calibre 12-14) que mantenga la forma.</p>`
           },
           {
-            titulo: '4.3 Nivel Digital con Arduino',
-            contenido: `<p>Vamos a construir un nivel que detecte inclinación:</p>
-              <ol style="padding-left: 1.5rem;">
-                <li>Conectar el sensor MPU6050 al Arduino (4 cables: VCC, GND, SDA, SCL).</li>
-                <li>Leer los datos de aceleración en el eje X.</li>
-                <li>Si inclinación > 10° → LED rojo (¡inclinado!).</li>
-                <li>Si inclinación < 10° → LED verde (¡nivelado!).</li>
-              </ol>`
+            titulo: '4.3 El Aro y el Mango',
+            contenido: `<p>El aro debe ser:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Metal:</strong> Para conducir electricidad.</li>
+                <li><strong>Diámetro pequeño:</strong> 2-3 cm (difícil pero posible).</li>
+                <li><strong>Con mango aislado:</strong> Madera o plástico para no recibir shock.</li>
+              </ul>
+              <p><strong>Seguridad:</strong> Usamos solo 9V, no hay riesgo de shock eléctrico.</p>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: '3 ejes de medición', explicacion: 'X, Y, Z para movimiento completo.' },
-        { titulo: 'Alta precisión', explicacion: 'Detecta cambios de 0.01°.' },
-        { titulo: 'Respuesta rápida', explicacion: 'Mide 1000 veces por segundo.' },
-        { titulo: 'Bajo consumo', explicacion: 'Funciona con 3.3V o 5V.' },
-        { titulo: 'Digital', explicacion: 'Envía datos por I2C (2 cables).' }
+        { titulo: 'Interactivo', explicacion: 'Requiere habilidad manual.' },
+        { titulo: 'Divertido', explicacion: 'Es un juego competitivo.' },
+        { titulo: 'Educativo', explicacion: 'Enseña circuitos eléctricos.' },
+        { titulo: 'Reutilizable', explicacion: 'Se puede jugar muchas veces.' },
+        { titulo: 'Personalizable', explicacion: 'Puedes cambiar la forma del recorrido.' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'Detecta movimiento', explicacion: 'Sabe cuándo te mueves o giras.' },
-          { titulo: 'Preciso', explicacion: 'Mide ángulos con exactitud.' },
-          { titulo: 'Compacto', explicacion: 'Cabe en un chip pequeño.' },
-          { titulo: 'Versátil', explicacion: 'Sirve para celulares, drones, robots.' }
+          { titulo: 'Entretenido', explicacion: 'Diversión garantizada.' },
+          { titulo: 'Económico', explicacion: 'Menos de $10 en materiales.' },
+          { titulo: 'Educativo', explicacion: 'Enseña electricidad.' },
+          { titulo: 'Competitivo', explicacion: 'Puedes hacer torneos.' }
         ],
         desventajas: [
-          { titulo: 'Deriva', explicacion: 'El giroscopio acumula error con el tiempo.' },
-          { titulo: 'Ruido', explicacion: 'Las vibraciones afectan las mediciones.' },
-          { titulo: 'Calibración necesaria', explicacion: 'Debe calibrarse antes de usar.' },
-          { titulo: 'Consumo moderado', explicacion: 'Más que un sensor simple.' }
+          { titulo: 'Requiere precisión', explicacion: 'Difícil para niños pequeños.' },
+          { titulo: 'Alambre se dobla', explicacion: 'Si lo tocas mucho, se deforma.' },
+          { titulo: 'Buzzer molesto', explicacion: 'Suena fuerte al fallar.' },
+          { titulo: 'No es muy duradero', explicacion: 'El alambre se desgasta.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'Acelerómetro vs Giroscopio',
-        columnas: ['Característica', 'Acelerómetro', 'Giroscopio'],
+        titulo: 'Juego de Habilidad vs Videojuego',
+        columnas: ['Característica', 'Juego Eléctrico', 'Videojuego'],
         filas: [
-          ['Mide', 'Aceleración lineal', 'Velocidad de rotación'],
-          ['Ejes', 'X, Y, Z', 'X, Y, Z (rotación)'],
-          ['Aplicación', 'Contar pasos, detectar caídas', 'Estabilizar drones, VR'],
-          ['Precisión largo plazo', 'Buena', 'Se desvía (drift)'],
-          ['Respuesta rápida', 'Sí', 'Muy rápida']
+          ['Interacción', 'Física (movimiento real)', 'Digital (control)'],
+          ['Habilidad', 'Motricidad fina', 'Reflejos y estrategia'],
+          ['Costo', '$10', '$50-200 (consola)'],
+          ['Electricidad', 'Sí (9V)', 'Sí (batería o enchufe)'],
+          ['Social', 'Multijugador físico', 'Multijugador virtual']
         ]
       },
       videos: [
-        { titulo: 'Acelerómetro y Giroscopio Explicados', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '12:30' },
-        { titulo: 'Sensor MPU6050 con Arduino', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Cómo Funciona el Giroscopio', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'Aplicaciones del Acelerómetro', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
+        { titulo: 'Juego de Habilidad Eléctrico Casero', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '06:45' },
+        { titulo: 'Circuitos Abiertos y Cerrados', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '05:20' },
+        { titulo: 'Juegos de Feria con Electricidad', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '04:50' }
       ],
 
-      materiales: ['1 Arduino Nano', '1 sensor MPU6050 (acelerómetro + giroscopio)', '2 LEDs (rojo y verde)', '2 resistencias 220Ω', 'Cables jumper', 'Protoboard', 'Cable USB para Arduino', 'Computadora con Arduino IDE'],
-      diseno: 'assets/img/robotica/bas-06/p4-sensor-mpu6050.png',
+      materiales: [
+        '2 metros de alambre grueso de cobre (calibre 12-14, rígido)',
+        '1 aro metálico pequeño (2-3 cm de diámetro, de llavero)',
+        '1 buzzer activo 3-5V',
+        '1 pila de 9V con conector snap',
+        '1 mango de madera o plástico (para el aro)',
+        '1 base de madera o cartón grueso (30x20 cm)',
+        'Cables con cocodrilo',
+        'Cinta aislante',
+        'Alicate (para doblar alambre, uso del docente)',
+        'Tornillos pequeños (para fijar alambre a la base)'
+      ],
+      diseno: 'assets/img/robotica/bas-06/p4-juego-habilidad.png',
       vistaDocente: {
         preparacion: [
-          'Instalar librería MPU6050 en Arduino IDE.',
-          'Pre-cargar código de prueba en cada Arduino.',
-          'Verificar que todos los sensores MPU6050 funcionen.',
-          'Tener Arduino IDE abierto en el proyector.'
+          '⚠️ ANTES DE CLASE: Probar el juego modelo y verificar que el buzzer suene al tocar.',
+          '📦 PREPARAR KITS: Armar 5 kits con alambre grueso, aro, buzzer, pila 9V, base.',
+          '🔧 ALAMBRE PRE-DOBLADO: Preparar recorridos simples en forma de "S" o espiral (1 por estudiante).',
+          '📋 IMPRIMIR: Diagrama de circuito y reglas del juego.',
+          '⚠️ SEGURIDAD: El alambre grueso tiene bordes filosos al cortarlo. Usar guantes. El alicate es solo para el docente.',
+          '🎯 RECORRIDOS: Tener 3 niveles de dificultad: fácil (curvas suaves), medio (estrechamientos), difícil (loopings).',
+          '🏆 PREMIOS: Preparar pequeños premios para el ganador del torneo.'
         ],
         pasos: [
-          '⏱️ 5 min · Muestra cómo tu celular detecta inclinación (pantalla gira). Pregunta: ¿cómo lo hace?',
-          '⏱️ 10 min · Explica acelerómetro (movimiento) y giroscopio (rotación).',
-          '⏱️ 20 min · Los niños conectan el MPU6050 al Arduino (4 cables I2C) y los 2 LEDs.',
-          '⏱️ 10 min · Prueban: inclinan el sensor. LED verde = nivelado, LED rojo = inclinado.'
+          '⏱️ 5 min · MOTIVACIÓN: Muestra el juego funcionando. Intenta pasar el aro sin tocar. Pregunta: "¿Por qué suena cuando toco? ¿Qué hay adentro?"',
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra el circuito: pila → alambre del recorrido → (aire) → aro → buzzer → pila. Explica que al tocar, se cierra el circuito.',
+          '⏱️ 10 min · PASO 1 - PREPARAR BASE: Cada estudiante toma su base de madera/cartón. Fija el alambre del recorrido con tornillos o cinta (formando curvas).',
+          '⏱️ 10 min · PASO 2 - CONECTAR CIRCUITO: Conecta cable del (+) de la pila al inicio del alambre. Conecta el otro extremo del alambre a un terminal del buzzer. Conecta el otro terminal del buzzer al (-) de la pila.',
+          '⏱️ 10 min · PASO 3 - PREPARAR ARO: Ata el aro metálico al mango de madera con cable. Conecta un cable del aro al otro extremo del circuito (que falta para cerrar).',
+          '⏱️ 5 min · PASO 4 - PROBAR: Pasa el aro por el recorrido sin tocar. ¿Suena el buzzer cuando tocas? ¡Funciona! Practica.',
+          '⏱️ 5 min · CIERRE: Torneo: ¿quién completa el recorrido más rápido sin tocar? Reflexión: "¿Cómo se relaciona esto con los circuitos de tu casa?"'
         ],
         erroresComunes: [
-          '❌ MPU6050 mal conectado: los pines I2C (SDA, SCL) tienen posición específica.',
-          '❌ Librería no instalada: el código no compila. Instalar MPU6050.h.',
-          '❌ LEDs sin resistencia: se queman. Siempre usar 220Ω.',
-          '❌ Sensor no calibrado: da lecturas falsas. Calibrar al inicio.'
+          '❌ Alambre del recorrido muy delgado: Se dobla fácil. Solución: usar calibre 12-14 (grueso).',
+          '❌ Aro muy grande: Pasa sin tocar. Solución: usar aro de 2-3 cm de diámetro.',
+          '❌ Buzzer no suena: Circuito abierto. Solución: verificar todas las conexiones.',
+          '❌ Buzzer siempre suena: Cortocircuito. Solución: verificar que el aro NO toque el alambre cuando no debe.',
+          '❌ Mango del aro conductor: Recibes shock leve. Solución: usar mango de madera o plástico.',
+          '❌ Recorrido muy fácil: No es divertido. Solución: hacer curvas cerradas y estrechamientos.',
+          '❌ Pila agotada: Buzzer débil. Solución: usar pila nueva de 9V.',
+          '❌ Alambre mal fijado: Se mueve al tocar. Solución: asegurar bien con tornillos o cinta fuerte.'
         ],
-        evaluacion: 'Rúbrica: el nivel detecta inclinación (3 pts), explica diferencia entre acelerómetro y giroscopio (2 pts). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): El juego funciona (buzzer suena al tocar) (3 pts), el estudiante completa el recorrido sin tocar (2 pts). Total: 5 pts.'
       },
       vistaEstudiante: {
-        tema: 'Acelerómetro y giroscopio: construyo un nivel digital con Arduino.',
-        diseno: 'assets/img/robotica/bas-06/p4-sensor-mpu6050.png',
-        materiales: ['Arduino Nano', 'MPU6050', '2 LEDs', '2 resistencias', 'Cables', 'Protoboard'],
+        tema: 'Juego de habilidad eléctrica: construyo un juego donde no debo tocar el alambre.',
+        diseno: 'assets/img/robotica/bas-06/p4-juego-habilidad.png',
+        materiales: ['Alambre grueso', 'Aro metálico', 'Buzzer', 'Pila 9V', 'Mango', 'Base'],
         pasos: [
-          'Conecta el MPU6050 al Arduino (VCC, GND, SDA, SCL).',
-          'Conecta LED verde al pin 8 y LED rojo al pin 9.',
-          'Carga el código que lee la inclinación.',
-          'Inclina el sensor: ¿cambian los LEDs?'
+          'Fija el alambre en la base formando curvas (el recorrido).',
+          'Conecta: pila (+) → alambre → buzzer → pila (-).',
+          'Ata el aro al mango con cable.',
+          'Conecta el aro al circuito (para cerrarlo al tocar).',
+          'Pasa el aro por el recorrido sin tocar.',
+          '¡Si tocas, suena el buzzer!'
         ],
-        mision: 'Haz que tu nivel digital detecte 3 estados: nivelado (verde), poco inclinado (amarillo), muy inclinado (rojo).',
+        mision: 'Completa el recorrido sin que suene el buzzer. ¡Intenta hacerlo en menos de 30 segundos! ¿Puedes hacer un recorrido más difícil para tus compañeros?',
         requiereActivacion: true
       },
       evaluacion: { bancoPreguntasId: 'rob-bas06-trimestre-2-tema4', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
     },
 
-    // ==================== TRIMESTRE 3 ====================
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 3 - PROYECTO 5
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas06-t3-p5',
-      titulo: 'Robot con control Bluetooth',
+      titulo: 'Ascensor hidráulico con jeringas',
       trimestre: 3,
       unidad: 3,
       codigoCurricular: 'R.6.3.1',
       tiempoMin: 45,
-      objetivo: 'Construir un robot controlado por Bluetooth desde un celular usando Arduino y módulo HC-05.',
+      presupuestoEstimado: '$5 (jeringas + manguera)',
+      objetivo: 'Construir un ascensor hidráulico usando 2 jeringas conectadas por una manguera, comprendiendo el principio de Pascal y la multiplicación de fuerza.',
 
-      introduccion: `El Bluetooth es una tecnología inalámbrica que permite comunicar dispositivos a corta distancia (10 metros). Hoy construirás un robot que controle desde tu celular usando Bluetooth, como los carros a control remoto pero sin cables ni infrarrojos.`,
+      introduccion: `Los ascensores, grúas y frenos de autos usan hidráulica: líquido a presión que multiplica la fuerza. Hoy construirás un ascensor que puede levantar 10 veces más peso del que tú aplicas, usando solo jeringas y agua.`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'El nombre "Bluetooth" viene del rey vikingo Harald Blåtand (Diente Azul) que unificó Dinamarca y Noruega en el siglo X. La tecnología "unifica" dispositivos como el rey unificó reinos.'
+        contenido: 'El ascensor hidráulico más alto del mundo está en el Gateway Arch de St. Louis (EE.UU.) y sube 192 metros. Usa el mismo principio que tu ascensor de jeringas, ¡pero con aceite a 2000 PSI!'
       },
-      paraQueSirve: `• Entender la comunicación inalámbrica Bluetooth.
-• Construir un robot controlado por celular.
-• Aprender a usar módulos HC-05 con Arduino.`
+      paraQueSirve: `• Entender el principio de Pascal (hidráulica).
+• Construir un mecanismo que multiplica la fuerza.
+• Aprender cómo funcionan ascensores y grúas reales.`
       ,
       desarrollo: {
         subtemas: [
           {
-            titulo: '5.1 ¿Qué es el Bluetooth?',
-            contenido: `<p>El Bluetooth es una tecnología de <strong>comunicación inalámbrica de corto alcance</strong> (10 metros) que usa ondas de radio en la frecuencia 2.4 GHz.</p>
+            titulo: '5.1 Principio de Pascal',
+            contenido: `<p>Blaise Pascal descubrió en 1653 que:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Ventajas:</strong> No necesita línea de vista (a diferencia del IR), bajo consumo, fácil de usar.</li>
-                <li><strong>Desventajas:</strong> Alcance corto, velocidad limitada.</li>
-                <li><strong>Aplicaciones:</strong> Audífonos, teclados, celulares, robots.</li>
-              </ul>`
-          },
-          {
-            titulo: '5.2 Módulo HC-05',
-            contenido: `<p>El HC-05 es un módulo Bluetooth para Arduino:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>4 pines:</strong> VCC (5V), GND, TX (transmite), RX (recibe).</li>
-                <li><strong>Comunicación:</strong> Serial (como el monitor serial de Arduino).</li>
-                <li><strong>Configuración:</strong> Se puede cambiar el nombre y PIN con comandos AT.</li>
+                <li><strong>"La presión en un líquido se transmite igual en todas direcciones."</strong></li>
+                <li><strong>Ejemplo:</strong> Si empujas una jeringa pequeña con 1 kg de fuerza, una jeringa grande recibe 10 kg de fuerza.</li>
+                <li><strong>Fórmula:</strong> Fuerza grande = Fuerza pequeña × (Área grande ÷ Área pequeña).</li>
               </ul>
-              <p><strong>Conexión:</strong> TX del HC-05 va al RX del Arduino, y viceversa.</p>`
+              <p><strong>Aplicación:</strong> Frenos de auto, ascensores, excavadoras, gatos hidráulicos.</p>`
           },
           {
-            titulo: '5.3 App de Control',
-            contenido: `<p>Usaremos una app gratuita como "Arduino Bluetooth Controller" para enviar comandos:</p>
+            titulo: '5.2 Componentes del Sistema Hidráulico',
+            contenido: `<p>Tu ascensor tendrá:</p>
               <ul style="padding-left: 1.5rem;">
-                <li>Botón "Adelante" → envía carácter 'F' (Forward)</li>
-                <li>Botón "Atrás" → envía 'B' (Backward)</li>
-                <li>Botón "Izquierda" → envía 'L' (Left)</li>
-                <li>Botón "Derecha" → envía 'R' (Right)</li>
-                <li>Botón "Detener" → envía 'S' (Stop)</li>
+                <li><strong>Jeringa pequeña (maestra):</strong> La que empujas con la mano.</li>
+                <li><strong>Jeringa grande (esclava):</strong> La que levanta el peso.</li>
+                <li><strong>Manguera:</strong> Conecta ambas jeringas.</li>
+                <li><strong>Líquido:</strong> Agua con colorante (para ver el flujo).</li>
+                <li><strong>Plataforma:</strong> Donde se coloca el peso.</li>
               </ul>`
+          },
+          {
+            titulo: '5.3 Multiplicación de Fuerza',
+            contenido: `<p>Ejemplo con jeringas de diferente tamaño:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Jeringa pequeña:</strong> 10 ml de capacidad.</li>
+                <li><strong>Jeringa grande:</strong> 50 ml de capacidad.</li>
+                <li><strong>Relación:</strong> 50 ÷ 10 = 5 veces más fuerza.</li>
+                <li><strong>Resultado:</strong> Si empujas con 1 kg, la jeringa grande levanta 5 kg.</li>
+              </ul>
+              <p><strong>Trade-off:</strong> La jeringa grande se mueve menos distancia (5 veces menos).</p>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: 'Inínambrico', explicacion: 'No necesita cables entre celular y robot.' },
-        { titulo: 'Alcance 10m', explicacion: 'Suficiente para controlar en una habitación.' },
-        { titulo: 'Bajo consumo', explicacion: 'La batería del celular dura horas.' },
-        { titulo: 'Bidireccional', explicacion: 'Puede enviar y recibir datos.' },
-        { titulo: 'Estándar universal', explicacion: 'Funciona con cualquier celular Bluetooth.' }
+        { titulo: 'Multiplica fuerza', explicacion: 'Levanta más peso del que aplicas.' },
+        { titulo: 'Movimiento suave', explicacion: 'El líquido amortigua.' },
+        { titulo: 'Control preciso', explicacion: 'Puedes levantar poco a poco.' },
+        { titulo: 'Económico', explicacion: 'Jeringas y manguera son baratas.' },
+        { titulo: 'Educativo', explicacion: 'Enseña hidráulica y Pascal.' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'Control remoto fácil', explicacion: 'Usas tu celular como control.' },
-          { titulo: 'No necesita línea de vista', explicacion: 'Funciona detrás de paredes delgadas.' },
-          { titulo: 'Bajo costo', explicacion: 'Módulo HC-05 cuesta ~$5.' },
-          { titulo: 'Fácil de programar', explicacion: 'Comunicación serial simple.' }
+          { titulo: 'Levanta mucho peso', explicacion: 'Con poca fuerza.' },
+          { titulo: 'Movimiento controlado', explicacion: 'No se cae de golpe.' },
+          { titulo: 'Simple', explicacion: 'Pocas piezas.' },
+          { titulo: 'Seguro', explicacion: 'No usa electricidad.' }
         ],
         desventajas: [
-          { titulo: 'Alcance limitado', explicacion: 'Solo 10 metros.' },
-          { titulo: 'Interferencias', explicacion: 'Otros dispositivos Bluetooth pueden interferir.' },
-          { titulo: 'Requiere emparejamiento', explicacion: 'Primera vez hay que vincular.' },
-          { titulo: 'Velocidad limitada', explicacion: 'No sirve para video en tiempo real.' }
+          { titulo: 'Lento', explicacion: 'El líquido fluye despacio.' },
+          { titulo: 'Fugas', explicacion: 'Si hay burbujas o sellos malos, pierde fuerza.' },
+          { titulo: 'Carrera limitada', explicacion: 'Solo sube lo que permite la jeringa.' },
+          { titulo: 'Requiere líquido', explicacion: 'Si se derrama, hay que rellenar.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'Tipos de Control Inalámbrico',
-        columnas: ['Tecnología', 'Alcance', 'Velocidad', 'Uso Común'],
+        titulo: 'Hidráulica vs Neumática vs Eléctrica',
+        columnas: ['Sistema', 'Fluido', 'Fuerza', 'Velocidad', 'Uso'],
         filas: [
-          ['Infrarrojo (IR)', '10 m', 'Baja', 'Controles remotos TV'],
-          ['Bluetooth', '10 m', 'Media', 'Audífonos, robots'],
-          ['WiFi', '100 m', 'Alta', 'Internet, cámaras'],
-          ['Radiofrecuencia (RF)', '1 km', 'Media', 'Autos RC, drones'],
-          ['Zigbee', '100 m', 'Baja', 'Domótica, IoT']
+          ['Hidráulica (tu proyecto)', 'Líquido (agua/aceite)', 'Muy alta', 'Media', 'Ascensores, frenos'],
+          ['Neumática', 'Gas (aire comprimido)', 'Media', 'Alta', 'Fábricas, herramientas'],
+          ['Eléctrica', 'Electricidad', 'Variable', 'Muy alta', 'Robots, electrodomésticos'],
+          ['Manual', 'Tu fuerza', 'Baja', 'Baja', 'Herramientas simples']
         ]
       },
       videos: [
-        { titulo: 'Robot Controlado por Bluetooth con Arduino', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '12:30' },
-        { titulo: 'Módulo HC-05 Explicado', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'App Arduino Bluetooth Controller', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'Comunicación Serial con Bluetooth', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
+        { titulo: 'Principio de Pascal Explicado', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '06:20' },
+        { titulo: 'Ascensor Hidráulico Casero', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '07:45' },
+        { titulo: 'Cómo Funcionan los Frenos de Auto', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '05:30' }
       ],
 
-      materiales: ['1 chasis de robot con 2 motores DC', '1 Arduino Nano', '1 módulo Bluetooth HC-05', '1 driver de motores L298N', 'Pila 9V con conector', 'Cables jumper', 'Celular con app "Arduino Bluetooth Controller"', 'Destornillador pequeño'],
-      diseno: 'assets/img/robotica/bas-06/p5-robot-bluetooth.png',
+      materiales: [
+        '1 jeringa grande de 50 ml (sin aguja)',
+        '1 jeringa pequeña de 10 ml (sin aguja)',
+        '1 metro de manguera plástica transparente (diámetro interno 4-5 mm)',
+        'Agua con colorante azul (para ver el flujo)',
+        '2 tapones para jeringas (o silicón para sellar)',
+        'Cartón grueso o madera pequeña (para plataforma del ascensor)',
+        'Palitos de helado (para estructura)',
+        'Cinta adhesiva fuerte',
+        'Silicón frío (para sellar conexiones)',
+        'Pesos para probar (monedas, tuercas, borradores)',
+        'Tijeras',
+        'Regla'
+      ],
+      diseno: 'assets/img/robotica/bas-06/p5-ascensor-hidraulico.png',
       vistaDocente: {
         preparacion: [
-          'Armar un robot modelo funcional para demostrar.',
-          'Pre-instalar app "Arduino Bluetooth Controller" en celulares de prueba.',
-          'Pre-cargar código base en cada Arduino.',
-          'Verificar que todos los módulos HC-05 funcionen (LED parpadea).',
-          'Tener diagrama de conexiones impreso.'
+          '⚠️ ANTES DE CLASE: Probar el ascensor modelo y verificar que levante al menos 500g.',
+          '📦 PREPARAR KITS: Armar 5 kits con jeringas, manguera, cartón, palitos, silicón.',
+          '💧 AGUA CON COLORANTE: Preparar agua azul en recipientes pequeños (1 por estudiante).',
+          '🔧 JERINGAS SIN AGUJA: Verificar que todas las jeringas NO tengan aguja (seguridad).',
+          '📋 IMPRIMIR: Diagrama de ascensor hidráulico y tabla de multiplicación de fuerza.',
+          '⚠️ SEGURIDAD: Las jeringas son para uso médico reciclado. NO usar agujas. Silicón frío, no caliente.',
+          '⚖️ PESOS: Tener monedas, tuercas y objetos de diferentes pesos para probar.'
         ],
         pasos: [
-          '⏱️ 5 min · Muestra un carro a control remoto Bluetooth. Pregunta: ¿cómo se comunica con el celular?',
-          '⏱️ 10 min · Explica Bluetooth: ondas de radio, emparejamiento, comandos seriales.',
-          '⏱️ 20 min · Los niños arman el robot: chasis, motores, L298N, Arduino, HC-05.',
-          '⏱️ 10 min · Emparejan el celular con el HC-05 (PIN: 1234) y prueban los botones.'
+          '⏱️ 5 min · MOTIVACIÓN: Muestra un video de excavadora hidráulica levantando tierra. Pregunta: "¿Cómo levanta tanto peso con tan poca fuerza?"',
+          '⏱️ 10 min · EXPLICACIÓN: Dibuja en pizarra el principio de Pascal: jeringa pequeña → manguera → jeringa grande. Explica la multiplicación de fuerza.',
+          '⏱️ 10 min · PASO 1 - PREPARAR JERINGAS: Llena ambas jeringas con agua con colorante (sin burbujas). Conecta la manguera a ambas jeringas. Sella con silicón si es necesario.',
+          '⏱️ 10 min · PASO 2 - CONSTRUIR ESTRUCTURA: Arma una torre con palitos de helado y cartón. La jeringa grande va en la base, la plataforma encima.',
+          '⏱️ 10 min · PASO 3 - MONTAR ASCENSOR: Coloca la jeringa grande vertical en la base. Conecta la plataforma arriba. La jeringa pequeña queda al lado (la que empujas).',
+          '⏱️ 5 min · PASO 4 - PROBAR: Empuja la jeringa pequeña. ¿Sube la plataforma? Coloca pesos. ¿Cuánto puede levantar?',
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué ascensor levanta más peso? Calcula la multiplicación de fuerza. Reflexión: "¿Dónde más se usa hidráulica?"'
         ],
         erroresComunes: [
-          '❌ HC-05 mal conectado: TX va a RX y RX va a TX (cruzado).',
-          '❌ Bluetooth no emparejado: verificar PIN 1234 y que el LED parpadee.',
-          '❌ Driver L298N sin alimentación externa: los motores no giran.',
-          '❌ App no envía caracteres correctos: verificar que envíe F, B, L, R, S.'
+          '❌ Burbujas en la manguera: El ascensor no sube bien. Solución: llenar completamente con agua, sin aire.',
+          '❌ Manguera muy larga: Pierde presión. Solución: máximo 1 metro.',
+          '❌ Jeringas de igual tamaño: No hay multiplicación de fuerza. Solución: usar 10 ml y 50 ml.',
+          '❌ Fugas en conexiones: Se sale el agua. Solución: sellar bien con silicón.',
+          '❌ Plataforma inestable: Se cae el peso. Solución: hacer base ancha y estable.',
+          '❌ Jeringa grande muy pesada: No sube. Solución: usar plataforma ligera (cartón delgado).',
+          '❌ Agua sin colorante: No se ve el flujo. Solución: agregar colorante azul o rojo.',
+          '❌ Estructura débil: Se dobla con el peso. Solución: reforzar con más palitos.'
         ],
-        evaluacion: 'Rúbrica: el robot responde a 4+ comandos del celular (3 pts), explica cómo funciona el Bluetooth (2 pts). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): El ascensor levanta al menos 200g (3 pts), el estudiante calcula la multiplicación de fuerza (2 pts). Total: 5 pts.'
       },
       vistaEstudiante: {
-        tema: 'Robot Bluetooth: controlo mi robot desde el celular.',
-        diseno: 'assets/img/robotica/bas-06/p5-robot-bluetooth.png',
-        materiales: ['Chasis con motores', 'Arduino Nano', 'HC-05', 'L298N', 'Pila 9V', 'Celular con app'],
+        tema: 'Ascensor hidráulico: levanto peso con la fuerza del agua.',
+        diseno: 'assets/img/robotica/bas-06/p5-ascensor-hidraulico.png',
+        materiales: ['Jeringa 50 ml', 'Jeringa 10 ml', 'Manguera', 'Agua con colorante', 'Cartón', 'Palitos'],
         pasos: [
-          'Arma el chasis con los 2 motores y el driver L298N.',
-          'Conecta el HC-05 al Arduino (TX→RX, RX→TX).',
-          'Carga el código que lee comandos Bluetooth.',
-          'Empareja tu celular (PIN: 1234) y usa la app para controlar.'
+          'Llena las jeringas con agua azul (sin burbujas).',
+          'Conecta las jeringas con la manguera.',
+          'Arma la torre con palitos y cartón.',
+          'Coloca la jeringa grande en la base con la plataforma arriba.',
+          'Empuja la jeringa pequeña: ¿sube la plataforma?',
+          'Coloca pesos: ¿cuánto puede levantar?'
         ],
-        mision: 'Haz que tu robot avance, retroceda, gire y se detenga con el celular. ¡Agrega un botón de "velocidad turbo"!',
+        mision: 'Tu ascensor debe levantar al menos 5 monedas. ¿Cuántas veces más fuerza tiene la jeringa grande comparada con la pequeña?',
         requiereActivacion: true
       },
       evaluacion: { bancoPreguntasId: 'rob-bas06-trimestre-3-tema5', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
     },
 
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 3 - PROYECTO 6
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas06-t3-p6',
-      titulo: 'Proyecto integrador: robot explorador',
+      titulo: 'Piano electrónico con vasos de agua',
       trimestre: 3,
       unidad: 3,
       codigoCurricular: 'R.6.3.2',
       tiempoMin: 45,
-      objetivo: 'Diseñar, construir y programar un robot explorador autónomo que mapee un área usando múltiples sensores.',
+      presupuestoEstimado: '$4 (vasos + cables)',
+      objetivo: 'Construir un piano electrónico usando vasos con agua que conducen electricidad, comprendiendo la conductividad y las notas musicales.',
 
-      introduccion: `Los robots exploradores se usan en Marte (rover Perseverance), en el fondo del mar y en zonas de desastre. Hoy integrarás todo lo aprendido: sensores, motores, programación, Bluetooth, para crear un robot que explore un área y mapee obstáculos.`,
+      introduccion: `¿Sabías que el agua conduce electricidad? Puedes usar vasos con diferentes niveles de agua como teclas de un piano. Cada vaso produce una nota diferente. Hoy construirás tu propio instrumento musical electrónico.`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'El rover Perseverance en Marte cuesta $2,700 millones de dólares, pesa 1,025 kg y ha recorrido más de 20 km desde 2021. ¡Tu robot explorador es su primo pequeño!'
+        contenido: 'Benjamin Franklin inventó el "armonio de vasos" en 1761, frotando copas de cristal con los dedos mojados. Mozart y Beethoven compusieron música para este instrumento.'
       },
-      paraQueSirve: `• Integrar todos los conocimientos del año.
-• Diseñar un robot autónomo complejo.
-• Trabajar en equipo en un proyecto de ingeniería.`
+      paraQueSirve: `• Aprender sobre conductividad eléctrica.
+• Entender cómo el agua afecta el sonido.
+• Construir un instrumento musical funcional.`
       ,
       desarrollo: {
         subtemas: [
           {
-            titulo: '6.1 Diseño del Robot Explorador',
-            contenido: `<p>Tu robot debe:</p>
+            titulo: '6.1 Conductividad del Agua',
+            contenido: `<p>El agua pura NO conduce electricidad, pero el agua con sales SÍ:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Moverse autónomamente:</strong> Sin control remoto.</li>
-                <li><strong>Detectar obstáculos:</strong> Sensor ultrasónico frontal.</li>
-                <li><strong>No caerse:</strong> Sensores de borde en la base.</li>
-                <li><strong>Mapear:</strong> Enviar datos por Bluetooth al celular.</li>
-                <li><strong>Explorar:</strong> Cubrir toda el área en 5 minutos.</li>
+                <li><strong>Agua destilada:</strong> No conduce (no tiene sales).</li>
+                <li><strong>Agua de la llave:</strong> Conduce poco (tiene algunas sales).</li>
+                <li><strong>Agua con sal:</strong> Conduce mucho (muchas sales).</li>
+              </ul>
+              <p><strong>Para nuestro piano:</strong> Usamos agua con sal para que conduzca bien.</p>`
+          },
+          {
+            titulo: '6.2 Cómo Funciona el Piano',
+            contenido: `<p>Cada vaso es una "tecla" que cierra un circuito:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>2 cables en cada vaso:</strong> Uno al buzzer, otro a la pila.</li>
+                <li><strong>Agua con sal:</strong> Conduce electricidad entre los cables.</li>
+                <li><strong>Buzzer:</strong> Suena cuando el circuito se cierra.</li>
+                <li><strong>Diferentes niveles de agua:</strong> Cambian la resistencia y el tono.</li>
               </ul>`
           },
           {
-            titulo: '6.2 Componentes Necesarios',
-            contenido: `<p>Lista completa:</p>
+            titulo: '6.3 Notas Musicales',
+            contenido: `<p>Las notas musicales tienen frecuencias específicas:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Chasis:</strong> Base resistente con 4 ruedas.</li>
-                <li><strong>Motores:</strong> 2 motores DC con encoder (para medir distancia).</li>
-                <li><strong>Cerebro:</strong> Arduino Nano o ESP32.</li>
-                <li><strong>Sensor frontal:</strong> Ultrasónico HC-SR04.</li>
-                <li><strong>Sensores de borde:</strong> 2 infrarrojos IR.</li>
-                <li><strong>Comunicación:</strong> Módulo Bluetooth HC-05.</li>
-                <li><strong>Energía:</strong> Batería LiPo 7.4V.</li>
-              </ul>`
-          },
-          {
-            titulo: '6.3 Algoritmo de Exploración',
-            contenido: `<p>Lógica del robot:</p>
-              <ol style="padding-left: 1.5rem;">
-                <li>Avanzar en línea recta.</li>
-                <li>Si sensor frontal detecta obstáculo a <20 cm → girar 90°.</li>
-                <li>Si sensor de borde detecta vacío → retroceder y girar.</li>
-                <li>Enviar posición por Bluetooth cada 5 segundos.</li>
-                <li>Repetir durante 5 minutos.</li>
-              </ol>`
+                <li><strong>Do (C):</strong> 261 Hz</li>
+                <li><strong>Re (D):</strong> 293 Hz</li>
+                <li><strong>Mi (E):</strong> 329 Hz</li>
+                <li><strong>Fa (F):</strong> 349 Hz</li>
+                <li><strong>Sol (G):</strong> 392 Hz</li>
+                <li><strong>La (A):</strong> 440 Hz</li>
+                <li><strong>Si (B):</strong> 493 Hz</li>
+              </ul>
+              <p>Con 7 vasos puedes hacer una escala musical completa.</p>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: 'Autónomo', explicacion: 'Funciona sin control humano.' },
-        { titulo: 'Inteligente', explicacion: 'Toma decisiones basadas en sensores.' },
-        { titulo: 'Conectado', explicacion: 'Envía datos por Bluetooth.' },
-        { titulo: 'Robusto', explicacion: 'Resiste impactos y caídas.' },
-        { titulo: 'Eficiente', explicacion: 'Cubre toda el área sin repetir.' }
+        { titulo: 'Musical', explicacion: 'Produce notas reales.' },
+        { titulo: 'Interactivo', explicacion: 'Tocas con los dedos.' },
+        { titulo: 'Económico', explicacion: 'Vasos y agua.' },
+        { titulo: 'Educativo', explicacion: 'Enseña electricidad y música.' },
+        { titulo: 'Personalizable', explicacion: 'Puedes cambiar las notas.' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'Explora zonas peligrosas', explicacion: 'Donde humanos no pueden entrar.' },
-          { titulo: 'Mapea automáticamente', explicacion: 'Crea mapa del área.' },
-          { titulo: 'Trabajo en equipo', explicacion: 'Integra múltiples habilidades.' },
-          { titulo: 'Aplicaciones reales', explicacion: 'Rescate, exploración espacial.' }
+          { titulo: 'Fácil de construir', explicacion: 'Materiales caseros.' },
+          { titulo: 'Divertido', explicacion: 'Puedes tocar canciones.' },
+          { titulo: 'Educativo', explicacion: 'Enseña conductividad.' },
+          { titulo: 'Seguro', explicacion: 'Solo 9V, sin riesgo.' }
         ],
         desventajas: [
-          { titulo: 'Complejo de construir', explicacion: 'Muchos componentes y conexiones.' },
-          { titulo: 'Costo elevado', explicacion: '$50-100 en materiales.' },
-          { titulo: 'Tiempo de desarrollo', explicacion: 'Semanas de trabajo.' },
-          { titulo: 'Depuración difícil', explicacion: 'Muchos puntos de falla.' }
+          { titulo: 'Sonido simple', explicacion: 'Solo buzzer, no es muy musical.' },
+          { titulo: 'Agua se evapora', explicacion: 'Hay que rellenar.' },
+          { titulo: 'Cables se mojan', explicacion: 'Pueden oxidarse.' },
+          { titulo: 'No es muy preciso', explicacion: 'Las notas no son perfectas.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'Mi Robot Explorador vs Rover Marciano',
-        columnas: ['Característica', 'Mi Robot', 'Rover Perseverance'],
+        titulo: 'Mi Piano vs Piano Real',
+        columnas: ['Característica', 'Mi Piano de Vasos', 'Piano Real'],
         filas: [
-          ['Costo', '$50-100', '$2,700 millones'],
-          ['Peso', '500g', '1,025 kg'],
-          ['Sensores', '3-4 básicos', '23 avanzados'],
-          ['Autonomía', '5 minutos', 'Años'],
-          ['Comunicación', 'Bluetooth 10m', 'Radio a la Tierra (225M km)']
+          ['Teclas', '7 vasos', '88 teclas'],
+          ['Sonido', 'Buzzer electrónico', 'Cuerdas y martillos'],
+          ['Costo', '$4', '$500-100,000'],
+          ['Portabilidad', 'Muy portable', 'Fijo'],
+          ['Notas', '1 octava', '7+ octavas']
         ]
       },
       videos: [
-        { titulo: 'Rover Perseverance en Marte', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '12:30' },
-        { titulo: 'Cómo Construir un Robot Explorador', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Sensores para Robots Autónomos', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'Mapeo con Robot Móvil', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
+        { titulo: 'Piano con Vasos de Agua', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '05:45' },
+        { titulo: 'Conductividad Eléctrica del Agua', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:30' },
+        { titulo: 'Notas Musicales y Frecuencias', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '06:15' }
       ],
 
-      materiales: ['1 chasis de robot con 4 ruedas', '2 motores DC con encoder', '1 Arduino Nano o ESP32', '1 sensor ultrasónico HC-SR04', '2 sensores IR de borde', '1 módulo Bluetooth HC-05', '1 batería LiPo 7.4V', 'Cables jumper', 'Destornillador', 'Cinta adhesiva fuerte'],
-      diseno: 'assets/img/robotica/bas-06/p6-robot-explorador.png',
+      materiales: [
+        '7 vasos transparentes (de plástico o vidrio)',
+        '1 buzzer activo 3-5V (o altavoz pequeño)',
+        '1 pila de 9V con conector snap',
+        '8 cables con cocodrilo (diferentes colores)',
+        'Sal de mesa (para hacer el agua conductora)',
+        'Agua',
+        'Colorante alimentario (opcional, para ver niveles)',
+        '1 base de cartón (para organizar los vasos)',
+        'Cinta adhesiva',
+        'Marcador (para etiquetar notas)',
+        'Jeringa o taza medidora (para niveles precisos)'
+      ],
+      diseno: 'assets/img/robotica/bas-06/p6-piano-vasos.png',
       vistaDocente: {
         preparacion: [
-          'Armar un robot explorador modelo funcional para demostrar.',
-          'Preparar área de exploración (1m x 1m con obstáculos y bordes).',
-          'Pre-cargar código base en cada Arduino/ESP32.',
-          'Tener componentes de repuesto (motores, sensores, baterías).',
-          'Instalar app de mapeo en celulares de prueba.'
+          '⚠️ ANTES DE CLASE: Probar el piano modelo y verificar que cada vaso produzca una nota diferente.',
+          '📦 PREPARAR KITS: Armar 5 kits con 7 vasos, buzzer, pila 9V, cables, sal.',
+          '💧 AGUA CON SAL: Preparar agua con sal (1 cucharada por vaso) y colorante (opcional).',
+          '📋 IMPRIMIR: Diagrama de circuito y tabla de notas musicales.',
+          '🎵 CANCIONES: Preparar partituras simples (Cumpleaños feliz, Estrellita) para tocar.',
+          '⚠️ SEGURIDAD: No usar vasos de vidrio si hay niños muy inquietos (mejor plástico). Cables con cocodrilo para evitar cortos.',
+          '🔊 BUZZER: Tener buzzers de repuesto (se queman si conectan al revés).'
         ],
         pasos: [
-          '⏱️ 5 min · Muestra video del rover Perseverance en Marte. Pregunta: ¿qué sensores necesita?',
-          '⏱️ 10 min · Explica el diseño: autónomo, detecta obstáculos, no se cae, mapea.',
-          '⏱️ 20 min · Los niños arman su robot: chasis, motores, sensores, Arduino, Bluetooth.',
-          '⏱️ 10 min · Prueba en el área: ¿explora bien? ¿detecta obstáculos? ¿envía datos?'
+          '⏱️ 5 min · MOTIVACIÓN: Toca "Cumpleaños feliz" en el piano de vasos. Pregunta: "¿Cómo creen que funciona? ¿Los vasos tienen electricidad?"',
+          '⏱️ 10 min · EXPLICACIÓN: Dibuja en pizarra: pila → cable → vaso (agua con sal) → cable → buzzer → pila. Explica que el agua conduce y cierra el circuito.',
+          '⏱️ 10 min · PASO 1 - PREPARAR VASOS: Llena 7 vasos con diferentes niveles de agua con sal (usar jeringa para precisión): vaso 1 = 50 ml, vaso 2 = 100 ml, etc.',
+          '⏱️ 10 min · PASO 2 - CONECTAR CIRCUITO: Conecta un cable del (+) de la pila a un electrodo en cada vaso (alambre o clavo). Conecta el otro electrodo de cada vaso al buzzer. Conecta el buzzer al (-) de la pila.',
+          '⏱️ 5 min · PASO 3 - PROBAR NOTAS: Toca cada vaso con el dedo mojado. ¿Suena diferente? Ajusta niveles de agua para afinar.',
+          '⏱️ 5 min · PASO 4 - TOCAR CANCIÓN: Practica "Cumpleaños feliz" o "Estrellita". Competencia: ¿quién toca mejor?',
+          '⏱️ 5 min · CIERRE: Reflexión: "¿Por qué diferentes niveles de agua producen diferentes notas?" "¿Qué otros líquidos conducen electricidad?"'
         ],
         erroresComunes: [
-          '❌ Sensor ultrasónico muy alto: no detecta obstáculos bajos.',
-          '❌ Sensores de borde mal calibrados: el robot se cae.',
-          '❌ Bluetooth no emparejado: no envía datos al celular.',
-          '❌ Batería débil: el robot se detiene a mitad de exploración.',
-          '❌ Código sin lógica de exploración: el robot deambula sin sentido.'
+          '❌ Agua sin sal: No conduce bien. Solución: agregar más sal (1 cucharada por vaso).',
+          '❌ Cables mal conectados: No suena. Solución: verificar que los cocodrilos agarren bien.',
+          '❌ Buzzer al revés: No suena o suena débil. Solución: invertir polaridad.',
+          '❌ Vasos muy juntos: Se tocan entre sí. Solución: separar 2-3 cm.',
+          '❌ Niveles de agua muy similares: Las notas suenan igual. Solución: usar diferencias de 50 ml.',
+          '❌ Dedos secos: No conducen bien. Solución: mojar los dedos en agua con sal.',
+          '❌ Pila agotada: Buzzer débil. Solución: usar pila nueva de 9V.',
+          '❌ Cables se oxidan: Mal contacto. Solución: usar cables con cocodrilo dorados.'
         ],
-        evaluacion: 'Rúbrica: el robot explora autónomamente (2 pts), detecta obstáculos (1 pt), no se cae (1 pt), envía datos por Bluetooth (1 pt). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): El piano produce 7 notas diferentes (3 pts), el estudiante toca una canción simple (2 pts). Total: 5 pts.'
       },
       vistaEstudiante: {
-        tema: 'Robot explorador: diseño mi robot autónomo que mapea un área.',
-        diseno: 'assets/img/robotica/bas-06/p6-robot-explorador.png',
-        materiales: ['Chasis 4 ruedas', '2 motores con encoder', 'Arduino/ESP32', 'Sensor ultrasónico', '2 sensores IR', 'HC-05', 'Batería LiPo'],
+        tema: 'Piano electrónico: construyo un instrumento musical con vasos de agua.',
+        diseno: 'assets/img/robotica/bas-06/p6-piano-vasos.png',
+        materiales: ['7 vasos', 'Buzzer', 'Pila 9V', '8 cables', 'Sal', 'Agua'],
         pasos: [
-          'Diseña tu robot en papel: dibuja chasis, ubicación de sensores.',
-          'Arma el chasis con los 4 motores y ruedas.',
-          'Conecta sensores (ultrasónico frontal, IR en bordes).',
-          'Conecta el Bluetooth y la batería.',
-          'Carga el código de exploración autónoma.',
-          'Prueba en el área: ¿explora bien? ¿mapea obstáculos?'
+          'Llena 7 vasos con diferentes niveles de agua con sal.',
+          'Conecta un cable de la pila a cada vaso.',
+          'Conecta otro cable de cada vaso al buzzer.',
+          'Conecta el buzzer al otro polo de la pila.',
+          'Toca cada vaso con el dedo mojado.',
+          '¡Ajusta los niveles hasta tener 7 notas diferentes!'
         ],
-        mision: 'Construye un robot que explore un área de 1m x 1m en 5 minutos sin caerse ni chocar. ¡Envía el mapa a tu celular!',
+        mision: 'Tu piano debe tener 7 notas diferentes. ¡Aprende a tocar "Cumpleaños feliz" o "Estrellita"! ¿Puedes tocar otra canción?',
         requiereActivacion: true
       },
       evaluacion: { bancoPreguntasId: 'rob-bas06-trimestre-3-tema6', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }

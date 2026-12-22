@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Juego de Habilidad Eléctrica</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Comic Sans MS', cursive, sans-serif; background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%); min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: #1e293b; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #f97316; }
+  header h1 { color: #fdba74; font-size: 1.4rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 1rem; }
+  main { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+  .card h3 { color: #1e293b; margin-bottom: 1rem; font-size: 1.2rem; }
+  .juego-area { background: #f8fafc; border: 3px solid #e2e8f0; border-radius: 12px; padding: 2rem; min-height: 400px; position: relative; overflow: hidden; }
+  .recorrido { position: absolute; height: 8px; background: #64748b; border-radius: 4px; }
+  .aro { position: absolute; width: 40px; height: 40px; border: 4px solid #f97316; border-radius: 50%; background: transparent; cursor: grab; z-index: 10; }
+  .aro:active { cursor: grabbing; }
+  .buzzer { position: absolute; top: 20px; right: 20px; width: 80px; height: 80px; border-radius: 50%; background: #475569; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; transition: all 0.1s; border: 5px solid #1e293b; }
+  .buzzer.sonando { background: #ef4444; box-shadow: 0 0 30px #ef4444; animation: vibrar 0.1s infinite; }
+  @keyframes vibrar { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+  .controles { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+  .btn { padding: 1rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 1.1rem; color: white; transition: all 0.2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+  .btn-iniciar { background: linear-gradient(135deg, #10b981, #059669); }
+  .btn-detener { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .btn-reset { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .info-box { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #cbd5e1; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row b { color: #f97316; font-family: monospace; font-size: 1.1rem; }
+  .instrucciones { background: #fed7aa; border-left: 4px solid #f97316; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.9rem; line-height: 1.6; color: #9a3412; }
+  .instrucciones strong { color: #7c2d12; }
+  .timer { font-size: 2rem; font-weight: 700; text-align: center; color: #f97316; margin: 1rem 0; }
+  .toques { font-size: 1.5rem; font-weight: 700; text-align: center; color: #ef4444; margin: 1rem 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎮 Simulador de Juego de Habilidad Eléctrica</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>🎮 Zona de Juego</h3>
+      <div class="juego-area" id="juegoArea">
+        <div class="buzzer" id="buzzer">🔔</div>
+        <div class="aro" id="aro" style="left: 50px; top: 200px;"></div>
+      </div>
+      <div class="timer" id="timer">⏱️ 0.0 s</div>
+      <div class="toques" id="toques">⚡ Toques: 0</div>
+      <div class="controles">
+        <button class="btn btn-iniciar" onclick="iniciarJuego()">▶️ Iniciar Juego</button>
+        <button class="btn btn-detener" onclick="detenerJuego()">⏹️ Detener</button>
+        <button class="btn btn-reset" onclick="resetearJuego()">🔄 Resetear</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📊 Estadísticas</h3>
+      <div class="info-box">
+        <div class="info-row"><span>Estado:</span><b id="infoEstado">Listo</b></div>
+        <div class="info-row"><span>Tiempo:</span><b id="infoTiempo">0.0 s</b></div>
+        <div class="info-row"><span>Toques:</span><b id="infoToques">0</b></div>
+        <div class="info-row"><span>Mejor tiempo:</span><b id="infoMejor">-</b></div>
+        <div class="info-row"><span>Circuito:</span><b id="infoCircuito">Abierto</b></div>
+      </div>
+
+      <div class="instrucciones">
+        <strong>📋 Cómo jugar:</strong><br>
+        1. Presiona "Iniciar Juego" para comenzar el temporizador.<br>
+        2. Arrastra el aro naranja a lo largo del recorrido gris.<br>
+        3. ¡NO toques el alambre! Si lo tocas, suena el buzzer.<br>
+        4. Completa el recorrido lo más rápido posible con menos toques.<br><br>
+        <strong>🔬 Aprende:</strong> Cuando el aro toca el alambre, se cierra el circuito eléctrico y el buzzer suena. ¡Es un circuito abierto que se cierra al hacer contacto!
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  let juegoActivo = false;
+  let tiempo = 0;
+  let toques = 0;
+  let mejorTiempo = null;
+  let intervaloTimer;
+  let aroPos = { x: 50, y: 200 };
+  let aroArrastrando = false;
+  let offset = { x: 0, y: 0 };
+
+  const recorrido = [
+    { x: 50, y: 200 }, { x: 150, y: 150 }, { x: 250, y: 200 },
+    { x: 350, y: 150 }, { x: 450, y: 200 }, { x: 550, y: 250 },
+    { x: 650, y: 200 }, { x: 750, y: 250 }
+  ];
+
+  function dibujarRecorrido() {
+    const area = document.getElementById('juegoArea');
+    for (let i = 0; i < recorrido.length - 1; i++) {
+      const p1 = recorrido[i];
+      const p2 = recorrido[i + 1];
+      const linea = document.createElement('div');
+      linea.className = 'recorrido';
+      const longitud = Math.sqrt(Math.pow(p2.x - p1.x, 2) + Math.pow(p2.y - p1.y, 2));
+      const angulo = Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI;
+      linea.style.width = longitud + 'px';
+      linea.style.left = p1.x + 'px';
+      linea.style.top = p1.y + 'px';
+      linea.style.transform = `rotate(${angulo}deg)`;
+      area.appendChild(linea);
+    }
+  }
+
+  function iniciarJuego() {
+    if (juegoActivo) return;
+    juegoActivo = true;
+    tiempo = 0;
+    toques = 0;
+    actualizarInfo();
+    document.getElementById('infoEstado').textContent = 'Jugando...';
+    document.getElementById('infoCircuito').textContent = 'Abierto';
+    intervaloTimer = setInterval(() => {
+      tiempo += 0.1;
+      document.getElementById('timer').textContent = '⏱️ ' + tiempo.toFixed(1) + ' s';
+      document.getElementById('infoTiempo').textContent = tiempo.toFixed(1) + ' s';
+    }, 100);
+  }
+
+  function detenerJuego() {
+    juegoActivo = false;
+    clearInterval(intervaloTimer);
+    document.getElementById('infoEstado').textContent = 'Detenido';
+    document.getElementById('buzzer').classList.remove('sonando');
+  }
+
+  function resetearJuego() {
+    detenerJuego();
+    tiempo = 0;
+    toques = 0;
+    aroPos = { x: 50, y: 200 };
+    document.getElementById('aro').style.left = aroPos.x + 'px';
+    document.getElementById('aro').style.top = aroPos.y + 'px';
+    document.getElementById('timer').textContent = '⏱️ 0.0 s';
+    document.getElementById('toques').textContent = '⚡ Toques: 0';
+    document.getElementById('infoEstado').textContent = 'Listo';
+    document.getElementById('infoTiempo').textContent = '0.0 s';
+    document.getElementById('infoToques').textContent = '0';
+    document.getElementById('infoCircuito').textContent = 'Abierto';
+    document.getElementById('buzzer').classList.remove('sonando');
+  }
+
+  function actualizarInfo() {
+    document.getElementById('toques').textContent = '⚡ Toques: ' + toques;
+    document.getElementById('infoToques').textContent = toques;
+  }
+
+  const aro = document.getElementById('aro');
+  aro.addEventListener('mousedown', (e) => iniciarArrastre(e));
+  aro.addEventListener('touchstart', (e) => iniciarArrastre(e));
+
+  function iniciarArrastre(e) {
+    if (!juegoActivo) return;
+    aroArrastrando = true;
+    const rect = aro.getBoundingClientRect();
+    const clientX = e.clientX || e.touches[0].clientX;
+    const clientY = e.clientY || e.touches[0].clientY;
+    offset.x = clientX - rect.left;
+    offset.y = clientY - rect.top;
+  }
+
+  document.addEventListener('mousemove', (e) => {
+    if (!aroArrastrando || !juegoActivo) return;
+    const area = document.getElementById('juegoArea');
+    const areaRect = area.getBoundingClientRect();
+    const x = e.clientX - areaRect.left - offset.x;
+    const y = e.clientY - areaRect.top - offset.y;
+    aroPos = { x, y };
+    aro.style.left = x + 'px';
+    aro.style.top = y + 'px';
+    verificarColision();
+  });
+
+  document.addEventListener('touchmove', (e) => {
+    if (!aroArrastrando || !juegoActivo) return;
+    const area = document.getElementById('juegoArea');
+    const areaRect = area.getBoundingClientRect();
+    const x = e.touches[0].clientX - areaRect.left - offset.x;
+    const y = e.touches[0].clientY - areaRect.top - offset.y;
+    aroPos = { x, y };
+    aro.style.left = x + 'px';
+    aro.style.top = y + 'px';
+    verificarColision();
+  });
+
+  document.addEventListener('mouseup', () => { aroArrastrando = false; });
+  document.addEventListener('touchend', () => { aroArrastrando = false; });
+
+  function verificarColision() {
+    let colision = false;
+    for (let i = 0; i < recorrido.length - 1; i++) {
+      const p1 = recorrido[i];
+      const p2 = recorrido[i + 1];
+      const distancia = distanciaPuntoLinea(aroPos.x + 20, aroPos.y + 20, p1.x, p1.y, p2.x, p2.y);
+      if (distancia < 15) {
+        colision = true;
+        break;
+      }
+    }
+
+    const buzzer = document.getElementById('buzzer');
+    if (colision) {
+      buzzer.classList.add('sonando');
+      toques++;
+      actualizarInfo();
+      document.getElementById('infoCircuito').textContent = '⚠️ Cerrado (TOQUE)';
+      setTimeout(() => {
+        buzzer.classList.remove('sonando');
+        document.getElementById('infoCircuito').textContent = 'Abierto';
+      }, 200);
+    }
+  }
+
+  function distanciaPuntoLinea(px, py, x1, y1, x2, y2) {
+    const A = px - x1;
+    const B = py - y1;
+    const C = x2 - x1;
+    const D = y2 - y1;
+    const dot = A * C + B * D;
+    const len_sq = C * C + D * D;
+    let param = -1;
+    if (len_sq !== 0) param = dot / len_sq;
+    let xx, yy;
+    if (param < 0) { xx = x1; yy = y1; }
+    else if (param > 1) { xx = x2; yy = y2; }
+    else { xx = x1 + param * C; yy = y1 + param * D; }
+    const dx = px - xx;
+    const dy = py - yy;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  dibujarRecorrido();
+</script>
+</body>
+</html>

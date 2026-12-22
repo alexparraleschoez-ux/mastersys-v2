@@ -1,9 +1,9 @@
 ﻿export const banco = {
   preguntas: [
-    { pregunta: "¿Cuántas patas tiene un transistor?", opciones: ["2", "3", "4", "5"], respuestaCorrecta: 1 },
-    { pregunta: "¿Cuáles son las 3 patas del transistor?", opciones: ["Positivo, Negativo, Tierra", "Base, Colector, Emisor", "Entrada, Salida, Control", "Rojo, Verde, Azul"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué tipo de transistor es el más común?", opciones: ["PNP", "NPN", "MOSFET", "JFET"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué hace un transistor como interruptor?", opciones: ["Amplifica sonido", "Controla corriente grande con señal pequeña", "Genera electricidad", "Almacena datos"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué pasa si conectas el transistor al revés?", opciones: ["Funciona mejor", "Se quema", "No pasa nada", "Gira al revés"], respuestaCorrecta: 1 }
+    { pregunta: "¿Qué componente detecta el metal en el detector?", opciones: ["LED", "Bobina", "Resistencia", "Pila"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué hace el transistor en el circuito?", opciones: ["Genera electricidad", "Actúa como interruptor sensible", "Almacena energía", "Nada"], respuestaCorrecta: 1 },
+    { pregunta: "¿Por qué se enrolla el alambre en una bobina?", opciones: ["Para decorar", "Para generar campo magnético", "Para que se vea bonito", "No es necesario"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué pasa si acercas plástico al detector?", opciones: ["Suena igual que metal", "No suena", "Se quema", "Explota"], respuestaCorrecta: 1 },
+    { pregunta: "¿Dónde se usan detectores de metales en la vida real?", opciones: ["Solo en juegos", "Aeropuertos, arqueología, playas", "En ningún lado", "Solo en escuelas"], respuestaCorrecta: 1 }
   ]
 };
