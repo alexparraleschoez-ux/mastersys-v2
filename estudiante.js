@@ -272,7 +272,7 @@ const SIMULADORES_DISPONIBLES = [
       color: 'linear-gradient(135deg, #f59e0b, #ef4444)',
       tipo: 'interactivo',
       url: 'simuladores/robotica/catapulta-virtual.html'
-    }
+    },
         // ============================================================
     // 🎮 SIMULADORES ESPECÍFICOS PARA 4TO EGB (bas-04)
     // ============================================================
