@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marioneta Robot - Baila con los Hilos</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Comic Sans MS', cursive, sans-serif; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: #1e293b; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #8b5cf6; }
+  header h1 { color: #c4b5fd; font-size: 1.5rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 1rem; }
+  main { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+  .card h3 { color: #1e293b; margin-bottom: 1rem; font-size: 1.2rem; }
+  .escenario { background: linear-gradient(180deg, #1e293b 0%, #334155 100%); border-radius: 12px; height: 500px; position: relative; overflow: hidden; border: 3px solid #8b5cf6; }
+  .escenario .luz { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 200px; height: 200px; background: radial-gradient(circle, rgba(251,191,36,0.3) 0%, transparent 70%); }
+  .escenario .piso { position: absolute; bottom: 0; left: 0; right: 0; height: 40px; background: #78350f; border-top: 3px solid #92400e; }
+  .marioneta { position: absolute; top: 50px; left: 50%; transform: translateX(-50%); }
+  .cabeza { width: 50px; height: 50px; background: #fbbf24; border-radius: 50%; margin: 0 auto; border: 3px solid #f59e0b; position: relative; }
+  .ojo { width: 8px; height: 8px; background: #1e293b; border-radius: 50%; position: absolute; top: 18px; }
+  .ojo.izq { left: 12px; }
+  .ojo.der { right: 12px; }
+  .boca { width: 20px; height: 10px; border: 3px solid #1e293b; border-top: none; border-radius: 0 0 20px 20px; position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); }
+  .cuerpo { width: 60px; height: 80px; background: #3b82f6; margin: 0 auto; border-radius: 10px; border: 3px solid #1e40af; }
+  .brazo { width: 15px; height: 70px; background: #3b82f6; border-radius: 8px; position: absolute; top: 55px; transform-origin: top center; transition: transform 0.3s; border: 2px solid #1e40af; }
+  .brazo.izq { left: calc(50% - 45px); }
+  .brazo.der { right: calc(50% - 45px); }
+  .pierna { width: 15px; height: 80px; background: #1e40af; border-radius: 8px; position: absolute; top: 135px; transform-origin: top center; transition: transform 0.3s; border: 2px solid #1e3a8a; }
+  .pierna.izq { left: calc(50% - 20px); }
+  .pierna.der { right: calc(50% - 20px); }
+  .hilo { position: absolute; width: 2px; background: #fbbf24; top: 0; transform-origin: top center; }
+  .palito-cruz { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 150px; height: 8px; background: #92400e; border-radius: 4px; }
+  .palito-cruz::after { content: ''; position: absolute; top: -30px; left: 50%; transform: translateX(-50%); width: 8px; height: 40px; background: #92400e; border-radius: 4px; }
+  .controles { display: flex; flex-direction: column; gap: 1rem; }
+  .slider-group { background: #f1f5f9; padding: 1rem; border-radius: 10px; }
+  .slider-group label { display: block; font-weight: 700; margin-bottom: 0.5rem; color: #1e293b; }
+  .slider-group input[type=range] { width: 100%; accent-color: #8b5cf6; height: 10px; cursor: pointer; }
+  .slider-group .valor { color: #8b5cf6; font-weight: 700; font-size: 1.1rem; }
+  .btn { padding: 1rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 1.1rem; transition: all 0.2s; color: white; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+  .btn-baile { background: linear-gradient(135deg, #8b5cf6, #a855f7); }
+  .btn-reset { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .info-box { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #cbd5e1; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row b { color: #8b5cf6; font-family: monospace; font-size: 1.1rem; }
+  .instrucciones { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.95rem; line-height: 1.6; color: #92400e; }
+  .instrucciones strong { color: #78350f; }
+  .mensaje { background: #10b981; color: white; padding: 1rem; border-radius: 10px; text-align: center; font-weight: 700; font-size: 1.1rem; margin-top: 1rem; display: none; }
+  .mensaje.activo { display: block; animation: bounce 0.5s; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎭 Marioneta Robot - Baila con los Hilos</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>🎪 Escenario del Teatro</h3>
+      <div class="escenario" id="escenario">
+        <div class="luz"></div>
+        <div class="piso"></div>
+        <div class="palito-cruz"></div>
+        <div class="marioneta" id="marioneta">
+          <div class="cabeza">
+            <div class="ojo izq"></div>
+            <div class="ojo der"></div>
+            <div class="boca"></div>
+          </div>
+          <div class="cuerpo"></div>
+          <div class="brazo izq" id="brazoIzq"></div>
+          <div class="brazo der" id="brazoDer"></div>
+          <div class="pierna izq" id="piernaIzq"></div>
+          <div class="pierna der" id="piernaDer"></div>
+        </div>
+      </div>
+      <div class="mensaje" id="mensaje">🎉 ¡Tu marioneta está bailando!</div>
+    </div>
+
+    <div class="card">
+      <h3>🎮 Controla los Hilos</h3>
+      <div class="controles">
+        <div class="slider-group">
+          <label>💪 Brazo Izquierdo: <span class="valor" id="valBrazoIzq">0°</span></label>
+          <input type="range" id="sliderBrazoIzq" min="-90" max="90" value="0" oninput="moverBrazoIzq()">
+        </div>
+        <div class="slider-group">
+          <label>💪 Brazo Derecho: <span class="valor" id="valBrazoDer">0°</span></label>
+          <input type="range" id="sliderBrazoDer" min="-90" max="90" value="0" oninput="moverBrazoDer()">
+        </div>
+        <div class="slider-group">
+          <label>🦵 Pierna Izquierda: <span class="valor" id="valPiernaIzq">0°</span></label>
+          <input type="range" id="sliderPiernaIzq" min="-60" max="60" value="0" oninput="moverPiernaIzq()">
+        </div>
+        <div class="slider-group">
+          <label>🦵 Pierna Derecha: <span class="valor" id="valPiernaDer">0°</span></label>
+          <input type="range" id="sliderPiernaDer" min="-60" max="60" value="0" oninput="moverPiernaDer()">
+        </div>
+      </div>
+
+      <button class="btn btn-baile" onclick="bailar()">🎵 ¡Bailar!</button>
+      <button class="btn btn-reset" onclick="resetearMarioneta()">🔄 Posición Inicial</button>
+
+      <div class="info-box">
+        <div class="info-row"><span>Articulaciones:</span><b>4 hilos</b></div>
+        <div class="info-row"><span>Grados de libertad:</span><b>4</b></div>
+        <div class="info-row"><span>Material:</span><b>Cartón + hilos</b></div>
+      </div>
+
+      <div class="instrucciones">
+        <strong>📋 Cómo jugar:</strong><br>
+        1. Mueve los sliders para jalar cada hilo.<br>
+        2. ¡La marioneta se mueve como en un teatro!<br>
+        3. Presiona "¡Bailar!" para ver una coreografía automática.<br><br>
+        <strong>🔬 ¿Qué aprendes?</strong> Los hilos son como los cables de un robot. Cuando jalas un hilo, la extremidad sube. Cuando sueltas, baja por gravedad. ¡Los robots humanoides usan cables de acero para moverse!
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const brazoIzq = document.getElementById('brazoIzq');
+  const brazoDer = document.getElementById('brazoDer');
+  const piernaIzq = document.getElementById('piernaIzq');
+  const piernaDer = document.getElementById('piernaDer');
+  let bailando = false;
+  let animBailar;
+
+  function moverBrazoIzq() {
+    const val = document.getElementById('sliderBrazoIzq').value;
+    brazoIzq.style.transform = `rotate(${val}deg)`;
+    document.getElementById('valBrazoIzq').textContent = val + '°';
+  }
+
+  function moverBrazoDer() {
+    const val = document.getElementById('sliderBrazoDer').value;
+    brazoDer.style.transform = `rotate(${val}deg)`;
+    document.getElementById('valBrazoDer').textContent = val + '°';
+  }
+
+  function moverPiernaIzq() {
+    const val = document.getElementById('sliderPiernaIzq').value;
+    piernaIzq.style.transform = `rotate(${val}deg)`;
+    document.getElementById('valPiernaIzq').textContent = val + '°';
+  }
+
+  function moverPiernaDer() {
+    const val = document.getElementById('sliderPiernaDer').value;
+    piernaDer.style.transform = `rotate(${val}deg)`;
+    document.getElementById('valPiernaDer').textContent = val + '°';
+  }
+
+  function bailar() {
+    if (bailando) {
+      bailando = false;
+      cancelAnimationFrame(animBailar);
+      document.getElementById('mensaje').classList.remove('activo');
+      return;
+    }
+    
+    bailando = true;
+    document.getElementById('mensaje').classList.add('activo');
+    let t = 0;
+    
+    function animar() {
+      if (!bailando) return;
+      t += 0.1;
+      
+      const angBrazoIzq = Math.sin(t) * 60;
+      const angBrazoDer = Math.sin(t + Math.PI) * 60;
+      const angPiernaIzq = Math.sin(t + Math.PI/2) * 30;
+      const angPiernaDer = Math.sin(t + Math.PI*1.5) * 30;
+      
+      brazoIzq.style.transform = `rotate(${angBrazoIzq}deg)`;
+      brazoDer.style.transform = `rotate(${angBrazoDer}deg)`;
+      piernaIzq.style.transform = `rotate(${angPiernaIzq}deg)`;
+      piernaDer.style.transform = `rotate(${angPiernaDer}deg)`;
+      
+      document.getElementById('sliderBrazoIzq').value = angBrazoIzq;
+      document.getElementById('sliderBrazoDer').value = angBrazoDer;
+      document.getElementById('sliderPiernaIzq').value = angPiernaIzq;
+      document.getElementById('sliderPiernaDer').value = angPiernaDer;
+      
+      document.getElementById('valBrazoIzq').textContent = angBrazoIzq.toFixed(0) + '°';
+      document.getElementById('valBrazoDer').textContent = angBrazoDer.toFixed(0) + '°';
+      document.getElementById('valPiernaIzq').textContent = angPiernaIzq.toFixed(0) + '°';
+      document.getElementById('valPiernaDer').textContent = angPiernaDer.toFixed(0) + '°';
+      
+      animBailar = requestAnimationFrame(animar);
+    }
+    animar();
+  }
+
+  function resetearMarioneta() {
+    bailando = false;
+    cancelAnimationFrame(animBailar);
+    
+    [brazoIzq, brazoDer, piernaIzq, piernaDer].forEach(el => {
+      el.style.transform = 'rotate(0deg)';
+    });
+    
+    document.getElementById('sliderBrazoIzq').value = 0;
+    document.getElementById('sliderBrazoDer').value = 0;
+    document.getElementById('sliderPiernaIzq').value = 0;
+    document.getElementById('sliderPiernaDer').value = 0;
+    
+    document.getElementById('valBrazoIzq').textContent = '0°';
+    document.getElementById('valBrazoDer').textContent = '0°';
+    document.getElementById('valPiernaIzq').textContent = '0°';
+    document.getElementById('valPiernaDer').textContent = '0°';
+    
+    document.getElementById('mensaje').classList.remove('activo');
+  }
+</script>
+</body>
+</html>

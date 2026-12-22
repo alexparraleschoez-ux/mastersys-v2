@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bristlebot Virtual - Robot Vibrador</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Comic Sans MS', cursive, sans-serif; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: #1e293b; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #f59e0b; }
+  header h1 { color: #fbbf24; font-size: 1.5rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 1rem; }
+  main { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+  .card h3 { color: #1e293b; margin-bottom: 1rem; font-size: 1.2rem; }
+  .arena { background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%); border-radius: 12px; height: 500px; position: relative; overflow: hidden; border: 3px solid #334155; }
+  .arena .linea { position: absolute; top: 0; bottom: 0; width: 2px; background: #cbd5e1; }
+  .bristlebot { position: absolute; width: 80px; height: 80px; transition: left 0.1s, top 0.1s; }
+  .bristlebot .cepillo { width: 80px; height: 30px; background: #3b82f6; border-radius: 5px; position: absolute; bottom: 0; border: 2px solid #1e40af; }
+  .bristlebot .cerdas { position: absolute; bottom: -15px; left: 5px; right: 5px; height: 20px; display: flex; justify-content: space-between; }
+  .bristlebot .cerda { width: 3px; height: 20px; background: #60a5fa; border-radius: 2px; }
+  .bristlebot .motor { width: 35px; height: 35px; background: #94a3b8; border-radius: 50%; position: absolute; top: 0; left: 50%; transform: translateX(-50%); border: 3px solid #475569; }
+  .bristlebot .peso { width: 12px; height: 12px; background: #ef4444; border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  .bristlebot .pila { width: 25px; height: 15px; background: #fbbf24; border-radius: 3px; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); border: 2px solid #d97706; }
+  .bristlebot.vibrando { animation: vibrar 0.1s infinite; }
+  @keyframes vibrar {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(-2px, 1px) rotate(-1deg); }
+    50% { transform: translate(2px, -1px) rotate(1deg); }
+    75% { transform: translate(-1px, 2px) rotate(-0.5deg); }
+  }
+  .controles { display: flex; flex-direction: column; gap: 1rem; }
+  .slider-group { background: #f1f5f9; padding: 1rem; border-radius: 10px; }
+  .slider-group label { display: block; font-weight: 700; margin-bottom: 0.5rem; color: #1e293b; }
+  .slider-group input[type=range] { width: 100%; accent-color: #f59e0b; height: 10px; cursor: pointer; }
+  .slider-group .valor { color: #f59e0b; font-weight: 700; font-size: 1.1rem; }
+  .btn { padding: 1rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 1.1rem; transition: all 0.2s; color: white; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+  .btn-encender { background: linear-gradient(135deg, #10b981, #059669); }
+  .btn-apagar { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .btn-reset { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .info-box { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #cbd5e1; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row b { color: #f59e0b; font-family: monospace; font-size: 1.1rem; }
+  .instrucciones { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.95rem; line-height: 1.6; color: #92400e; }
+  .instrucciones strong { color: #78350f; }
+  .mensaje { background: #10b981; color: white; padding: 1rem; border-radius: 10px; text-align: center; font-weight: 700; font-size: 1.1rem; margin-top: 1rem; display: none; }
+  .mensaje.activo { display: block; animation: bounce 0.5s; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🪥 Bristlebot Virtual - Robot Vibrador</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>🏁 Arena de Pruebas</h3>
+      <div class="arena" id="arena">
+        <div class="linea" style="left: 25%;"></div>
+        <div class="linea" style="left: 50%;"></div>
+        <div class="linea" style="left: 75%;"></div>
+        <div class="bristlebot" id="bristlebot" style="left: 200px; top: 200px;">
+          <div class="pila"></div>
+          <div class="motor">
+            <div class="peso" id="peso"></div>
+          </div>
+          <div class="cepillo">
+            <div class="cerdas">
+              <div class="cerda"></div><div class="cerda"></div><div class="cerda"></div>
+              <div class="cerda"></div><div class="cerda"></div><div class="cerda"></div>
+              <div class="cerda"></div><div class="cerda"></div><div class="cerda"></div>
+              <div class="cerda"></div><div class="cerda"></div><div class="cerda"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mensaje" id="mensaje">🤖 ¡Tu Bristlebot está vibrando!</div>
+    </div>
+
+    <div class="card">
+      <h3>🎮 Controles del Bristlebot</h3>
+      <div class="controles">
+        <div class="slider-group">
+          <label>⚡ Velocidad del motor: <span class="valor" id="valVelocidad">50%</span></label>
+          <input type="range" id="sliderVelocidad" min="10" max="100" value="50" oninput="actualizarVelocidad()">
+        </div>
+        <div class="slider-group">
+          <label>⚖️ Tamaño del peso: <span class="valor" id="valPeso">50%</span></label>
+          <input type="range" id="sliderPeso" min="10" max="100" value="50" oninput="actualizarPeso()">
+        </div>
+        <div class="slider-group">
+          <label>🪥 Inclinación de cerdas: <span class="valor" id="valCerdas">45°</span></label>
+          <input type="range" id="sliderCerdas" min="0" max="90" value="45" oninput="actualizarCerdas()">
+        </div>
+      </div>
+
+      <button class="btn btn-encender" id="btnEncender" onclick="encenderMotor()">🔋 ¡Encender!</button>
+      <button class="btn btn-apagar" id="btnApagar" onclick="apagarMotor()" style="display:none;">⏹️ Apagar</button>
+      <button class="btn btn-reset" onclick="resetearBristlebot()">🔄 Resetear</button>
+
+      <div class="info-box">
+        <div class="info-row"><span>Distancia recorrida:</span><b id="distancia">0 cm</b></div>
+        <div class="info-row"><span>Velocidad:</span><b id="velocidad">0 cm/s</b></div>
+        <div class="info-row"><span>Estado:</span><b id="estadoMotor">Apagado</b></div>
+      </div>
+
+      <div class="instrucciones">
+        <strong>📋 Cómo jugar:</strong><br>
+        1. Ajusta la velocidad del motor.<br>
+        2. Cambia el tamaño del peso (más peso = más vibración).<br>
+        3. Inclina las cerdas (más inclinadas = avanza más).<br>
+        4. Presiona "¡Encender!" y observa cómo se mueve.<br><br>
+        <strong>🔬 ¿Qué aprendes?</strong> El motor gira, pero el peso desbalanceado lo hace VIBRAR. Las cerdas inclinadas empujan el suelo en una dirección, ¡y el robot avanza!
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const bristlebot = document.getElementById('bristlebot');
+  const arena = document.getElementById('arena');
+  let encendido = false;
+  let velocidad = 50;
+  let pesoTam = 50;
+  let inclinacion = 45;
+  let posX = 200;
+  let posY = 200;
+  let distanciaTotal = 0;
+  let animFrame;
+  let angulo = Math.random() * 360;
+
+  function actualizarVelocidad() {
+    velocidad = parseInt(document.getElementById('sliderVelocidad').value);
+    document.getElementById('valVelocidad').textContent = velocidad + '%';
+  }
+
+  function actualizarPeso() {
+    pesoTam = parseInt(document.getElementById('sliderPeso').value);
+    document.getElementById('valPeso').textContent = pesoTam + '%';
+    const peso = document.getElementById('peso');
+    peso.style.width = (8 + (pesoTam / 100) * 15) + 'px';
+    peso.style.height = (8 + (pesoTam / 100) * 15) + 'px';
+  }
+
+  function actualizarCerdas() {
+    inclinacion = parseInt(document.getElementById('sliderCerdas').value);
+    document.getElementById('valCerdas').textContent = inclinacion + '°';
+    document.querySelectorAll('.cerda').forEach(c => {
+      c.style.transform = `rotate(${inclinacion}deg)`;
+    });
+  }
+
+  function encenderMotor() {
+    if (encendido) return;
+    encendido = true;
+    bristlebot.classList.add('vibrando');
+    document.getElementById('btnEncender').style.display = 'none';
+    document.getElementById('btnApagar').style.display = 'block';
+    document.getElementById('estadoMotor').textContent = '¡Encendido!';
+    document.getElementById('mensaje').classList.add('activo');
+    mover();
+  }
+
+  function apagarMotor() {
+    encendido = false;
+    bristlebot.classList.remove('vibrando');
+    cancelAnimationFrame(animFrame);
+    document.getElementById('btnEncender').style.display = 'block';
+    document.getElementById('btnApagar').style.display = 'none';
+    document.getElementById('estadoMotor').textContent = 'Apagado';
+    document.getElementById('mensaje').classList.remove('activo');
+  }
+
+  function mover() {
+    if (!encendido) return;
+    
+    const fuerza = (velocidad / 100) * (pesoTam / 100) * (Math.sin(inclinacion * Math.PI / 180) + 0.3);
+    const paso = fuerza * 2;
+    
+    // Movimiento aleatorio (como un bristlebot real)
+    angulo += (Math.random() - 0.5) * 30;
+    posX += Math.cos(angulo * Math.PI / 180) * paso;
+    posY += Math.sin(angulo * Math.PI / 180) * paso;
+    
+    // Limitar a la arena
+    const maxW = arena.offsetWidth - 100;
+    const maxH = arena.offsetHeight - 100;
+    if (posX < 0) { posX = 0; angulo = 180 - angulo; }
+    if (posX > maxW) { posX = maxW; angulo = 180 - angulo; }
+    if (posY < 0) { posY = 0; angulo = -angulo; }
+    if (posY > maxH) { posY = maxH; angulo = -angulo; }
+    
+    bristlebot.style.left = posX + 'px';
+    bristlebot.style.top = posY + 'px';
+    
+    distanciaTotal += paso;
+    document.getElementById('distancia').textContent = (distanciaTotal / 10).toFixed(1) + ' cm';
+    document.getElementById('velocidad').textContent = paso.toFixed(1) + ' cm/s';
+    
+    animFrame = requestAnimationFrame(mover);
+  }
+
+  function resetearBristlebot() {
+    apagarMotor();
+    posX = 200;
+    posY = 200;
+    distanciaTotal = 0;
+    angulo = Math.random() * 360;
+    bristlebot.style.left = posX + 'px';
+    bristlebot.style.top = posY + 'px';
+    document.getElementById('distancia').textContent = '0 cm';
+    document.getElementById('velocidad').textContent = '0 cm/s';
+  }
+</script>
+</body>
+</html>

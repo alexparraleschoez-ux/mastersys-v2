@@ -22,7 +22,7 @@ const LEGACY_TO_CANON = { '1ero': 'bgu-01', '2do': 'bgu-02', '3ro': 'bgu-03' };
 
 function etiquetaNivel(n) { return ETIQUETAS_NIVEL[n] || n; }
 
-// 🧷 NORMALIZADOR K-12: acepta 'bas-02', '2do EGB', '1ero', 'bgu-01', etc. → ID canónico
+// 🧷 NORMALIZADOR K-12
 function normalizarNivel(n) {
     if (!n) return 'bgu-01';
     const s = String(n).trim().toLowerCase();
@@ -43,19 +43,16 @@ function normalizarNivel(n) {
     return mapa[s] || 'bgu-01';
 }
 
-// 🔑 NIVEL DE TRABAJO: igual que el docente (canónico para básica, legacy para BTI)
-//    → alinea claves de activación, rutas y filtrado de módulos
 function nivelTrabajo(n) {
     const can = normalizarNivel(n);
     return CANON_TO_LEGACY[can] || can;
 }
 
-// 📂 Nivel para RUTAS de evaluación (los archivos de Robótica se crearon con IDs canónicos)
 function nivelRutaEvaluacion(moduloId, nivelTrab) {
     if (moduloId === 'robotica') {
-        return LEGACY_TO_CANON[nivelTrab] || nivelTrab; // '1ero'→'bgu-01', 'bas-02'→'bas-02'
+        return LEGACY_TO_CANON[nivelTrab] || nivelTrab;
     }
-    return nivelTrab; // legacy usa '1ero','2do','3ro'
+    return nivelTrab;
 }
 
 // ============================================================
@@ -96,10 +93,17 @@ let totalTiempoQuiz = 0;
 let currentSimuladorFilter = 'todos';
 
 // ============================================================
-// 🎮 SIMULADORES DISPONIBLES
+// 🎮 SIMULADORES DISPONIBLES — FILTRADOS POR EDAD
 // ============================================================
 const SIMULADORES_DISPONIBLES = [
+    // ============================================================
+    // 🖥️ CISCO IT — Solo BTI (1ero, 2do, 3ro)
+    // ============================================================
     { id: 'cisco-it', modulo: 'esp-003', moduloNombre: 'Redes y Conectividad', niveles: ['1ero','2do','3ro'], trimestre: 1, titulo: 'Cisco IT Essentials Virtual Desktop', descripcion: 'Ensambla computadoras paso a paso.', icono: '🖥️', color: 'linear-gradient(135deg, #1E3A8A, #0EA5E9)', tipo: 'descarga', url: 'simuladores/esp-003-redes/index.html', recurso: 'simuladores/esp-003-redes/recursos/cisco-it-essentials.zip' },
+
+    // ============================================================
+    // ⚡ ESP-005: Electricidad y Electrónica — Solo BTI
+    // ============================================================
     { id: 'esp005-1ro-t1-1', modulo: 'esp-005', moduloNombre: 'Fundamentos de Electricidad', niveles: ['1ero'], trimestre: 1, tema: 1, titulo: 'El Átomo y el Flujo de Electrones', descripcion: 'Visualiza el movimiento de electrones.', icono: '⚛️', color: 'linear-gradient(135deg, #667eea, #764ba2)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/1ro-t1-tema1-atomo.html' },
     { id: 'esp005-1ro-t1-2', modulo: 'esp-005', moduloNombre: 'Fundamentos de Electricidad', niveles: ['1ero'], trimestre: 1, tema: 2, titulo: 'Multímetro Virtual', descripcion: 'Mide voltaje, corriente y resistencia.', icono: '🔌', color: 'linear-gradient(135deg, #2c3e50, #3498db)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/1ro-t1-tema2-multimetro.html' },
     { id: 'esp005-1ro-t1-3', modulo: 'esp-005', moduloNombre: 'Fundamentos de Electricidad', niveles: ['1ero'], trimestre: 1, tema: 3, titulo: 'Calculadora de Ley de Ohm', descripcion: 'Resuelve circuitos con V = I × R.', icono: '📐', color: 'linear-gradient(135deg, #e74c3c, #c0392b)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/1ro-t1-tema3-ley-ohm.html' },
@@ -110,19 +114,19 @@ const SIMULADORES_DISPONIBLES = [
     { id: 'esp005-1ro-t1-8', modulo: 'esp-005', moduloNombre: 'Fundamentos de Electricidad', niveles: ['1ero'], trimestre: 1, tema: 8, titulo: 'Código de Colores de Resistencias', descripcion: 'Lee resistencias por bandas.', icono: '🎨', color: 'linear-gradient(135deg, #e67e22, #d35400)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/1ro-t1-tema8-resistencias.html' },
     { id: 'esp005-1ro-t1-9', modulo: 'esp-005', moduloNombre: 'Fundamentos de Electricidad', niveles: ['1ero'], trimestre: 1, tema: 9, titulo: 'Duración de Batería', descripcion: 'Calcula horas de autonomía.', icono: '🔋', color: 'linear-gradient(135deg, #27ae60, #229954)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/1ro-t1-tema9-baterias.html' },
     { id: 'esp005-1ro-t1-10', modulo: 'esp-005', moduloNombre: 'Fundamentos de Electricidad', niveles: ['1ero'], trimestre: 1, tema: 10, titulo: 'Circuito LED Interactivo', descripcion: 'Arma tu primer circuito con LED.', icono: '✨', color: 'linear-gradient(135deg, #c0392b, #922b21)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/1ro-t1-tema10-led.html' },
-    { id: 'esp005-2do-t1-1', modulo: 'esp-005', moduloNombre: 'Electrónica Analógica', niveles: ['2do'], trimestre: 1, tema: 1, titulo: 'Transistor BJT como Interruptor', descripcion: 'Controla un LED con transistor NPN.', icono: '🔌', color: 'linear-gradient(135deg, #667eea, #764ba2)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t1-tema1-transistor-switch.html' },
-    { id: 'esp005-2do-t1-2', modulo: 'esp-005', moduloNombre: 'Electrónica Analógica', niveles: ['2do'], trimestre: 1, tema: 2, titulo: 'Amplificador de Emisor Común', descripcion: 'Observa la amplificación en un BJT.', icono: '📈', color: 'linear-gradient(135deg, #1e3c72, #2a5298)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t1-tema2-amplificador.html' },
-    { id: 'esp005-2do-t1-3', modulo: 'esp-005', moduloNombre: 'Electrónica Analógica', niveles: ['2do'], trimestre: 1, tema: 3, titulo: 'Fuente Variable con LM317', descripcion: 'Ajusta R1 y R2 para el voltaje.', icono: '⚡', color: 'linear-gradient(135deg, #27ae60, #229954)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t1-tema3-lm317.html' },
-    { id: 'esp005-2do-t1-4', modulo: 'esp-005', moduloNombre: 'Electrónica Analógica', niveles: ['2do'], trimestre: 1, tema: 4, titulo: 'Configuraciones de Op-Amp', descripcion: 'Compara inversor, seguidor y sumador.', icono: '🔬', color: 'linear-gradient(135deg, #8e44ad, #9b59b6)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t1-tema4-opamp.html' },
-    { id: 'esp005-2do-t1-5', modulo: 'esp-005', moduloNombre: 'Electrónica Analógica', niveles: ['2do'], trimestre: 1, tema: 5, titulo: 'Disparador de Schmitt', descripcion: 'Histéresis contra ruido.', icono: '⚡', color: 'linear-gradient(135deg, #f39c12, #e67e22)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t1-tema5-schmitt.html' },
-    { id: 'esp005-2do-t1-6', modulo: 'esp-005', moduloNombre: 'Electrónica Analógica', niveles: ['2do'], trimestre: 1, tema: 6, titulo: 'Estabilidad de Osciladores', descripcion: 'RC vs cristal.', icono: '⏱️', color: 'linear-gradient(135deg, #2c3e50, #4ca1af)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t1-tema6-oscilador.html' },
-    { id: 'esp005-2do-t1-7', modulo: 'esp-005', moduloNombre: 'Electrónica Analógica', niveles: ['2do'], trimestre: 1, tema: 7, titulo: 'Temporizador 555', descripcion: 'Astable y monoestable.', icono: '⏲️', color: 'linear-gradient(135deg, #f1c40f, #f39c12)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t1-tema7-555.html' },
-    { id: 'esp005-2do-t1-8', modulo: 'esp-005', moduloNombre: 'Electrónica Analógica', niveles: ['2do'], trimestre: 1, tema: 8, titulo: 'Filtros Electrónicos (Bode)', descripcion: 'Respuesta en frecuencia.', icono: '📉', color: 'linear-gradient(135deg, #16a085, #27ae60)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t1-tema8-filtros.html' },
-    { id: 'esp005-2do-t1-9', modulo: 'esp-005', moduloNombre: 'Electrónica Analógica', niveles: ['2do'], trimestre: 1, tema: 9, titulo: 'Dimmer con TRIAC', descripcion: 'Control de fase.', icono: '💡', color: 'linear-gradient(135deg, #c0392b, #e74c3c)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t1-tema9-triac.html' },
-    { id: 'esp005-2do-t1-10', modulo: 'esp-005', moduloNombre: 'Electrónica Analógica', niveles: ['2do'], trimestre: 1, tema: 10, titulo: 'Depuración de Circuito', descripcion: 'Encuentra la falla.', icono: '🔍', color: 'linear-gradient(135deg, #34495e, #2c3e50)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t1-tema10-debug.html' },
-    { id: 'esp005-3ro-t1-1', modulo: 'esp-005', moduloNombre: 'Electrónica de Potencia', niveles: ['3ro'], trimestre: 1, tema: 1, titulo: 'Curvas Características MOSFET', descripcion: 'Curvas ID vs VGS.', icono: '⚡', color: 'linear-gradient(135deg, #e74c3c, #c0392b)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t1-tema1-mosfet.html' },
-    { id: 'esp005-3ro-t1-2', modulo: 'esp-005', moduloNombre: 'Electrónica de Potencia', niveles: ['3ro'], trimestre: 1, tema: 2, titulo: 'Fuente Buck Conmutada', descripcion: 'Conversión DC-DC.', icono: '🔌', color: 'linear-gradient(135deg, #3498db, #2980b9)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t1-tema2-buck.html' },
-    { id: 'esp005-3ro-t1-3', modulo: 'esp-005', moduloNombre: 'Electrónica de Potencia', niveles: ['3ro'], trimestre: 1, tema: 3, titulo: 'Tipos de Onda de Inversor', descripcion: 'Cuadrada, modificada, senoidal.', icono: '🌊', color: 'linear-gradient(135deg, #9b59b6, #8e44ad)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t1-tema3-inversor.html' },
+    { id: 'esp005-2do-t1-1', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 1, tema: 1, titulo: 'Transistor BJT como Interruptor', descripcion: 'Controla un LED con transistor NPN.', icono: '🔌', color: 'linear-gradient(135deg, #667eea, #764ba2)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t1-tema1-transistor-switch.html' },
+    { id: 'esp005-2do-t1-2', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 1, tema: 2, titulo: 'Amplificador de Emisor Común', descripcion: 'Observa la amplificación en un BJT.', icono: '📈', color: 'linear-gradient(135deg, #1e3c72, #2a5298)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t1-tema2-amplificador.html' },
+    { id: 'esp005-2do-t1-3', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 1, tema: 3, titulo: 'Fuente Variable con LM317', descripcion: 'Ajusta R1 y R2 para el voltaje.', icono: '⚡', color: 'linear-gradient(135deg, #27ae60, #229954)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t1-tema3-lm317.html' },
+    { id: 'esp005-2do-t1-4', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 1, tema: 4, titulo: 'Configuraciones de Op-Amp', descripcion: 'Compara inversor, seguidor y sumador.', icono: '🔬', color: 'linear-gradient(135deg, #8e44ad, #9b59b6)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t1-tema4-opamp.html' },
+    { id: 'esp005-2do-t1-5', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 1, tema: 5, titulo: 'Disparador de Schmitt', descripcion: 'Histéresis contra ruido.', icono: '⚡', color: 'linear-gradient(135deg, #f39c12, #e67e22)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t1-tema5-schmitt.html' },
+    { id: 'esp005-2do-t1-6', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 1, tema: 6, titulo: 'Estabilidad de Osciladores', descripcion: 'RC vs cristal.', icono: '⏱️', color: 'linear-gradient(135deg, #2c3e50, #4ca1af)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t1-tema6-oscilador.html' },
+    { id: 'esp005-2do-t1-7', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 1, tema: 7, titulo: 'Temporizador 555', descripcion: 'Astable y monoestable.', icono: '⏲️', color: 'linear-gradient(135deg, #f1c40f, #f39c12)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t1-tema7-555.html' },
+    { id: 'esp005-2do-t1-8', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 1, tema: 8, titulo: 'Filtros Electrónicos (Bode)', descripcion: 'Respuesta en frecuencia.', icono: '📉', color: 'linear-gradient(135deg, #16a085, #27ae60)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t1-tema8-filtros.html' },
+    { id: 'esp005-2do-t1-9', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 1, tema: 9, titulo: 'Dimmer con TRIAC', descripcion: 'Control de fase.', icono: '💡', color: 'linear-gradient(135deg, #c0392b, #e74c3c)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t1-tema9-triac.html' },
+    { id: 'esp005-2do-t1-10', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 1, tema: 10, titulo: 'Depuración de Circuito', descripcion: 'Encuentra la falla.', icono: '🔍', color: 'linear-gradient(135deg, #34495e, #2c3e50)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t1-tema10-debug.html' },
+    { id: 'esp005-3ro-t1-1', modulo: 'esp-005', moduloNombre: 'Electronica de Potencia', niveles: ['3ro'], trimestre: 1, tema: 1, titulo: 'Curvas Características MOSFET', descripcion: 'Curvas ID vs VGS.', icono: '⚡', color: 'linear-gradient(135deg, #e74c3c, #c0392b)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t1-tema1-mosfet.html' },
+    { id: 'esp005-3ro-t1-2', modulo: 'esp-005', moduloNombre: 'Electronica de Potencia', niveles: ['3ro'], trimestre: 1, tema: 2, titulo: 'Fuente Buck Conmutada', descripcion: 'Conversión DC-DC.', icono: '🔌', color: 'linear-gradient(135deg, #3498db, #2980b9)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t1-tema2-buck.html' },
+    { id: 'esp005-3ro-t1-3', modulo: 'esp-005', moduloNombre: 'Electronica de Potencia', niveles: ['3ro'], trimestre: 1, tema: 3, titulo: 'Tipos de Onda de Inversor', descripcion: 'Cuadrada, modificada, senoidal.', icono: '🌊', color: 'linear-gradient(135deg, #9b59b6, #8e44ad)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t1-tema3-inversor.html' },
     { id: 'esp005-3ro-t1-4', modulo: 'esp-005', moduloNombre: 'Sistemas Embebidos', niveles: ['3ro'], trimestre: 1, tema: 4, titulo: 'Interrupciones y Timers', descripcion: 'Respuesta del sistema.', icono: '⏱️', color: 'linear-gradient(135deg, #1abc9c, #16a085)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t1-tema4-interrupciones.html' },
     { id: 'esp005-3ro-t1-5', modulo: 'esp-005', moduloNombre: 'Sistemas Embebidos', niveles: ['3ro'], trimestre: 1, tema: 5, titulo: 'Visualizador de Protocolos', descripcion: 'I2C, SPI y CAN.', icono: '📡', color: 'linear-gradient(135deg, #f39c12, #e67e22)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t1-tema5-protocolos.html' },
     { id: 'esp005-3ro-t1-6', modulo: 'esp-005', moduloNombre: 'Sistemas Embebidos', niveles: ['3ro'], trimestre: 1, tema: 6, titulo: 'ESP32 Dual-Core FreeRTOS', descripcion: 'Multitarea en paralelo.', icono: '⚡', color: 'linear-gradient(135deg, #27ae60, #229954)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t1-tema6-esp32.html' },
@@ -130,10 +134,6 @@ const SIMULADORES_DISPONIBLES = [
     { id: 'esp005-3ro-t1-8', modulo: 'esp-005', moduloNombre: 'Robótica', niveles: ['3ro'], trimestre: 1, tema: 8, titulo: 'Robot Diferencial Virtual', descripcion: 'Cinemática de 2 ruedas.', icono: '🤖', color: 'linear-gradient(135deg, #3498db, #2980b9)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t1-tema8-robotica.html' },
     { id: 'esp005-3ro-t1-9', modulo: 'esp-005', moduloNombre: 'Diseño de PCBs', niveles: ['3ro'], trimestre: 1, tema: 9, titulo: 'Editor de PCB Virtual', descripcion: 'Trazado de pistas y DRC.', icono: '🔧', color: 'linear-gradient(135deg, #16a085, #27ae60)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t1-tema9-pcb.html' },
     { id: 'esp005-3ro-t1-10', modulo: 'esp-005', moduloNombre: 'Proyecto Integrador', niveles: ['3ro'], trimestre: 1, tema: 10, titulo: 'Planificador de Proyecto', descripcion: 'Genera BOM automático.', icono: '📋', color: 'linear-gradient(135deg, #8e44ad, #9b59b6)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t1-tema10-proyecto.html' },
-
-    // ============================================================
-    // 🎮 SIMULADORES TRIMESTRE 2 - 1ERO BTI
-    // ============================================================
     { id: 'esp005-1ro-t2-1', modulo: 'esp-005', moduloNombre: 'Fundamentos de Electricidad', niveles: ['1ero'], trimestre: 2, tema: 1, titulo: 'Circuitos de Corriente Alterna', descripcion: 'Visualiza ondas senoidales en tiempo real.', icono: '⚡', color: 'linear-gradient(135deg, #f093fb, #f5576c)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/1ro-t2-tema1-circuitos-ac.html' },
     { id: 'esp005-1ro-t2-2', modulo: 'esp-005', moduloNombre: 'Fundamentos de Electricidad', niveles: ['1ero'], trimestre: 2, tema: 2, titulo: 'Magnetismo y Electromagnetismo', descripcion: 'Campos magnéticos e inducción.', icono: '🧲', color: 'linear-gradient(135deg, #4facfe, #00f2fe)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/1ro-t2-tema2-magnetismo.html' },
     { id: 'esp005-1ro-t2-3', modulo: 'esp-005', moduloNombre: 'Fundamentos de Electricidad', niveles: ['1ero'], trimestre: 2, tema: 3, titulo: 'Transformadores Básicos', descripcion: 'Relación de transformación.', icono: '🔄', color: 'linear-gradient(135deg, #43e97b, #38f9d7)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/1ro-t2-tema3-transformadores.html' },
@@ -144,10 +144,6 @@ const SIMULADORES_DISPONIBLES = [
     { id: 'esp005-1ro-t2-8', modulo: 'esp-005', moduloNombre: 'Fundamentos de Electricidad', niveles: ['1ero'], trimestre: 2, tema: 8, titulo: 'Dispositivos de Protección', descripcion: 'Breakers, fusibles y disyuntores.', icono: '🛡️', color: 'linear-gradient(135deg, #84fab0, #8fd3f4)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/1ro-t2-tema8-protecciones.html' },
     { id: 'esp005-1ro-t2-9', modulo: 'esp-005', moduloNombre: 'Fundamentos de Electricidad', niveles: ['1ero'], trimestre: 2, tema: 9, titulo: 'Sistema de Puesta a Tierra', descripcion: 'Medición de resistencia de tierra.', icono: '⚡', color: 'linear-gradient(135deg, #cfd9df, #e2ebf0)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/1ro-t2-tema9-puesta-tierra.html' },
     { id: 'esp005-1ro-t2-10', modulo: 'esp-005', moduloNombre: 'Fundamentos de Electricidad', niveles: ['1ero'], trimestre: 2, tema: 10, titulo: 'Sistemas de Iluminación', descripcion: 'Tipos de lámparas y cálculo.', icono: '💡', color: 'linear-gradient(135deg, #ffecd2, #fcb69f)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/1ro-t2-tema10-iluminacion.html' },
-
-    // ============================================================
-    // 🎮 SIMULADORES TRIMESTRE 3 - 1ERO BTI
-    // ============================================================
     { id: 'esp005-1ro-t3-1', modulo: 'esp-005', moduloNombre: 'Fundamentos de Electricidad', niveles: ['1ero'], trimestre: 3, tema: 1, titulo: 'Introducción a Electrónica Digital', descripcion: 'Sistemas binarios y lógica.', icono: '🔢', color: 'linear-gradient(135deg, #667eea, #764ba2)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/1ro-t3-tema1-electronica-digital.html' },
     { id: 'esp005-1ro-t3-2', modulo: 'esp-005', moduloNombre: 'Fundamentos de Electricidad', niveles: ['1ero'], trimestre: 3, tema: 2, titulo: 'Compuertas Lógicas Básicas', descripcion: 'AND, OR, NOT, NAND, NOR.', icono: '🔀', color: 'linear-gradient(135deg, #f093fb, #f5576c)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/1ro-t3-tema2-compuertas.html' },
     { id: 'esp005-1ro-t3-3', modulo: 'esp-005', moduloNombre: 'Fundamentos de Electricidad', niveles: ['1ero'], trimestre: 3, tema: 3, titulo: 'Tablas de Verdad', descripcion: 'Construcción y análisis.', icono: '📊', color: 'linear-gradient(135deg, #4facfe, #00f2fe)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/1ro-t3-tema3-tablas-verdad.html' },
@@ -158,10 +154,6 @@ const SIMULADORES_DISPONIBLES = [
     { id: 'esp005-1ro-t3-8', modulo: 'esp-005', moduloNombre: 'Fundamentos de Electricidad', niveles: ['1ero'], trimestre: 3, tema: 8, titulo: 'Actuadores y Control', descripcion: 'Motores y relés.', icono: '⚙️', color: 'linear-gradient(135deg, #a18cd1, #fbc2eb)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/1ro-t3-tema8-actuadores.html' },
     { id: 'esp005-1ro-t3-9', modulo: 'esp-005', moduloNombre: 'Fundamentos de Electricidad', niveles: ['1ero'], trimestre: 3, tema: 9, titulo: 'Automatización Básica', descripcion: 'Conceptos industriales.', icono: '🏭', color: 'linear-gradient(135deg, #84fab0, #8fd3f4)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/1ro-t3-tema9-automatizacion.html' },
     { id: 'esp005-1ro-t3-10', modulo: 'esp-005', moduloNombre: 'Fundamentos de Electricidad', niveles: ['1ero'], trimestre: 3, tema: 10, titulo: 'Proyecto Integrador 1ero', descripcion: 'Sistema electrónico completo.', icono: '🎓', color: 'linear-gradient(135deg, #cfd9df, #e2ebf0)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/1ro-t3-tema10-proyecto.html' },
-
-    // ============================================================
-    // 🎮 SIMULADORES TRIMESTRE 2 - 2DO BTI
-    // ============================================================
     { id: 'esp005-2do-t2-1', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 2, tema: 1, titulo: 'Amplificadores Operacionales', descripcion: 'Configuraciones básicas de Op-Amp.', icono: '📈', color: 'linear-gradient(135deg, #667eea, #764ba2)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t2-tema1-amplificadores-operacionales.html' },
     { id: 'esp005-2do-t2-2', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 2, tema: 2, titulo: 'Filtros Activos', descripcion: 'Pasa-bajo, pasa-alto y pasa-banda.', icono: '🎛️', color: 'linear-gradient(135deg, #f093fb, #f5576c)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t2-tema2-filtros-activos.html' },
     { id: 'esp005-2do-t2-3', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 2, tema: 3, titulo: 'Osciladores y Generadores', descripcion: 'RC, LC y de cristal.', icono: '〰️', color: 'linear-gradient(135deg, #4facfe, #00f2fe)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t2-tema3-osciladores.html' },
@@ -172,10 +164,6 @@ const SIMULADORES_DISPONIBLES = [
     { id: 'esp005-2do-t2-8', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 2, tema: 8, titulo: 'Diseño de Circuitos Impresos', descripcion: 'Layout de PCBs.', icono: '🖨️', color: 'linear-gradient(135deg, #a18cd1, #fbc2eb)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t2-tema8-circuitos-impresos.html' },
     { id: 'esp005-2do-t2-9', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 2, tema: 9, titulo: 'Técnicas de Soldadura Avanzada', descripcion: 'SMD y retrabajo.', icono: '🔥', color: 'linear-gradient(135deg, #84fab0, #8fd3f4)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t2-tema9-soldadura-avanzada.html' },
     { id: 'esp005-2do-t2-10', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 2, tema: 10, titulo: 'Diagnóstico de Circuitos', descripcion: 'Osciloscopio y troubleshooting.', icono: '🔍', color: 'linear-gradient(135deg, #cfd9df, #e2ebf0)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t2-tema10-diagnostico.html' },
-
-    // ============================================================
-    // 🎮 SIMULADORES TRIMESTRE 3 - 2DO BTI
-    // ============================================================
     { id: 'esp005-2do-t3-1', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 3, tema: 1, titulo: 'Microcontroladores Avanzados', descripcion: 'PIC y Arduino.', icono: '🤖', color: 'linear-gradient(135deg, #667eea, #764ba2)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t3-tema1-microcontroladores-avanzados.html' },
     { id: 'esp005-2do-t3-2', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 3, tema: 2, titulo: 'Sistemas Embebidos', descripcion: 'Diseño de sistemas.', icono: '💻', color: 'linear-gradient(135deg, #f093fb, #f5576c)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t3-tema2-sistemas-embebidos.html' },
     { id: 'esp005-2do-t3-3', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 3, tema: 3, titulo: 'Comunicación Serial', descripcion: 'UART, SPI, I2C.', icono: '📡', color: 'linear-gradient(135deg, #4facfe, #00f2fe)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t3-tema3-comunicacion-serial.html' },
@@ -186,10 +174,6 @@ const SIMULADORES_DISPONIBLES = [
     { id: 'esp005-2do-t3-8', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 3, tema: 8, titulo: 'Robótica Básica', descripcion: 'Sensores y control.', icono: '🦾', color: 'linear-gradient(135deg, #a18cd1, #fbc2eb)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t3-tema8-robotica.html' },
     { id: 'esp005-2do-t3-9', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 3, tema: 9, titulo: 'Automatización Avanzada', descripcion: 'PLCs y control.', icono: '🏭', color: 'linear-gradient(135deg, #84fab0, #8fd3f4)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t3-tema9-automatizacion-avanzada.html' },
     { id: 'esp005-2do-t3-10', modulo: 'esp-005', moduloNombre: 'Electronica Analogica', niveles: ['2do'], trimestre: 3, tema: 10, titulo: 'Proyecto Integrador 2do', descripcion: 'Sistema embebido completo.', icono: '🎓', color: 'linear-gradient(135deg, #cfd9df, #e2ebf0)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/2do-t3-tema10-proyecto.html' },
-
-    // ============================================================
-    // 🎮 SIMULADORES TRIMESTRE 2 - 3RO BTI
-    // ============================================================
     { id: 'esp005-3ro-t2-1', modulo: 'esp-005', moduloNombre: 'Electronica de Potencia', niveles: ['3ro'], trimestre: 2, tema: 1, titulo: 'Electrónica de Potencia', descripcion: 'Tiristores y TRIACs.', icono: '⚡', color: 'linear-gradient(135deg, #667eea, #764ba2)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t2-tema1-electronica-potencia.html' },
     { id: 'esp005-3ro-t2-2', modulo: 'esp-005', moduloNombre: 'Electronica de Potencia', niveles: ['3ro'], trimestre: 2, tema: 2, titulo: 'Inversores y Convertidores', descripcion: 'DC-AC, DC-DC, AC-DC.', icono: '🔄', color: 'linear-gradient(135deg, #f093fb, #f5576c)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t2-tema2-inversores.html' },
     { id: 'esp005-3ro-t2-3', modulo: 'esp-005', moduloNombre: 'Electronica de Potencia', niveles: ['3ro'], trimestre: 2, tema: 3, titulo: 'Fuentes Conmutadas', descripcion: 'Flyback, forward, buck, boost.', icono: '🔌', color: 'linear-gradient(135deg, #4facfe, #00f2fe)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t2-tema3-fuentes-conmutadas.html' },
@@ -200,10 +184,6 @@ const SIMULADORES_DISPONIBLES = [
     { id: 'esp005-3ro-t2-8', modulo: 'esp-005', moduloNombre: 'Electronica de Potencia', niveles: ['3ro'], trimestre: 2, tema: 8, titulo: 'Instalaciones Industriales', descripcion: 'Sistemas industriales.', icono: '🏭', color: 'linear-gradient(135deg, #a18cd1, #fbc2eb)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t2-tema8-instalaciones-industriales.html' },
     { id: 'esp005-3ro-t2-9', modulo: 'esp-005', moduloNombre: 'Electronica de Potencia', niveles: ['3ro'], trimestre: 2, tema: 9, titulo: 'Normativas y Seguridad', descripcion: 'NEC, IEC y normas.', icono: '🛡️', color: 'linear-gradient(135deg, #84fab0, #8fd3f4)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t2-tema9-normativas.html' },
     { id: 'esp005-3ro-t2-10', modulo: 'esp-005', moduloNombre: 'Electronica de Potencia', niveles: ['3ro'], trimestre: 2, tema: 10, titulo: 'Mantenimiento de Sistemas', descripcion: 'Diagnóstico preventivo.', icono: '🔧', color: 'linear-gradient(135deg, #cfd9df, #e2ebf0)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t2-tema10-mantenimiento.html' },
-
-    // ============================================================
-    // 🎮 SIMULADORES TRIMESTRE 3 - 3RO BTI
-    // ============================================================
     { id: 'esp005-3ro-t3-1', modulo: 'esp-005', moduloNombre: 'Proyecto Integrador', niveles: ['3ro'], trimestre: 3, tema: 1, titulo: 'Diseño de PCBs Avanzado', descripcion: 'Multicapa y EMI.', icono: '🖨️', color: 'linear-gradient(135deg, #667eea, #764ba2)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t3-tema1-diseno-pcb-avanzado.html' },
     { id: 'esp005-3ro-t3-2', modulo: 'esp-005', moduloNombre: 'Proyecto Integrador', niveles: ['3ro'], trimestre: 3, tema: 2, titulo: 'Sistemas de Control', descripcion: 'PID y estabilidad.', icono: '🎛️', color: 'linear-gradient(135deg, #f093fb, #f5576c)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t3-tema2-sistemas-control.html' },
     { id: 'esp005-3ro-t3-3', modulo: 'esp-005', moduloNombre: 'Proyecto Integrador', niveles: ['3ro'], trimestre: 3, tema: 3, titulo: 'Instrumentación Electrónica', descripcion: 'Sensores industriales.', icono: '📡', color: 'linear-gradient(135deg, #4facfe, #00f2fe)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t3-tema3-instrumentacion.html' },
@@ -216,13 +196,15 @@ const SIMULADORES_DISPONIBLES = [
     { id: 'esp005-3ro-t3-10', modulo: 'esp-005', moduloNombre: 'Proyecto Integrador', niveles: ['3ro'], trimestre: 3, tema: 10, titulo: 'Proyecto Final de Grado', descripcion: 'Sistema completo e innovador.', icono: '🏆', color: 'linear-gradient(135deg, #cfd9df, #e2ebf0)', tipo: 'interactivo', url: 'simuladores/esp-005-electricidad/3ro-t3-tema10-proyecto-final.html' },
 
     // ============================================================
-    // 🤖 SIMULADORES DE ROBÓTICA (transversales, todos los niveles)
+    // 🤖 SIMULADORES DE ROBÓTICA — FILTRADOS POR EDAD
     // ============================================================
+
+    // 🟢 TRANSVERSALES (bas-04 en adelante — NO para 2do/3ro EGB)
     {
         id: 'rob-tinkercad',
         modulo: 'robotica',
         moduloNombre: 'Robótica',
-        niveles: ['bas-02','bas-03','bas-04','bas-05','bas-06','bas-07','bas-08','bas-09','bas-10','1ero','2do','3ro'],
+        niveles: ['bas-04','bas-05','bas-06','bas-07','bas-08','bas-09','bas-10','1ero','2do','3ro'],
         trimestre: 1,
         titulo: 'Tinkercad Circuits',
         descripcion: 'Simula circuitos y Arduino en el navegador.',
@@ -235,7 +217,7 @@ const SIMULADORES_DISPONIBLES = [
         id: 'rob-wokwi',
         modulo: 'robotica',
         moduloNombre: 'Robótica',
-        niveles: ['bas-02','bas-03','bas-04','bas-05','bas-06','bas-07','bas-08','bas-09','bas-10','1ero','2do','3ro'],
+        niveles: ['bas-04','bas-05','bas-06','bas-07','bas-08','bas-09','bas-10','1ero','2do','3ro'],
         trimestre: 1,
         titulo: 'Wokwi (Arduino/ESP32)',
         descripcion: 'Simula microcontroladores en tiempo real.',
@@ -244,9 +226,8 @@ const SIMULADORES_DISPONIBLES = [
         tipo: 'interactivo',
         url: 'simuladores/robotica/wokwi.html'
     },
-        // ============================================================
-    // 🎮 SIMULADORES ESPECÍFICOS PARA 3RO EGB (bas-03)
-    // ============================================================
+
+    // 🎈 3RO EGB — Simuladores acordes a 8-9 años (manuales/mecánicos)
     {
       id: 'rob-carrera-globo',
       modulo: 'robotica',
@@ -273,9 +254,34 @@ const SIMULADORES_DISPONIBLES = [
       tipo: 'interactivo',
       url: 'simuladores/robotica/catapulta-virtual.html'
     },
-        // ============================================================
-    // 🎮 SIMULADORES ESPECÍFICOS PARA 4TO EGB (bas-04)
-    // ============================================================
+    {
+      id: 'rob-marioneta-virtual',
+      modulo: 'robotica',
+      moduloNombre: 'Robótica',
+      niveles: ['bas-03'],
+      trimestre: 2,
+      titulo: 'Marioneta Robot',
+      descripcion: 'Mueve los hilos con sliders y haz bailar tu marioneta robot. ¡Aprende sobre cables de control!',
+      icono: '🎭',
+      color: 'linear-gradient(135deg, #8b5cf6, #a855f7)',
+      tipo: 'interactivo',
+      url: 'simuladores/robotica/marioneta-virtual.html'
+    },
+    {
+      id: 'rob-bristlebot-virtual',
+      modulo: 'robotica',
+      moduloNombre: 'Robótica',
+      niveles: ['bas-03'],
+      trimestre: 3,
+      titulo: 'Bristlebot Virtual',
+      descripcion: 'Ajusta motor, peso y cerdas. ¡Descubre cómo la vibración mueve un robot!',
+      icono: '🪥',
+      color: 'linear-gradient(135deg, #3b82f6, #06b6d4)',
+      tipo: 'interactivo',
+      url: 'simuladores/robotica/bristlebot-virtual.html'
+    },
+
+    // ⚡ 4TO EGB — Simuladores acordes a 9-10 años
     {
       id: 'rob-circuitos-serie-paralelo',
       modulo: 'robotica',
@@ -302,9 +308,8 @@ const SIMULADORES_DISPONIBLES = [
       tipo: 'interactivo',
       url: 'simuladores/robotica/scratch-avanzado.html'
     },
-        // ============================================================
-    // 🎮 SIMULADORES ESPECÍFICOS PARA 5TO EGB (bas-05)
-    // ============================================================
+
+    // 🎮 5TO EGB — Simuladores acordes a 10-11 años
     {
       id: 'rob-ley-ohm',
       modulo: 'robotica',
@@ -331,9 +336,8 @@ const SIMULADORES_DISPONIBLES = [
       tipo: 'interactivo',
       url: 'simuladores/robotica/scratch-juegos.html'
     },
-        // ============================================================
-    // 🎮 SIMULADORES ESPECÍFICOS PARA 6TO EGB (bas-06)
-    // ============================================================
+
+    // 🔬 6TO EGB — Simuladores acordes a 11-12 años
     {
       id: 'rob-transistor',
       modulo: 'robotica',
@@ -360,9 +364,8 @@ const SIMULADORES_DISPONIBLES = [
       tipo: 'interactivo',
       url: 'simuladores/robotica/bluetooth-hc05.html'
     },
-        // ============================================================
-    // 🎮 SIMULADORES ESPECÍFICOS PARA 7MO EGB (bas-07)
-    // ============================================================
+
+    // 🚁 7MO EGB — Simuladores acordes a 12-13 años
     {
       id: 'rob-drone',
       modulo: 'robotica',
@@ -389,9 +392,8 @@ const SIMULADORES_DISPONIBLES = [
       tipo: 'interactivo',
       url: 'simuladores/robotica/ia-clasificador.html'
     },
-        // ============================================================
-    // 🎮 SIMULADORES ESPECÍFICOS PARA 8VO EGB (bas-08)
-    // ============================================================
+
+    // 🦾 8VO EGB — Simuladores acordes a 13-14 años
     {
       id: 'rob-brazo-industrial',
       modulo: 'robotica',
@@ -418,9 +420,8 @@ const SIMULADORES_DISPONIBLES = [
       tipo: 'interactivo',
       url: 'simuladores/robotica/vehiculo-autonomo.html'
     },
-        // ============================================================
-    // 🎮 SIMULADORES ESPECÍFICOS PARA 9NO EGB (bas-09)
-    // ============================================================
+
+    // 🤝 9NO EGB — Simuladores acordes a 14-15 años
     {
       id: 'rob-cobot',
       modulo: 'robotica',
@@ -447,9 +448,8 @@ const SIMULADORES_DISPONIBLES = [
       tipo: 'interactivo',
       url: 'simuladores/robotica/smart-city.html'
     },
-        // ============================================================
-    // 🎮 SIMULADORES ESPECÍFICOS PARA 10MO EGB (bas-10)
-    // ============================================================
+
+    // 🧬 10MO EGB — Simuladores acordes a 15-16 años
     {
       id: 'rob-protesis-bionica',
       modulo: 'robotica',
