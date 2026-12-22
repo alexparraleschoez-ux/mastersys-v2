@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrera de Carros con Globo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Comic Sans MS', cursive, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: #1e293b; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #fbbf24; }
+  header h1 { color: #fbbf24; font-size: 1.5rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 1rem; }
+  main { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .card h3 { color: #1e293b; margin-bottom: 1rem; font-size: 1.2rem; }
+  .pista { background: linear-gradient(180deg, #87ceeb 0%, #e0f6ff 60%, #4ade80 60%, #22c55e 100%); border-radius: 12px; height: 400px; position: relative; overflow: hidden; border: 3px solid #334155; }
+  .linea-meta { position: absolute; right: 50px; top: 0; bottom: 0; width: 4px; background: repeating-linear-gradient(45deg, #fff, #fff 10px, #000 10px, #000 20px); }
+  .linea-inicio { position: absolute; left: 50px; top: 0; bottom: 0; width: 4px; background: #ef4444; }
+  .carro { position: absolute; bottom: 80px; width: 80px; height: 50px; transition: left 0.1s linear; }
+  .carro .cuerpo { width: 80px; height: 30px; background: #3b82f6; border-radius: 8px; position: absolute; bottom: 10px; }
+  .carro .rueda { width: 20px; height: 20px; background: #1e293b; border-radius: 50%; position: absolute; bottom: 0; }
+  .carro .rueda.izq { left: 10px; }
+  .carro .rueda.der { right: 10px; }
+  .carro .globo { width: 40px; height: 40px; background: #ef4444; border-radius: 50%; position: absolute; top: -30px; right: 10px; transition: all 0.3s; }
+  .carro .globo.inflado { background: #dc2626; transform: scale(1.5); }
+  .carro .globo.vacio { background: #991b1b; transform: scale(0.3); }
+  .carro .pitillo { width: 30px; height: 6px; background: #fbbf24; position: absolute; top: -5px; right: -25px; transform: rotate(-10deg); }
+  .aire { position: absolute; width: 20px; height: 4px; background: #60a5fa; border-radius: 2px; opacity: 0; }
+  .aire.salindo { animation: aireAnim 0.5s ease-out; }
+  @keyframes aireAnim {
+    0% { opacity: 1; transform: translateX(0); }
+    100% { opacity: 0; transform: translateX(-50px); }
+  }
+  .controles { display: flex; flex-direction: column; gap: 1rem; }
+  .slider-group { background: #f1f5f9; padding: 1rem; border-radius: 10px; }
+  .slider-group label { display: block; font-weight: 700; margin-bottom: 0.5rem; color: #1e293b; }
+  .slider-group input[type=range] { width: 100%; accent-color: #3b82f6; height: 10px; cursor: pointer; }
+  .slider-group .valor { color: #3b82f6; font-weight: 700; font-size: 1.1rem; }
+  .btn { padding: 1rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 1.1rem; transition: all 0.2s; color: white; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+  .btn-inflar { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .btn-lanzar { background: linear-gradient(135deg, #10b981, #059669); }
+  .btn-reset { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  .info-box { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #cbd5e1; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row b { color: #3b82f6; font-family: monospace; font-size: 1.1rem; }
+  .mensaje { background: #10b981; color: white; padding: 1rem; border-radius: 10px; text-align: center; font-weight: 700; font-size: 1.1rem; margin-top: 1rem; display: none; }
+  .mensaje.activo { display: block; animation: bounce 0.5s; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .instrucciones { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.95rem; line-height: 1.6; color: #92400e; }
+  .instrucciones strong { color: #78350f; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎈 Carrera de Carros con Globo</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>🏁 Pista de Carreras</h3>
+      <div class="pista" id="pista">
+        <div class="linea-inicio"></div>
+        <div class="linea-meta"></div>
+        <div class="carro" id="carro" style="left: 50px;">
+          <div class="globo" id="globo"></div>
+          <div class="pitillo"></div>
+          <div class="cuerpo"></div>
+          <div class="rueda izq"></div>
+          <div class="rueda der"></div>
+        </div>
+      </div>
+      <div class="mensaje" id="mensaje">🏆 ¡Llegaste a la meta!</div>
+    </div>
+
+    <div class="card">
+      <h3>🎮 Controles</h3>
+      <div class="controles">
+        <div class="slider-group">
+          <label>🎈 Tamaño del globo: <span class="valor" id="valGlobo">50%</span></label>
+          <input type="range" id="sliderGlobo" min="10" max="100" value="50" oninput="actualizarGlobo()">
+        </div>
+        <div class="slider-group">
+          <label>💨 Fuerza del aire: <span class="valor" id="valFuerza">Media</span></label>
+          <input type="range" id="sliderFuerza" min="1" max="3" value="2" oninput="actualizarFuerza()">
+        </div>
+      </div>
+
+      <button class="btn btn-inflar" id="btnInflar" onclick="inflarGlobo()">🎈 Inflar Globo</button>
+      <button class="btn btn-lanzar" id="btnLanzar" onclick="lanzarCarro()" disabled>🚀 ¡Lanzar!</button>
+      <button class="btn btn-reset" onclick="resetearCarrera()">🔄 Nueva Carrera</button>
+
+      <div class="info-box">
+        <div class="info-row"><span>Distancia recorrida:</span><b id="distancia">0 m</b></div>
+        <div class="info-row"><span>Velocidad máxima:</span><b id="velocidad">0 m/s</b></div>
+        <div class="info-row"><span>Aire en globo:</span><b id="aireGlobo">0%</b></div>
+      </div>
+
+      <div class="instrucciones">
+        <strong>📋 Cómo jugar:</strong><br>
+        1. Ajusta el tamaño del globo (más grande = más aire).<br>
+        2. Presiona "Inflar Globo" para llenarlo.<br>
+        3. Presiona "¡Lanzar!" para soltar el aire y que el carro avance.<br>
+        4. ¡Intenta llegar a la meta (línea negra)!<br><br>
+        <strong>🔬 ¿Qué aprendes?</strong> El aire sale hacia atrás (acción) y empuja el carro hacia adelante (reacción). ¡Es el mismo principio que usan los cohetes espaciales!
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  let carroPos = 50;
+  let globoInflado = false;
+  let aireRestante = 0;
+  let fuerza = 2;
+  let animFrame;
+  const META = 700;
+  const INICIO = 50;
+
+  function actualizarGlobo() {
+    const val = document.getElementById('sliderGlobo').value;
+    document.getElementById('valGlobo').textContent = val + '%';
+  }
+
+  function actualizarFuerza() {
+    const val = parseInt(document.getElementById('sliderFuerza').value);
+    const textos = { 1: 'Suave', 2: 'Media', 3: 'Fuerte' };
+    document.getElementById('valFuerza').textContent = textos[val];
+    fuerza = val;
+  }
+
+  function inflarGlobo() {
+    if (globoInflado) return;
+    const tamano = parseInt(document.getElementById('sliderGlobo').value);
+    aireRestante = tamano;
+    globoInflado = true;
+    
+    const globo = document.getElementById('globo');
+    globo.classList.add('inflado');
+    globo.style.transform = `scale(${0.3 + (tamano / 100) * 1.2})`;
+    
+    document.getElementById('btnInflar').disabled = true;
+    document.getElementById('btnLanzar').disabled = false;
+    document.getElementById('aireGlobo').textContent = aireRestante + '%';
+  }
+
+  function lanzarCarro() {
+    if (!globoInflado || aireRestante <= 0) return;
+    
+    document.getElementById('btnLanzar').disabled = true;
+    const globo = document.getElementById('globo');
+    globo.classList.remove('inflado');
+    globo.classList.add('vacio');
+    
+    animarCarro();
+  }
+
+  function animarCarro() {
+    if (aireRestante <= 0 || carroPos >= META) {
+      if (carroPos >= META) {
+        document.getElementById('mensaje').classList.add('activo');
+      }
+      return;
+    }
+    
+    const velocidad = (aireRestante / 100) * fuerza * 3;
+    carroPos += velocidad;
+    aireRestante -= 0.5;
+    
+    document.getElementById('carro').style.left = carroPos + 'px';
+    document.getElementById('distancia').textContent = ((carroPos - INICIO) / 10).toFixed(1) + ' m';
+    document.getElementById('velocidad').textContent = velocidad.toFixed(1) + ' m/s';
+    document.getElementById('aireGlobo').textContent = Math.max(0, aireRestante).toFixed(0) + '%';
+    
+    // Crear efecto de aire saliendo
+    if (Math.random() > 0.7) {
+      crearParticulaAire();
+    }
+    
+    animFrame = requestAnimationFrame(animarCarro);
+  }
+
+  function crearParticulaAire() {
+    const pista = document.getElementById('pista');
+    const particula = document.createElement('div');
+    particula.className = 'aire salindo';
+    particula.style.left = (carroPos + 80) + 'px';
+    particula.style.bottom = '100px';
+    pista.appendChild(particula);
+    setTimeout(() => particula.remove(), 500);
+  }
+
+  function resetearCarrera() {
+    cancelAnimationFrame(animFrame);
+    carroPos = INICIO;
+    globoInflado = false;
+    aireRestante = 0;
+    
+    document.getElementById('carro').style.left = INICIO + 'px';
+    document.getElementById('globo').className = 'globo';
+    document.getElementById('globo').style.transform = 'scale(1)';
+    document.getElementById('btnInflar').disabled = false;
+    document.getElementById('btnLanzar').disabled = true;
+    document.getElementById('mensaje').classList.remove('activo');
+    document.getElementById('distancia').textContent = '0 m';
+    document.getElementById('velocidad').textContent = '0 m/s';
+    document.getElementById('aireGlobo').textContent = '0%';
+    
+    document.querySelectorAll('.aire').forEach(p => p.remove());
+  }
+</script>
+</body>
+</html>

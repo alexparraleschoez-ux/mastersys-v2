@@ -1,7 +1,9 @@
 ﻿// ============================================================
-// 🤖 ROBÓTICA — 3ro EGB (bas-03) — Formato MIXTO
-// Teoría académica + Proyecto práctico
-// 2 proyectos por trimestre (6 al año)
+// 🤖 ROBÓTICA — 3ro EGB (bas-03) — REESTRUCTURADO
+// Proyectos 100% realizables con materiales reciclados
+// Presupuesto máximo: $20 por proyecto
+// Edad: 8-9 años (proyectos manuales y mecánicos)
+// SIN Arduino/ESP32 en este grado (muy caro/complejo)
 // ============================================================
 
 export const robotica_bas_03 = {
@@ -10,781 +12,896 @@ export const robotica_bas_03 = {
   etiqueta: '3ro EGB',
   proyectos: [
 
-    // ==================== TRIMESTRE 1 ====================
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 1 - PROYECTO 1
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas03-t1-p1',
-      titulo: '¿Qué es un robot? Partes y funciones básicas',
+      titulo: 'Mi primer robot de cartón con ruedas de tapas',
       trimestre: 1,
       unidad: 1,
       codigoCurricular: 'R.3.1.1',
       tiempoMin: 45,
-      objetivo: 'Identificar las partes fundamentales de un robot (sensor, procesador, actuador) y construir un robot simple con materiales reciclados.',
+      presupuestoEstimado: '$2 (100% reciclado)',
+      objetivo: 'Construir un robot móvil usando cartón reciclado y tapas de botella como ruedas, comprendiendo las partes básicas de un robot (cuerpo, ruedas, movimiento).',
 
-      // 📚 CONTENIDO ACADÉMICO (igual que gen-001)
-      introduccion: `Los robots son máquinas especiales que pueden realizar tareas de forma automática o semiautomática. Desde los robots que limpian tu casa hasta los que exploran el espacio, todos comparten características básicas que vamos a descubrir en este tema.`,
+      introduccion: `Hoy serás un ingeniero robótico. Vas a construir tu primer robot usando materiales que normalmente botarías a la basura: cartón, tapas de botella y palitos. ¡Descubrirás que con creatividad puedes crear máquinas increíbles!`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'El primer robot industrial se instaló en una fábrica de General Motors en 1961. Se llamaba "Unimate" y su trabajo era levantar piezas calientes de metal.'
+        contenido: 'El robot más caro del mundo cuesta $2 millones de dólares. ¡Pero tú puedes construir uno funcional con materiales que encuentras en tu casa por menos de $2!'
       },
-      paraQueSirve: `• Identificar las partes fundamentales de un robot (sensor, procesador, actuador).
-• Comprender cómo los robots ayudan en tareas cotidianas.
-• Diferenciar entre máquinas simples y robots inteligentes.`,
+      paraQueSirve: `• Aprender que la robótica no necesita materiales caros.
+• Entender las partes básicas de un robot: cuerpo, ruedas, movimiento.
+• Desarrollar creatividad y reciclaje.`,
       desarrollo: {
         subtemas: [
           {
-            titulo: '1.1 Definición de Robot',
-            contenido: `<p>Un robot es una máquina programable capaz de realizar tareas de forma autónoma o semiautónoma. Los robots tienen tres características esenciales:</p>
+            titulo: '1.1 ¿Qué es un Robot?',
+            contenido: `<p>Un robot es una <strong>máquina que puede moverse y hacer tareas</strong>. Todos los robots tienen 3 partes básicas:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Sentir:</strong> Perciben su entorno mediante sensores.</li>
-                <li><strong>Pensar:</strong> Procesan información y toman decisiones.</li>
-                <li><strong>Actuar:</strong> Realizan movimientos o acciones físicas.</li>
+                <li><strong>Cuerpo (chasis):</strong> La estructura que sostiene todo.</li>
+                <li><strong>Ruedas o patas:</strong> Lo que le permite moverse.</li>
+                <li><strong>Cerebro:</strong> Lo que le dice qué hacer (en nuestro caso, ¡TÚ eres el cerebro!).</li>
               </ul>`
           },
           {
-            titulo: '1.2 Partes de un Robot',
-            contenido: `<p>Todo robot tiene tres componentes principales:</p>
+            titulo: '1.2 Materiales Reciclados en Robótica',
+            contenido: `<p>Podemos usar muchos materiales reciclados:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Sensores:</strong> Son como los ojos y oídos del robot. Detectan luz, sonido, temperatura, distancia, etc.</li>
-                <li><strong>Procesador:</strong> Es el cerebro del robot. Recibe información de los sensores y decide qué hacer.</li>
-                <li><strong>Actuadores:</strong> Son los músculos del robot. Motores, ruedas, brazos que permiten moverse o manipular objetos.</li>
+                <li><strong>Cartón:</strong> Para el cuerpo del robot.</li>
+                <li><strong>Tapas de botella:</strong> Perfectas para ruedas (son redondas y giran).</li>
+                <li><strong>Palitos de helado:</strong> Para ejes y brazos.</li>
+                <li><strong>Botellas plásticas:</strong> Para el cuerpo o depósitos.</li>
               </ul>`
           },
           {
-            titulo: '1.3 Tipos de Robots en la Vida Cotidiana',
-            contenido: `<p>Los robots están en todas partes:</p>
+            titulo: '1.3 Cómo Funcionan las Ruedas',
+            contenido: `<p>Las ruedas son el invento más importante para el movimiento:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Robots domésticos:</strong> Aspiradoras robot, cortadoras de césped automáticas.</li>
-                <li><strong>Robots industriales:</strong> Ensamblan carros, empacan productos.</li>
-                <li><strong>Robots de servicio:</strong> Cajeros automáticos, dispensadores de comida.</li>
-                <li><strong>Robots de exploración:</strong> Rovers en Marte, submarinos no tripulados.</li>
+                <li>Una rueda gira alrededor de un <strong>eje</strong> (un palito).</li>
+                <li>Si el eje gira, la rueda gira y el robot se mueve.</li>
+                <li>Las ruedas reducen la fricción (resistencia) con el suelo.</li>
               </ul>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: 'Autonomía', explicacion: 'Pueden trabajar sin intervención humana constante.' },
-        { titulo: 'Programabilidad', explicacion: 'Siguen instrucciones codificadas en su procesador.' },
-        { titulo: 'Sensores múltiples', explicacion: 'Detectan cambios en su entorno (luz, sonido, movimiento).' },
-        { titulo: 'Actuadores mecánicos', explicacion: 'Tienen partes móviles que realizan acciones físicas.' },
-        { titulo: 'Repetibilidad', explicacion: 'Pueden realizar la misma tarea muchas veces con precisión.' }
+        { titulo: 'Hecho con reciclaje', explicacion: 'Usa materiales que iban a la basura.' },
+        { titulo: 'Móvil', explicacion: 'Tiene ruedas que le permiten desplazarse.' },
+        { titulo: 'Personalizable', explicacion: 'Puedes decorarlo como quieras.' },
+        { titulo: 'Económico', explicacion: 'Cuesta menos de $2.' },
+        { titulo: 'Educativo', explicacion: 'Enseña principios básicos de robótica.' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'Realizan tareas peligrosas', explicacion: 'Exploran volcanes, fondos marinos, espacios radiactivos.' },
-          { titulo: 'Trabajan sin cansarse', explicacion: 'No necesitan descanso, comida ni vacaciones.' },
-          { titulo: 'Precisión exacta', explicacion: 'Realizan movimientos milimétricos repetidamente.' },
-          { titulo: 'Ayudan en el hogar', explicacion: 'Aspiradoras, cortadoras de césped automáticas.' }
+          { titulo: 'Muy barato', explicacion: 'Materiales gratuitos o de bajo costo.' },
+          { titulo: 'Fácil de construir', explicacion: 'No necesita herramientas especiales.' },
+          { titulo: 'Ecológico', explicacion: 'Reciclas materiales.' },
+          { titulo: 'Divertido', explicacion: 'Puedes decorarlo y hacerlo único.' }
         ],
         desventajas: [
-          { titulo: 'Costo elevado', explicacion: 'Los robots industriales cuestan miles de dólares.' },
-          { titulo: 'Requieren mantenimiento', explicacion: 'Necesitan reparaciones y actualizaciones.' },
-          { titulo: 'No tienen creatividad', explicacion: 'Solo hacen lo que se les programa.' },
-          { titulo: 'Pueden reemplazar trabajos', explicacion: 'Algunas profesiones desaparecen por la automatización.' }
+          { titulo: 'No tiene motor', explicacion: 'Debes empujarlo con la mano.' },
+          { titulo: 'Frágil', explicacion: 'El cartón se puede romper.' },
+          { titulo: 'No es programable', explicacion: 'Tú eres quien lo controla.' },
+          { titulo: 'Ruedas simples', explicacion: 'No tienen suspensión.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'Máquina Simple vs Robot',
-        columnas: ['Característica', 'Máquina Simple', 'Robot'],
+        titulo: 'Mi Robot de Cartón vs Robot Industrial',
+        columnas: ['Característica', 'Mi Robot', 'Robot Industrial'],
         filas: [
-          ['Autonomía', 'No, necesita operador', 'Sí, trabaja solo'],
-          ['Sensores', 'No tiene', 'Sí, detecta el entorno'],
-          ['Programación', 'No se programa', 'Sí, sigue instrucciones'],
-          ['Tareas', 'Una sola función', 'Múltiples funciones'],
-          ['Ejemplo', 'Martillo, palanca', 'Aspiradora robot, brazo industrial']
+          ['Costo', '$2', '$10,000+'],
+          ['Material', 'Cartón reciclado', 'Metal y plástico'],
+          ['Movimiento', 'Manual (empujar)', 'Motor eléctrico'],
+          ['Control', 'Tú (manual)', 'Computadora'],
+          ['Función', 'Aprender y jugar', 'Trabajar en fábrica']
         ]
       },
       videos: [
-        { titulo: '¿Qué es un Robot? Explicación para Niños', url: 'https://www.youtube.com/watch?v=8QnspBMWTJY', duracion: '03:12' },
-        { titulo: 'Partes de un Robot Explicadas', url: 'https://www.youtube.com/watch?v=5m8oT4hVd4k', duracion: '05:48' },
-        { titulo: 'Robots en la Vida Cotidiana', url: 'https://www.youtube.com/watch?v=rAKX10OnXbU', duracion: '04:30' },
-        { titulo: 'Cómo Funcionan los Robots', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '08:15' }
+        { titulo: 'Cómo Hacer un Robot de Cartón', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '05:30' },
+        { titulo: 'Ruedas con Tapas de Botella', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '03:45' },
+        { titulo: 'Robots Hechos con Reciclaje', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '04:20' }
       ],
 
-      // 🛠️ PROYECTO PRÁCTICO (igual que bas-02)
-      materiales: ['1 ficha ilustrada de robot por niño', 'Video corto "¿Qué es un robot?" (2 min)', 'Crayones de colores', 'Pizarra o proyector', 'Cartón reciclado', 'Tapas de botella', 'Palitos de helado', 'Goma', 'Tijeras'],
-      diseno: 'assets/img/robotica/bas-03/p1-robot-partes.png',
+      // ═══════════════════════════════════════════════════
+      // 📋 GUÍA DOCENTE DETALLADA
+      // ═══════════════════════════════════════════════════
+      materiales: [
+        '1 caja de cartón mediana (de zapatos o cereales)',
+        '4 tapas de botella plástica (del mismo tamaño)',
+        '2 palitos de brocheta o palitos de helado largos',
+        '2 pitillos (popotes) de plástico',
+        'Cinta adhesiva o silicón frío',
+        'Tijeras (uso del docente)',
+        'Marcadores o crayones para decorar',
+        'Opcional: ojos móviles de plástico, stickers'
+      ],
+      diseno: 'assets/img/robotica/bas-03/p1-robot-carton-tapas.png',
       vistaDocente: {
         preparacion: [
-          'Imprimir 1 ficha ilustrada del robot por estudiante (o proyectar una grande).',
-          'Reproducir ANTES de clase los videos de YouTube para verificar que cargan.',
-          'Preparar materiales reciclados para el proyecto práctico (cartón, tapas, palitos).',
-          'Tener lista una imagen de una aspiradora robot o un semáforo como ejemplo real.'
+          '📦 RECOLECCIÓN PREVIA (1 semana antes): Pedir a los estudiantes que traigan cajas de cartón y tapas de botella limpias.',
+          '✂️ PRE-CORTE: Cortar los pitillos en trozos de 4 cm (2 por estudiante). Hacer 2 hoyos pequeños en cada lado de la caja para los ejes.',
+          '🧪 PRUEBA PREVIA: Armar un robot modelo completo para mostrar el resultado final.',
+          '📋 IMPRESIÓN: Imprimir plantilla de decoración (opcional) con caritas de robot.',
+          '⚠️ SEGURIDAD: Tener silicón frío (NO caliente) para evitar quemaduras. Si usas silicón caliente, solo el docente lo aplica.'
         ],
         pasos: [
-          '⏱️ 5 min · Proyecta el video "¿Qué es un robot?" y pregunta: ¿qué hace este robot? Escucha 3-4 respuestas.',
-          '⏱️ 10 min · Explica las 3 partes del robot (sensor, procesador, actuador) usando tu cuerpo como analogía.',
-          '⏱️ 15 min · Los niños construyen su propio robot con materiales reciclados: cuerpo de cartón, ruedas de tapas, brazos de palitos.',
-          '⏱️ 10 min · Cada niño presenta su robot y explica: ¿dónde está su sensor? ¿su procesador? ¿su actuador?',
-          '⏱️ 5 min · Cierre: reflexiona sobre cómo los robots ayudan en la vida diaria.'
+          '⏱️ 5 min · MOTIVACIÓN: Muestra el robot modelo ya armado. Hazlo rodar por el escritorio. Pregunta: "¿De qué creen que está hecho?" Deja que toquen las tapas y el cartón.',
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en la pizarra las 3 partes de un robot (cuerpo, ruedas, cerebro). Explica que hoy ellos serán el "cerebro" que mueve el robot.',
+          '⏱️ 10 min · PASO 1 - EL CUERPO: Cada estudiante toma su caja de cartón. Ayúdalos a hacer 2 hoyos pequeños en cada lado (usa un lápiz para perforar). Los hoyos deben estar alineados.',
+          '⏱️ 10 min · PASO 2 - LOS EJES: Inserta los pitillos cortos en los hoyos (serán los "rodamientos"). Pasa los palitos de brocheta por dentro de los pitillos. Verifica que giren libremente.',
+          '⏱️ 10 min · PASO 3 - LAS RUEDAS: Presiona las tapas de botella en los extremos de los palitos. Si quedan flojas, agrega un poco de silicón. ¡Las 4 ruedas deben tocar el suelo!',
+          '⏱️ 5 min · PASO 4 - DECORACIÓN: Los estudiantes decoran su robot con marcadores, ojos móviles, stickers. ¡Cada robot debe ser único!',
+          '⏱️ 5 min · PRUEBA Y CIERRE: Cada estudiante hace rodar su robot. Preguntas de reflexión: "¿Qué pasa si las ruedas son de diferente tamaño?" "¿Por qué las tapas son redondas?"'
         ],
         erroresComunes: [
-          '❌ No confundir "computadora" con "robot": un robot DEBE moverse o actuar en el mundo real.',
-          '❌ Evita la palabra "procesador" sin analogía; di siempre "cerebro del robot".',
-          '❌ Si un niño dice "el robot piensa como nosotros", aclara: el robot solo sigue instrucciones.'
+          '❌ Hoyos desalineados: Las ruedas quedan chuecas y el robot no rueda recto. Solución: medir bien con regla antes de perforar.',
+          '❌ Palitos muy largos: Sobresalen y se enganchan. Solución: cortar con tijeras al tamaño exacto.',
+          '❌ Tapas flojas: Se caen al rodar. Solución: aplicar silicón en el centro de la tapa antes de insertar el palito.',
+          '❌ Caja muy liviana: El robot se voltea. Solución: agregar peso dentro (monedas o piedras pequeñas).',
+          '❌ Pitillos muy apretados: Los palitos no giran. Solución: usar pitillos de mayor diámetro o aflojar con un lápiz.'
         ],
-        evaluacion: 'Rúbrica: identifica las 3 partes del robot (3 pts), construye su robot con materiales reciclados (2 pts). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): El robot rueda suavemente (2 pts), las 4 ruedas están firmes (1 pt), tiene decoración creativa (1 pt), el estudiante explica las 3 partes del robot (1 pt).'
       },
       vistaEstudiante: {
-        tema: '¿Qué es un robot? Sus 3 partes: ojos (sensor), cerebro (procesador) y manos (motor).',
-        diseno: 'assets/img/robotica/bas-03/p1-robot-partes.png',
-        materiales: ['Ficha ilustrada', 'Video', 'Crayones', 'Cartón', 'Tapas', 'Palitos', 'Goma'],
+        tema: 'Mi primer robot de cartón: construyo un vehículo con ruedas de tapas.',
+        diseno: 'assets/img/robotica/bas-03/p1-robot-carton-tapas.png',
+        materiales: ['Caja de cartón', '4 tapas de botella', '2 palitos', '2 pitillos', 'Cinta o silicón', 'Marcadores'],
         pasos: [
-          'Mira la ficha del robot y encierra en un círculo sus ojos (sensor).',
-          'Encierra en un cuadrado su cerebro (procesador).',
-          'Pinta una estrella donde está su motor (actuador).',
-          'Construye tu propio robot con cartón, tapas y palitos.',
-          'Presenta tu robot y explica sus 3 partes.'
+          'Toma tu caja de cartón: ¡ese será el cuerpo de tu robot!',
+          'Pide ayuda al profe para hacer 2 hoyos en cada lado de la caja.',
+          'Inserta los pitillos en los hoyos (son los "rodamientos").',
+          'Pasa los palitos por dentro de los pitillos.',
+          'Presiona las tapas de botella en los extremos de los palitos: ¡son las ruedas!',
+          'Decora tu robot con marcadores y ojos móviles. ¡Ponle un nombre!'
         ],
-        mision: 'Construye TU propio robot amigo con materiales reciclados. ¡No olvides sus ojos (sensor), su cerebro (procesador) y sus manos (actuador)!',
+        mision: 'Construye tu robot de cartón y haz una carrera con tus compañeros. ¿Cuál robot rueda más lejos con un solo empujón?',
         requiereActivacion: true
       },
       evaluacion: { bancoPreguntasId: 'rob-bas03-trimestre-1-tema1', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
     },
 
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 1 - PROYECTO 2
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas03-t1-p2',
-      titulo: 'Sensores: Los ojos y oídos del robot',
+      titulo: 'Brazo mecánico de cartón que agarra objetos',
       trimestre: 1,
       unidad: 1,
       codigoCurricular: 'R.3.1.2',
       tiempoMin: 45,
-      objetivo: 'Conocer los tipos de sensores más comunes en robótica y construir un circuito simple con sensor de luz.',
+      presupuestoEstimado: '$3 (materiales reciclados)',
+      objetivo: 'Construir un brazo mecánico articulado con cartón y encuadernadores que pueda agarrar objetos pequeños, comprendiendo el concepto de articulaciones y palancas.',
 
-      introduccion: `Los sensores son componentes esenciales que permiten a los robots percibir su entorno. Sin sensores, un robot sería como una persona sin ojos ni oídos: no podría saber qué hay a su alrededor ni reaccionar a los cambios.`,
+      introduccion: `Los robots industriales tienen brazos que agarran, levantan y mueven objetos. Esos brazos tienen "articulaciones" como nuestro codo y muñeca. Hoy construirás tu propio brazo mecánico usando solo cartón y encuadernadores (chinchetas mariposa).`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'Los autos autónomos (sin conductor) usan más de 20 sensores diferentes: cámaras, radares, ultrasonido, GPS y lidar para "ver" el camino.'
+        contenido: 'El brazo robótico más grande del mundo puede levantar un carro (1,500 kg). ¡Pero funciona con el mismo principio que tu brazo de cartón: articulaciones y palancas!'
       },
-      paraQueSirve: `• Conocer los tipos de sensores más comunes en robótica.
-• Entender cómo los robots perciben el entorno.
-• Identificar sensores en objetos cotidianos.`,
+      paraQueSirve: `• Entender cómo funcionan las articulaciones de un robot.
+• Aprender el concepto de palanca.
+• Construir un mecanismo que agarra objetos.`
+      ,
       desarrollo: {
         subtemas: [
           {
-            titulo: '2.1 ¿Qué es un Sensor?',
-            contenido: `<p>Un sensor es un dispositivo que detecta cambios físicos o químicos en el entorno y los convierte en señales eléctricas que el procesador del robot puede entender.</p>
+            titulo: '2.1 ¿Qué es una Articulación?',
+            contenido: `<p>Una articulación es un <strong>punto donde dos piezas se unen y pueden moverse</strong>:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Ejemplo humano:</strong> Tus ojos son sensores de luz, tus oídos son sensores de sonido.</li>
-                <li><strong>Ejemplo robot:</strong> Una cámara es sensor de luz, un micrófono es sensor de sonido.</li>
+                <li><strong>Tu codo:</strong> Articulación que dobla el brazo.</li>
+                <li><strong>Tu muñeca:</strong> Articulación que gira la mano.</li>
+                <li><strong>En el robot:</strong> Usaremos encuadernadores como articulaciones.</li>
               </ul>`
           },
           {
-            titulo: '2.2 Tipos de Sensores Comunes',
-            contenido: `<p>Los sensores más usados en robótica son:</p>
+            titulo: '2.2 La Palanca',
+            contenido: `<p>Una palanca es una barra que gira alrededor de un punto (articulación):</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Sensor de luz (fotorresistencia):</strong> Detecta si hay luz u oscuridad.</li>
-                <li><strong>Sensor de distancia (ultrasónico):</strong> Mide qué tan lejos está un objeto.</li>
-                <li><strong>Sensor de tacto (botón):</strong> Detecta cuando algo lo toca.</li>
-                <li><strong>Sensor de sonido (micrófono):</strong> Captura sonidos del ambiente.</li>
-                <li><strong>Sensor de temperatura (termistor):</strong> Mide el calor o frío.</li>
+                <li><strong>Ejemplo:</strong> Cuando levantas algo con el brazo, tu codo es la palanca.</li>
+                <li><strong>En nuestro robot:</strong> Cada pieza de cartón es una palanca.</li>
+                <li><strong>Fuerza:</strong> Tú aplicas fuerza con los dedos para mover las palancas.</li>
               </ul>`
           },
           {
-            titulo: '2.3 Sensores en la Vida Diaria',
-            contenido: `<p>Usas sensores todos los días sin darte cuenta:</p>
+            titulo: '2.3 La Pinza',
+            contenido: `<p>La pinza es la "mano" del robot. Puede:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Celular:</strong> Sensor de luz para ajustar brillo, acelerómetro para girar pantalla.</li>
-                <li><strong>Auto:</strong> Sensor de estacionamiento, sensor de lluvia.</li>
-                <li><strong>Casa:</strong> Termostato (sensor de temperatura), detector de humo.</li>
+                <li><strong>Abrirse:</strong> Para soltar objetos.</li>
+                <li><strong>Cerrarse:</strong> Para agarrar objetos.</li>
+                <li><strong>Ser de diferentes tamaños:</strong> Según lo que necesites agarrar.</li>
               </ul>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: 'Convierten señales físicas en eléctricas', explicacion: 'Luz, sonido, temperatura → voltaje que el procesador entiende.' },
-        { titulo: 'Tienen rango de detección', explicacion: 'Cada sensor funciona dentro de límites (ej: 2cm a 4m para ultrasónico).' },
-        { titulo: 'Precisión variable', explicacion: 'Algunos son muy exactos, otros aproximados.' },
-        { titulo: 'Consumen poca energía', explicacion: 'La mayoría usa muy poca electricidad.' },
-        { titulo: 'Se conectan al procesador', explicacion: 'Envían información constantemente al "cerebro" del robot.' }
+        { titulo: 'Articulado', explicacion: 'Tiene 3 puntos de movimiento (hombro, codo, pinza).' },
+        { titulo: 'Manual', explicacion: 'Tú lo mueves con los dedos.' },
+        { titulo: 'Funcional', explicacion: 'Puede agarrar objetos pequeños.' },
+        { titulo: 'Reciclado', explicacion: 'Hecho con cartón y encuadernadores.' },
+        { titulo: 'Económico', explicacion: 'Cuesta menos de $3.' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'Percepción del entorno', explicacion: 'El robot puede "ver" y "sentir" lo que lo rodea.' },
-          { titulo: 'Automatización inteligente', explicacion: 'El robot reacciona solo a cambios sin intervención humana.' },
-          { titulo: 'Seguridad', explicacion: 'Detectan peligros (fuego, gas, obstáculos).' },
-          { titulo: 'Precisión en mediciones', explicacion: 'Miden temperatura, distancia, luz con exactitud.' }
+          { titulo: 'Fácil de construir', explicacion: 'Solo necesita cartón y encuadernadores.' },
+          { titulo: 'Educativo', explicacion: 'Enseña articulaciones y palancas.' },
+          { titulo: 'Funcional', explicacion: 'Realmente puede agarrar objetos.' },
+          { titulo: 'Reutilizable', explicacion: 'Puedes usarlo muchas veces.' }
         ],
         desventajas: [
-          { titulo: 'Pueden fallar', explicacion: 'Sensores sucios o dañados dan lecturas incorrectas.' },
-          { titulo: 'Limitados por el ambiente', explicacion: 'Luz muy brillante puede cegar sensores de luz.' },
-          { titulo: 'Requieren calibración', explicacion: 'A veces necesitan ajuste para funcionar bien.' },
-          { titulo: 'Costo adicional', explicacion: 'Sensores de alta precisión son caros.' }
+          { titulo: 'No tiene motor', explicacion: 'Debes moverlo con la mano.' },
+          { titulo: 'Fuerza limitada', explicacion: 'Solo agarra objetos livianos.' },
+          { titulo: 'Frágil', explicacion: 'El cartón se puede doblar.' },
+          { titulo: 'No es programable', explicacion: 'Tú controlas cada movimiento.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'Tipos de Sensores',
-        columnas: ['Sensor', 'Qué Detecta', 'Ejemplo de Uso'],
+        titulo: 'Mi Brazo vs Brazo Humano vs Brazo Industrial',
+        columnas: ['Característica', 'Mi Brazo', 'Brazo Humano', 'Brazo Industrial'],
         filas: [
-          ['Fotorresistencia', 'Luz / Oscuridad', 'Lámpara que se enciende de noche'],
-          ['Ultrasónico', 'Distancia a objetos', 'Auto que estaciona solo'],
-          ['Tacto (botón)', 'Presión física', 'Puerta que se abre al tocar'],
-          ['Micrófono', 'Sonido', 'Asistente de voz (Alexa)'],
-          ['Termistor', 'Temperatura', 'Termostato del aire acondicionado']
+          ['Articulaciones', '3 (encuadernadores)', '3 (hombro, codo, muñeca)', '6 o más'],
+          ['Fuerza', 'Levanta 50g', 'Levanta 20 kg', 'Levanta 1,500 kg'],
+          ['Control', 'Manual (dedos)', 'Cerebro y nervios', 'Computadora'],
+          ['Material', 'Cartón', 'Huesos y músculos', 'Metal'],
+          ['Costo', '$3', '$0 (natural)', '$50,000+']
         ]
       },
       videos: [
-        { titulo: 'Sensores para Robots Explicados', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Cómo Funciona un Sensor Ultrasónico', url: 'https://www.youtube.com/watch?v=rw41W8crZ_Y', duracion: '10:18' },
-        { titulo: 'Tipos de Sensores en Robótica', url: 'https://www.youtube.com/watch?v=6DcGWI7Z3XE', duracion: '07:12' },
-        { titulo: 'Sensores en la Vida Cotidiana', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
+        { titulo: 'Brazo Robótico de Cartón', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '06:15' },
+        { titulo: 'Articulaciones y Palancas', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:30' },
+        { titulo: 'Brazos Robóticos en Fábricas', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '05:20' }
       ],
 
-      materiales: ['1 pila AA con portapilas', '2 cables con cocodrilo (rojo y negro)', '1 LED', '1 fotorresistencia (sensor de luz)', 'Cartulina para base', 'Cinta adhesiva'],
-      diseno: 'assets/img/robotica/bas-03/p2-sensor-luz.png',
+      materiales: [
+        'Cartón grueso (de caja de zapatos o más grueso)',
+        '6 encuadernadores mariposa (chinchetas de dos patas)',
+        'Tijeras (uso del docente)',
+        'Regla',
+        'Lápiz para marcar',
+        'Cinta adhesiva',
+        'Opcional: palitos de helado para reforzar',
+        'Objetos pequeños para agarrar (borradores, tapitas, pelotas de papel)'
+      ],
+      diseno: 'assets/img/robotica/bas-03/p2-brazo-mecanico-carton.png',
       vistaDocente: {
         preparacion: [
-          'Verificar que cada fotorresistencia funcione antes de clase.',
-          'Pre-cortar los cables con cocodrilo en ambos extremos.',
-          'Tener pilas de repuesto.',
-          'Imprimir diagrama de conexión para cada mesa.'
+          '📐 PLANTILLA: Dibujar en cartón las 4 piezas del brazo (2 para el brazo largo, 2 para el antebrazo, 2 para la pinza). Medidas: brazo=20cm, antebrazo=15cm, pinza=8cm. Ancho=3cm.',
+          '✂️ PRE-CORTE: Cortar las plantillas con anticipación (los niños de 8 años no deben usar cúter). Tener 2 juegos por estudiante.',
+          '📌 ENCUADERNADORES: Tener 6 por estudiante. Probar que giren libremente antes de clase.',
+          '🎯 OBJETOS DE PRUEBA: Preparar borradores, tapitas de botella, pelotas de papel para que los niños prueben agarrar.',
+          '⚠️ SEGURIDAD: Las puntas de los encuadernadores pueden pinchar. Enseñar a doblar las patas hacia afuera.'
         ],
         pasos: [
-          '⏱️ 5 min · Muestra un circuito con sensor de luz funcionando. Pregunta: ¿qué hace que la luz se encienda sola?',
-          '⏱️ 10 min · Explica cómo funciona una fotorresistencia: detecta luz y cambia su resistencia eléctrica.',
-          '⏱️ 20 min · Los niños arman el circuito: pila → fotorresistencia → LED. Prueban tapando el sensor con la mano.',
-          '⏱️ 10 min · Experimento: ¿qué pasa si acercas una linterna? ¿Y si lo cubres completamente?'
+          '⏱️ 5 min · MOTIVACIÓN: Muestra tu brazo modelo. Agarra un borrador con la pinza. Pregunta: "¿Cómo creen que funciona? ¿Tiene músculos?"',
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra un brazo humano y marca hombro, codo, muñeca. Explica que el robot tendrá 3 articulaciones iguales.',
+          '⏱️ 10 min · PASO 1 - BRAZO PRINCIPAL: Entrega 2 piezas largas de cartón (20 cm). Los estudiantes las superponen y unen con 2 encuadernadores en los extremos (serán hombro y codo).',
+          '⏱️ 10 min · PASO 2 - ANTEBRAZO: Entrega 2 piezas medianas (15 cm). Une al brazo principal con 2 encuadernadores en el "codo".',
+          '⏱️ 10 min · PASO 3 - PINZA: Entrega 2 piezas pequeñas (8 cm). Une al antebrazo con 2 encuadernadores en la "muñeca". Las piezas de la pinza deben poder abrirse y cerrarse.',
+          '⏱️ 5 min · PRUEBA: Cada estudiante agarra objetos pequeños con la pinza. ¿Qué puede agarrar? ¿Qué no? Reflexión: "¿Por qué algunos objetos se caen?"'
         ],
         erroresComunes: [
-          '❌ Fotorresistencia al revés: no tiene polaridad, pero debe estar en serie con el LED.',
-          '❌ LED sin resistencia: se quema. Siempre poner resistencia en serie.',
-          '❌ Cables flojos: no hacen contacto. Asegurar que los cocodrilos muerdan bien.'
+          '❌ Encuadernadores muy apretados: Las articulaciones no se mueven. Solución: aflojar un poco las patas.',
+          '❌ Piezas muy delgadas: El cartón se dobla al agarrar. Solución: pegar 2 capas de cartón con cinta.',
+          '❌ Pinza muy grande: No puede agarrar objetos pequeños. Solución: hacer la pinza de 8 cm máximo.',
+          '❌ Articulaciones en el lugar equivocado: El brazo no se dobla bien. Solución: seguir la plantilla exactamente.',
+          '❌ Patas de encuadernador sin doblar: Pinchan al estudiante. Solución: doblar siempre hacia afuera.'
         ],
-        evaluacion: 'Rúbrica: el circuito funciona con el sensor (3 pts), explica cómo detecta la luz (2 pts). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): El brazo tiene 3 articulaciones funcionales (2 pts), puede agarrar un objeto pequeño (2 pts), el estudiante explica qué es una articulación (1 pt).'
       },
       vistaEstudiante: {
-        tema: 'Sensores de luz: hago que un LED se encienda solo cuando hay oscuridad.',
-        diseno: 'assets/img/robotica/bas-03/p2-sensor-luz.png',
-        materiales: ['Pila AA', 'Cables con cocodrilo', 'LED', 'Fotorresistencia', 'Cartulina'],
+        tema: 'Brazo mecánico: construyo un brazo articulado que agarra objetos.',
+        diseno: 'assets/img/robotica/bas-03/p2-brazo-mecanico-carton.png',
+        materiales: ['Cartón grueso', '6 encuadernadores', 'Tijeras (profe)', 'Regla', 'Cinta adhesiva'],
         pasos: [
-          'Conecta la pila al LED con los cables.',
-          'Agrega la fotorresistencia en el camino.',
-          'Tapa el sensor con la mano: ¿qué pasa con la luz?',
-          'Aleja la mano: ¿vuelve a encenderse?'
+          'Toma las 2 piezas largas de cartón: ¡ese es tu brazo!',
+          'Únelas con 2 encuadernadores en los extremos (hombro y codo).',
+          'Agrega las 2 piezas medianas (antebrazo) con 2 encuadernadores más.',
+          'Agrega las 2 piezas pequeñas (pinza) con los últimos 2 encuadernadores.',
+          'Abre y cierra la pinza con tus dedos.',
+          '¡Prueba agarrar objetos pequeños!'
         ],
-        mision: 'Construye un circuito que se encienda solo cuando está oscuro. ¡Es como una lámpara automática!',
+        mision: 'Tu brazo debe poder agarrar 3 objetos diferentes: un borrador, una tapita y una pelota de papel. ¿Cuál es el más difícil de agarrar? ¿Por qué?',
         requiereActivacion: true
       },
       evaluacion: { bancoPreguntasId: 'rob-bas03-trimestre-1-tema2', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
     },
 
-    // ==================== TRIMESTRE 2 ====================
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 2 - PROYECTO 3
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas03-t2-p3',
-      titulo: 'Actuadores: Los músculos del robot',
+      titulo: 'Vehículo propulsado por globo (energía del aire)',
       trimestre: 2,
       unidad: 2,
       codigoCurricular: 'R.3.2.1',
       tiempoMin: 45,
-      objetivo: 'Identificar los tipos de actuadores más comunes y construir un brazo robótico simple con servomotor.',
+      presupuestoEstimado: '$1 (100% reciclado)',
+      objetivo: 'Construir un vehículo que se mueva usando la energía del aire de un globo, comprendiendo el principio de acción y reacción.',
 
-      introduccion: `Los actuadores son los componentes que permiten a los robots moverse y realizar acciones físicas. Si los sensores son los sentidos y el procesador es el cerebro, los actuadores son los músculos que hacen que el robot se mueva, agarre objetos o produzca sonido.`,
+      introduccion: `¿Sabías que puedes hacer que un vehículo se mueva SIN motor, SIN batería, SIN electricidad? Solo necesitas un globo y el poder del aire. Hoy construirás un carro que se impulsa con el aire que sale de un globo, ¡igual que un cohete espacial!`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'El robot humanoide más avanzado del mundo, Atlas de Boston Dynamics, tiene 28 actuadores hidráulicos que le permiten correr, saltar y hacer volteretas.'
+        contenido: 'Los cohetes espaciales funcionan con el mismo principio que tu carro de globo: expulsan gas hacia atrás para avanzar hacia adelante. ¡La NASA usa la misma ciencia que tú!'
       },
-      paraQueSirve: `• Identificar los tipos de actuadores más comunes.
-• Comprender cómo los robots realizan movimientos.
-• Relacionar actuadores con partes del cuerpo humano.`,
+      paraQueSirve: `• Entender el principio de acción y reacción (3ra Ley de Newton).
+• Construir un vehículo con energía renovable (aire).
+• Aprender sobre propulsión.`,
       desarrollo: {
         subtemas: [
           {
-            titulo: '3.1 ¿Qué es un Actuador?',
-            contenido: `<p>Un actuador es un dispositivo que convierte energía (eléctrica, hidráulica, neumática) en movimiento mecánico. Es el componente que "hace algo" en el mundo físico.</p>
+            titulo: '3.1 El Principio de Acción y Reacción',
+            contenido: `<p>Cuando el aire sale del globo hacia atrás (ACCIÓN), el carro se mueve hacia adelante (REACCIÓN):</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Ejemplo humano:</strong> Tus músculos son actuadores: convierten energía química en movimiento.</li>
-                <li><strong>Ejemplo robot:</strong> Un motor es un actuador: convierte electricidad en rotación.</li>
+                <li><strong>Ejemplo 1:</strong> Si empujas una pared, la pared te empuja a ti.</li>
+                <li><strong>Ejemplo 2:</strong> Un pez mueve el agua hacia atrás y avanza hacia adelante.</li>
+                <li><strong>Ejemplo 3:</strong> Un cohete expulsa gas hacia abajo y sube hacia arriba.</li>
               </ul>`
           },
           {
-            titulo: '3.2 Tipos de Actuadores',
-            contenido: `<p>Los actuadores más comunes en robótica son:</p>
+            titulo: '3.2 Partes del Vehículo',
+            contenido: `<p>Tu carro necesita:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Motor DC (corriente continua):</strong> Gira continuamente. Usado en ruedas, ventiladores.</li>
-                <li><strong>Servomotor:</strong> Gira un ángulo específico (0° a 180°). Usado en brazos robóticos.</li>
-                <li><strong>Motor paso a paso:</strong> Gira en pasos pequeños y precisos. Usado en impresoras 3D.</li>
-                <li><strong>Actuador lineal:</strong> Se extiende y retrae como un pistón. Usado en puertas automáticas.</li>
-                <li><strong>Altavoz (buzzer):</strong> Produce sonido. Es un actuador acústico.</li>
+                <li><strong>Cuerpo:</strong> Una botella plástica pequeña.</li>
+                <li><strong>Ruedas:</strong> 4 tapas de botella.</li>
+                <li><strong>Ejes:</strong> 2 palitos de brocheta.</li>
+                <li><strong>Motor:</strong> ¡El globo inflado!</li>
+                <li><strong>Escape:</strong> Un pitillo (popote) conectado al globo.</li>
               </ul>`
           },
           {
-            titulo: '3.3 Actuadores en Objetos Cotidianos',
-            contenido: `<p>Los actuadores están en todas partes:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>Juguete a control remoto:</strong> Motor DC hace girar las ruedas.</li>
-                <li><strong>Puerta de garage:</strong> Actuador lineal la abre y cierra.</li>
-                <li><strong>Impresora:</strong> Motor paso a paso mueve el cabezal.</li>
-                <li><strong>Timbre:</strong> Buzzer produce el sonido.</li>
-              </ul>`
-          }
-        ]
-      },
-      caracteristicas: [
-        { titulo: 'Convierten energía en movimiento', explicacion: 'Eléctrica → mecánica, hidráulica → lineal, etc.' },
-        { titulo: 'Tienen fuerza limitada', explicacion: 'Cada actuador puede mover cierto peso máximo.' },
-        { titulo: 'Velocidad variable', explicacion: 'Algunos giran rápido, otros lento pero con fuerza.' },
-        { titulo: 'Precisión diferente', explicacion: 'Servomotores son muy precisos, motores DC no tanto.' },
-        { titulo: 'Consumen energía', explicacion: 'Necesitan baterías o fuente de poder para funcionar.' }
-      ],
-      ventajasDesventajas: {
-        ventajas: [
-          { titulo: 'Permiten movimiento', explicacion: 'Sin actuadores, el robot no podría hacer nada físico.' },
-          { titulo: 'Fuerza controlada', explicacion: 'Pueden levantar objetos pesados con precisión.' },
-          { titulo: 'Repetibilidad', explicacion: 'Hacen el mismo movimiento miles de veces igual.' },
-          { titulo: 'Variedad de tipos', explicacion: 'Hay actuadores para cada necesidad (girar, empujar, sonar).' }
-        ],
-        desventajas: [
-          { titulo: 'Consumen mucha energía', explicacion: 'Los motores gastan batería rápidamente.' },
-          { titulo: 'Generan calor', explicacion: 'Pueden calentarse con uso prolongado.' },
-          { titulo: 'Ruido mecánico', explicacion: 'Algunos actuadores son ruidosos.' },
-          { titulo: 'Desgaste físico', explicacion: 'Las piezas móviles se dañan con el tiempo.' }
-        ]
-      },
-      cuadroComparativo: {
-        titulo: 'Tipos de Actuadores',
-        columnas: ['Actuador', 'Tipo de Movimiento', 'Uso Común'],
-        filas: [
-          ['Motor DC', 'Rotación continua', 'Ruedas de robot, ventilador'],
-          ['Servomotor', 'Rotación precisa (0-180°)', 'Brazo robótico, timón de avión'],
-          ['Motor paso a paso', 'Rotación en pasos pequeños', 'Impresora 3D, escáner'],
-          ['Actuador lineal', 'Movimiento recto (extender/retraer)', 'Puerta automática, cama hospitalaria'],
-          ['Buzzer/Altavoz', 'Vibración (sonido)', 'Timbre, alarma, notificación']
-        ]
-      },
-      videos: [
-        { titulo: '¿Qué es un Actuador?', url: 'https://www.youtube.com/watch?v=-1clqsilLQ0', duracion: '05:42' },
-        { titulo: 'Tipos de Motores en Robótica', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'Servomotores Explicados', url: 'https://www.youtube.com/watch?v=6DcGWI7Z3XE', duracion: '04:17' },
-        { titulo: 'Actuadores en la Vida Real', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
-      ],
-
-      materiales: ['1 servomotor pequeño (SG90)', '1 Arduino Nano o micro:bit', 'Cables jumper', 'Cartón grueso', 'Palitos de helado', 'Tornillos pequeños', 'Destornillador', 'Pila 9V con conector'],
-      diseno: 'assets/img/robotica/bas-03/p3-brazo-servo.png',
-      vistaDocente: {
-        preparacion: [
-          'Probar cada servomotor antes de clase (algunos vienen defectuosos).',
-          'Pre-cargar el código de prueba en el Arduino/micro:bit.',
-          'Pre-cortar las piezas de cartón para el brazo.',
-          'Tener destornilladores pequeños para cada mesa.'
-        ],
-        pasos: [
-          '⏱️ 5 min · Muestra un servomotor girando. Pregunta: ¿qué diferencia hay con un motor normal?',
-          '⏱️ 10 min · Explica que el servomotor gira ángulos exactos (0°, 90°, 180°), no da vueltas completas.',
-          '⏱️ 20 min · Los niños arman el brazo: unen las piezas de cartón con el servomotor como "codo". Conectan los cables al Arduino.',
-          '⏱️ 10 min · Programan: "girar a 90°, esperar 2 segundos, volver a 0°". Observan el movimiento.'
-        ],
-        erroresComunes: [
-          '❌ Servomotor conectado al revés: los cables tienen orden (tierra, voltaje, señal).',
-          '❌ Código con ángulo mayor a 180°: el servomotor se fuerza y puede dañarse.',
-          '❌ Piezas de cartón muy flojas: el brazo se cae. Asegurar con tornillos o goma fuerte.'
-        ],
-        evaluacion: 'Rúbrica: el brazo se mueve con el servomotor (3 pts), programa un ángulo específico (2 pts). Total: 5 pts.'
-      },
-      vistaEstudiante: {
-        tema: 'Brazo robótico con servomotor: hago que se mueva en ángulos exactos.',
-        diseno: 'assets/img/robotica/bas-03/p3-brazo-servo.png',
-        materiales: ['Servomotor', 'Arduino/micro:bit', 'Cables', 'Cartón', 'Palitos', 'Tornillos'],
-        pasos: [
-          'Arma el brazo con las piezas de cartón y el servomotor como codo.',
-          'Conecta los cables del servomotor al Arduino.',
-          'Programa: "girar a 90°, esperar, volver a 0°".',
-          'Observa cómo el brazo se mueve en ángulos exactos.'
-        ],
-        mision: 'Programa tu brazo robótico para que levante un objeto pequeño. ¡Usa ángulos precisos!',
-        requiereActivacion: true
-      },
-      evaluacion: { bancoPreguntasId: 'rob-bas03-trimestre-2-tema3', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
-    },
-
-    {
-      id: 'rob-bas03-t2-p4',
-      titulo: 'Programación básica: Dar órdenes al robot',
-      trimestre: 2,
-      unidad: 2,
-      codigoCurricular: 'R.3.2.2',
-      tiempoMin: 45,
-      objetivo: 'Entender qué es un algoritmo y programar un robot simple con bloques visuales para que siga una ruta.',
-
-      introduccion: `Los robots no piensan por sí solos: necesitan que alguien les dé instrucciones precisas. Eso es programar: escribir una lista de pasos en orden para que el robot sepa qué hacer. Hoy aprenderás los conceptos básicos de programación robótica.`,
-      sabiasQue: {
-        titulo: '¿Sabías que...?',
-        contenido: 'El primer programa de computadora fue escrito por Ada Lovelace en 1843, ¡100 años antes de que existieran las computadoras electrónicas!'
-      },
-      paraQueSirve: `• Entender qué es un algoritmo y una secuencia.
-• Aprender a dar instrucciones en orden lógico.
-• Iniciarse en el pensamiento computacional.`,
-      desarrollo: {
-        subtemas: [
-          {
-            titulo: '4.1 ¿Qué es Programar?',
-            contenido: `<p>Programar es darle instrucciones a una máquina (como un robot) para que haga algo. Las instrucciones deben ser:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>Claras:</strong> Sin ambigüedades.</li>
-                <li><strong>En orden:</strong> Paso 1, paso 2, paso 3...</li>
-                <li><strong>Completas:</strong> Incluir todos los pasos necesarios.</li>
-              </ul>
-              <p><strong>Ejemplo:</strong> Para que un robot cruce la calle: 1) Mirar a la izquierda, 2) Mirar a la derecha, 3) Si no viene auto, caminar.</p>`
-          },
-          {
-            titulo: '4.2 Algoritmos: Recetas para Robots',
-            contenido: `<p>Un algoritmo es una lista de pasos para resolver un problema. Es como una receta de cocina:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>Receta de sándwich:</strong> 1) Tomar pan, 2) Poner jamón, 3) Poner queso, 4) Cerrar.</li>
-                <li><strong>Algoritmo para robot:</strong> 1) Avanzar 3 pasos, 2) Girar derecha, 3) Avanzar 2 pasos, 4) Saludar.</li>
-              </ul>
-              <p>Si cambias el orden, el resultado es diferente (¡imagina poner el queso antes que el jamón!).</p>`
-          },
-          {
-            titulo: '4.3 Bloques de Programación Visual',
-            contenido: `<p>Los niños aprenden a programar con bloques de colores que se encajan como rompecabezas:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>Bloque verde (inicio):</strong> Siempre va primero.</li>
-                <li><strong>Bloque azul (movimiento):</strong> Mover adelante, atrás, girar.</li>
-                <li><strong>Bloque amarillo (acción):</strong> Saludar, encender luz, hacer sonido.</li>
-                <li><strong>Bloque rojo (fin):</strong> Termina el programa.</li>
-              </ul>
-              <p>Plataformas como Scratch Jr y code.org usan estos bloques.</p>`
-          }
-        ]
-      },
-      caracteristicas: [
-        { titulo: 'Secuencia ordenada', explicacion: 'Los pasos deben ejecutarse en el orden correcto.' },
-        { titulo: 'Instrucciones claras', explicacion: 'Cada paso debe ser específico y sin ambigüedad.' },
-        { titulo: 'Repetible', explicacion: 'El mismo algoritmo produce el mismo resultado siempre.' },
-        { titulo: 'Finito', explicacion: 'Debe tener un inicio y un fin claros.' },
-        { titulo: 'Lógico', explicacion: 'Los pasos deben tener sentido en conjunto.' }
-      ],
-      ventajasDesventajas: {
-        ventajas: [
-          { titulo: 'Automatiza tareas', explicacion: 'El robot hace el trabajo solo una vez programado.' },
-          { titulo: 'Precisión', explicacion: 'No comete errores si el programa está bien hecho.' },
-          { titulo: 'Reutilizable', explicacion: 'El mismo programa sirve muchas veces.' },
-          { titulo: 'Desarrolla pensamiento lógico', explicacion: 'Aprender a programar mejora la resolución de problemas.' }
-        ],
-        desventajas: [
-          { titulo: 'Requiere aprendizaje', explicacion: 'Programar no es intuitivo al principio.' },
-          { titulo: 'Errores de lógica', explicacion: 'Un paso mal puesto y el robot no funciona.' },
-          { titulo: 'Rigidez', explicacion: 'El robot solo hace lo programado, no improvisa.' },
-          { titulo: 'Tiempo de desarrollo', explicacion: 'Crear un buen programa puede tomar horas.' }
-        ]
-      },
-      cuadroComparativo: {
-        titulo: 'Programación Visual vs Textual',
-        columnas: ['Característica', 'Bloques Visuales (Scratch)', 'Código Textual (Python)'],
-        filas: [
-          ['Edad recomendada', '6-12 años', '12+ años'],
-          ['Facilidad', 'Muy fácil (arrastrar bloques)', 'Requiere escribir'],
-          ['Errores de sintaxis', 'Imposibles (bloques encajan)', 'Comunes (olvidar coma, paréntesis)'],
-          ['Potencia', 'Básica a intermedia', 'Muy avanzada'],
-          ['Uso profesional', 'Educativo', 'Industria, investigación']
-        ]
-      },
-      videos: [
-        { titulo: 'Programación para Niños con Scratch', url: 'https://www.youtube.com/watch?v=fsuroRYmagw', duracion: '08:37' },
-        { titulo: 'Qué es un Algoritmo Explicado', url: 'https://www.youtube.com/watch?v=GlneC5eA-ZA', duracion: '06:01' },
-        { titulo: 'Bloques de Programación Visual', url: 'https://www.youtube.com/watch?v=4fvxluVqmMw', duracion: '10:20' },
-        { titulo: 'Primeros Pasos en code.org', url: 'https://www.youtube.com/watch?v=eVxFqq_3IQg', duracion: '09:42' }
-      ],
-
-      materiales: ['1 tablet/PC por pareja', 'Acceso a code.org o Scratch Jr', 'Proyector para demostración', 'Laberinto impreso en papel', 'Fichas de bloques de colores (opcional)'],
-      diseno: 'assets/img/robotica/bas-03/p4-programacion-bloques.png',
-      simuladorExterno: 'https://studio.code.org/s/course2',
-      vistaDocente: {
-        preparacion: [
-          'Crear cuenta docente en code.org y probar el curso 2 (lección de secuencias).',
-          'Preparar un "laberinto" en el piso con cinta para prueba física.',
-          'Verificar que todas las tablets tengan internet.',
-          'Imprimir fichas de bloques de colores para actividad sin pantalla.'
-        ],
-        pasos: [
-          '⏱️ 5 min · Juego físico: un niño con ojos vendados avanza, otro le dice "para" cuando hay obstáculo. Así funciona un sensor.',
-          '⏱️ 10 min · Abre code.org Course 2. Muestra el bloque "si hay obstáculo, girar".',
-          '⏱️ 20 min · Los niños programan: [inicio] → [avanzar] → [si obstáculo] → [girar derecha] → [repetir].',
-          '⏱️ 10 min · Prueba en el laberinto del piso (si hay robots físicos) o en el simulador.'
-        ],
-        erroresComunes: [
-          '❌ Olvidar el bloque "repetir": el robot solo avanza una vez y se detiene.',
-          '❌ Sensor mal calibrado: detecta obstáculos muy lejos o muy cerca.',
-          '❌ Girar siempre al mismo lado: se queda en esquina. Alternar izquierda/derecha.'
-        ],
-        evaluacion: 'Rúbrica: el robot avanza (2 pts), gira al detectar obstáculo (3 pts). Total: 5 pts.'
-      },
-      vistaEstudiante: {
-        tema: 'Programación con bloques: doy órdenes a mi robot para que esquive obstáculos.',
-        diseno: 'assets/img/robotica/bas-03/p4-programacion-bloques.png',
-        materiales: ['Tablet/PC', 'code.org', 'Laberinto de cinta (opcional)'],
-        pasos: [
-          'Abre code.org y elige el curso 2.',
-          'Arrastra el bloque "avanzar" y el bloque "si hay obstáculo".',
-          'Conecta: avanzar → si obstáculo → girar.',
-          'Presiona ▶ y mira cómo tu robot esquiva los obstáculos.'
-        ],
-        mision: 'Haz que tu robot llegue al final del laberinto sin chocar. ¡Usa el bloque "repetir"!',
-        requiereActivacion: true
-      },
-      evaluacion: { bancoPreguntasId: 'rob-bas03-trimestre-2-tema4', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
-    },
-
-    // ==================== TRIMESTRE 3 ====================
-    {
-      id: 'rob-bas03-t3-p5',
-      titulo: 'Robots en la naturaleza: Biomimética',
-      trimestre: 3,
-      unidad: 3,
-      codigoCurricular: 'R.3.3.1',
-      tiempoMin: 45,
-      objetivo: 'Conocer ejemplos de robots inspirados en animales y construir un robot que imite el movimiento de un insecto.',
-
-      introduccion: `La biomimética es la ciencia de imitar a la naturaleza para crear tecnología. Muchos robots se inspiran en animales: los que vuelan como pájaros, los que nadan como peces, los que caminan como insectos. Vamos a descubrir cómo la naturaleza inspira a los ingenieros.`,
-      sabiasQue: {
-        titulo: '¿Sabías que...?',
-        contenido: 'El robot "RoboBee" de Harvard pesa menos que un clip de papel y puede volar batiendo alas 120 veces por segundo, ¡igual que una abeja real!'
-      },
-      paraQueSirve: `• Conocer ejemplos de robots inspirados en animales.
-• Entender qué es la biomimética.
-• Valorar la naturaleza como fuente de innovación.`,
-      desarrollo: {
-        subtemas: [
-          {
-            titulo: '5.1 ¿Qué es la Biomimética?',
-            contenido: `<p>La biomimética (bio = vida, mimesis = imitar) es copiar ideas de la naturaleza para resolver problemas humanos.</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>Ejemplo 1:</strong> El velcro se inventó imitando los abrojos que se pegan a la ropa.</li>
-                <li><strong>Ejemplo 2:</strong> Los trenes bala japoneses tienen nariz de martín pescador para reducir ruido.</li>
-                <li><strong>Ejemplo 3:</strong> Los trajes de natación imitan la piel de tiburón para ser más rápidos.</li>
-              </ul>`
-          },
-          {
-            titulo: '5.2 Robots que Imitan Animales',
-            contenido: `<p>Los ingenieros crean robots basados en animales:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>RoboCheetah:</strong> Robot que corre como un guepardo (30 km/h).</li>
-                <li><strong>RoboBee:</strong> Robot volador del tamaño de una abeja.</li>
-                <li><strong>RoboLobster:</strong> Robot submarino que camina como langosta.</li>
-                <li><strong>Snake Robot:</strong> Robot serpiente que se arrastra por tubos estrechos.</li>
-                <li><strong>RoboDog:</strong> Perro robot que camina en cuatro patas (Spot de Boston Dynamics).</li>
-              </ul>`
-          },
-          {
-            titulo: '5.3 ¿Por qué Imitar a la Naturaleza?',
-            contenido: `<p>La naturaleza lleva millones de años evolucionando. Los animales ya resolvieron problemas que los ingenieros enfrentan:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>Eficiencia energética:</strong> Los pájaros vuelan gastando poca energía.</li>
-                <li><strong>Adaptabilidad:</strong> Los peces nadan en cualquier dirección.</li>
-                <li><strong>Resistencia:</strong> Los insectos cargan 10 veces su peso.</li>
-                <li><strong>Camuflaje:</strong> Los pulpos cambian de color para esconderse.</li>
-              </ul>`
-          }
-        ]
-      },
-      caracteristicas: [
-        { titulo: 'Inspiración natural', explicacion: 'Copia soluciones que la naturaleza ya perfeccionó.' },
-        { titulo: 'Eficiencia', explicacion: 'Los animales son muy eficientes energéticamente.' },
-        { titulo: 'Adaptabilidad', explicacion: 'Los robots biomiméticos se adaptan a diferentes terrenos.' },
-        { titulo: 'Innovación', explicacion: 'Combina biología con ingeniería.' },
-        { titulo: 'Sostenibilidad', explicacion: 'Muchos usan materiales reciclables o biodegradables.' }
-      ],
-      ventajasDesventajas: {
-        ventajas: [
-          { titulo: 'Soluciones probadas', explicacion: 'La naturaleza ya testeó estas soluciones por millones de años.' },
-          { titulo: 'Eficiencia energética', explicacion: 'Los animales son muy eficientes, los robots también.' },
-          { titulo: 'Versatilidad', explicacion: 'Pueden moverse en terrenos difíciles (agua, aire, tierra).' },
-          { titulo: 'Inspiración creativa', explicacion: 'Nuevas ideas surgen de observar la naturaleza.' }
-        ],
-        desventajas: [
-          { titulo: 'Complejidad técnica', explicacion: 'Imitar movimientos naturales es difícil.' },
-          { titulo: 'Costo elevado', explicacion: 'La investigación biomimética es cara.' },
-          { titulo: 'Limitaciones materiales', explicacion: 'No todos los materiales naturales se pueden replicar.' },
-          { titulo: 'Ética ambiental', explicacion: 'Algunos preocupan por el impacto en ecosistemas.' }
-        ]
-      },
-      cuadroComparativo: {
-        titulo: 'Animal vs Robot Biomimético',
-        columnas: ['Animal', 'Robot Inspirado', 'Característica Copiada'],
-        filas: [
-          ['Guepardo', 'RoboCheetah', 'Velocidad al correr'],
-          ['Abeja', 'RoboBee', 'Vuelo con alas pequeñas'],
-          ['Langosta', 'RoboLobster', 'Caminar bajo el agua'],
-          ['Serpiente', 'Snake Robot', 'Arrastrarse por tubos'],
-          ['Perro', 'RoboDog (Spot)', 'Caminar en 4 patas']
-        ]
-      },
-      videos: [
-        { titulo: 'Robots que Imitan Animales', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '12:30' },
-        { titulo: 'Biomimética: La Naturaleza Inspira la Tecnología', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'RoboBee: El Robot Abeja de Harvard', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'Spot: El Perro Robot de Boston Dynamics', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
-      ],
-
-      materiales: ['6 palitos de helado', '1 motor DC pequeño', '1 pila AA con portapilas', 'Cinta adhesiva', 'Tijeras', 'Ojos plásticos (opcional)', 'Marcadores para decorar'],
-      diseno: 'assets/img/robotica/bas-03/p5-robot-insecto.png',
-      vistaDocente: {
-        preparacion: [
-          'Pre-cortar los palitos de helado en tamaños específicos (4 cortos para patas, 2 largos para cuerpo).',
-          'Verificar que cada motor DC funcione al conectar la pila.',
-          'Tener ejemplos de insectos reales o imágenes para mostrar.',
-          'Preparar una pista de obstáculos para probar los robots.'
-        ],
-        pasos: [
-          '⏱️ 5 min · Muestra un video de RoboBee o Spot. Pregunta: ¿qué animal imita este robot?',
-          '⏱️ 10 min · Explica la biomimética: copiamos ideas de la naturaleza para crear tecnología.',
-          '⏱️ 20 min · Los niños construyen su robot insecto: cuerpo de palitos, patas de palitos cortos, motor en el centro.',
-          '⏱️ 10 min · Prueba: conectan la pila y el robot vibra/camina. Decoran con ojos y marcadores.'
-        ],
-        erroresComunes: [
-          '❌ Motor mal conectado: los cables tienen polaridad (+ y -). Si no funciona, invertir.',
-          '❌ Patas muy largas: el robot se voltea. Cortar a 3-4 cm.',
-          '❌ Peso desbalanceado: el robot gira en círculo. Distribuir materiales simétricamente.'
-        ],
-        evaluacion: 'Rúbrica: el robot se mueve solo (3 pts), imita un animal (2 pts). Total: 5 pts.'
-      },
-      vistaEstudiante: {
-        tema: 'Robot insecto biomimético: construyo un robot que camina como un bicho.',
-        diseno: 'assets/img/robotica/bas-03/p5-robot-insecto.png',
-        materiales: ['Palitos de helado', 'Motor DC', 'Pila AA', 'Cinta', 'Tijeras', 'Ojos plásticos'],
-        pasos: [
-          'Une 2 palitos largos para hacer el cuerpo.',
-          'Pega 4 palitos cortos como patas.',
-          'Conecta el motor en el centro del cuerpo.',
-          'Conecta la pila y observa cómo camina tu robot insecto.'
-        ],
-        mision: 'Construye un robot que imite el movimiento de un insecto. ¡Decóralo con ojos y hazlo caminar por la pista!',
-        requiereActivacion: true
-      },
-      evaluacion: { bancoPreguntasId: 'rob-bas03-trimestre-3-tema5', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
-    },
-
-    {
-      id: 'rob-bas03-t3-p6',
-      titulo: 'Mi primer robot: Diseño y construcción',
-      trimestre: 3,
-      unidad: 3,
-      codigoCurricular: 'R.3.3.2',
-      tiempoMin: 45,
-      objetivo: 'Aplicar todos los conocimientos (sensores, actuadores, programación) para diseñar y construir un robot simple funcional.',
-
-      introduccion: `Después de aprender sobre sensores, actuadores y programación, es hora de diseñar tu propio robot. En este tema aprenderás a planificar, construir y probar un robot simple usando materiales reciclados y componentes básicos.`,
-      sabiasQue: {
-        titulo: '¿Sabías que...?',
-        contenido: 'El robot más pequeño del mundo mide 0.1 milímetros (más delgado que un cabello humano) y fue creado por científicos en Francia.'
-      },
-      paraQueSirve: `• Aplicar conocimientos de sensores, actuadores y programación.
-• Diseñar un robot simple con materiales cotidianos.
-• Trabajar en equipo para resolver problemas.`,
-      desarrollo: {
-        subtemas: [
-          {
-            titulo: '6.1 Planificación del Robot',
-            contenido: `<p>Antes de construir, debes planificar:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>¿Qué hará tu robot?</strong> Ej: caminar, girar, levantar objetos.</li>
-                <li><strong>¿Qué sensores necesita?</strong> Ej: sensor de luz para seguir una línea.</li>
-                <li><strong>¿Qué actuadores usará?</strong> Ej: motor DC para las ruedas.</li>
-                <li><strong>¿Cómo se programará?</strong> Ej: bloques visuales en Scratch.</li>
-              </ul>
-              <p><strong>Ejemplo de plan:</strong> Robot que sigue una línea negra en el piso usando sensor de luz y dos motores.</p>`
-          },
-          {
-            titulo: '6.2 Materiales para Construir',
-            contenido: `<p>Puedes usar materiales reciclados y económicos:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>Estructura:</strong> Cartón, botellas plásticas, palitos de helado.</li>
-                <li><strong>Ruedas:</strong> Tapas de botella, CDs viejos.</li>
-                <li><strong>Ejes:</strong> Palitos de brocheta, lápices.</li>
-                <li><strong>Motor:</strong> Motor DC pequeño (de juguete viejo).</li>
-                <li><strong>Batería:</strong> Pila de 9V o portapilas AA.</li>
-                <li><strong>Conexiones:</strong> Cables delgados, cinta aislante.</li>
-              </ul>`
-          },
-          {
-            titulo: '6.3 Construcción Paso a Paso',
-            contenido: `<p>Sigue estos pasos para construir tu robot:</p>
+            titulo: '3.3 Cómo Funciona',
+            contenido: `<p>Pasos del movimiento:</p>
               <ol style="padding-left: 1.5rem;">
-                <li><strong>Corta la base:</strong> Usa cartón resistente (15cm x 10cm).</li>
-                <li><strong>Instala los motores:</strong> Pégalos en la parte trasera con cinta.</li>
-                <li><strong>Coloca las ruedas:</strong> Conecta las tapas a los ejes de los motores.</li>
-                <li><strong>Agrega la rueda frontal:</strong> Una tapa pequeña que gire libremente.</li>
-                <li><strong>Conecta la batería:</strong> Pégala en el centro para equilibrar el peso.</li>
-                <li><strong>Programa:</strong> Usa bloques para que avance 3 segundos y gire.</li>
-                <li><strong>Prueba:</strong> ¿Funciona? Ajusta si es necesario.</li>
+                <li>Inflas el globo (guardas energía).</li>
+                <li>Tapas el pitillo con el dedo (la energía se queda dentro).</li>
+                <li>Pones el carro en el suelo.</li>
+                <li>Sueltas el dedo: el aire sale → el carro avanza.</li>
               </ol>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: 'Diseño simple', explicacion: 'Pocas piezas, fácil de construir.' },
-        { titulo: 'Materiales accesibles', explicacion: 'Reciclados o económicos.' },
-        { titulo: 'Funcional', explicacion: 'Realiza una tarea específica.' },
-        { titulo: 'Reparable', explicacion: 'Si algo falla, se puede arreglar fácil.' },
-        { titulo: 'Mejorable', explicacion: 'Puedes agregarle más sensores o funciones.' }
+        { titulo: 'Propulsión por aire', explicacion: 'Se mueve con la energía del globo.' },
+        { titulo: 'Sin motor eléctrico', explicacion: 'No necesita baterías.' },
+        { titulo: 'Ecológico', explicacion: 'Solo usa aire, no contamina.' },
+        { titulo: 'Reutilizable', explicacion: 'Puedes inflar el globo muchas veces.' },
+        { titulo: 'Divertido', explicacion: '¡Puedes hacer carreras!' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'Aprendizaje práctico', explicacion: 'Aplicas la teoría en un proyecto real.' },
-          { titulo: 'Creatividad', explicacion: 'Diseñas tu propio robot único.' },
-          { titulo: 'Trabajo en equipo', explicacion: 'Colaboras con compañeros para resolver problemas.' },
-          { titulo: 'Satisfacción', explicacion: 'Ver tu robot funcionar es muy gratificante.' }
+          { titulo: 'Muy económico', explicacion: 'Cuesta menos de $1.' },
+          { titulo: 'Fácil de construir', explicacion: 'Materiales reciclados.' },
+          { titulo: 'Educativo', explicacion: 'Enseña física de forma divertida.' },
+          { titulo: 'Competitivo', explicacion: 'Puedes hacer carreras con compañeros.' }
         ],
         desventajas: [
-          { titulo: 'Requiere tiempo', explicacion: 'Construir lleva varias horas.' },
-          { titulo: 'Posibles fallos', explicacion: 'Algo puede no funcionar a la primera.' },
-          { titulo: 'Materiales limitados', explicacion: 'No todos tienen acceso a motores o sensores.' },
-          { titulo: 'Frustración inicial', explicacion: 'Puede ser difícil al principio.' }
+          { titulo: 'Distancia limitada', explicacion: 'Solo avanza mientras hay aire en el globo.' },
+          { titulo: 'No se puede controlar', explicacion: 'Va en línea recta, no puedes girarlo.' },
+          { titulo: 'Depende del globo', explicacion: 'Si el globo se rompe, no funciona.' },
+          { titulo: 'Velocidad variable', explicacion: 'Depende de cuánto inflaste el globo.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'Robot Simple vs Robot Complejo',
-        columnas: ['Característica', 'Robot Simple (Tu Proyecto)', 'Robot Complejo (Industrial)'],
+        titulo: 'Tipos de Propulsión',
+        columnas: ['Tipo', 'Energía', 'Ejemplo', 'Velocidad'],
         filas: [
-          ['Costo', '$5-20 (materiales reciclados)', '$1000-100000'],
-          ['Tiempo de construcción', '2-4 horas', 'Meses o años'],
-          ['Funciones', '1-2 tareas básicas', 'Múltiples tareas complejas'],
-          ['Programación', 'Bloques visuales simples', 'Código avanzado (Python, C++)'],
-          ['Uso', 'Educativo, diversión', 'Industria, medicina, exploración']
+          ['Globo (tu proyecto)', 'Aire comprimido', 'Carro de globo', 'Media'],
+          ['Eléctrica', 'Batería', 'Auto de juguete', 'Rápida'],
+          ['Gasolina', 'Combustible', 'Auto real', 'Muy rápida'],
+          ['Cohete', 'Combustible especial', 'NASA', 'Súper rápida']
         ]
       },
       videos: [
-        { titulo: 'Cómo Construir un Robot Simple con Cartón', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '12:30' },
-        { titulo: 'Robot Seguidor de Línea Casero', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Materiales Reciclados para Robótica', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'Mi Primer Robot: Guía Completa', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
+        { titulo: 'Carro Propulsado por Globo', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '04:45' },
+        { titulo: 'Principio de Acción y Reacción', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '05:30' },
+        { titulo: 'Cohetes Espaciales Explicados', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '06:10' }
       ],
 
-      materiales: ['Cartón resistente (15x10 cm)', '2 motores DC pequeños', '4 tapas de botella (ruedas)', '2 palitos de brocheta (ejes)', '1 pila 9V con conector', 'Cables jumper', 'Cinta adhesiva', 'Tijeras', 'Marcadores para decorar'],
-      diseno: 'assets/img/robotica/bas-03/p6-robot-completo.png',
+      materiales: [
+        '1 botella plástica pequeña (de 500 ml, vacía y limpia)',
+        '4 tapas de botella del mismo tamaño (para ruedas)',
+        '2 palitos de brocheta (para ejes)',
+        '2 pitillos (popotes) rectos',
+        '1 globo grande (de los que se inflan con la boca)',
+        'Cinta adhesiva',
+        'Tijeras (uso del docente)',
+        'Silicón frío o cinta para sellar',
+        'Opcional: cartulina para decorar'
+      ],
+      diseno: 'assets/img/robotica/bas-03/p3-carro-globo.png',
       vistaDocente: {
         preparacion: [
-          'Armar un robot modelo funcional para mostrar.',
-          'Pre-cortar el cartón en tamaños estándar (15x10 cm).',
-          'Verificar que todos los motores funcionen.',
-          'Preparar una pista de prueba (línea negra en el piso).',
-          'Tener pilas de repuesto y cables extra.'
+          '🍾 BOTELLAS: Pedir con anticipación que traigan botellas plásticas pequeñas vacías. Lavarlas y secarlas.',
+          '🎈 GLOBOS: Comprar globos grandes (más aire = más distancia). Probar que no tengan fugas.',
+          '📏 PLANTILLA: Preparar una guía visual de cómo perforar la botella para los ejes.',
+          '🏁 PISTA: Preparar una pista de carreras en el piso (cinta adhesiva marcando inicio y meta a 3 metros).',
+          '⚠️ SEGURIDAD: Los palitos de brocheta son puntiagudos. Supervisar su uso. Tener curitas disponibles.'
         ],
         pasos: [
-          '⏱️ 5 min · Muestra tu robot modelo funcionando. Pregunta: ¿qué piezas tiene?',
-          '⏱️ 10 min · Los niños diseñan su robot en papel: dibujan la base, ubicación de motores, ruedas.',
-          '⏱️ 20 min · Construcción: cortan cartón, pegan motores, instalan ruedas, conectan batería.',
-          '⏱️ 10 min · Prueba en la pista: ¿avanza? ¿gira? Ajustan si es necesario.'
+          '⏱️ 5 min · MOTIVACIÓN: Infla un globo y suéltalo sin amarrar. Vuela por el aula. Pregunta: "¿Por qué se mueve? ¿Qué lo empuja?"',
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra el principio acción-reacción. "El aire sale hacia atrás (acción) → el globo va hacia adelante (reacción)".',
+          '⏱️ 10 min · PASO 1 - CUERPO: Cada estudiante toma su botella. Con ayuda del docente, perforar 4 hoyos pequeños (2 de cada lado) para los ejes. Los hoyos deben estar alineados.',
+          '⏱️ 10 min · PASO 2 - RUEDAS: Insertar los palitos de brocheta en los pitillos (serán los ejes). Pasar los palitos por los hoyos de la botella. Pegar las tapas en los extremos con silicón.',
+          '⏱️ 10 min · PASO 3 - MOTOR DE GLOBO: Inflar el globo y torcer la boca (no amarrar). Insertar un pitillo en la boca del globo y sellar con cinta. Pegar el globo encima de la botella con el pitillo apuntando hacia atrás.',
+          '⏱️ 5 min · PRUEBA Y CARRERA: Inflar el globo, tapar el pitillo con el dedo, poner el carro en la línea de inicio, soltar. ¡CARRERA! Medir qué carro llega más lejos.'
         ],
         erroresComunes: [
-          '❌ Motores mal pegados: se caen al moverse. Usar cinta fuerte o goma.',
-          '❌ Ruedas desalineadas: el robot va en curva. Alinear bien los ejes.',
-          '❌ Batería suelta: se cae y se desconecta. Pegar firmemente en el centro.',
-          '❌ Cables flojos: no hacen contacto. Asegurar con cinta aislante.'
+          '❌ Hoyos desalineados: Las ruedas quedan chuecas y el carro no va recto. Solución: usar regla para marcar antes de perforar.',
+          '❌ Fugas de aire en el globo: El carro no avanza. Solución: sellar bien la unión globo-pitillo con cinta adhesiva.',
+          '❌ Ruedas muy pequeñas: El carro no rueda bien. Solución: usar tapas de botella grandes (de gaseosa de 2 litros).',
+          '❌ Ejes muy flojos: Las ruedas se caen. Solución: agregar silicón en los extremos.',
+          '❌ Globo muy pequeño: Poco aire = poca distancia. Solución: usar globos grandes y inflar al máximo.',
+          '❌ Pitillo doblado: El aire no sale bien. Solución: usar pitillos rectos, no flexibles.'
         ],
-        evaluacion: 'Rúbrica: el robot se mueve (3 pts), diseño creativo (2 pts). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): El carro se mueve con el globo (2 pts), llega al menos 1 metro de distancia (2 pts), el estudiante explica el principio acción-reacción (1 pt). Bono: +1 pt si gana la carrera.'
       },
       vistaEstudiante: {
-        tema: 'Mi primer robot completo: diseño, construyo y pruebo mi propio robot.',
-        diseno: 'assets/img/robotica/bas-03/p6-robot-completo.png',
-        materiales: ['Cartón', '2 motores DC', '4 tapas', 'Palitos', 'Pila 9V', 'Cables', 'Cinta', 'Tijeras'],
+        tema: 'Carro propulsado por globo: mi vehículo se mueve con aire.',
+        diseno: 'assets/img/robotica/bas-03/p3-carro-globo.png',
+        materiales: ['Botella plástica', '4 tapas', '2 palitos', '2 pitillos', '1 globo', 'Cinta adhesiva'],
         pasos: [
-          'Diseña tu robot en papel: dibuja la base, motores, ruedas.',
-          'Corta el cartón y pega los motores.',
-          'Instala las ruedas con los palitos como ejes.',
-          'Conecta la batería y los cables.',
-          'Prueba tu robot: ¿avanza? ¿gira? ¡Ajusta si es necesario!'
+          'Toma tu botella plástica: ¡ese será el cuerpo del carro!',
+          'Pide ayuda al profe para hacer 4 hoyos (2 de cada lado).',
+          'Inserta los palitos con pitillos: serán los ejes.',
+          'Pega las tapas en los extremos: ¡son las ruedas!',
+          'Infla el globo y pégalo arriba con el pitillo apuntando atrás.',
+          'Infla el globo, tapa el pitillo, pon el carro en el suelo y ¡SUELTA!'
         ],
-        mision: 'Construye tu primer robot funcional. ¡Debe avanzar al menos 1 metro en línea recta!',
+        mision: 'Tu carro debe llegar al menos a 2 metros de distancia. ¿Qué pasa si inflas más el globo? ¿Llega más lejos? ¡Experimenta!',
+        requiereActivacion: true
+      },
+      evaluacion: { bancoPreguntasId: 'rob-bas03-trimestre-2-tema3', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
+    },
+
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 2 - PROYECTO 4
+    // ═══════════════════════════════════════════════════════
+    {
+      id: 'rob-bas03-t2-p4',
+      titulo: 'Marioneta robot con hilos (robot articulado)',
+      trimestre: 2,
+      unidad: 2,
+      codigoCurricular: 'R.3.2.2',
+      tiempoMin: 45,
+      presupuestoEstimado: '$2 (100% reciclado)',
+      objetivo: 'Construir una marioneta robot articulada con cartón e hilos, comprendiendo cómo los cables controlan el movimiento de los robots.',
+
+      introduccion: `Los robots se mueven gracias a "cables" que tiran de sus partes, igual que las marionetas. Hoy construirás un robot de cartón que se mueve con hilos, ¡igual que una marioneta! Aprenderás cómo los cables controlan el movimiento.`,
+      sabiasQue: {
+        titulo: '¿Sabías que...?',
+        contenido: 'Los robots humanoides (con forma de persona) usan cables de acero para mover los dedos. ¡Tu marioneta de cartón funciona con el mismo principio!'
+      },
+      paraQueSirve: `• Entender cómo los cables controlan el movimiento.
+• Construir un robot articulado.
+• Aprender sobre robots humanoides.`
+      ,
+      desarrollo: {
+        subtemas: [
+          {
+            titulo: '4.1 Robots con Cables',
+            contenido: `<p>Muchos robots usan cables para moverse:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Robots humanoides:</strong> Cables de acero mueven los dedos.</li>
+                <li><strong>Grúas:</strong> Cables de metal levantan objetos pesados.</li>
+                <li><strong>Bicicletas:</strong> Cables frenan las ruedas.</li>
+                <li><strong>Tu marioneta:</strong> Hilos mueven los brazos y piernas.</li>
+              </ul>`
+          },
+          {
+            titulo: '4.2 Partes de una Marioneta Robot',
+            contenido: `<p>Tu robot tendrá:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Cabeza:</strong> Cartón con cara dibujada.</li>
+                <li><strong>Cuerpo:</strong> Rectángulo de cartón.</li>
+                <li><strong>Brazos:</strong> 2 piezas largas de cartón.</li>
+                <li><strong>Piernas:</strong> 2 piezas largas de cartón.</li>
+                <li><strong>Hilos:</strong> 4 hilos (uno por cada extremidad).</li>
+                <li><strong>Control:</strong> Un palito十字 (cruz) para sostener los hilos.</li>
+              </ul>`
+          },
+          {
+            titulo: '4.3 Cómo Funciona',
+            contenido: `<p>Cuando tiras de un hilo:</p>
+              <ol style="padding-left: 1.5rem;">
+                <li>El hilo jala la extremidad (brazo o pierna).</li>
+                <li>La extremidad se levanta.</li>
+                <li>Cuando sueltas el hilo, la gravedad la baja.</li>
+                <li>¡Puedes hacer que tu robot baile!</li>
+              </ol>`
+          }
+        ]
+      },
+      caracteristicas: [
+        { titulo: 'Articulado', explicacion: 'Tiene brazos y piernas que se mueven.' },
+        { titulo: 'Controlado por hilos', explicacion: 'Tú mueves los hilos para controlarlo.' },
+        { titulo: 'Humanoide', explicacion: 'Tiene forma de persona.' },
+        { titulo: 'Reciclado', explicacion: 'Hecho con cartón e hilos.' },
+        { titulo: 'Creativo', explicacion: 'Puedes diseñarlo como quieras.' }
+      ],
+      ventajasDesventajas: {
+        ventajas: [
+          { titulo: 'Muy económico', explicacion: 'Solo necesita cartón e hilos.' },
+          { titulo: 'Fácil de construir', explicacion: 'No requiere herramientas especiales.' },
+          { titulo: 'Divertido', explicacion: 'Puedes hacer que baile y se mueva.' },
+          { titulo: 'Educativo', explicacion: 'Enseña sobre cables y movimiento.' }
+        ],
+        desventajas: [
+          { titulo: 'No es autónomo', explicacion: 'Necesitas sostener los hilos.' },
+          { titulo: 'Movimientos limitados', explicacion: 'Solo sube y baja extremidades.' },
+          { titulo: 'Frágil', explicacion: 'El cartón se puede romper.' },
+          { titulo: 'Requiere práctica', explicacion: 'Hay que aprender a coordinar los hilos.' }
+        ]
+      },
+      cuadroComparativo: {
+        titulo: 'Mi Marioneta vs Robot Humanoide',
+        columnas: ['Característica', 'Mi Marioneta', 'Robot Humanoide'],
+        filas: [
+          ['Control', 'Hilos manuales', 'Cables de acero + motores'],
+          ['Movimiento', 'Arriba y abajo', 'Complejo (caminar, agarrar)'],
+          ['Material', 'Cartón', 'Metal y plástico'],
+          ['Costo', '$2', '$100,000+'],
+          ['Tamaño', '30 cm', '1.70 m']
+        ]
+      },
+      videos: [
+        { titulo: 'Cómo Hacer una Marioneta de Cartón', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '05:20' },
+        { titulo: 'Robots Humanoides con Cables', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:45' },
+        { titulo: 'Marionetas Tradicionales', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '06:30' }
+      ],
+
+      materiales: [
+        'Cartón grueso (de caja de zapatos)',
+        'Hilo de pita o lana (4 trozos de 50 cm cada uno)',
+        '1 palito de brocheta largo (para el control cruz)',
+        'Encuadernadores mariposa (4 unidades)',
+        'Tijeras (uso del docente)',
+        'Marcadores o crayones para decorar',
+        'Cinta adhesiva',
+        'Ojos móviles de plástico (opcional)',
+        'Regla'
+      ],
+      diseno: 'assets/img/robotica/bas-03/p4-marioneta-robot.png',
+      vistaDocente: {
+        preparacion: [
+          '📐 PLANTILLAS: Preparar 5 plantillas de cartón por estudiante: 1 cabeza (círculo 8cm), 1 cuerpo (rectángulo 10x15cm), 2 brazos (rectángulos 3x12cm), 2 piernas (rectángulos 4x15cm).',
+          '✂️ PRE-CORTE: Cortar las plantillas con anticipación. Los niños de 8 años no deben usar cúter.',
+          '🧵 HILOS: Cortar 4 trozos de 50 cm por estudiante. Usar hilo de pita (más resistente que lana).',
+          '📌 ENCUADERNADORES: Tener 4 por estudiante para las articulaciones.',
+          '🎭 DECORACIÓN: Preparar marcadores, crayones y ojos móviles para decorar.',
+          '⚠️ SEGURIDAD: Los palitos de brocheta son puntiagudos. Supervisar su uso.'
+        ],
+        pasos: [
+          '⏱️ 5 min · MOTIVACIÓN: Muestra una marioneta ya armada. Hazla "bailar" moviendo los hilos. Pregunta: "¿Cómo creen que se mueve? ¿Tiene motores?"',
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra cómo los hilos jalan las extremidades. "Cuando tú tiras el hilo, el brazo sube. Cuando sueltas, baja por gravedad".',
+          '⏱️ 10 min · PASO 1 - CUERPO Y CABEZA: Entrega el cuerpo (rectángulo grande) y la cabeza (círculo). Une con 1 encuadernador en el "cuello". Decora la cara con marcadores.',
+          '⏱️ 10 min · PASO 2 - BRAZOS Y PIERNAS: Entrega 2 brazos y 2 piernas. Une cada uno al cuerpo con 1 encuadernador (hombros y caderas). Verifica que giren libremente.',
+          '⏱️ 10 min · PASO 3 - HILOS: Ata 1 hilo a cada extremidad (brazo izquierdo, brazo derecho, pierna izquierda, pierna derecha). Los otros extremos átalos al palito cruz.',
+          '⏱️ 5 min · PRUEBA Y BAILE: Cada estudiante sostiene el palito cruz y mueve los hilos. ¡Haz que tu robot baile! Competencia: ¿quién hace la mejor coreografía?'
+        ],
+        erroresComunes: [
+          '❌ Hilos muy cortos: La marioneta no se puede mover bien. Solución: usar hilos de 50 cm mínimo.',
+          '❌ Encuadernadores muy apretados: Las extremidades no giran. Solución: aflojar un poco.',
+          '❌ Hilos enredados: No se puede controlar. Solución: atar cada hilo a una parte diferente del palito cruz.',
+          '❌ Cabeza muy pesada: La marioneta se cae hacia adelante. Solución: usar cartón delgado para la cabeza.',
+          '❌ Extremidades muy largas: Se enredan. Solución: brazos de 12 cm, piernas de 15 cm máximo.',
+          '❌ Nudos mal hechos: Los hilos se sueltan. Solución: hacer doble nudo y reforzar con cinta.'
+        ],
+        evaluacion: 'Rúbrica (5 puntos): La marioneta tiene 4 extremidades que se mueven (2 pts), puede "bailar" coordinadamente (2 pts), el estudiante explica cómo los hilos controlan el movimiento (1 pt).'
+      },
+      vistaEstudiante: {
+        tema: 'Marioneta robot: construyo un robot humanoide controlado por hilos.',
+        diseno: 'assets/img/robotica/bas-03/p4-marioneta-robot.png',
+        materiales: ['Cartón', '4 hilos de 50 cm', '1 palito largo', '4 encuadernadores', 'Marcadores'],
+        pasos: [
+          'Toma el cuerpo (rectángulo grande) y la cabeza (círculo). Únelos con 1 encuadernador.',
+          'Decora la cara de tu robot con marcadores. ¡Ponle ojos, boca, pelo!',
+          'Agrega los 2 brazos y 2 piernas con encuadernadores (hombros y caderas).',
+          'Ata 1 hilo a cada extremidad (4 hilos en total).',
+          'Ata los otros extremos al palito cruz.',
+          'Sostén el palito y ¡haz bailar a tu robot!'
+        ],
+        mision: 'Tu marioneta robot debe poder levantar ambos brazos y una pierna al mismo tiempo. ¡Inventa una coreografía y preséntala a la clase!',
+        requiereActivacion: true
+      },
+      evaluacion: { bancoPreguntasId: 'rob-bas03-trimestre-2-tema4', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
+    },
+
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 3 - PROYECTO 5
+    // ═══════════════════════════════════════════════════════
+    {
+      id: 'rob-bas03-t3-p5',
+      titulo: 'Catapulta robotizada (lanzador mecánico)',
+      trimestre: 3,
+      unidad: 3,
+      codigoCurricular: 'R.3.3.1',
+      tiempoMin: 45,
+      presupuestoEstimado: '$3 (materiales reciclados)',
+      objetivo: 'Construir una catapulta mecánica con palitos de helado y gomas elásticas que lance objetos pequeños, comprendiendo el concepto de energía potencial y cinética.',
+
+      introduccion: `Las catapultas son máquinas antiguas que lanzan objetos usando energía almacenada. Hoy construirás tu propia catapulta con palitos de helado y gomas elásticas. ¡Aprenderás cómo la energía se guarda y se libera!`,
+      sabiasQue: {
+        titulo: '¿Sabías que...?',
+        contenido: 'Las catapultas medievales podían lanzar piedras de 90 kg a 300 metros de distancia. ¡Usaban el mismo principio que tu catapulta de palitos!'
+      },
+      paraQueSirve: `• Entender energía potencial (guardada) y cinética (en movimiento).
+• Construir una máquina simple funcional.
+• Aprender sobre palancas y tensión.`
+      ,
+      desarrollo: {
+        subtemas: [
+          {
+            titulo: '5.1 Energía Potencial y Cinética',
+            contenido: `<p>Dos tipos de energía:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Energía Potencial:</strong> Energía guardada. Ejemplo: una goma elástica estirada, una pelota en lo alto de una montaña.</li>
+                <li><strong>Energía Cinética:</strong> Energía de movimiento. Ejemplo: una pelota rodando, un auto en marcha.</li>
+                <li><strong>En la catapulta:</strong> Estiras la goma (potencial) → sueltas → la pelota vuela (cinética).</li>
+              </ul>`
+          },
+          {
+            titulo: '5.2 La Palanca',
+            contenido: `<p>La catapulta es una palanca:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Punto de apoyo:</strong> Donde la palanca gira (los palitos cruzados).</li>
+                <li><strong>Fuerza:</strong> La goma elástica que jala.</li>
+                <li><strong>Carga:</strong> La pelota que lanzas.</li>
+              </ul>
+              <p>Cuanto más estires la goma, más lejos llegará la pelota.</p>`
+          },
+          {
+            titulo: '5.3 Partes de la Catapulta',
+            contenido: `<p>Tu catapulta tendrá:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Base:</strong> 7 palitos juntos (plataforma estable).</li>
+                <li><strong>Brazo lanzador:</strong> 1 palito largo que se mueve.</li>
+                <li><strong>Gomas elásticas:</strong> Guardan la energía.</li>
+                <li><strong>Cucharita:</strong> Sostiene la pelota (puede ser una tapa de botella).</li>
+              </ul>`
+          }
+        ]
+      },
+      caracteristicas: [
+        { titulo: 'Mecánica', explicacion: 'Funciona con palancas y gomas, sin electricidad.' },
+        { titulo: 'Ajustable', explicacion: 'Puedes cambiar la fuerza estirando más o menos.' },
+        { titulo: 'Reutilizable', explicacion: 'La puedes usar muchas veces.' },
+        { titulo: 'Segura', explicacion: 'Lanza objetos livianos (pelotas de papel).' },
+        { titulo: 'Divertida', explicacion: '¡Puedes hacer competencias de lanzamiento!' }
+      ],
+      ventajasDesventajas: {
+        ventajas: [
+          { titulo: 'Muy económica', explicacion: 'Palitos y gomas cuestan centavos.' },
+          { titulo: 'Fácil de construir', explicacion: 'Solo necesita palitos y gomas.' },
+          { titulo: 'Educativa', explicacion: 'Enseña física de forma práctica.' },
+          { titulo: 'Competitiva', explicacion: 'Puedes hacer torneos de lanzamiento.' }
+        ],
+        desventajas: [
+          { titulo: 'Precisión limitada', explicacion: 'Difícil apuntar exactamente.' },
+          { titulo: 'Alcance corto', explicacion: 'Solo lanza a 2-3 metros.' },
+          { titulo: 'Gomas se desgastan', explicacion: 'Hay que cambiarlas cada cierto tiempo.' },
+          { titulo: 'No es programable', explicacion: 'Tú controlas cuándo lanzar.' }
+        ]
+      },
+      cuadroComparativo: {
+        titulo: 'Mi Catapulta vs Catapulta Medieval',
+        columnas: ['Característica', 'Mi Catapulta', 'Catapulta Medieval'],
+        filas: [
+          ['Material', 'Palitos de helado', 'Madera de árbol'],
+          ['Energía', 'Gomas elásticas', 'Cuerdas tensadas'],
+          ['Alcance', '2-3 metros', '300 metros'],
+          ['Proyectil', 'Pelota de papel', 'Piedra de 90 kg'],
+          ['Costo', '$3', '$10,000 (en esa época)']
+        ]
+      },
+      videos: [
+        { titulo: 'Catapulta de Palitos de Helado', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '05:45' },
+        { titulo: 'Energía Potencial y Cinética', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:50' },
+        { titulo: 'Catapultas Medievales', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '06:20' }
+      ],
+
+      materiales: [
+        '10 palitos de helado (de madera, planos)',
+        '4 gomas elásticas (de las que vienen en el pelo o de oficina)',
+        '1 tapa de botella pequeña (para la cucharita)',
+        'Cinta adhesiva',
+        'Pelotas de papel (para lanzar)',
+        'Tijeras (uso del docente)',
+        'Opcional: silicón frío para reforzar',
+        'Regla para medir distancia de lanzamiento'
+      ],
+      diseno: 'assets/img/robotica/bas-03/p5-catapulta-palitos.png',
+      vistaDocente: {
+        preparacion: [
+          '🥢 PALITOS: Comprar palitos de helado planos (no redondos). Tener 12 por estudiante (2 de repuesto).',
+          '🔵 GOMAS: Usar gomas elásticas medianas (ni muy flojas ni muy duras). Tener 6 por estudiante.',
+          '🎯 OBJETIVOS: Preparar pelotas de papel del mismo tamaño (2 cm de diámetro) para lanzar.',
+          '📏 PISTA: Marcar en el piso distancias: 1m, 2m, 3m con cinta adhesiva.',
+          '🏆 COMPETENCIA: Preparar un torneo: cada estudiante lanza 3 veces, se suma la distancia.',
+          '⚠️ SEGURIDAD: Establecer regla: "Solo se lanza cuando el profe dice OK". Nadie frente a la catapulta.'
+        ],
+        pasos: [
+          '⏱️ 5 min · MOTIVACIÓN: Muestra video corto de catapulta medieval lanzando. Pregunta: "¿Cómo creen que guardan la energía para lanzar tan lejos?"',
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra energía potencial (goma estirada) → cinética (pelota volando). "La goma guarda energía como un resorte".',
+          '⏱️ 10 min · PASO 1 - BASE: Apila 7 palitos uno sobre otro. Ata los extremos con gomas elásticas (bien apretados). Esta es la base estable.',
+          '⏱️ 10 min · PASO 2 - BRAZO LANZADOR: Toma 2 palitos y únelos en un extremo con una goma (como tijeras). Este será el brazo que se mueve.',
+          '⏱️ 10 min · PASO 3 - ENSAMBLAJE: Inserta el brazo lanzador entre la base (como una tijera entre los dedos). Ata con goma en el medio. Pega la tapa de botella en la punta del brazo (cucharita).',
+          '⏱️ 5 min · PRUEBA Y TORNEO: Coloca una pelota de papel en la cucharita. Estira el brazo hacia atrás y suelta. ¡Mide la distancia! Torneo: ¿quién lanza más lejos?'
+        ],
+        erroresComunes: [
+          '❌ Gomas muy flojas: La catapulta no tiene fuerza. Solución: usar gomas más tensas o agregar más gomas.',
+          '❌ Base inestable: La catapulta se voltea al lanzar. Solución: asegurar bien los 7 palitos con 2 gomas en cada extremo.',
+          '❌ Brazo muy corto: No tiene palanca suficiente. Solución: usar 2 palitos largos para el brazo.',
+          '❌ Cucharita muy pequeña: La pelota se cae. Solución: usar tapa de botella grande o hacer una con cartón.',
+          '❌ Lanzamiento hacia arriba: La pelota sube mucho pero no avanza. Solución: ajustar el ángulo de la cucharita.',
+          '❌ Gomas se rompen: Tener repuestos. Las gomas viejas se quiebran.'
+        ],
+        evaluacion: 'Rúbrica (5 puntos): La catapulta funciona y lanza (2 pts), la pelota llega al menos 1 metro (2 pts), el estudiante explica energía potencial y cinética (1 pt). Bono: +1 pt si gana el torneo.'
+      },
+      vistaEstudiante: {
+        tema: 'Catapulta mecánica: lanzo objetos con energía de gomas elásticas.',
+        diseno: 'assets/img/robotica/bas-03/p5-catapulta-palitos.png',
+        materiales: ['10 palitos de helado', '4 gomas elásticas', '1 tapa de botella', 'Cinta adhesiva', 'Pelotas de papel'],
+        pasos: [
+          'Apila 7 palitos y átalos con gomas en los extremos: ¡esa es la base!',
+          'Toma 2 palitos y únelos en un extremo con una goma: ¡ese es el brazo!',
+          'Inserta el brazo en la base y ata con goma en el medio.',
+          'Pega la tapa de botella en la punta del brazo (será la cucharita).',
+          'Coloca una pelota de papel en la cucharita.',
+          'Estira el brazo hacia atrás y ¡SUELTA! Mide qué tan lejos llega.'
+        ],
+        mision: 'Tu catapulta debe lanzar una pelota de papel al menos 2 metros. ¡Participa en el torneo de la clase! ¿Quién lanza más lejos?',
+        requiereActivacion: true
+      },
+      evaluacion: { bancoPreguntasId: 'rob-bas03-trimestre-3-tema5', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
+    },
+
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 3 - PROYECTO 6
+    // ═══════════════════════════════════════════════════════
+    {
+      id: 'rob-bas03-t3-p6',
+      titulo: 'Robot vibrador (Bristlebot) con motor de juguete viejo',
+      trimestre: 3,
+      unidad: 3,
+      codigoCurricular: 'R.3.3.2',
+      tiempoMin: 45,
+      presupuestoEstimado: '$5 (motor reciclado + materiales)',
+      objetivo: 'Construir un robot vibrador usando un motor DC reciclado de un juguete viejo, comprendiendo cómo la vibración genera movimiento.',
+
+      introduccion: `¿Tienes un juguete viejo que ya no funciona? ¡No lo botes! Adentro tiene un motor pequeño que podemos reutilizar. Hoy construirás un "Bristlebot": un robot que se mueve vibrando, usando un motor reciclado y un cepillo de dientes.`,
+      sabiasQue: {
+        titulo: '¿Sabías que...?',
+        contenido: 'Los teléfonos celulares vibran gracias a un motorcito muy parecido al que usaremos. Cuando te llega un mensaje, ese motorcito gira y hace vibrar todo el teléfono.'
+      },
+      paraQueSirve: `• Aprender a reciclar motores de juguetes viejos.
+• Entender cómo la vibración genera movimiento.
+• Construir un robot autónomo (se mueve solo).`
+      ,
+      desarrollo: {
+        subtemas: [
+          {
+            titulo: '6.1 ¿Qué es un Motor DC?',
+            contenido: `<p>Un motor DC (de corriente directa) convierte electricidad en movimiento:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Entrada:</strong> Electricidad (de una pila).</li>
+                <li><strong>Salida:</strong> Movimiento de rotación (gira).</li>
+                <li><strong>Ejemplos:</strong> Ventiladores, juguetes, licuadoras.</li>
+              </ul>
+              <p>En nuestro proyecto, el motor tendrá un peso desbalanceado que lo hará VIBRAR en vez de girar suavemente.</p>`
+          },
+          {
+            titulo: '6.2 La Vibración como Movimiento',
+            contenido: `<p>Cuando algo vibra rápidamente:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Ejemplo 1:</strong> Si pones un celular vibrando en la mesa, se mueve solo.</li>
+                <li><strong>Ejemplo 2:</strong> Las cerdas del cepillo de dientes actúan como "patas" que empujan.</li>
+                <li><strong>En nuestro robot:</strong> La vibración + cerdas inclinadas = movimiento hacia adelante.</li>
+              </ul>`
+          },
+          {
+            titulo: '6.3 Cómo Reciclar un Motor',
+            contenido: `<p>Pasos para sacar un motor de un juguete viejo:</p>
+              <ol style="padding-left: 1.5rem;">
+                <li>Abre el juguete con destornillador (con ayuda de un adulto).</li>
+                <li>Identifica el motorcito (cilindro pequeño con 2 cables).</li>
+                <li>Corta los cables dejando 5 cm de largo.</li>
+                <li>Prueba con una pila: si gira, ¡funciona!</li>
+              </ol>`
+          }
+        ]
+      },
+      caracteristicas: [
+        { titulo: 'Autónomo', explicacion: 'Se mueve solo cuando enciendes el motor.' },
+        { titulo: 'Vibrador', explicacion: 'Se mueve vibrando, no con ruedas.' },
+        { titulo: 'Reciclado', explicacion: 'Usa motor de juguete viejo.' },
+        { titulo: 'Simple', explicacion: 'Pocas piezas, fácil de armar.' },
+        { titulo: 'Divertido', explicacion: '¡Se mueve solo y hace ruido!' }
+      ],
+      ventajasDesventajas: {
+        ventajas: [
+          { titulo: 'Económico', explicacion: 'Reutilizas motor de juguete viejo.' },
+          { titulo: 'Autónomo', explicacion: 'Se mueve solo con la pila.' },
+          { titulo: 'Ecológico', explicacion: 'Reciclas en vez de botar.' },
+          { titulo: 'Educativo', explicacion: 'Enseña sobre motores y vibración.' }
+        ],
+        desventajas: [
+          { titulo: 'No se puede controlar', explicacion: 'Va en la dirección que quiera.' },
+          { titulo: 'Ruidoso', explicacion: 'El motor hace vibración sonora.' },
+          { titulo: 'Pilas se agotan', explicacion: 'Necesitas cambiar las pilas.' },
+          { titulo: 'Frágil', explicacion: 'Las cerdas se pueden doblar.' }
+        ]
+      },
+      cuadroComparativo: {
+        titulo: 'Mi Bristlebot vs Robot con Ruedas',
+        columnas: ['Característica', 'Bristlebot (vibración)', 'Robot con Ruedas'],
+        filas: [
+          ['Movimiento', 'Vibración', 'Ruedas girando'],
+          ['Control de dirección', 'No tiene (aleatorio)', 'Sí (con volante)'],
+          ['Terreno', 'Solo superficies lisas', 'Varios terrenos'],
+          ['Complejidad', 'Muy simple', 'Más complejo'],
+          ['Costo', '$5', '$15-20']
+        ]
+      },
+      videos: [
+        { titulo: 'Cómo Hacer un Bristlebot', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '04:30' },
+        { titulo: 'Motores DC Explicados', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '05:15' },
+        { titulo: 'Reciclaje de Juguetes Electrónicos', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '06:40' }
+      ],
+
+      materiales: [
+        '1 motor DC pequeño (reciclado de juguete viejo)',
+        '1 cepillo de dientes viejo (las cerdas serán las "patas")',
+        '1 pila de botón CR2032 o 2 pilas AA con portapilas',
+        'Cinta adhesiva de doble cara',
+        'Cables delgados (puedes sacar del mismo juguete)',
+        '1 peso pequeño (tuerca o moneda) para desbalancear el motor',
+        'Tijeras (uso del docente)',
+        'Opcional: ojos móviles, marcadores para decorar',
+        'Cinta aislante negra'
+      ],
+      diseno: 'assets/img/robotica/bas-03/p6-bristlebot-motor.png',
+      vistaDocente: {
+        preparacion: [
+          '🎮 RECOLECCIÓN DE MOTORES: Pedir con 2 semanas de anticipación que traigan juguetes electrónicos viejos que ya no funcionen (carros, robots, muñecas con sonido).',
+          '🪥 CEPILLOS: Pedir que traigan cepillos de dientes viejos (los que ya no usan). Tener 5 de repuesto.',
+          '🔋 PILAS: Comprar pilas de botón CR2032 (son las más seguras para niños) o portapilas AA. Tener 10 de repuesto.',
+          '⚖️ PESOS: Conseguir tuercas pequeñas o monedas de 1 centavo para desbalancear el motor.',
+          '🔧 HERRAMIENTAS: Tener destornilladores pequeños para abrir juguetes. Solo el docente los usa.',
+          '⚠️ SEGURIDAD: Supervisar el manejo de motores y cables. No dejar que los niños toquen los cables pelados con la pila conectada (puede calentar).'
+        ],
+        pasos: [
+          '⏱️ 5 min · MOTIVACIÓN: Muestra un Bristlebot ya armado funcionando. Vibra y se mueve solo por la mesa. Pregunta: "¿Cómo creen que se mueve sin ruedas?"',
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra cómo la vibración + cerdas inclinadas = movimiento. Muestra un motor de juguete viejo. "Este motorcito hacía girar las ruedas, ahora lo usaremos para vibrar".',
+          '⏱️ 10 min · PASO 1 - RECICLAR MOTOR: Con ayuda del docente, abrir 1 juguete viejo por grupo. Identificar el motor (cilindro plateado con 2 cables). Cortar cables dejando 5 cm. Probar con pila: debe girar.',
+          '⏱️ 10 min · PASO 2 - PREPARAR CEPILLO: Cortar el mango del cepillo dejando solo la cabeza con cerdas (3 cm). Las cerdas deben estar inclinadas hacia un lado (si están rectas, doblarlas con cuidado).',
+          '⏱️ 10 min · PASO 3 - ARMAR ROBOT: Pegar el motor encima del cepillo con cinta doble cara. Agregar el peso (tuerca) en el eje del motor para desbalancear. Conectar cables a la pila. ¡Debe vibrar!',
+          '⏱️ 5 min · PRUEBA Y CARRERA: Colocar el Bristlebot en la mesa. Encender (conectar cables a pila). ¡Se mueve solo! Competencia: ¿cuál robot llega más lejos en 10 segundos?'
+        ],
+        erroresComunes: [
+          '❌ Motor no gira: Puede estar dañado. Solución: probar con otra pila. Si no funciona, usar otro motor.',
+          '❌ Robot no se mueve: Las cerdas están muy rectas. Solución: doblarlas ligeramente hacia un lado.',
+          '❌ Robot gira en círculos: El peso está mal puesto. Solución: centrar la tuerca en el eje del motor.',
+          '❌ Cables se sueltan: La cinta no sostiene bien. Solución: usar cinta aislante en vez de cinta adhesiva normal.',
+          '❌ Pila se agota rápido: Los Bristlebots consumen mucha energía. Solución: tener pilas de repuesto.',
+          '❌ Robot muy pesado: No vibra bien. Solución: usar cepillo de cerdas suaves, no duras.',
+          '❌ Motor se calienta: Normal después de 1 minuto. Solución: apagar y dejar enfriar 30 segundos.'
+        ],
+        evaluacion: 'Rúbrica (5 puntos): El robot vibra y se mueve solo (2 pts), llega al menos 30 cm en 10 segundos (2 pts), el estudiante explica cómo funciona la vibración (1 pt). Bono: +1 pt si gana la carrera.'
+      },
+      vistaEstudiante: {
+        tema: 'Robot vibrador (Bristlebot): reciclo un motor y creo un robot que se mueve solo.',
+        diseno: 'assets/img/robotica/bas-03/p6-bristlebot-motor.png',
+        materiales: ['Motor de juguete viejo', 'Cepillo de dientes', 'Pila de botón', 'Cinta doble cara', 'Tuerca pequeña'],
+        pasos: [
+          'Con ayuda del profe, saca el motor de un juguete viejo.',
+          'Corta el mango del cepillo dejando solo las cerdas.',
+          'Pega el motor encima del cepillo con cinta doble cara.',
+          'Agrega una tuerca pequeña en el eje del motor (para que vibre).',
+          'Conecta los cables del motor a la pila.',
+          '¡Observa cómo tu robot se mueve solo vibrando!'
+        ],
+        mision: 'Tu Bristlebot debe moverse al menos 50 cm sin ayuda. ¡Participa en la carrera de robots! ¿Cuál llega más lejos en 10 segundos?',
         requiereActivacion: true
       },
       evaluacion: { bancoPreguntasId: 'rob-bas03-trimestre-3-tema6', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
@@ -792,5 +909,5 @@ export const robotica_bas_03 = {
   ]
 };
 
-// Exponer globalmente para compatibilidad
+// Exponer globalmente
 if (typeof window !== 'undefined') window.ROBOTICA_BAS_03 = robotica_bas_03;

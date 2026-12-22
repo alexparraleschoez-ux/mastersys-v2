@@ -1,9 +1,9 @@
 ﻿export const banco = {
   preguntas: [
-    { pregunta: "¿Cuáles son las 3 partes fundamentales de un robot?", opciones: ["Ruedas, motor y batería", "Sensor, procesador y actuador", "Ojos, nariz y boca", "Cable, enchufe y foco"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué parte del robot funciona como los ojos y oídos?", opciones: ["El motor", "El sensor", "La batería", "El cable"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué es el 'cerebro' del robot?", opciones: ["El procesador", "La rueda", "El cable", "La pila"], respuestaCorrecta: 0 },
-    { pregunta: "¿Qué hace un actuador?", opciones: ["Piensa", "Siente", "Se mueve o actúa", "Guarda datos"], respuestaCorrecta: 2 },
-    { pregunta: "¿Cuál de estos es un ejemplo de robot?", opciones: ["Una laptop", "Una aspiradora robot", "Un cuaderno", "Una silla"], respuestaCorrecta: 1 }
+    { pregunta: "¿Cuáles son las 3 partes básicas de un robot?", opciones: ["Ojos, nariz y boca", "Cuerpo, ruedas y cerebro", "Manos, pies y cabeza", "Alas, cola y pico"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué material usamos para el cuerpo del robot?", opciones: ["Metal", "Cartón reciclado", "Plástico", "Madera"], respuestaCorrecta: 1 },
+    { pregunta: "¿Por qué las ruedas son redondas?", opciones: ["Porque se ven bonitas", "Para que puedan rodar fácilmente", "Porque son más baratas", "No hay razón"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué usamos como ejes para las ruedas?", opciones: ["Cables", "Palitos de brocheta", "Hilos", "Gomas"], respuestaCorrecta: 1 },
+    { pregunta: "¿Quién es el 'cerebro' que controla tu robot de cartón?", opciones: ["Una computadora", "Tú (el estudiante)", "Un chip", "Una pila"], respuestaCorrecta: 1 }
   ]
 };

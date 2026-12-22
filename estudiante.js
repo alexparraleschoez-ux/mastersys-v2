@@ -245,34 +245,34 @@ const SIMULADORES_DISPONIBLES = [
         url: 'simuladores/robotica/wokwi.html'
     },
         // ============================================================
-    // 🧩 SIMULADORES ESPECÍFICOS PARA 3RO EGB (bas-03)
+    // 🎮 SIMULADORES ESPECÍFICOS PARA 3RO EGB (bas-03)
     // ============================================================
     {
-      id: 'rob-scratch-basico',
+      id: 'rob-carrera-globo',
       modulo: 'robotica',
       moduloNombre: 'Robótica',
-      niveles: ['bas-03', 'bas-04', 'bas-05'],
+      niveles: ['bas-03'],
       trimestre: 2,
-      titulo: 'Scratch Básico',
-      descripcion: 'Programa con bloques de colores. ¡Haz que el robot llegue a la meta!',
-      icono: '🧩',
-      color: 'linear-gradient(135deg, #f59e0b, #ef4444)',
+      titulo: 'Carrera de Carros con Globo',
+      descripcion: 'Infla un globo y lanza tu carro. ¡Aprende sobre acción y reacción!',
+      icono: '🎈',
+      color: 'linear-gradient(135deg, #ef4444, #f59e0b)',
       tipo: 'interactivo',
-      url: 'simuladores/robotica/scratch-basico.html'
+      url: 'simuladores/robotica/carrera-globo.html'
     },
     {
-      id: 'rob-circuitos-basicos',
+      id: 'rob-catapulta-virtual',
       modulo: 'robotica',
       moduloNombre: 'Robótica',
-      niveles: ['bas-03', 'bas-04', 'bas-05'],
-      trimestre: 1,
-      titulo: 'Circuitos con Sensor de Luz',
-      descripcion: 'Conecta pila, sensor LDR y LED. ¡Observa cómo funciona!',
-      icono: '⚡',
-      color: 'linear-gradient(135deg, #10b981, #06b6d4)',
+      niveles: ['bas-03'],
+      trimestre: 3,
+      titulo: 'Catapulta Virtual',
+      descripcion: 'Ajusta ángulo y fuerza para lanzar pelotas al objetivo. ¡Aprende sobre energía!',
+      icono: '🎯',
+      color: 'linear-gradient(135deg, #f59e0b, #ef4444)',
       tipo: 'interactivo',
-      url: 'simuladores/robotica/circuitos-basicos.html'
-    },
+      url: 'simuladores/robotica/catapulta-virtual.html'
+    }
         // ============================================================
     // 🎮 SIMULADORES ESPECÍFICOS PARA 4TO EGB (bas-04)
     // ============================================================
@@ -446,6 +446,35 @@ const SIMULADORES_DISPONIBLES = [
       color: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
       tipo: 'interactivo',
       url: 'simuladores/robotica/smart-city.html'
+    },
+        // ============================================================
+    // 🎮 SIMULADORES ESPECÍFICOS PARA 10MO EGB (bas-10)
+    // ============================================================
+    {
+      id: 'rob-protesis-bionica',
+      modulo: 'robotica',
+      moduloNombre: 'Robótica',
+      niveles: ['bas-10'],
+      trimestre: 1,
+      titulo: 'Diseñador de Prótesis Biónica',
+      descripcion: 'Diseña una mano robótica con sensores EMG. ¡Controla los dedos con señales musculares!',
+      icono: '🦾',
+      color: 'linear-gradient(135deg, #10b981, #06b6d4)',
+      tipo: 'interactivo',
+      url: 'simuladores/robotica/protesis-bionica.html'
+    },
+    {
+      id: 'rob-enjambre',
+      modulo: 'robotica',
+      moduloNombre: 'Robótica',
+      niveles: ['bas-10'],
+      trimestre: 2,
+      titulo: 'Simulador de Enjambre de Drones',
+      descripcion: 'Programa 10 drones cooperando para búsqueda y rescate. ¡Encuentra a los sobrevivientes!',
+      icono: '🐝',
+      color: 'linear-gradient(135deg, #f59e0b, #ef4444)',
+      tipo: 'interactivo',
+      url: 'simuladores/robotica/enjambre-drones.html'
     }
 ];
 

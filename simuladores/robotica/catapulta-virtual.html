@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catapulta Virtual - Energía Potencial y Cinética</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Comic Sans MS', cursive, sans-serif; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: #1e293b; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #fbbf24; }
+  header h1 { color: #fbbf24; font-size: 1.5rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 1rem; }
+  main { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .card h3 { color: #1e293b; margin-bottom: 1rem; font-size: 1.2rem; }
+  .canvas-container { background: linear-gradient(180deg, #87ceeb 0%, #e0f6ff 70%, #4ade80 70%, #22c55e 100%); border-radius: 12px; height: 500px; position: relative; overflow: hidden; border: 3px solid #334155; }
+  canvas { width: 100%; height: 100%; display: block; }
+  .controles { display: flex; flex-direction: column; gap: 1rem; }
+  .slider-group { background: #f1f5f9; padding: 1rem; border-radius: 10px; }
+  .slider-group label { display: block; font-weight: 700; margin-bottom: 0.5rem; color: #1e293b; }
+  .slider-group input[type=range] { width: 100%; accent-color: #f59e0b; height: 10px; cursor: pointer; }
+  .slider-group .valor { color: #f59e0b; font-weight: 700; font-size: 1.1rem; }
+  .btn { padding: 1rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 1.1rem; transition: all 0.2s; color: white; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+  .btn-lanzar { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .btn-reset { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  .info-box { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #cbd5e1; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row b { color: #f59e0b; font-family: monospace; font-size: 1.1rem; }
+  .mensaje { background: #10b981; color: white; padding: 1rem; border-radius: 10px; text-align: center; font-weight: 700; font-size: 1.1rem; margin-top: 1rem; display: none; }
+  .mensaje.activo { display: block; animation: bounce 0.5s; }
+  .mensaje.fallo { background: #ef4444; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .instrucciones { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.95rem; line-height: 1.6; color: #92400e; }
+  .instrucciones strong { color: #78350f; }
+  .puntaje { background: #10b981; color: white; padding: 0.8rem; border-radius: 10px; text-align: center; font-weight: 700; font-size: 1.2rem; margin-top: 1rem; }
+  .objetivo { position: absolute; width: 60px; height: 60px; background: #ef4444; border-radius: 50%; border: 4px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎯 Catapulta Virtual - Energía Potencial y Cinética</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>🏹 Zona de Lanzamiento</h3>
+      <div class="canvas-container" id="canvasContainer">
+        <canvas id="canvas"></canvas>
+        <div class="objetivo" id="objetivo" style="left: 600px; top: 200px;">🎯</div>
+      </div>
+      <div class="puntaje" id="puntaje">Puntaje: 0 | Intentos: 0</div>
+    </div>
+
+    <div class="card">
+      <h3>🎮 Controles de la Catapulta</h3>
+      <div class="controles">
+        <div class="slider-group">
+          <label>📐 Ángulo de lanzamiento: <span class="valor" id="valAngulo">45°</span></label>
+          <input type="range" id="sliderAngulo" min="10" max="80" value="45" oninput="actualizarAngulo()">
+        </div>
+        <div class="slider-group">
+          <label>💪 Fuerza de la goma: <span class="valor" id="valFuerza">50%</span></label>
+          <input type="range" id="sliderFuerza" min="10" max="100" value="50" oninput="actualizarFuerza()">
+        </div>
+      </div>
+
+      <button class="btn btn-lanzar" id="btnLanzar" onclick="lanzarPelota()">🚀 ¡Lanzar Pelota!</button>
+      <button class="btn btn-reset" onclick="resetearJuego()">🔄 Nuevo Juego</button>
+
+      <div class="info-box">
+        <div class="info-row"><span>Ángulo actual:</span><b id="infoAngulo">45°</b></div>
+        <div class="info-row"><span>Fuerza:</span><b id="infoFuerza">50%</b></div>
+        <div class="info-row"><span>Energía potencial:</span><b id="infoEnergia">0 J</b></div>
+      </div>
+
+      <div class="mensaje" id="mensaje"></div>
+
+      <div class="instrucciones">
+        <strong>📋 Cómo jugar:</strong><br>
+        1. Ajusta el ángulo de la catapulta (10° a 80°).<br>
+        2. Ajusta la fuerza de la goma elástica (10% a 100%).<br>
+        3. Presiona "¡Lanzar Pelota!" para disparar.<br>
+        4. ¡Intenta darle al objetivo rojo! 🎯<br><br>
+        <strong>🔬 ¿Qué aprendes?</strong> La goma estirada guarda <strong>energía potencial</strong>. Al soltarla, se convierte en <strong>energía cinética</strong> (movimiento) que lanza la pelota. ¡Más fuerza = más lejos!
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  let angulo = 45;
+  let fuerza = 50;
+  let puntaje = 0;
+  let intentos = 0;
+  let pelota = null;
+  let animFrame;
+  const objetivo = { x: 600, y: 200, radio: 30 };
+
+  function resizeCanvas() {
+    const container = document.getElementById('canvasContainer');
+    canvas.width = container.offsetWidth - 32;
+    canvas.height = container.offsetHeight - 32;
+    dibujar();
+  }
+  window.addEventListener('resize', resizeCanvas);
+
+  function actualizarAngulo() {
+    angulo = parseInt(document.getElementById('sliderAngulo').value);
+    document.getElementById('valAngulo').textContent = angulo + '°';
+    document.getElementById('infoAngulo').textContent = angulo + '°';
+    dibujar();
+  }
+
+  function actualizarFuerza() {
+    fuerza = parseInt(document.getElementById('sliderFuerza').value);
+    document.getElementById('valFuerza').textContent = fuerza + '%';
+    document.getElementById('infoFuerza').textContent = fuerza + '%';
+    const energia = (fuerza / 100) * 100;
+    document.getElementById('infoEnergia').textContent = energia.toFixed(0) + ' J';
+    dibujar();
+  }
+
+  function lanzarPelota() {
+    if (pelota) return;
+    
+    intentos++;
+    const velocidad = (fuerza / 100) * 15;
+    const rad = angulo * Math.PI / 180;
+    
+    pelota = {
+      x: 100,
+      y: canvas.height - 100,
+      vx: Math.cos(rad) * velocidad,
+      vy: -Math.sin(rad) * velocidad,
+      radio: 10
+    };
+    
+    document.getElementById('btnLanzar').disabled = true;
+    animarPelota();
+  }
+
+  function animarPelota() {
+    if (!pelota) return;
+    
+    pelota.x += pelota.vx;
+    pelota.y += pelota.vy;
+    pelota.vy += 0.3; // Gravedad
+    
+    dibujar();
+    
+    // Verificar colisión con objetivo
+    const dist = Math.sqrt(Math.pow(pelota.x - objetivo.x, 2) + Math.pow(pelota.y - objetivo.y, 2));
+    if (dist < objetivo.radio + pelota.radio) {
+      puntaje++;
+      mostrarMensaje('🎉 ¡LE DISTE AL OBJETIVO! +1 punto', 'exito');
+      pelota = null;
+      document.getElementById('btnLanzar').disabled = false;
+      actualizarPuntaje();
+      moverObjetivo();
+      return;
+    }
+    
+    // Verificar si salió del canvas o tocó el suelo
+    if (pelota.x > canvas.width || pelota.y > canvas.height - 50) {
+      mostrarMensaje('❌ ¡Fallaste! Intenta de nuevo', 'fallo');
+      pelota = null;
+      document.getElementById('btnLanzar').disabled = false;
+      actualizarPuntaje();
+      return;
+    }
+    
+    animFrame = requestAnimationFrame(animarPelota);
+  }
+
+  function mostrarMensaje(texto, tipo) {
+    const msg = document.getElementById('mensaje');
+    msg.textContent = texto;
+    msg.className = 'mensaje activo ' + (tipo === 'fallo' ? 'fallo' : '');
+    setTimeout(() => msg.classList.remove('activo'), 2000);
+  }
+
+  function actualizarPuntaje() {
+    document.getElementById('puntaje').textContent = `Puntaje: ${puntaje} | Intentos: ${intentos}`;
+  }
+
+  function moverObjetivo() {
+    const obj = document.getElementById('objetivo');
+    const newX = 400 + Math.random() * 300;
+    const newY = 150 + Math.random() * 200;
+    obj.style.left = newX + 'px';
+    obj.style.top = newY + 'px';
+    objetivo.x = newX;
+    objetivo.y = newY;
+  }
+
+  function resetearJuego() {
+    cancelAnimationFrame(animFrame);
+    pelota = null;
+    puntaje = 0;
+    intentos = 0;
+    document.getElementById('btnLanzar').disabled = false;
+    document.getElementById('mensaje').classList.remove('activo');
+    actualizarPuntaje();
+    moverObjetivo();
+    dibujar();
+  }
+
+  function dibujar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    // Suelo
+    ctx.fillStyle = '#4ade80';
+    ctx.fillRect(0, canvas.height - 50, canvas.width, 50);
+    
+    // Catapulta (base)
+    ctx.fillStyle = '#8b5cf6';
+    ctx.fillRect(80, canvas.height - 120, 40, 70);
+    
+    // Brazo de catapulta
+    const rad = angulo * Math.PI / 180;
+    const brazoLen = 60;
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 8;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(100, canvas.height - 100);
+    ctx.lineTo(100 + Math.cos(rad) * brazoLen, canvas.height - 100 - Math.sin(rad) * brazoLen);
+    ctx.stroke();
+    
+    // Goma elástica
+    ctx.strokeStyle = '#ef4444';
+    ctx.lineWidth = 4;
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath();
+    ctx.moveTo(100, canvas.height - 100);
+    ctx.lineTo(100 + Math.cos(rad) * brazoLen * 0.5, canvas.height - 100 - Math.sin(rad) * brazoLen * 0.5);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    
+    // Pelota (si existe)
+    if (pelota) {
+      ctx.fillStyle = '#3b82f6';
+      ctx.beginPath();
+      ctx.arc(pelota.x, pelota.y, pelota.radio, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#1e40af';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+    
+    // Texto de ángulo
+    ctx.fillStyle = '#1e293b';
+    ctx.font = 'bold 16px Arial';
+    ctx.fillText(`Ángulo: ${angulo}°`, 20, 30);
+    ctx.fillText(`Fuerza: ${fuerza}%`, 20, 55);
+  }
+
+  resizeCanvas();
+  actualizarFuerza();
+</script>
+</body>
+</html>
