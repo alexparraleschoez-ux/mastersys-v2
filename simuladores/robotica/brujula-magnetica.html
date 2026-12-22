@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Brújula Magnética</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Comic Sans MS', cursive, sans-serif; background: linear-gradient(135deg, #a7f3d0 0%, #6ee7b7 100%); min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: #1e293b; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #10b981; }
+  header h1 { color: #6ee7b7; font-size: 1.4rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 1rem; }
+  main { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+  .card h3 { color: #1e293b; margin-bottom: 1rem; font-size: 1.2rem; }
+  .brujula-area { background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border: 3px solid #3b82f6; border-radius: 12px; padding: 2rem; min-height: 400px; position: relative; display: flex; align-items: center; justify-content: center; }
+  .brujula { width: 250px; height: 250px; border-radius: 50%; background: white; border: 8px solid #1e293b; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .brujula::before { content: 'N'; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); font-weight: 900; color: #ef4444; font-size: 1.5rem; }
+  .brujula::after { content: 'S'; position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); font-weight: 900; color: #3b82f6; font-size: 1.5rem; }
+  .aguja { position: absolute; top: 50%; left: 50%; width: 200px; height: 8px; transform-origin: center; transition: transform 1s ease; }
+  .aguja::before { content: ''; position: absolute; left: 0; top: 0; width: 100px; height: 8px; background: #ef4444; clip-path: polygon(0 50%, 100% 0, 100% 100%); }
+  .aguja::after { content: ''; position: absolute; right: 0; top: 0; width: 100px; height: 8px; background: #3b82f6; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .aguja.centro::before { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; background: #1e293b; border-radius: 50%; }
+  .controles { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+  .btn { padding: 1rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 1.1rem; color: white; transition: all 0.2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+  .btn-imantar { background: linear-gradient(135deg, #10b981, #059669); }
+  .btn-rotar { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .btn-reset { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .info-box { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #cbd5e1; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row b { color: #10b981; font-family: monospace; font-size: 1.1rem; }
+  .slider-group { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .slider-group label { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 700; }
+  .slider-group input[type=range] { width: 100%; accent-color: #10b981; }
+  .instrucciones { background: #d1fae5; border-left: 4px solid #10b981; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.9rem; line-height: 1.6; color: #065f46; }
+  .instrucciones strong { color: #064e3b; }
+  .imantometro { width: 100%; height: 20px; background: #e2e8f0; border-radius: 10px; overflow: hidden; margin-top: 0.5rem; }
+  .imantometro-fill { height: 100%; background: linear-gradient(90deg, #10b981, #059669); width: 0%; transition: width 0.5s; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🧭 Simulador de Brújula Magnética</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>🧭 Tu Brújula</h3>
+      <div class="brujula-area">
+        <div class="brujula">
+          <div class="aguja centro" id="aguja"></div>
+        </div>
+      </div>
+      <div class="controles">
+        <button class="btn btn-imantar" onclick="imantarAguja()">🧲 Imantar Aguja (50 frotadas)</button>
+        <button class="btn btn-rotar" onclick="rotarBrújula()">🔄 Rotar la Brújula</button>
+        <button class="btn btn-reset" onclick="resetear()">🔄 Resetear</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📊 Mediciones</h3>
+      <div class="info-box">
+        <div class="info-row"><span>Nivel de imantación:</span><b id="infoImantacion">0%</b></div>
+        <div class="imantometro"><div class="imantometro-fill" id="imantometroFill"></div></div>
+        <div class="info-row"><span>Dirección de la aguja:</span><b id="infoDireccion">Norte</b></div>
+        <div class="info-row"><span>Ángulo:</span><b id="infoAngulo">0°</b></div>
+        <div class="info-row"><span>Estado:</span><b id="infoEstado">Sin imantar</b></div>
+      </div>
+
+      <div class="slider-group">
+        <label><span>🧲 Fuerza del imán externo:</span><span id="valIman">0%</span></label>
+        <input type="range" id="sliderIman" min="0" max="100" value="0" oninput="actualizarIman()">
+      </div>
+
+      <div class="slider-group">
+        <label><span>🌍 Inclinación del campo terrestre:</span><span id="valInclinacion">0°</span></label>
+        <input type="range" id="sliderInclinacion" min="-30" max="30" value="0" oninput="actualizarInclinacion()">
+      </div>
+
+      <div class="instrucciones">
+        <strong>📋 Cómo usar:</strong><br>
+        1. Presiona "Imantar Aguja" para simular frotar 50 veces con el imán.<br>
+        2. Observa cómo la aguja apunta al norte.<br>
+        3. Rota la brújula y mira cómo la aguja siempre vuelve al norte.<br>
+        4. Usa el slider de "Fuerza del imán externo" para ver interferencias.<br><br>
+        <strong>🔬 Aprende:</strong> La aguja imantada se alinea con el campo magnético terrestre, que va de sur a norte.
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  let imantacion = 0;
+  let anguloAguja = 0;
+  let anguloBrújula = 0;
+  let fuerzaImanExterno = 0;
+  let inclinacion = 0;
+
+  function imantarAguja() {
+    imantacion = Math.min(imantacion + 20, 100);
+    actualizarVista();
+    if (imantacion >= 50) {
+      anguloAguja = 0; // Apunta al norte
+      actualizarVista();
+    }
+  }
+
+  function rotarBrújula() {
+    anguloBrújula += 45;
+    if (anguloBrújula >= 360) anguloBrújula = 0;
+    actualizarVista();
+  }
+
+  function actualizarIman() {
+    fuerzaImanExterno = parseInt(document.getElementById('sliderIman').value);
+    document.getElementById('valIman').textContent = fuerzaImanExterno + '%';
+    actualizarVista();
+  }
+
+  function actualizarInclinacion() {
+    inclinacion = parseInt(document.getElementById('sliderInclinacion').value);
+    document.getElementById('valInclinacion').textContent = inclinacion + '°';
+    actualizarVista();
+  }
+
+  function actualizarVista() {
+    const aguja = document.getElementById('aguja');
+    const infoImantacion = document.getElementById('infoImantacion');
+    const infoDireccion = document.getElementById('infoDireccion');
+    const infoAngulo = document.getElementById('infoAngulo');
+    const infoEstado = document.getElementById('infoEstado');
+    const imantometroFill = document.getElementById('imantometroFill');
+
+    imantometroFill.style.width = imantacion + '%';
+    infoImantacion.textContent = imantacion + '%';
+
+    let anguloFinal = anguloBrújula + inclinacion;
+    if (imantacion >= 50) {
+      // La aguja tiende al norte (0°) pero es afectada por el imán externo
+      const desvioIman = (fuerzaImanExterno / 100) * 90;
+      anguloFinal = anguloBrújula + inclinacion + desvioIman;
+    }
+
+    aguja.style.transform = `translate(-50%, -50%) rotate(${anguloFinal}deg)`;
+    infoAngulo.textContent = Math.round(anguloFinal % 360) + '°';
+
+    const direcciones = ['Norte', 'Noreste', 'Este', 'Sureste', 'Sur', 'Suroeste', 'Oeste', 'Noroeste'];
+    const idx = Math.round(((anguloFinal % 360) / 45)) % 8;
+    infoDireccion.textContent = direcciones[idx];
+
+    if (imantacion === 0) infoEstado.textContent = 'Sin imantar';
+    else if (imantacion < 50) infoEstado.textContent = 'Imantación débil';
+    else if (fuerzaImanExterno > 50) infoEstado.textContent = '⚠️ Interferencia magnética';
+    else infoEstado.textContent = '✅ Apuntando al norte';
+  }
+
+  function resetear() {
+    imantacion = 0;
+    anguloAguja = 0;
+    anguloBrújula = 0;
+    fuerzaImanExterno = 0;
+    inclinacion = 0;
+    document.getElementById('sliderIman').value = 0;
+    document.getElementById('sliderInclinacion').value = 0;
+    document.getElementById('valIman').textContent = '0%';
+    document.getElementById('valInclinacion').textContent = '0°';
+    actualizarVista();
+  }
+
+  actualizarVista();
+</script>
+</body>
+</html>

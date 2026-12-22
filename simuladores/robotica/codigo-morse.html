@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Código Morse</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Comic Sans MS', cursive, sans-serif; background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: #1e293b; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #f59e0b; }
+  header h1 { color: #fbbf24; font-size: 1.4rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 1rem; }
+  main { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+  .card h3 { color: #1e293b; margin-bottom: 1rem; font-size: 1.2rem; }
+  .input-mensaje { width: 100%; padding: 1rem; border: 3px solid #e2e8f0; border-radius: 12px; font-size: 1.2rem; font-family: monospace; text-transform: uppercase; margin-bottom: 1rem; }
+  .input-mensaje:focus { outline: none; border-color: #f59e0b; }
+  .btn { padding: 1rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 1.1rem; color: white; transition: all 0.2s; margin-right: 0.5rem; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+  .btn-enviar { background: linear-gradient(135deg, #10b981, #059669); }
+  .btn-limpiar { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .btn-ejemplo { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .resultado-morse { background: #f8fafc; border: 3px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; min-height: 100px; font-family: monospace; font-size: 1.5rem; letter-spacing: 0.3rem; word-break: break-all; margin-top: 1rem; }
+  .tabla-morse { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; margin-top: 1rem; }
+  .letra-morse { background: #fef3c7; padding: 0.5rem; border-radius: 8px; text-align: center; font-family: monospace; font-size: 0.9rem; }
+  .letra-morse b { display: block; font-size: 1.2rem; color: #1e293b; }
+  .letra-morse span { color: #f59e0b; }
+  .buzzer { width: 100px; height: 100px; border-radius: 50%; background: #475569; margin: 2rem auto; display: flex; align-items: center; justify-content: center; font-size: 3rem; transition: all 0.1s; border: 5px solid #1e293b; }
+  .buzzer.sonando { background: #fbbf24; box-shadow: 0 0 30px #fbbf24; animation: vibrar 0.1s infinite; }
+  @keyframes vibrar { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(2px); } }
+  .instrucciones { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.9rem; line-height: 1.6; color: #92400e; }
+  .instrucciones strong { color: #78350f; }
+  .historial { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; max-height: 200px; overflow-y: auto; }
+  .historial-item { padding: 0.5rem; border-bottom: 1px solid #e2e8f0; font-family: monospace; }
+  .historial-item:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📡 Simulador de Código Morse</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>✉️ Envía un Mensaje</h3>
+      <input type="text" class="input-mensaje" id="inputMensaje" placeholder="Escribe tu mensaje..." maxlength="50">
+      <div>
+        <button class="btn btn-enviar" onclick="enviarMensaje()">📡 Enviar en Morse</button>
+        <button class="btn btn-limpiar" onclick="limpiar()">🗑️ Limpiar</button>
+        <button class="btn btn-ejemplo" onclick="cargarEjemplo()">💡 Ejemplo</button>
+      </div>
+      <div class="resultado-morse" id="resultadoMorse">Tu mensaje en Morse aparecerá aquí...</div>
+      <div class="buzzer" id="buzzer">🔔</div>
+    </div>
+
+    <div class="card">
+      <h3>📋 Tabla de Código Morse</h3>
+      <div class="tabla-morse" id="tablaMorse"></div>
+      <div class="instrucciones">
+        <strong>📋 Cómo usar:</strong><br>
+        1. Escribe un mensaje en el cuadro de texto.<br>
+        2. Presiona "Enviar en Morse" para traducirlo.<br>
+        3. Escucha el buzzer: punto = sonido corto, raya = sonido largo.<br>
+        4. Usa la tabla para descifrar mensajes.<br><br>
+        <strong>🔬 Aprende:</strong> El código Morse usa solo 2 señales (punto y raya) para representar todas las letras. ¡Es como el código binario de las computadoras (0 y 1)!
+      </div>
+      <h3 style="margin-top: 1.5rem;">📜 Historial</h3>
+      <div class="historial" id="historial">
+        <div class="historial-item">Aún no has enviado mensajes...</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const codigoMorse = {
+    'A': '.-', 'B': '-...', 'C': '-.-.', 'D': '-..', 'E': '.', 'F': '..-.',
+    'G': '--.', 'H': '....', 'I': '..', 'J': '.---', 'K': '-.-', 'L': '.-..',
+    'M': '--', 'N': '-.', 'O': '---', 'P': '.--.', 'Q': '--.-', 'R': '.-.',
+    'S': '...', 'T': '-', 'U': '..-', 'V': '...-', 'W': '.--', 'X': '-..-',
+    'Y': '-.--', 'Z': '--..', '0': '-----', '1': '.----', '2': '..---',
+    '3': '...--', '4': '....-', '5': '.....', '6': '-....', '7': '--...',
+    '8': '---..', '9': '----.', ' ': '/'
+  };
+
+  function inicializarTabla() {
+    const tabla = document.getElementById('tablaMorse');
+    const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'.split('');
+    tabla.innerHTML = letras.map(l => `
+      <div class="letra-morse">
+        <b>${l}</b>
+        <span>${codigoMorse[l]}</span>
+      </div>
+    `).join('');
+  }
+
+  function enviarMensaje() {
+    const mensaje = document.getElementById('inputMensaje').value.toUpperCase();
+    if (!mensaje) {
+      alert('Escribe un mensaje primero');
+      return;
+    }
+
+    let morse = '';
+    for (let char of mensaje) {
+      if (codigoMorse[char]) {
+        morse += codigoMorse[char] + ' ';
+      }
+    }
+
+    document.getElementById('resultadoMorse').textContent = morse;
+    agregarAlHistorial(mensaje, morse);
+    reproducirMorse(morse);
+  }
+
+  function reproducirMorse(morse) {
+    const buzzer = document.getElementById('buzzer');
+    let i = 0;
+    const unidad = 100; // ms
+
+    function tocar() {
+      if (i >= morse.length) {
+        buzzer.classList.remove('sonando');
+        return;
+      }
+
+      const char = morse[i];
+      if (char === '.') {
+        buzzer.classList.add('sonando');
+        setTimeout(() => {
+          buzzer.classList.remove('sonando');
+          i++;
+          setTimeout(tocar, unidad);
+        }, unidad);
+      } else if (char === '-') {
+        buzzer.classList.add('sonando');
+        setTimeout(() => {
+          buzzer.classList.remove('sonando');
+          i++;
+          setTimeout(tocar, unidad);
+        }, unidad * 3);
+      } else if (char === ' ') {
+        i++;
+        setTimeout(tocar, unidad);
+      } else if (char === '/') {
+        i++;
+        setTimeout(tocar, unidad * 3);
+      } else {
+        i++;
+        tocar();
+      }
+    }
+
+    tocar();
+  }
+
+  function agregarAlHistorial(texto, morse) {
+    const historial = document.getElementById('historial');
+    const item = document.createElement('div');
+    item.className = 'historial-item';
+    item.innerHTML = `<strong>${texto}</strong> → ${morse}`;
+    historial.insertBefore(item, historial.firstChild);
+  }
+
+  function limpiar() {
+    document.getElementById('inputMensaje').value = '';
+    document.getElementById('resultadoMorse').textContent = 'Tu mensaje en Morse aparecerá aquí...';
+    document.getElementById('buzzer').classList.remove('sonando');
+  }
+
+  function cargarEjemplo() {
+    const ejemplos = ['HOLA', 'SOS', 'AMOR', 'PAPA', 'MAMA'];
+    const ejemplo = ejemplos[Math.floor(Math.random() * ejemplos.length)];
+    document.getElementById('inputMensaje').value = ejemplo;
+    enviarMensaje();
+  }
+
+  document.getElementById('inputMensaje').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') enviarMensaje();
+  });
+
+  inicializarTabla();
+</script>
+</body>
+</html>

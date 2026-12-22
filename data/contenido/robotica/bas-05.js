@@ -1,8 +1,8 @@
 ﻿// ============================================================
-// 🤖 ROBÓTICA — 5to EGB (bas-05) — Formato MIXTO
-// Teoría académica + Proyecto práctico
-// 2 proyectos por trimestre (6 al año)
-// Edad: 10-11 años
+// 🤖 ROBÓTICA — 5to EGB (bas-05) — Formato MIXTO REALIZABLE
+// Proyectos únicos (no repetidos con 3ro ni 4to EGB)
+// Materiales reciclados - Presupuesto máximo $20
+// Edad: 10-11 años — Magnetismo, comunicación y energía
 // ============================================================
 
 export const robotica_bas_05 = {
@@ -11,187 +11,221 @@ export const robotica_bas_05 = {
   etiqueta: '5to EGB',
   proyectos: [
 
-    // ==================== TRIMESTRE 1 ====================
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 1 - PROYECTO 1
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas05-t1-p1',
-      titulo: 'Ley de Ohm y resistencias',
+      titulo: 'Brújula magnética casera',
       trimestre: 1,
       unidad: 1,
       codigoCurricular: 'R.5.1.1',
       tiempoMin: 45,
-      objetivo: 'Comprender la relación entre voltaje, corriente y resistencia, y aplicar la Ley de Ohm en circuitos simples.',
+      presupuestoEstimado: '$2 (100% reciclado)',
+      objetivo: 'Construir una brújula funcional usando una aguja imantada, comprendiendo el campo magnético terrestre y cómo los imanes orientan objetos metálicos.',
 
-      introduccion: `La electricidad funciona como el agua en una tubería: el voltaje es la presión, la corriente es el caudal y la resistencia es el estrechamiento. En 1827, Georg Simon Ohm descubrió la fórmula que relaciona estas tres magnitudes: V = I × R. Hoy la usarás para diseñar circuitos seguros.`,
+      introduccion: `Desde hace más de 2,000 años, los marineros usan brújulas para no perderse en el mar. Una brújula es simplemente una aguja imantada que siempre apunta al norte. Hoy construirás tu propia brújula con materiales que tienes en casa y descubrirás el poder invisible del magnetismo terrestre.`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'El cuerpo humano tiene una resistencia de aproximadamente 1,000 a 100,000 ohmios. Por eso una corriente de apenas 0.1 amperios puede ser mortal.'
+        contenido: 'Los chinos inventaron la brújula hace más de 2,000 años. Al principio la usaban para Feng Shui (adivinar el futuro), ¡no para navegar! Los árabes fueron los primeros en usarla para orientarse en el mar.'
       },
-      paraQueSirve: `• Calcular el valor de resistencia necesario para proteger un LED.
-• Entender por qué los cables se calientan.
-• Diseñar circuitos seguros y eficientes.`,
+      paraQueSirve: `• Entender cómo funciona el campo magnético de la Tierra.
+• Aprender a imantar objetos metálicos.
+• Orientarse en la naturaleza sin GPS.`,
       desarrollo: {
         subtemas: [
           {
-            titulo: '1.1 Las Tres Magnitudes Eléctricas',
-            contenido: `<p>Antes de la fórmula, entiende cada concepto:</p>
+            titulo: '1.1 ¿Qué es un Imán?',
+            contenido: `<p>Un imán es un objeto que <strong>atrae metales</strong> como hierro, níquel y cobalto:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Voltaje (V):</strong> La "presión" que empuja los electrones. Se mide en voltios (V). Ej: una pila AA = 1.5V.</li>
-                <li><strong>Corriente (I):</strong> La cantidad de electrones que fluyen por segundo. Se mide en amperios (A).</li>
-                <li><strong>Resistencia (R):</strong> La oposición al flujo. Se mide en ohmios (Ω). Ej: un LED tiene ~220Ω.</li>
+                <li><strong>Polos:</strong> Todo imán tiene polo Norte (N) y polo Sur (S).</li>
+                <li><strong>Atracción:</strong> Polos opuestos se atraen (N con S).</li>
+                <li><strong>Repulsión:</strong> Polos iguales se repelen (N con N, S con S).</li>
+                <li><strong>Campo magnético:</strong> Fuerza invisible que rodea al imán.</li>
               </ul>`
           },
           {
-            titulo: '1.2 La Fórmula de Ohm',
-            contenido: `<p><strong>V = I × R</strong> (Voltaje = Corriente × Resistencia)</p>
-              <p>De esta fórmula puedes despejar cualquiera:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>I = V ÷ R</strong> (para calcular corriente)</li>
-                <li><strong>R = V ÷ I</strong> (para calcular resistencia)</li>
-              </ul>
-              <p><strong>Ejemplo:</strong> Si tienes una pila de 9V y un LED que necesita 0.02A, la resistencia necesaria es R = 9 ÷ 0.02 = 450Ω.</p>`
+            titulo: '1.2 Cómo Imantar una Aguja',
+            contenido: `<p>Puedes convertir una aguja de coser en un imán temporal:</p>
+              <ol style="padding-left: 1.5rem;">
+                <li>Toma una aguja de acero (no de aluminio).</li>
+                <li>Frota un imán sobre la aguja <strong>siempre en la misma dirección</strong> (50 veces).</li>
+                <li>¡Listo! La aguja ahora es un imán débil.</li>
+              </ol>
+              <p><strong>¿Por qué funciona?</strong> Al frotar, alineas los "dominios magnéticos" dentro del metal.</p>`
           },
           {
-            titulo: '1.3 Código de Colores de Resistencias',
-            contenido: `<p>Las resistencias tienen bandas de colores que indican su valor:</p>
+            titulo: '1.3 El Campo Magnético Terrestre',
+            contenido: `<p>La Tierra es como un imán gigante:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Negro = 0, Marrón = 1, Rojo = 2, Naranja = 3, Amarillo = 4</strong></li>
-                <li><strong>Verde = 5, Azul = 6, Violeta = 7, Gris = 8, Blanco = 9</strong></li>
-              </ul>
-              <p>Las primeras 2 bandas son dígitos, la tercera es el multiplicador (número de ceros).</p>`
+                <li><strong>Núcleo de hierro:</strong> El centro de la Tierra es hierro líquido en movimiento.</li>
+                <li><strong>Genera campo magnético:</strong> Como un imán, pero enorme.</li>
+                <li><strong>Polos magnéticos:</strong> Cerca de los polos geográficos (Norte y Sur).</li>
+                <li><strong>Protege la Tierra:</strong> El campo magnético nos protege de la radiación solar.</li>
+              </ul>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: 'Relación lineal', explicacion: 'Si duplicas el voltaje, la corriente se duplica (con R constante).' },
-        { titulo: 'Universal', explicacion: 'Aplica a todos los materiales conductores.' },
-        { titulo: 'Predecible', explicacion: 'Permite calcular valores antes de construir.' },
-        { titulo: 'Seguridad', explicacion: 'Ayuda a evitar sobrecargas y cortocircuitos.' },
-        { titulo: 'Fundamento de la electrónica', explicacion: 'Todas las fórmulas avanzadas se basan en ella.' }
+        { titulo: 'Apunta al norte', explicacion: 'La aguja imantada se alinea con el campo magnético terrestre.' },
+        { titulo: 'Flotante', explicacion: 'La aguja flota sobre el agua para reducir fricción.' },
+        { titulo: 'Temporal', explicacion: 'La aguja pierde el magnetismo con el tiempo.' },
+        { titulo: 'Sensible', explicacion: 'Se afecta por metales cercanos o imanes.' },
+        { titulo: 'Económica', explicacion: 'Se hace con materiales de casa.' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'Diseño preciso', explicacion: 'Calculas exactamente qué resistencia necesitas.' },
-          { titulo: 'Seguridad', explicacion: 'Evitas quemar componentes.' },
-          { titulo: 'Ahorro', explicacion: 'No desperdicias materiales.' },
-          { titulo: 'Base para temas avanzados', explicacion: 'Sin Ohm no entiendes circuitos complejos.' }
+          { titulo: 'No necesita batería', explicacion: 'Funciona con el campo magnético terrestre.' },
+          { titulo: 'Simple de construir', explicacion: 'Materiales caseros.' },
+          { titulo: 'Educativa', explicacion: 'Enseña magnetismo de forma práctica.' },
+          { titulo: 'Útil en emergencias', explicacion: 'Sirve si no hay GPS.' }
         ],
         desventajas: [
-          { titulo: 'No aplica a semiconductores', explicacion: 'Diodos y transistores no siguen la ley linealmente.' },
-          { titulo: 'Requiere mediciones', explicacion: 'Necesitas multímetro para verificar.' },
-          { titulo: 'Temperatura afecta', explicacion: 'La resistencia cambia con el calor.' },
-          { titulo: 'Matemática básica', explicacion: 'Requiere saber dividir y multiplicar.' }
+          { titulo: 'Poco precisa', explicacion: 'No es tan exacta como una brújula profesional.' },
+          { titulo: 'Se desimanta', explicacion: 'Pierde fuerza con el tiempo.' },
+          { titulo: 'Sensible a interferencias', explicacion: 'Metales cercanos la afectan.' },
+          { titulo: 'Requiere agua quieta', explicacion: 'No funciona con viento o movimiento.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'Analogía: Electricidad vs Agua',
-        columnas: ['Concepto', 'Electricidad', 'Agua en tubería'],
+        titulo: 'Brújula Casera vs Brújula Profesional',
+        columnas: ['Característica', 'Mi Brújula', 'Brújula Profesional'],
         filas: [
-          ['Voltaje (V)', 'Presión eléctrica', 'Presión del agua'],
-          ['Corriente (I)', 'Flujo de electrones', 'Caudal de agua'],
-          ['Resistencia (R)', 'Oposición al flujo', 'Estrechamiento de tubería'],
-          ['Potencia (P)', 'V × I', 'Presión × caudal'],
-          ['Cortocircuito', 'R ≈ 0, I muy alta', 'Tubería rota, agua a chorro']
+          ['Costo', '$0 (reciclado)', '$5-50'],
+          ['Precisión', 'Baja (±10°)', 'Alta (±1°)'],
+          ['Duración del magnetismo', 'Días/semanas', 'Años'],
+          ['Resistencia al agua', 'Baja (se moja)', 'Alta (sellada)'],
+          ['Uso', 'Educativo', 'Navegación real']
         ]
       },
       videos: [
-        { titulo: 'Ley de Ohm Explicada Fácil', url: 'https://www.youtube.com/watch?v=rw41W8crZ_Y', duracion: '10:18' },
-        { titulo: 'Código de Colores de Resistencias', url: 'https://www.youtube.com/watch?v=6DcGWI7Z3XE', duracion: '07:12' },
-        { titulo: 'Cómo Usar un Multímetro', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' },
-        { titulo: 'Experimento: Midiendo Voltaje y Corriente', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' }
+        { titulo: 'Cómo Hacer una Brújula Casera', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '05:30' },
+        { titulo: 'El Campo Magnético de la Tierra', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:45' },
+        { titulo: 'Imanes y Magnetismo para Niños', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '06:20' }
       ],
 
-      materiales: ['1 multímetro digital', '3 resistencias (220Ω, 470Ω, 1kΩ)', '1 LED rojo', '1 pila 9V con conector', 'Cables con cocodrilo', 'Protoboard pequeña', 'Tabla de código de colores impresa'],
-      diseno: 'assets/img/robotica/bas-05/p1-ley-ohm.png',
+      materiales: [
+        '1 aguja de coser de acero (NO de aluminio)',
+        '1 imán pequeño (de nevera o de juguete)',
+        '1 corcho de botella (o pedazo de icopor/tecnopor)',
+        '1 plato hondo con agua',
+        '1 marcador permanente',
+        '1 brújula real (para verificar, del docente)',
+        'Tijeras (uso del docente)',
+        'Toalla de papel (para secar)'
+      ],
+      diseno: 'assets/img/robotica/bas-05/p1-brujula-magnetica.png',
       vistaDocente: {
         preparacion: [
-          'Calibrar los multímetros antes de clase (verificar con una resistencia conocida).',
-          'Imprimir tabla de código de colores para cada estudiante.',
-          'Preparar circuito de demostración con LED y resistencia de 470Ω.',
-          'Tener resistencias de repuesto (se queman fácil con polaridad invertida).'
+          '⚠️ ANTES DE CLASE: Probar el experimento completo para verificar que funcione.',
+          '📦 PREPARAR KITS: Armar 5 kits con aguja, imán, corcho cortado en rodajas finas.',
+          '✂️ PRE-CORTE: Cortar los corchos en rodajas de 5 mm de espesor (1 por estudiante).',
+          '🧭 VERIFICAR: Tener una brújula real para que los estudiantes comparen.',
+          '💧 AGUA: Preparar platos hondos con agua (que esté quieta, sin corrientes de aire).',
+          '⚠️ SEGURIDAD: Las agujas son puntiagudas. Supervisar su uso. Tener curitas disponibles.',
+          '📋 IMPRIMIR: Diagrama de polos magnéticos y campo terrestre.'
         ],
         pasos: [
-          '⏱️ 5 min · Muestra la analogía agua-electricidad con una manguera. Pregunta: ¿qué pasa si aprietas la manguera?',
-          '⏱️ 10 min · Explica V = I × R con ejemplos numéricos simples. Escribe 3 ejercicios en la pizarra.',
-          '⏱️ 15 min · Los niños miden resistencias con el multímetro y verifican con el código de colores.',
-          '⏱️ 10 min · Arman circuito: pila 9V → resistencia 470Ω → LED. Miden voltaje en el LED.',
-          '⏱️ 5 min · Cierre: ¿qué pasa si quito la resistencia? (LED se quema). Importancia de Ohm.'
+          '⏱️ 5 min · MOTIVACIÓN: Muestra una brújula real. Gírala y observa cómo la aguja siempre vuelve al norte. Pregunta: "¿Cómo sabe dónde está el norte? ¿Tiene GPS?"',
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra la Tierra como un imán gigante con polos N y S. Explica que el campo magnético terrestre orienta las agujas imantadas.',
+          '⏱️ 10 min · PASO 1 - IMANTAR LA AGUJA: Cada estudiante toma su aguja y el imán. Frota el imán sobre la aguja SIEMPRE EN LA MISMA DIRECCIÓN (50 veces). IMPORTANTE: no frotar de ida y vuelta, solo en una dirección.',
+          '⏱️ 5 min · PASO 2 - PREPARAR FLOTADOR: Inserta la aguja imantada horizontalmente en la rodaja de corcho. Debe quedar bien centrada y equilibrada.',
+          '⏱️ 10 min · PASO 3 - FLOTAR EN AGUA: Coloca el corcho con la aguja en el plato con agua. Espera 30 segundos a que se detenga. La aguja apuntará al norte-sur.',
+          '⏱️ 5 min · PASO 4 - VERIFICAR: Compara con la brújula real. Marca el norte en el plato con el marcador. Preguntas: "¿Qué pasa si acercas un imán?" "¿Y si pones la aguja cerca de metal?"',
+          '⏱️ 5 min · CIERRE: Reflexión: "¿Por qué es importante una brújula para los marineros?" "¿Qué pasaría si no existiera el campo magnético terrestre?"'
         ],
         erroresComunes: [
-          '❌ Medir resistencia con el circuito energizado: da lectura falsa y puede dañar el multímetro.',
-          '❌ Invertir polaridad del LED: no enciende (y puede quemarse).',
-          '❌ Usar resistencia muy baja (<100Ω) con LED: se quema al instante.',
-          '❌ Leer mal el código de colores: confundir rojo (2) con naranja (3).'
+          '❌ Aguja de aluminio: No se imanta. Solución: usar aguja de ACERO (prueba con imán antes).',
+          '❌ Frotar en ambas direcciones: Los dominios magnéticos no se alinean. Solución: frotar SIEMPRE en la misma dirección.',
+          '❌ Pocas frotadas: La aguja no se imanta bien. Solución: mínimo 50 frotadas fuertes.',
+          '❌ Corcho muy grueso: La aguja no flota bien. Solución: rodaja de 3-5 mm.',
+          '❌ Agua con corriente: La aguja no se estabiliza. Solución: esperar a que el agua esté quieta.',
+          '❌ Metales cerca: La aguja se desvía. Solución: alejar llaves, monedas, celulares.',
+          '❌ Aguja mal equilibrada: Se hunde de un lado. Solución: centrar bien en el corcho.'
         ],
-        evaluacion: 'Rúbrica: mide correctamente 3 resistencias (3 pts), calcula R para un LED con V=9V e I=0.02A (2 pts). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): La brújula apunta al norte (verificado con brújula real) (2 pts), el estudiante explica el campo magnético terrestre (2 pts), la aguja está bien imantada (1 pt). Total: 5 pts.'
       },
       vistaEstudiante: {
-        tema: 'Ley de Ohm: calculo voltaje, corriente y resistencia como un ingeniero.',
-        diseno: 'assets/img/robotica/bas-05/p1-ley-ohm.png',
-        materiales: ['Multímetro', '3 resistencias', 'LED rojo', 'Pila 9V', 'Cables', 'Protoboard'],
+        tema: 'Brújula magnética: construyo una brújula que apunta al norte.',
+        diseno: 'assets/img/robotica/bas-05/p1-brujula-magnetica.png',
+        materiales: ['Aguja de acero', 'Imán', 'Corcho', 'Plato con agua', 'Marcador'],
         pasos: [
-          'Identifica los colores de cada resistencia y anota su valor.',
-          'Mide con el multímetro para verificar.',
-          'Arma el circuito: pila → resistencia → LED.',
-          'Mide el voltaje en el LED. ¿Cuánto da?'
+          'Frota el imán sobre la aguja 50 veces, SIEMPRE en la misma dirección.',
+          'Inserta la aguja en la rodaja de corcho (que quede equilibrada).',
+          'Coloca el corcho con la aguja en el plato con agua.',
+          'Espera 30 segundos a que el agua se calme.',
+          'Observa: ¡la aguja apunta al norte-sur!',
+          'Verifica con la brújula del profe y marca el norte.'
         ],
-        mision: 'Calcula qué resistencia necesitas para un LED azul (3.2V, 0.02A) con pila de 9V. ¡Verifícalo armando el circuito!',
+        mision: 'Tu brújula debe apuntar al norte como una brújula real. ¡Acerca un imán y observa qué pasa! ¿Por qué se mueve la aguja?',
         requiereActivacion: true
       },
       evaluacion: { bancoPreguntasId: 'rob-bas05-trimestre-1-tema1', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
     },
 
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 1 - PROYECTO 2
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas05-t1-p2',
-      titulo: 'Electroimán y brújula electromagnética',
+      titulo: 'Electroimán: imán que se enciende y apaga',
       trimestre: 1,
       unidad: 1,
       codigoCurricular: 'R.5.1.2',
       tiempoMin: 45,
-      objetivo: 'Construir un electroimán potente y una brújula electromagnética para comprender la relación entre electricidad y magnetismo.',
+      presupuestoEstimado: '$4 (clavo + cable + pila)',
+      objetivo: 'Construir un electroimán enrollando cable de cobre alrededor de un clavo, comprendiendo cómo la electricidad genera magnetismo.',
 
-      introduccion: `En 1820, Hans Christian Ørsted descubrió que una corriente eléctrica crea un campo magnético a su alrededor. Este hallazgo revolucionario unió la electricidad y el magnetismo, dando nacimiento al electromagnetismo. Hoy construirás tu propio electroimán y una brújula que responde a la corriente.`,
+      introduccion: `¿Sabías que puedes crear un imán usando solo electricidad? Un electroimán es un imán que solo funciona cuando pasa corriente eléctrica. Se usa en grúas de chatarra, timbres de puertas, y hasta en los altavoces de tu celular. Hoy construirás el tuyo.`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'El electroimán más potente del mundo está en el Laboratorio Nacional de Campo Magnético (EE.UU.) y genera 45 teslas: 1 millón de veces más fuerte que el campo magnético de la Tierra.'
+        contenido: 'El electroimán más grande del mundo está en el CERN (Suiza) y pesa 10,000 toneladas. Se usa para acelerar partículas a la velocidad de la luz en el Gran Colisionador de Hadrones.'
       },
       paraQueSirve: `• Entender la relación entre electricidad y magnetismo.
-• Construir dispositivos electromagnéticos simples.
-• Comprender cómo funcionan motores y generadores.`,
+• Construir un dispositivo que levante objetos metálicos.
+• Aprender cómo funcionan grúas de chatarra y timbres.`
+      ,
       desarrollo: {
         subtemas: [
           {
-            titulo: '2.1 ¿Qué es el Electromagnetismo?',
-            contenido: `<p>Cuando la corriente eléctrica fluye por un conductor, genera un <strong>campo magnético</strong> a su alrededor. Este campo:</p>
+            titulo: '2.1 Electricidad + Magnetismo = Electroimán',
+            contenido: `<p>Cuando la electricidad pasa por un cable, crea un <strong>campo magnético</strong> alrededor:</p>
               <ul style="padding-left: 1.5rem;">
-                <li>Es invisible pero real (puedes verlo con limaduras de hierro).</li>
-                <li>Tiene polos norte y sur, como un imán normal.</li>
-                <li>Desaparece cuando cortas la corriente.</li>
+                <li><strong>Cable recto:</strong> Campo magnético débil.</li>
+                <li><strong>Cable enrollado (bobina):</strong> Campo magnético fuerte.</li>
+                <li><strong>Cable enrollado + núcleo de hierro:</strong> ¡Electroimán potente!</li>
+              </ul>
+              <p><strong>Descubrimiento:</strong> Hans Christian Ørsted lo descubrió en 1820, cuando vio que una brújula se movía cerca de un cable con corriente.</p>`
+          },
+          {
+            titulo: '2.2 Partes del Electroimán',
+            contenido: `<p>Tu electroimán tendrá:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Núcleo:</strong> Un clavo de hierro (el hierro se imanta fácilmente).</li>
+                <li><strong>Bobina:</strong> Cable de cobre enrollado muchas vueltas (100+).</li>
+                <li><strong>Fuente:</strong> Una pila AA o D que da la corriente.</li>
+              </ul>
+              <p><strong>Regla:</strong> Más vueltas de cable = imán más fuerte. Más voltaje = imán más fuerte.</p>`
+          },
+          {
+            titulo: '2.3 Aplicaciones Reales',
+            contenido: `<p>Los electroimanes están en todas partes:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Grúas de chatarra:</strong> Levantan autos y los sueltan al cortar la corriente.</li>
+                <li><strong>Timbres:</strong> El electroimán golpea la campana.</li>
+                <li><strong>Altavoces:</strong> Convierten electricidad en sonido.</li>
+                <li><strong>Motores eléctricos:</strong> Usan electroimanes para girar.</li>
+                <li><strong>Trenes bala:</strong> Flotan sobre rieles magnéticos (levitación).</li>
               </ul>`
-          },
-          {
-            titulo: '2.2 Cómo Construir un Electroimán',
-            contenido: `<p>Materiales y pasos:</p>
-              <ol style="padding-left: 1.5rem;">
-                <li>Toma un clavo de hierro grande (núcleo).</li>
-                <li>Enrolla cable de cobre esmaltado alrededor (100+ vueltas).</li>
-                <li>Conecta los extremos a una pila.</li>
-                <li>¡El clavo se imanta! Atrae clips, alfileres, etc.</li>
-              </ol>
-              <p><strong>Regla:</strong> Más vueltas = imán más fuerte. Más corriente = imán más fuerte.</p>`
-          },
-          {
-            titulo: '2.3 Brújula Electromagnética',
-            contenido: `<p>Si colocas una brújula cerca de un cable con corriente, la aguja se desvía. Esto demuestra que la corriente genera un campo magnético direccional.</p>
-              <p><strong>Experimento de Ørsted:</strong> Coloca una brújula sobre un cable recto. Conecta la pila: la aguja gira 90°. Invierte la pila: la aguja gira en sentido contrario.</p>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: 'Temporal', explicacion: 'Solo funciona mientras pasa corriente.' },
-        { titulo: 'Controlable', explicacion: 'Puedes encender/apagar con un interruptor.' },
-        { titulo: 'Ajustable', explicacion: 'Más vueltas o más voltaje = más fuerza.' },
-        { titulo: 'Direccional', explicacion: 'Los polos dependen del sentido de la corriente.' },
-        { titulo: 'Reversible', explicacion: 'Invertir la pila invierte los polos.' }
+        { titulo: 'Controlable', explicacion: 'Se enciende y apaga con la corriente.' },
+        { titulo: 'Potente', explicacion: 'Puede levantar mucho peso.' },
+        { titulo: 'Temporal', explicacion: 'Solo es imán mientras pasa corriente.' },
+        { titulo: 'Ajustable', explicacion: 'Más vueltas = más fuerza.' },
+        { titulo: 'Reversible', explicacion: 'Cambiar polaridad invierte los polos.' }
       ],
       ventajasDesventajas: {
         ventajas: [
@@ -201,8 +235,8 @@ export const robotica_bas_05 = {
           { titulo: 'Fácil de construir', explicacion: 'Clavo + cable + pila.' }
         ],
         desventajas: [
-          { titulo: 'Requiere energía constante', explicacion: 'Si se acaba la pila, se apaga.' },
-          { titulo: 'Se calienta', explicacion: 'El cable se calienta con corriente alta.' },
+          { titulo: 'Requiere energía', explicacion: 'Necesita pila o fuente eléctrica.' },
+          { titulo: 'Se calienta', explicacion: 'Uso prolongado calienta el cable.' },
           { titulo: 'Fuerza limitada', explicacion: 'No levanta objetos muy pesados.' },
           { titulo: 'Depende del núcleo', explicacion: 'Solo funciona con materiales ferromagnéticos.' }
         ]
@@ -211,580 +245,691 @@ export const robotica_bas_05 = {
         titulo: 'Imán Permanente vs Electroimán',
         columnas: ['Característica', 'Imán Permanente', 'Electroimán'],
         filas: [
-          ['Duración', 'Siempre imantado', 'Solo con corriente'],
+          ['Duración', 'Siempre es imán', 'Solo con corriente'],
           ['Fuerza', 'Fija', 'Ajustable'],
-          ['Polos', 'Fijos (N/S)', 'Invertibles'],
           ['Encender/Apagar', 'No se puede', 'Sí, con interruptor'],
-          ['Ejemplo', 'Imán de nevera', 'Grúa de chatarra, motor']
+          ['Ejemplo', 'Imán de nevera', 'Grúa de chatarra'],
+          ['Costo', 'Bajo', 'Medio (necesita energía)']
         ]
       },
       videos: [
-        { titulo: 'Cómo Hacer un Electroimán Potente', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '12:30' },
-        { titulo: 'Experimento de Ørsted: Brújula y Corriente', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Electromagnetismo Explicado', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'Aplicaciones del Electroimán en la Industria', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
+        { titulo: 'Cómo Hacer un Electroimán Casero', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '05:45' },
+        { titulo: 'Electromagnetismo Explicado', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:50' },
+        { titulo: 'Grúas de Chatarra con Electroimán', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '06:10' }
       ],
 
-      materiales: ['1 clavo de hierro grande (10 cm)', '2 metros de cable de cobre esmaltado (calibre 22)', '1 pila D (1.5V) con portapilas', 'Interruptor simple', 'Cinta aislante', 'Clips y alfileres para probar', '1 brújula pequeña', 'Lijas (para pelar cable)'],
-      diseno: 'assets/img/robotica/bas-05/p2-electroiman-brujula.png',
+      materiales: [
+        '1 clavo de hierro grande (10 cm, NO de aluminio)',
+        '1 metro de cable de cobre delgado con aislante (calibre 22-26)',
+        '1 pila D (1.5V) con portapilas',
+        '1 interruptor simple (opcional)',
+        'Cinta aislante',
+        'Lija o cuchillo (para pelar cable, uso del docente)',
+        'Clips, alfileres o tuercas pequeñas (para probar)',
+        'Guantes (opcional, el cable se calienta)'
+      ],
+      diseno: 'assets/img/robotica/bas-05/p2-electroiman-clavo.png',
       vistaDocente: {
         preparacion: [
-          'Probar el electroimán antes de clase (debe levantar 5+ clips).',
-          'Pelar 3 cm de esmalte en cada extremo del cable.',
-          'Tener brújulas calibradas (lejos de objetos metálicos).',
-          'Preparar video del experimento de Ørsted.'
+          '⚠️ ANTES DE CLASE: Probar el electroimán antes (debe levantar 5+ clips).',
+          '📦 PREPARAR KITS: Armar 5 kits con clavo, cable enrollado parcialmente (dejar que los niños terminen), pila, clips.',
+          '✂️ PRE-PELAR: Pelar 3 cm de aislante en cada extremo del cable (los niños NO deben usar cuchillo).',
+          '🧲 CLAVOS: Verificar que sean de HIERRO (prueba con imán: si se pega, es hierro).',
+          '📋 IMPRIMIR: Diagrama de conexión y tabla para registrar cuántos clips levanta con diferentes vueltas.',
+          '⚠️ SEGURIDAD: El cable se CALIENTA con uso prolongado. Enseñar a desconectar después de 30 segundos.',
+          '🔧 REPUESTOS: Tener clavos y cables de repuesto (algunos se queman).'
         ],
         pasos: [
-          '⏱️ 5 min · Muestra video de grúa de chatarra con electroimán. Pregunta: ¿cómo levanta y suelta los autos?',
-          '⏱️ 10 min · Explica: corriente → campo magnético. Más vueltas = más fuerza.',
-          '⏱️ 15 min · Los niños enrollan 100 vueltas de cable en el clavo. Conectan a la pila con interruptor.',
-          '⏱️ 10 min · Prueba 1: ¿cuántos clips levanta? Prueba 2: acerca la brújula al cable. ¿Qué pasa con la aguja?',
-          '⏱️ 5 min · Invierte la pila: ¿la brújula gira al otro lado? Cierre: relación electricidad-magnetismo.'
+          '⏱️ 5 min · MOTIVACIÓN: Muestra video de grúa de chatarra levantando autos. Pregunta: "¿Cómo hace para soltar los autos? ¿Tiene manos?"',
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra: pila → cable enrollado en clavo → campo magnético. Explica que la electricidad convierte el clavo en imán temporal.',
+          '⏱️ 15 min · PASO 1 - ENROLLAR EL CABLE: Cada estudiante enrolla el cable alrededor del clavo (mínimo 50 vueltas, ideal 100). IMPORTANTE: todas las vueltas en la misma dirección, bien juntas, sin superponerse.',
+          '⏱️ 5 min · PASO 2 - PELAR EXTREMOS: El docente ayuda a pelar 2 cm de aislante en cada extremo del cable (usar lija o cuchillo con cuidado).',
+          '⏱️ 10 min · PASO 3 - CONECTAR LA PILA: Conecta un extremo del cable al polo (+) de la pila y el otro al polo (-). Acerca clips al clavo. ¡Deben pegarse!',
+          '⏱️ 5 min · PASO 4 - EXPERIMENTAR: Desconecta la pila: ¿los clips se caen? (Sí, porque el electroimán se apagó). Prueba con diferentes números de vueltas: ¿cuál levanta más clips?',
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué electroimán levanta más clips? Reflexión: "¿Por qué las grúas de chatarra usan electroimanes y no imanes permanentes?"'
         ],
         erroresComunes: [
-          '❌ Cable sin pelar en los extremos: no hace contacto con la pila.',
-          '❌ Pocas vueltas (menos de 50): el imán es muy débil.',
-          '❌ Clavo de aluminio o acero inoxidable: no se imanta bien. Debe ser HIERRO dulce.',
-          '❌ Brújula cerca de objetos metálicos: la aguja se desvía falsamente.',
-          '❌ Tocar el cable mucho tiempo: se calienta. Usar intervalos de 30 segundos.'
+          '❌ Clavo de aluminio o acero inoxidable: No se imanta bien. Solución: usar clavo de HIERRO (prueba con imán antes).',
+          '❌ Cable sin pelar en los extremos: No hay contacto eléctrico. Solución: pelar 2 cm de aislante.',
+          '❌ Vueltas en direcciones opuestas: Los campos magnéticos se cancelan. Solución: enrollar SIEMPRE en la misma dirección.',
+          '❌ Pocas vueltas (menos de 30): El imán es muy débil. Solución: mínimo 50 vueltas, ideal 100.',
+          '❌ Cable muy grueso: No caben muchas vueltas. Solución: usar cable delgado (calibre 22-26).',
+          '❌ Pila agotada: El imán no tiene fuerza. Solución: usar pila nueva.',
+          '❌ Cable se calienta mucho: Normal, pero desconectar después de 30 segundos. Solución: usar guantes o esperar.',
+          '❌ Cortocircuito: Los extremos pelados se tocan. Solución: separar los cables.'
         ],
-        evaluacion: 'Rúbrica: el electroimán levanta 5+ clips (2 pts), la brújula responde a la corriente (2 pts), explica la relación electricidad-magnetismo (1 pt). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): El electroimán levanta al menos 3 clips (2 pts), el estudiante explica cómo funciona (2 pts), registra resultados de diferentes vueltas (1 pt). Total: 5 pts.'
       },
       vistaEstudiante: {
-        tema: 'Electroimán y brújula: descubro cómo la electricidad crea magnetismo.',
-        diseno: 'assets/img/robotica/bas-05/p2-electroiman-brujula.png',
-        materiales: ['Clavo de hierro', 'Cable de cobre', 'Pila D', 'Interruptor', 'Clips', 'Brújula'],
+        tema: 'Electroimán: convierto un clavo en imán usando electricidad.',
+        diseno: 'assets/img/robotica/bas-05/p2-electroiman-clavo.png',
+        materiales: ['Clavo de hierro', 'Cable de cobre', 'Pila D', 'Cinta aislante', 'Clips'],
         pasos: [
-          'Enrolla 100 vueltas de cable alrededor del clavo.',
-          'Pela los extremos del cable.',
-          'Conecta a la pila con el interruptor.',
-          'Acerca clips: ¿cuántos levanta?',
-          'Acerca la brújula al cable: ¿qué hace la aguja?'
+          'Enrolla el cable alrededor del clavo (mínimo 50 vueltas, en la misma dirección).',
+          'Pela 2 cm de aislante en cada extremo del cable (pide ayuda al profe).',
+          'Conecta un extremo al polo (+) de la pila y el otro al (-).',
+          'Acerca clips al clavo: ¡se pegan como por magia!',
+          'Desconecta la pila: ¿qué pasa con los clips?',
+          'Experimenta: ¿cuántos clips levanta con 50 vueltas? ¿Y con 100?'
         ],
-        mision: 'Construye el electroimán más fuerte de la clase. ¡Invierte la pila y observa cómo cambian los polos!',
+        mision: 'Tu electroimán debe levantar al menos 5 clips. ¡Intenta batir el récord de la clase! ¿Cuántas vueltas necesitas?',
         requiereActivacion: true
       },
       evaluacion: { bancoPreguntasId: 'rob-bas05-trimestre-1-tema2', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
     },
 
-    // ==================== TRIMESTRE 2 ====================
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 2 - PROYECTO 3
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas05-t2-p3',
-      titulo: 'Programación con variables y condicionales',
+      titulo: 'Telégrafo con código Morse',
       trimestre: 2,
       unidad: 2,
       codigoCurricular: 'R.5.2.1',
       tiempoMin: 45,
-      objetivo: 'Usar variables y condicionales (si...entonces) en Scratch para crear un juego interactivo simple.',
+      presupuestoEstimado: '$6 (buzzer + materiales)',
+      objetivo: 'Construir un telégrafo simple que envíe mensajes en código Morse usando un buzzer, comprendiendo la comunicación eléctrica a distancia.',
 
-      introduccion: `Las variables son como cajas que guardan información (números, textos). Los condicionales son decisiones: "SI pasa algo, ENTONCES haz esto". Combinando ambos, puedes crear juegos donde el personaje reaccione a lo que hace el jugador. Hoy harás un juego de "atrapa el punto".`,
+      introduccion: `Antes de los celulares y el internet, las personas se comunicaban a distancia usando telégrafos. Samuel Morse inventó el código Morse en 1836: puntos y rayas que representan letras. Hoy construirás tu propio telégrafo y enviarás mensajes secretos a tus compañeros.`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'El primer videojuego de la historia, "Tennis for Two" (1958), usaba variables para guardar la posición de la pelota y condicionales para detectar si chocaba con la red.'
+        contenido: 'El primer mensaje telegráfico fue enviado en 1844 desde Washington a Baltimore. Decía: "¿Qué ha hecho Dios?" (What hath God wrought). ¡Tenía 4 palabras y tardó minutos en enviarse!'
       },
-      paraQueSirve: `• Crear juegos interactivos en Scratch.
-• Entender cómo los programas toman decisiones.
-• Prepararte para lenguajes como Python y JavaScript.`,
+      paraQueSirve: `• Aprender un sistema de comunicación histórico.
+• Construir un circuito con interruptor y buzzer.
+• Entender cómo la electricidad transmite información.`
+      ,
       desarrollo: {
         subtemas: [
           {
-            titulo: '3.1 ¿Qué es una Variable?',
-            contenido: `<p>Una variable es un <strong>contenedor con nombre</strong> que guarda un valor que puede cambiar.</p>
+            titulo: '3.1 ¿Qué es el Código Morse?',
+            contenido: `<p>El código Morse usa <strong>puntos (.)</strong> y <strong>rayas (-)</strong> para representar letras:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Ejemplo:</strong> variable "puntos" empieza en 0. Cada vez que atrapas un objeto, sumas 1.</li>
-                <li><strong>Tipos:</strong> números (edad: 10), textos (nombre: "Ana"), booleanos (vivo: sí/no).</li>
+                <li><strong>Punto:</strong> Señal corta (1 unidad de tiempo).</li>
+                <li><strong>Raya:</strong> Señal larga (3 unidades de tiempo).</li>
+                <li><strong>Ejemplos:</strong> A = .- / B = -... / C = -.-. / S = ... / O = ---</li>
+                <li><strong>SOS:</strong> ... --- ... (señal de auxilio universal).</li>
               </ul>
-              <p>En Scratch, creas variables en la categoría <strong>"Variables"</strong> (naranja).</p>`
+              <p>Cada letra tiene su propio patrón único de puntos y rayas.</p>`
           },
           {
-            titulo: '3.2 Condicionales: SI...ENTONCES',
-            contenido: `<p>Un condicional permite que el programa <strong>tome decisiones</strong>:</p>
+            titulo: '3.2 El Telégrafo',
+            contenido: `<p>Un telégrafo tiene 3 partes:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>SI</strong> el personaje toca el borde, <strong>ENTONCES</strong> rebota.</li>
-                <li><strong>SI</strong> la variable "vida" es 0, <strong>ENTONCES</strong> game over.</li>
-                <li><strong>SI</strong> presionas espacio, <strong>ENTONCES</strong> salta.</li>
+                <li><strong>Transmisor:</strong> Interruptor que abre/cierra el circuito (tu dedo).</li>
+                <li><strong>Receptor:</strong> Buzzer o LED que produce sonido/luz.</li>
+                <li><strong>Cable:</strong> Conecta transmisor y receptor (puede ser largo).</li>
               </ul>
-              <p>En Scratch, el bloque es <strong>"si...entonces"</strong> (amarillo, categoría Control).</p>`
+              <p><strong>Funcionamiento:</strong> Presionas corto = punto, presionas largo = raya. El receptor suena.</p>`
           },
           {
-            titulo: '3.3 Juego: Atrapa el Punto',
-            contenido: `<p>Vamos a crear un juego donde:</p>
-              <ol style="padding-left: 1.5rem;">
-                <li>Un personaje (gato) se mueve con las flechas.</li>
-                <li>Un punto aparece en posiciones aleatorias.</li>
-                <li>SI el gato toca el punto, ENTONCES suma 1 punto y el punto se mueve.</li>
-                <li>El juego termina al llegar a 10 puntos.</li>
-              </ol>`
+            titulo: '3.3 Comunicación a Distancia',
+            contenido: `<p>Antes del telégrafo, los mensajes tardaban días o semanas. Con el telégrafo:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Velocidad:</strong> Minutos en vez de días.</li>
+                <li><strong>Distancia:</strong> Cientos de kilómetros con cables.</li>
+                <li><strong>Revolución:</strong> Cambió el periodismo, los negocios y la guerra.</li>
+              </ul>
+              <p>Hoy usamos principios similares en internet (0s y 1s = puntos y rayas digitales).</p>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: 'Las variables almacenan datos', explicacion: 'Pueden cambiar durante el programa.' },
-        { titulo: 'Los condicionales controlan el flujo', explicacion: 'El programa decide qué hacer según condiciones.' },
-        { titulo: 'Combinables', explicacion: 'Puedes anidar condicionales dentro de otros.' },
-        { titulo: 'Fundamentales', explicacion: 'Todos los programas las usan.' },
-        { titulo: 'Visuales en Scratch', explicacion: 'Bloques de colores fáciles de entender.' }
+        { titulo: 'Comunicación a distancia', explicacion: 'Envía mensajes sin estar cerca.' },
+        { titulo: 'Código binario simple', explicacion: 'Solo 2 señales: punto y raya.' },
+        { titulo: 'Eléctrico', explicacion: 'Usa corriente para transmitir.' },
+        { titulo: 'Histórico', explicacion: 'Revolucionó las comunicaciones.' },
+        { titulo: 'Educativo', explicacion: 'Enseña codificación de información.' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'Programas interactivos', explicacion: 'Reaccionan a lo que hace el usuario.' },
-          { titulo: 'Juegos dinámicos', explicacion: 'Puntajes, vidas, niveles.' },
-          { titulo: 'Lógica estructurada', explicacion: 'Piensas en causas y efectos.' },
-          { titulo: 'Base para programación avanzada', explicacion: 'Python, Java, C++ usan lo mismo.' }
+          { titulo: 'Simple', explicacion: 'Solo necesita interruptor y buzzer.' },
+          { titulo: 'Larga distancia', explicacion: 'Con cables largos, comunica lejos.' },
+          { titulo: 'Secreto', explicacion: 'Solo quien sabe Morse entiende.' },
+          { titulo: 'Histórico', explicacion: 'Base de las telecomunicaciones modernas.' }
         ],
         desventajas: [
-          { titulo: 'Requiere planificación', explicacion: 'Debes pensar todas las condiciones posibles.' },
-          { titulo: 'Bugs lógicos', explicacion: 'Una condición mal puesta rompe el juego.' },
-          { titulo: 'Curva de aprendizaje', explicacion: 'Al principio es confuso.' },
-          { titulo: 'Depuración compleja', explicacion: 'Encontrar errores en condicionales anidados es difícil.' }
+          { titulo: 'Lento', explicacion: 'Enviar un mensaje toma tiempo.' },
+          { titulo: 'Requiere aprendizaje', explicacion: 'Hay que memorizar el código.' },
+          { titulo: 'Un solo mensaje a la vez', explicacion: 'No es como el teléfono.' },
+          { titulo: 'Necesita cables', explicacion: 'Hoy usamos wireless.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'Variable vs Constante',
-        columnas: ['Característica', 'Variable', 'Constante'],
+        titulo: 'Evolución de las Comunicaciones',
+        columnas: ['Época', 'Tecnología', 'Velocidad', 'Distancia'],
         filas: [
-          ['Valor', 'Puede cambiar', 'Fijo, no cambia'],
-          ['Ejemplo en Scratch', 'puntos, vida, nivel', 'PI = 3.1416'],
-          ['Uso', 'Contadores, puntajes', 'Valores universales'],
-          ['Declaración', 'Crear variable', 'No existe en Scratch básico'],
-          ['Ejemplo real', 'Edad de una persona', 'Velocidad de la luz']
+          ['Antiguo', 'Mensajeros a caballo', 'Días', 'Cientos de km'],
+          ['1836', 'Telégrafo Morse', 'Minutos', 'Miles de km'],
+          ['1876', 'Teléfono', 'Tiempo real', 'Miles de km'],
+          ['1990s', 'Internet', 'Instantáneo', 'Global'],
+          ['Hoy', 'Celular 5G', 'Instantáneo', 'Global + móvil']
         ]
       },
       videos: [
-        { titulo: 'Variables en Scratch Explicadas', url: 'https://www.youtube.com/watch?v=fsuroRYmagw', duracion: '08:37' },
-        { titulo: 'Condicionales SI...ENTONCES en Scratch', url: 'https://www.youtube.com/watch?v=GlneC5eA-ZA', duracion: '06:01' },
-        { titulo: 'Crear un Juego en Scratch', url: 'https://www.youtube.com/watch?v=4fvxluVqmMw', duracion: '10:20' },
-        { titulo: 'Variables y Condicionales en Python (avanzado)', url: 'https://www.youtube.com/watch?v=eVxFqq_3IQg', duracion: '09:42' }
+        { titulo: 'Código Morse Explicado', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '05:20' },
+        { titulo: 'Cómo Funcionaba el Telégrafo', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '06:45' },
+        { titulo: 'Envía tu Nombre en Morse', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '04:30' }
       ],
 
-      materiales: ['1 tablet/PC por estudiante', 'Acceso a scratch.mit.edu', 'Proyector para demostración', 'Cuenta gratuita en Scratch', 'Guía impresa de bloques de variables y control'],
-      diseno: 'assets/img/robotica/bas-05/p3-scratch-variables.png',
-      simuladorExterno: 'https://scratch.mit.edu/projects/editor/',
+      materiales: [
+        '1 buzzer activo 3-5V (suena al conectar electricidad)',
+        '1 pila AA con portapilas',
+        '1 clip de papel grande (para interruptor)',
+        '2 tachuelas o chinches metálicos',
+        '3 cables con cocodrilo (rojo, negro, amarillo)',
+        '1 base de cartón (15x10 cm)',
+        'Cinta adhesiva',
+        'Tabla de código Morse impresa (para cada estudiante)',
+        'Tijeras'
+      ],
+      diseno: 'assets/img/robotica/bas-05/p3-telegrafo-morse.png',
       vistaDocente: {
         preparacion: [
-          'Crear proyecto ejemplo "Atrapa el punto" en scratch.mit.edu.',
-          'Verificar que todas las tablets/PC tengan internet.',
-          'Imprimir guía de bloques de Variables y Control.',
-          'Preparar lista de condiciones para el juego (borde, punto, tecla).'
+          '⚠️ ANTES DE CLASE: Probar cada buzzer con pila para verificar que suenen.',
+          '📦 PREPARAR KITS: Armar 5 kits con buzzer, pila, clip, tachuelas, cables.',
+          '📋 IMPRIMIR: Tabla de código Morse (A-Z, 0-9) para cada estudiante.',
+          '✂️ PRE-CORTE: Cortar bases de cartón de 15x10 cm.',
+          '📝 PREPARAR: 5-10 mensajes secretos en Morse para que los estudiantes descifren.',
+          '⚠️ SEGURIDAD: Los buzzers pueden sonar fuerte. Avisar a estudiantes sensibles al ruido.',
+          '🔧 REPUESTOS: Tener buzzers y pilas de repuesto.'
         ],
         pasos: [
-          '⏱️ 5 min · Abre tu proyecto ejemplo en el proyector. Muestra cómo el gato atrapa puntos y suma.',
-          '⏱️ 10 min · Explica variables: "puntos" es una caja que guarda un número. Condicionales: "SI toca punto, ENTONCES suma 1".',
-          '⏱️ 20 min · Los niños crean su juego: variable "puntos", personaje que se mueve con flechas, objeto "punto" que aparece en posiciones aleatorias.',
-          '⏱️ 10 min · Agregan condicional: SI gato toca punto, ENTONCES puntos +1 y punto se mueve. Prueban el juego.'
+          '⏱️ 5 min · MOTIVACIÓN: Envía un mensaje en Morse con el buzzer (ej: SOS = ... --- ...). Pregunta: "¿Qué creen que significa este código?"',
+          '⏱️ 10 min · EXPLICACIÓN: Muestra la tabla de código Morse. Explica puntos (corto) y rayas (largo). Practica con el grupo: "¿Cómo se escribe HOLA en Morse?"',
+          '⏱️ 10 min · PASO 1 - ARMAR INTERRUPTOR: Clava 2 tachuelas en el cartón (separadas 2 cm). Dobla el clip en forma de "L" y clávalo en una tachuela. Al bajar el clip, toca la otra tachuela y cierra el circuito.',
+          '⏱️ 10 min · PASO 2 - CONECTAR CIRCUITO: Conecta cable rojo del (+) de la pila a una tachuela. Conecta cable negro del (-) de la pila a un terminal del buzzer. Conecta cable amarillo del otro terminal del buzzer a la otra tachuela.',
+          '⏱️ 5 min · PASO 3 - PROBAR: Presiona el clip: ¿suena el buzzer? Suelta: ¿se calla? ¡Funciona! Practica hacer puntos (toque corto) y rayas (toque largo).',
+          '⏱️ 5 min · PASO 4 - COMUNICAR: En parejas, un estudiante envía un mensaje en Morse y el otro lo descifra usando la tabla. ¡Compite: qué pareja envía más rápido "HOLA"!',
+          '⏱️ 5 min · CIERRE: Reflexión: "¿Por qué el telégrafo revolucionó las comunicaciones?" "¿Qué tecnología usamos hoy que funciona con 0s y 1s como el Morse?"'
         ],
         erroresComunes: [
-          '❌ Olvidar inicializar la variable "puntos" en 0 al empezar.',
-          '❌ Condicional mal puesto: debe estar DENTRO del bucle "por siempre".',
-          '❌ El punto no se mueve aleatoriamente: falta bloque "ir a posición aleatoria".',
-          '❌ El gato se sale de la pantalla: agregar condicional "si toca borde, rebotar".'
+          '❌ Buzzer conectado al revés: No suena. Solución: invertir los cables del buzzer (tiene polaridad).',
+          '❌ Clip no hace contacto: El buzzer no suena. Solución: asegurar que el clip toque bien la segunda tachuela.',
+          '❌ Cables sueltos: Circuito intermitente. Solución: enrollar bien los cocodrilos.',
+          '❌ Pila agotada: Buzzer suena débil. Solución: usar pila nueva.',
+          '❌ Confundir punto con raya: Mensaje incorrecto. Solución: practicar ritmo (punto = "ta", raya = "taa").',
+          '❌ Interruptor muy duro: Difícil de presionar. Solución: usar clip más flexible.',
+          '❌ Buzzer muy fuerte: Molesta. Solución: envolver en tela o usar buzzer de menor volumen.'
         ],
-        evaluacion: 'Rúbrica: el juego funciona (2 pts), usa variable "puntos" (1 pt), usa condicional SI...ENTONCES (2 pts). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): El telégrafo funciona (buzzer suena al presionar) (2 pts), el estudiante envía un mensaje de 3 letras en Morse (2 pts), descifra un mensaje recibido (1 pt). Total: 5 pts.'
       },
       vistaEstudiante: {
-        tema: 'Variables y condicionales: creo mi primer juego en Scratch.',
-        diseno: 'assets/img/robotica/bas-05/p3-scratch-variables.png',
-        materiales: ['Tablet/PC', 'scratch.mit.edu', 'Guía de bloques'],
+        tema: 'Telégrafo con código Morse: envío mensajes secretos con electricidad.',
+        diseno: 'assets/img/robotica/bas-05/p3-telegrafo-morse.png',
+        materiales: ['Buzzer', 'Pila AA', 'Clip', '2 tachuelas', '3 cables', 'Cartón', 'Tabla Morse'],
         pasos: [
-          'Crea una variable llamada "puntos" en Scratch.',
-          'Programa el gato para que se mueva con las flechas.',
-          'Crea un objeto "punto" que aparezca en posiciones aleatorias.',
-          'Agrega: SI gato toca punto, ENTONCES puntos +1 y punto se mueve.'
+          'Clava 2 tachuelas en el cartón (separadas 2 cm).',
+          'Dobla el clip en "L" y clávalo en una tachuela (interruptor).',
+          'Conecta: pila (+) → tachuela libre → clip → buzzer → pila (-).',
+          'Presiona el clip: ¿suena el buzzer?',
+          'Practica: toque corto = punto (.), toque largo = raya (-).',
+          'Envía tu nombre en Morse a un compañero. ¡Que lo descifre!'
         ],
-        mision: 'Haz que tu juego termine cuando llegues a 10 puntos. ¡Agrega un mensaje de "Ganaste"!',
+        mision: 'Envía el mensaje "SOS" (... --- ...) a tu compañero. Luego descifra el mensaje que él te envíe. ¿Puedes enviar "HOLA" en menos de 30 segundos?',
         requiereActivacion: true
       },
       evaluacion: { bancoPreguntasId: 'rob-bas05-trimestre-2-tema3', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
     },
 
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 2 - PROYECTO 4
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas05-t2-p4',
-      titulo: 'Sensores de temperatura y humedad',
+      titulo: 'Alarma de puerta con circuito de presión',
       trimestre: 2,
       unidad: 2,
       codigoCurricular: 'R.5.2.2',
       tiempoMin: 45,
-      objetivo: 'Conocer los sensores DHT11/DHT22 y construir una estación meteorológica simple con Arduino.',
+      presupuestoEstimado: '$5 (buzzer + foil)',
+      objetivo: 'Construir una alarma casera que suene cuando alguien abra una puerta, usando foil de aluminio como interruptor de presión.',
 
-      introduccion: `El clima afecta nuestra vida diaria: qué ropa usar, si regar las plantas, si llevar paraguas. Los meteorólogos usan sensores de temperatura y humedad para medir el clima. Hoy construirás tu propia estación meteorológica con Arduino y un sensor DHT11.`,
+      introduccion: `Las casas y tiendas tienen alarmas que suenan cuando alguien entra sin permiso. Estas alarmas usan interruptores que se activan cuando la puerta se abre. Hoy construirás tu propia alarma de puerta con materiales caseros: foil de aluminio como interruptor y un buzzer como sirena.`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'El sensor DHT11 puede medir temperatura entre 0°C y 50°C con precisión de ±2°C, y humedad entre 20% y 90% con precisión de ±5%. ¡Es el mismo tipo de sensor que usan las estaciones meteorológicas profesionales!'
+        contenido: 'La primera alarma de seguridad eléctrica fue inventada en 1853 por Augustus Russell Pope. Usaba un circuito magnético que se rompía cuando abrían la puerta. ¡Funcionaba igual que la que tú construirás!'
       },
-      paraQueSirve: `• Medir temperatura y humedad ambiental.
-• Construir una estación meteorológica simple.
-• Entender cómo los datos se muestran en pantallas LCD.`
+      paraQueSirve: `• Aprender sobre circuitos de seguridad.
+• Construir un interruptor de presión casero.
+• Entender cómo funcionan las alarmas reales.`
       ,
       desarrollo: {
         subtemas: [
           {
-            titulo: '4.1 Sensores DHT11 y DHT22',
-            contenido: `<p>Son sensores digitales que miden temperatura y humedad:</p>
+            titulo: '4.1 Interruptores de Presión',
+            contenido: `<p>Un interruptor de presión se activa cuando algo lo presiona o deja de presionar:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>DHT11:</strong> Básico, barato, precisión moderada. Rango: 0-50°C, 20-90% HR.</li>
-                <li><strong>DHT22:</strong> Más preciso, más caro. Rango: -40 a 80°C, 0-100% HR.</li>
+                <li><strong>Normalmente cerrado (NC):</strong> El circuito está cerrado (corriente pasa). Al abrir la puerta, se abre y suena la alarma.</li>
+                <li><strong>Normalmente abierto (NO):</strong> El circuito está abierto. Al presionar, se cierra y suena.</li>
               </ul>
-              <p>Ambos tienen 4 pines: VCC (energía), GND (tierra), DATA (señal), NC (no conectado).</p>`
+              <p><strong>Nuestra alarma usa NC:</strong> La puerta cerrada mantiene el circuito abierto (silencio). Al abrir la puerta, el circuito se cierra y ¡suena el buzzer!</p>`
           },
           {
-            titulo: '4.2 Conexión con Arduino',
-            contenido: `<p>Pasos para conectar el DHT11 a Arduino:</p>
+            titulo: '4.2 Foil de Aluminio como Conductor',
+            contenido: `<p>El foil de aluminio es metal y conduce electricidad:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Tiras de foil:</strong> Actúan como cables flexibles.</li>
+                <li><strong>Contacto:</strong> Cuando 2 tiras se tocan, cierran el circuito.</li>
+                <li><strong>Ventaja:</strong> Barato, flexible, fácil de cortar.</li>
+              </ul>
+              <p><strong>En nuestra alarma:</strong> 2 tiras de foil en la puerta y el marco. Cuando la puerta se abre, las tiras se separan o tocan (según diseño) y activan el buzzer.</p>`
+          },
+          {
+            titulo: '4.3 Diseño de la Alarma',
+            contenido: `<p>Vamos a construir una alarma simple:</p>
               <ol style="padding-left: 1.5rem;">
-                <li>Conecta VCC del sensor al pin 5V de Arduino.</li>
-                <li>Conecta GND del sensor al pin GND de Arduino.</li>
-                <li>Conecta DATA del sensor al pin digital 2 de Arduino.</li>
-                <li>Agrega una resistencia de 10kΩ entre VCC y DATA (pull-up).</li>
-              </ol>
-              <p>Usa la librería <strong>DHT.h</strong> en el código de Arduino.</p>`
-          },
-          {
-            titulo: '4.3 Mostrar Datos en LCD',
-            contenido: `<p>Para ver los datos, conectamos una pantalla LCD 16x2:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li>La LCD muestra 2 líneas de 16 caracteres cada una.</li>
-                <li>Línea 1: "Temp: 25°C"</li>
-                <li>Línea 2: "Hum: 60%"</li>
-              </ul>
-              <p>Usa la librería <strong>LiquidCrystal.h</strong> para controlar la LCD.</p>`
-          }
-        ]
-      },
-      caracteristicas: [
-        { titulo: 'Digital', explicacion: 'Envía datos en formato digital (0 y 1), no analógico.' },
-        { titulo: 'Precisión moderada', explicacion: 'DHT11: ±2°C, DHT22: ±0.5°C.' },
-        { titulo: 'Bajo consumo', explicacion: 'Funciona con 3.3V o 5V.' },
-        { titulo: 'Fácil de usar', explicacion: 'Solo 3 cables: VCC, GND, DATA.' },
-        { titulo: 'Económico', explicacion: 'DHT11 cuesta menos de $2.' }
-      ],
-      ventajasDesventajas: {
-        ventajas: [
-          { titulo: 'Mide dos variables', explicacion: 'Temperatura y humedad en un solo sensor.' },
-          { titulo: 'Fácil integración', explicacion: 'Compatible con Arduino, Raspberry Pi, ESP32.' },
-          { titulo: 'Datos en tiempo real', explicacion: 'Lectura cada 2 segundos.' },
-          { titulo: 'Aplicaciones prácticas', explicacion: 'Invernaderos, bodegas, hogares.' }
-        ],
-        desventajas: [
-          { titulo: 'Lectura lenta', explicacion: 'Máximo 1 lectura por segundo (DHT11).' },
-          { titulo: 'Rango limitado', explicacion: 'DHT11 no mide bajo 0°C ni sobre 50°C.' },
-          { titulo: 'Precisión moderada', explicacion: 'No sirve para laboratorios científicos.' },
-          { titulo: 'Sensible a interferencias', explicacion: 'Cables largos pueden dar errores.' }
-        ]
-      },
-      cuadroComparativo: {
-        titulo: 'DHT11 vs DHT22',
-        columnas: ['Característica', 'DHT11', 'DHT22'],
-        filas: [
-          ['Precio', '~$2', '~$5'],
-          ['Rango temperatura', '0 a 50°C', '-40 a 80°C'],
-          ['Precisión temp.', '±2°C', '±0.5°C'],
-          ['Rango humedad', '20-90% HR', '0-100% HR'],
-          ['Precisión humedad', '±5%', '±2%'],
-          ['Frecuencia lectura', '1 Hz', '0.5 Hz']
-        ]
-      },
-      videos: [
-        { titulo: 'Sensor DHT11 con Arduino: Tutorial', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '12:30' },
-        { titulo: 'Estación Meteorológica con Arduino', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Pantalla LCD con Arduino', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'Sensores de Temperatura y Humedad', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
-      ],
-
-      materiales: ['1 Arduino Nano', '1 sensor DHT11', '1 pantalla LCD 16x2 con módulo I2C', 'Cables jumper (macho-hembra)', '1 resistencia 10kΩ', 'Protoboard', 'Cable USB para Arduino', 'Computadora con Arduino IDE instalado'],
-      diseno: 'assets/img/robotica/bas-05/p4-sensor-dht11.png',
-      vistaDocente: {
-        preparacion: [
-          'Instalar librerías DHT.h y LiquidCrystal_I2C.h en Arduino IDE.',
-          'Pre-cargar código de prueba en cada Arduino.',
-          'Verificar que todos los sensores DHT11 funcionen.',
-          'Tener Arduino IDE abierto en el proyector para mostrar el código.'
-        ],
-        pasos: [
-          '⏱️ 5 min · Muestra una estación meteorológica real (foto o video). Pregunta: ¿cómo mide la temperatura?',
-          '⏱️ 10 min · Explica el sensor DHT11: 3 pines (VCC, GND, DATA), mide temp y humedad.',
-          '⏱️ 15 min · Los niños conectan el DHT11 al Arduino según el diagrama. Suben el código de prueba.',
-          '⏱️ 10 min · Conectan la LCD. Ven los datos en tiempo real: "Temp: 25°C, Hum: 60%".',
-          '⏱️ 5 min · Prueban soplar sobre el sensor: ¿cambia la humedad? ¿Y la temperatura?'
-        ],
-        erroresComunes: [
-          '❌ Sensor DHT11 mal conectado: los pines tienen orden específico (VCC, DATA, NC, GND).',
-          '❌ Falta resistencia pull-up de 10kΩ: el sensor no envía datos estables.',
-          '❌ LCD sin módulo I2C: requiere 6 cables en vez de 4. Usar módulo I2C simplifica.',
-          '❌ Librerías no instaladas: el código no compila. Instalar DHT.h y LiquidCrystal_I2C.h.'
-        ],
-        evaluacion: 'Rúbrica: el sensor mide temperatura (2 pts), la LCD muestra datos (2 pts), explica cómo funciona (1 pt). Total: 5 pts.'
-      },
-      vistaEstudiante: {
-        tema: 'Estación meteorológica: mido temperatura y humedad con Arduino.',
-        diseno: 'assets/img/robotica/bas-05/p4-sensor-dht11.png',
-        materiales: ['Arduino Nano', 'Sensor DHT11', 'LCD 16x2', 'Cables', 'Resistencia 10kΩ'],
-        pasos: [
-          'Conecta el DHT11 al Arduino: VCC→5V, GND→GND, DATA→pin 2.',
-          'Agrega resistencia de 10kΩ entre VCC y DATA.',
-          'Conecta la LCD al Arduino (4 cables con módulo I2C).',
-          'Sube el código y observa los datos en la pantalla.'
-        ],
-        mision: 'Mide la temperatura y humedad de 3 lugares diferentes (aula, patio, biblioteca). ¿Cuál tiene más humedad?',
-        requiereActivacion: true
-      },
-      evaluacion: { bancoPreguntasId: 'rob-bas05-trimestre-2-tema4', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
-    },
-
-    // ==================== TRIMESTRE 3 ====================
-    {
-      id: 'rob-bas05-t3-p5',
-      titulo: 'Robot con control remoto infrarrojo',
-      trimestre: 3,
-      unidad: 3,
-      codigoCurricular: 'R.5.3.1',
-      tiempoMin: 45,
-      objetivo: 'Construir un robot controlado por control remoto infrarrojo usando Arduino y sensor IR.',
-
-      introduccion: `Los controles remotos de TV usan luz infrarroja (IR) para enviar señales. Hoy construirás un robot que responda a un control remoto: avanzar, retroceder, girar, detenerse. Aprenderás cómo la luz invisible puede controlar máquinas.`,
-      sabiasQue: {
-        titulo: '¿Sabías que...?',
-        contenido: 'La luz infrarroja fue descubierta en 1800 por William Herschel, quien notó que un termómetro se calentaba más allá del rojo del espectro visible. ¡Existía luz que no podíamos ver!'
-      },
-      paraQueSirve: `• Entender cómo funciona la comunicación infrarroja.
-• Construir un robot controlado remotamente.
-• Aprender a decodificar señales IR con Arduino.`,
-      desarrollo: {
-        subtemas: [
-          {
-            titulo: '5.1 ¿Qué es la Luz Infrarroja?',
-            contenido: `<p>La luz infrarroja (IR) es una forma de <strong>luz invisible</strong> con longitud de onda mayor que la luz roja visible.</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>Longitud de onda:</strong> 700 nm a 1 mm (la luz visible es 400-700 nm).</li>
-                <li><strong>Aplicaciones:</strong> Controles remotos, visión nocturna, termómetros, comunicaciones.</li>
-                <li><strong>Seguridad:</strong> No es dañina para los ojos en bajas potencias.</li>
-              </ul>`
-          },
-          {
-            titulo: '5.2 Sensor IR y Control Remoto',
-            contenido: `<p>El sensor IR (como TSOP1738) recibe señales de un control remoto:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>Control remoto:</strong> Emite luz IR codificada (cada botón tiene un código único).</li>
-                <li><strong>Sensor IR:</strong> Recibe la luz y la convierte en señal eléctrica.</li>
-                <li><strong>Arduino:</strong> Decodifica la señal y ejecuta una acción.</li>
-              </ul>
-              <p><strong>Ejemplo:</strong> Botón "1" del control = código 0xFF30CF → Arduino hace que el robot avance.</p>`
-          },
-          {
-            titulo: '5.3 Construcción del Robot',
-            contenido: `<p>Materiales del robot:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li>Chasis con 2 motores DC y ruedas.</li>
-                <li>Arduino Nano como cerebro.</li>
-                <li>Driver de motores L298N (controla velocidad y dirección).</li>
-                <li>Sensor IR TSOP1738.</li>
-                <li>Control remoto IR (cualquiera de TV sirve).</li>
-                <li>Pila 9V para alimentar todo.</li>
-              </ul>`
-          }
-        ]
-      },
-      caracteristicas: [
-        { titulo: 'Inalámbrico', explicacion: 'No necesita cables entre control y robot.' },
-        { titulo: 'Alcance limitado', explicacion: 'Funciona hasta ~10 metros en línea recta.' },
-        { titulo: 'Direccional', explicacion: 'El sensor debe "ver" al control remoto.' },
-        { titulo: 'Codificado', explicacion: 'Cada botón tiene un código único.' },
-        { titulo: 'Económico', explicacion: 'Sensor IR cuesta menos de $1.' }
-      ],
-      ventajasDesventajas: {
-        ventajas: [
-          { titulo: 'Control remoto', explicacion: 'Operas el robot desde distancia.' },
-          { titulo: 'Fácil de implementar', explicacion: 'Sensor IR + Arduino = pocas conexiones.' },
-          { titulo: 'Bajo consumo', explicacion: 'La luz IR gasta poca energía.' },
-          { titulo: 'No interfiere con WiFi', explicacion: 'Usa frecuencia diferente (38 kHz).' }
-        ],
-        desventajas: [
-          { titulo: 'Requiere línea de vista', explicacion: 'Obstáculos bloquean la señal.' },
-          { titulo: 'Alcance corto', explicacion: 'Máximo 10 metros.' },
-          { titulo: 'Interferencia de luz solar', explicacion: 'El sol puede saturar el sensor.' },
-          { titulo: 'Unidireccional', explicacion: 'Solo el control envía, el robot no responde.' }
-        ]
-      },
-      cuadroComparativo: {
-        titulo: 'Tipos de Control Remoto',
-        columnas: ['Tipo', 'Alcance', 'Direccional', 'Uso Común'],
-        filas: [
-          ['Infrarrojo (IR)', '10 m', 'Sí (línea de vista)', 'TV, robots educativos'],
-          ['Radiofrecuencia (RF)', '100 m', 'No (atraviesa paredes)', 'Autos RC, drones'],
-          ['Bluetooth', '10 m', 'No', 'Celulares, audífonos'],
-          ['WiFi', '100 m', 'No', 'Smart home, IoT']
-        ]
-      },
-      videos: [
-        { titulo: 'Control Remoto IR con Arduino', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '12:30' },
-        { titulo: 'Sensor IR TSOP1738 Explicado', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Robot Controlado por IR', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'Decodificando Señales IR', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
-      ],
-
-      materiales: ['1 chasis de robot con 2 motores DC', '1 Arduino Nano', '1 driver de motores L298N', '1 sensor IR TSOP1738', '1 control remoto IR (cualquiera de TV)', 'Pila 9V con conector', 'Cables jumper', 'Destornillador pequeño'],
-      diseno: 'assets/img/robotica/bas-05/p5-robot-ir.png',
-      vistaDocente: {
-        preparacion: [
-          'Armar un robot modelo funcional para demostrar.',
-          'Pre-cargar código de decodificación IR en Arduino.',
-          'Verificar que todos los controles remotos funcionen (pilas cargadas).',
-          'Tener diagrama de conexiones impreso para cada mesa.'
-        ],
-        pasos: [
-          '⏱️ 5 min · Muestra un control remoto de TV. Pregunta: ¿cómo le dice a la TV qué hacer?',
-          '⏱️ 10 min · Explica: luz IR invisible + sensor + Arduino = control remoto.',
-          '⏱️ 20 min · Los niños arman el robot: chasis, motores, L298N, Arduino, sensor IR.',
-          '⏱️ 10 min · Prueban el control: botón 1 = avanzar, 2 = retroceder, 3 = girar izquierda, 4 = girar derecha, 5 = detener.'
-        ],
-        erroresComunes: [
-          '❌ Sensor IR mal conectado: los 3 pines tienen orden (VCC, GND, DATA).',
-          '❌ Control remoto sin pilas o con pilas agotadas.',
-          '❌ Driver L298N sin alimentación externa: los motores no giran.',
-          '❌ Código no decodifica bien: usar librería IRremote.h y verificar códigos hexadecimales.'
-        ],
-        evaluacion: 'Rúbrica: el robot responde a 4+ botones del control (3 pts), explica cómo funciona la luz IR (2 pts). Total: 5 pts.'
-      },
-      vistaEstudiante: {
-        tema: 'Robot con control remoto IR: manejo mi robot con luz invisible.',
-        diseno: 'assets/img/robotica/bas-05/p5-robot-ir.png',
-        materiales: ['Chasis con motores', 'Arduino Nano', 'Driver L298N', 'Sensor IR', 'Control remoto', 'Pila 9V'],
-        pasos: [
-          'Arma el chasis con los 2 motores y las ruedas.',
-          'Conecta el driver L298N a los motores y al Arduino.',
-          'Conecta el sensor IR al Arduino (pin 11).',
-          'Carga el código y prueba el control remoto.'
-        ],
-        mision: 'Haz que tu robot avance, retroceda, gire y se detenga con el control remoto. ¡Crea tu propio código de botones!',
-        requiereActivacion: true
-      },
-      evaluacion: { bancoPreguntasId: 'rob-bas05-trimestre-3-tema5', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
-    },
-
-    {
-      id: 'rob-bas05-t3-p6',
-      titulo: 'Proyecto integrador: robot sumo',
-      trimestre: 3,
-      unidad: 3,
-      codigoCurricular: 'R.5.3.2',
-      tiempoMin: 45,
-      objetivo: 'Diseñar, construir y programar un robot sumo que empuje a otro robot fuera de un ring.',
-
-      introduccion: `Los robots sumo compiten en un ring circular (dohyo): el objetivo es empujar al oponente fuera del ring. Es una de las competencias de robótica más populares en el mundo. Hoy diseñarás tu propio robot sumo usando todo lo aprendido: sensores, motores, programación.`,
-      sabiasQue: {
-        titulo: '¿Sabías que...?',
-        contenido: 'El campeonato mundial de robots sumo (RoboSumo) se realiza cada año en Japón. Los robots más avanzados pesan solo 500 gramos pero pueden empujar objetos de 3 kg.'
-      },
-      paraQueSirve: `• Integrar todos los conocimientos del año.
-• Diseñar un robot competitivo.
-• Trabajar en equipo bajo presión.`,
-      desarrollo: {
-        subtemas: [
-          {
-            titulo: '6.1 Reglas del Robot Sumo',
-            contenido: `<p>Reglas básicas:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>Ring (dohyo):</strong> Círculo negro de 77 cm de diámetro con borde blanco.</li>
-                <li><strong>Peso máximo:</strong> 500 gramos (categoría mini-sumo).</li>
-                <li><strong>Tamaño máximo:</strong> 20 cm x 20 cm.</li>
-                <li><strong>Objetivo:</strong> Empujar al oponente fuera del ring.</li>
-                <li><strong>Duración:</strong> 3 minutos por ronda.</li>
-              </ul>`
-          },
-          {
-            titulo: '6.2 Sensores Necesarios',
-            contenido: `<p>Tu robot necesita:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>Sensor de borde (infrarrojo):</strong> Detecta el borde blanco del ring para no caerse.</li>
-                <li><strong>Sensor de distancia (ultrasónico):</strong> Detecta al oponente para embestirlo.</li>
-                <li><strong>Motores potentes:</strong> Para empujar con fuerza.</li>
-              </ul>`
-          },
-          {
-            titulo: '6.3 Estrategia de Programación',
-            contenido: `<p>Algoritmo básico:</p>
-              <ol style="padding-left: 1.5rem;">
-                <li>Avanzar hacia adelante buscando al oponente.</li>
-                <li>Si sensor ultrasónico detecta objeto a <15 cm → embestir con fuerza.</li>
-                <li>Si sensor de borde detecta línea blanca → retroceder y girar.</li>
-                <li>Repetir hasta ganar o perder.</li>
+                <li>Pega una tira de foil en el marco de la puerta.</li>
+                <li>Pega otra tira en la puerta (que toque la primera cuando está cerrada).</li>
+                <li>Conecta el circuito: pila → buzzer → tira 1 → tira 2 → pila.</li>
+                <li>Cuando la puerta se abre, las tiras se separan... ¡o se tocan! (según diseño).</li>
+                <li>El buzzer suena: ¡alarma activada!</li>
               </ol>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: 'Autónomo', explicacion: 'Funciona sin control remoto durante la pelea.' },
-        { titulo: 'Competitivo', explicacion: 'Diseñado para ganar.' },
-        { titulo: 'Robusto', explicacion: 'Resiste impactos y empujones.' },
-        { titulo: 'Estratégico', explicacion: 'Toma decisiones basadas en sensores.' },
-        { titulo: 'Ligero', explicacion: 'Máximo 500g para categoría mini-sumo.' }
+        { titulo: 'Automática', explicacion: 'Suena sola cuando abren la puerta.' },
+        { titulo: 'Disuasiva', explicacion: 'El sonido asusta a intrusos.' },
+        { titulo: 'Casera', explicacion: 'Materiales de cocina y taller.' },
+        { titulo: 'Ajustable', explicacion: 'Puedes cambiar la sensibilidad.' },
+        { titulo: 'Educativa', explicacion: 'Enseña circuitos de seguridad.' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'Integra todo lo aprendido', explicacion: 'Sensores, motores, programación.' },
-          { titulo: 'Competitivo y divertido', explicacion: 'Emoción de ganar.' },
-          { titulo: 'Trabajo en equipo', explicacion: 'Diseño, construcción, programación.' },
-          { titulo: 'Aplicaciones reales', explicacion: 'Robots de seguridad, exploración.' }
+          { titulo: 'Protege tu cuarto', explicacion: 'Suena si alguien entra.' },
+          { titulo: 'Barata', explicacion: 'Menos de $5 en materiales.' },
+          { titulo: 'Fácil de instalar', explicacion: 'Solo cinta adhesiva.' },
+          { titulo: 'No necesita internet', explicacion: 'Funciona con pila.' }
         ],
         desventajas: [
-          { titulo: 'Complejo de construir', explicacion: 'Requiere muchos componentes.' },
-          { titulo: 'Costo elevado', explicacion: '$30-50 en materiales.' },
-          { titulo: 'Tiempo de desarrollo', explicacion: 'Semanas de trabajo.' },
-          { titulo: 'Frustración inicial', explicacion: 'No funciona a la primera.' }
+          { titulo: 'Solo local', explicacion: 'No avisa a distancia (como alarmas profesionales).' },
+          { titulo: 'Foil se desgasta', explicacion: 'Hay que cambiarlo cada cierto tiempo.' },
+          { titulo: 'Falsas alarmas', explicacion: 'Viento o mascotas pueden activarla.' },
+          { titulo: 'Batería se agota', explicacion: 'Hay que cambiar la pila.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'Categorías de Robot Sumo',
-        columnas: ['Categoría', 'Peso Máx.', 'Tamaño Máx.', 'Nivel'],
+        titulo: 'Mi Alarma vs Alarma Profesional',
+        columnas: ['Característica', 'Mi Alarma Casera', 'Alarma Profesional'],
         filas: [
-          ['Mini-sumo', '500 g', '20x20 cm', 'Principiante'],
-          ['Sumo 3kg', '3 kg', '20x20 cm', 'Intermedio'],
-          ['Sumo 10kg', '10 kg', 'Sin límite', 'Avanzado'],
-          ['Mega-sumo', 'Sin límite', 'Sin límite', 'Profesional']
+          ['Costo', '$5', '$500-2000'],
+          ['Instalación', 'Cinta adhesiva', 'Técnico especializado'],
+          ['Notificación', 'Solo sonido local', 'Llama a policía/celular'],
+          ['Sensores', '1 (presión)', 'Múltiples (movimiento, vidrio, humo)'],
+          ['Batería', 'Pila AA (semanas)', 'Batería respaldada (años)']
         ]
       },
       videos: [
-        { titulo: 'Campeonato Mundial de Robot Sumo', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '12:30' },
-        { titulo: 'Cómo Construir un Robot Sumo', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Programación de Robot Sumo con Arduino', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'Estrategias para Ganar en Robot Sumo', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
+        { titulo: 'Cómo Funcionan las Alarmas de Seguridad', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '06:30' },
+        { titulo: 'Alarma Casera con Foil', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '05:15' },
+        { titulo: 'Circuitos de Seguridad Explicados', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '04:40' }
       ],
 
-      materiales: ['1 chasis resistente (acrílico o aluminio)', '2 motores DC de alto torque', '2 ruedas grandes con buen agarre', '1 rueda loca frontal', '1 Arduino Nano', '1 sensor ultrasónico HC-SR04', '2 sensores de borde IR', '1 driver de motores L298N', 'Pila 9V o batería LiPo', 'Cables jumper', 'Tornillos y tuercas', 'Destornillador', 'Cinta adhesiva fuerte'],
-      diseno: 'assets/img/robotica/bas-05/p6-robot-sumo.png',
+      materiales: [
+        '1 buzzer activo 3-5V',
+        '1 pila AA con portapilas',
+        'Foil de aluminio (de cocina)',
+        'Cinta adhesiva',
+        '2 cables con cocodrilo',
+        '1 cartulina o cartón (para base)',
+        'Tijeras',
+        'Marcador',
+        'Puerta de armario o caja pequeña (para probar)'
+      ],
+      diseno: 'assets/img/robotica/bas-05/p4-alarma-puerta.png',
       vistaDocente: {
         preparacion: [
-          'Armar 2 robots sumo modelo para demostración.',
-          'Construir ring de robot sumo (círculo negro 77 cm con borde blanco).',
-          'Pre-cargar código base en cada Arduino.',
-          'Tener componentes de repuesto (motores, sensores, pilas).',
-          'Preparar reglas de competencia impresas.'
+          '⚠️ ANTES DE CLASE: Probar la alarma modelo en una puerta de armario del aula.',
+          '📦 PREPARAR KITS: Armar 5 kits con buzzer, pila, foil, cables, cinta.',
+          '✂️ PRE-CORTE: Cortar tiras de foil de 10 cm x 1 cm (4 por estudiante).',
+          '📋 IMPRIMIR: Diagrama de circuito de alarma con interruptor de foil.',
+          '🚪 PRUEBA: Identificar puertas de armarios o cajones en el aula para instalar alarmas.',
+          '⚠️ SEGURIDAD: El foil tiene bordes filosos. Enseñar a manipular con cuidado.',
+          '🔧 REPUESTOS: Tener buzzers y pilas de repuesto.'
         ],
         pasos: [
-          '⏱️ 5 min · Muestra video de competencia de robot sumo. Pregunta: ¿qué hace que un robot gane?',
-          '⏱️ 10 min · Explica las reglas: peso, tamaño, sensores necesarios, estrategia.',
-          '⏱️ 20 min · Los niños arman su robot: chasis, motores, sensores, Arduino.',
-          '⏱️ 10 min · Prueba en el ring: ¿detecta el borde? ¿embiste al oponente? Ajustan código.'
+          '⏱️ 5 min · MOTIVACIÓN: Muestra video de ladrón siendo detectado por alarma. Pregunta: "¿Cómo sabe la alarma que alguien entró?"',
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra el circuito: pila → buzzer → tira de foil en puerta → tira de foil en marco → pila. Cuando la puerta se abre, las tiras se tocan (o separan) y suena el buzzer.',
+          '⏱️ 10 min · PASO 1 - PREPARAR TIRAS: Cada estudiante corta 2 tiras de foil de 10 cm. Pega una tira en el marco de la puerta (o caja) y otra en la puerta misma, de forma que se TOQUEN cuando la puerta está cerrada.',
+          '⏱️ 10 min · PASO 2 - CONECTAR CIRCUITO: Conecta cable rojo del (+) de la pila a una tira de foil. Conecta cable negro del (-) de la pila a un terminal del buzzer. Conecta cable del otro terminal del buzzer a la otra tira de foil.',
+          '⏱️ 10 min · PASO 3 - PROBAR: Cierra la puerta: ¿suena el buzzer? (No debería, porque las tiras están en contacto y el circuito está "corto-circuitado" o abierto según diseño). Abre la puerta: ¿suena? ¡Sí! Ajusta las tiras hasta que funcione.',
+          '⏱️ 5 min · PASO 4 - INSTALAR: Cada grupo instala su alarma en una puerta de armario del aula. Prueban abriendo y cerrando.',
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué alarma suena más fuerte? Reflexión: "¿Qué otras aplicaciones tiene este circuito? (caja fuerte, cajón de secretos, etc.)"'
         ],
         erroresComunes: [
-          '❌ Robot muy pesado (>500g): descalificado en mini-sumo.',
-          '❌ Sensor de borde muy alto: no detecta la línea blanca.',
-          '❌ Motores con poco torque: no puede empujar al oponente.',
-          '❌ Código sin lógica de embestida: el robot solo deambula.',
-          '❌ Ruedas lisas: patinan en el ring. Usar ruedas con agarre.'
+          '❌ Foil mal pegado: Se despega y no hace contacto. Solución: usar cinta adhesiva fuerte.',
+          '❌ Circuito siempre cerrado: El buzzer suena todo el tiempo. Solución: ajustar posición de las tiras.',
+          '❌ Circuito siempre abierto: El buzzer nunca suena. Solución: verificar que las tiras se toquen/separen correctamente.',
+          '❌ Buzzer al revés: No suena. Solución: invertir polaridad del buzzer.',
+          '❌ Foil muy delgado: Se rompe al manipular. Solución: usar doble capa de foil.',
+          '❌ Cables sueltos: Circuito intermitente. Solución: asegurar cocodrilos.',
+          '❌ Puerta no alinea bien: Las tiras no se tocan. Solución: ajustar posición de las tiras.'
         ],
-        evaluacion: 'Rúbrica: el robot funciona autónomamente (2 pts), detecta el borde (1 pt), embiste al oponente (2 pts). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): La alarma suena al abrir la puerta (3 pts), el circuito está bien conectado (1 pt), el estudiante explica cómo funciona (1 pt). Total: 5 pts.'
       },
       vistaEstudiante: {
-        tema: 'Robot sumo: diseño mi robot de combate autónomo.',
-        diseno: 'assets/img/robotica/bas-05/p6-robot-sumo.png',
-        materiales: ['Chasis', '2 motores', 'Ruedas', 'Arduino', 'Sensor ultrasónico', '2 sensores IR', 'Driver L298N', 'Pila'],
+        tema: 'Alarma de puerta: construyo una alarma que suena cuando abren la puerta.',
+        diseno: 'assets/img/robotica/bas-05/p4-alarma-puerta.png',
+        materiales: ['Buzzer', 'Pila AA', 'Foil de aluminio', 'Cables', 'Cinta adhesiva'],
         pasos: [
-          'Diseña tu robot en papel: dibuja chasis, ubicación de sensores.',
-          'Arma el chasis con los motores y ruedas.',
-          'Conecta sensores (ultrasónico frontal, IR en bordes).',
-          'Programa: avanzar, detectar oponente, embestir, evitar borde.',
-          'Prueba en el ring contra otro robot.'
+          'Pega una tira de foil en el marco de la puerta.',
+          'Pega otra tira en la puerta (que toque la primera cuando está cerrada).',
+          'Conecta: pila (+) → tira 1 → tira 2 → buzzer → pila (-).',
+          'Prueba: cierra la puerta (silencio), abre la puerta (¡suena!).',
+          'Ajusta las tiras hasta que funcione bien.',
+          'Instala tu alarma en un armario o caja.'
         ],
-        mision: 'Construye un robot sumo que gane al menos 1 pelea. ¡Usa estrategia: velocidad, fuerza o inteligencia!',
+        mision: 'Tu alarma debe sonar cuando alguien abra la puerta. ¡Protege tu caja de secretos! ¿Puedes hacer que suene más fuerte?',
+        requiereActivacion: true
+      },
+      evaluacion: { bancoPreguntasId: 'rob-bas05-trimestre-2-tema4', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
+    },
+
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 3 - PROYECTO 5
+    // ═══════════════════════════════════════════════════════
+    {
+      id: 'rob-bas05-t3-p5',
+      titulo: 'Motor homopolar: el motor más simple del mundo',
+      trimestre: 3,
+      unidad: 3,
+      codigoCurricular: 'R.5.3.1',
+      tiempoMin: 45,
+      presupuestoEstimado: '$3 (pila botón + imán)',
+      objetivo: 'Construir un motor homopolar usando una pila botón, un imán de neodimio y alambre, comprendiendo la fuerza de Lorentz.',
+
+      introduccion: `El motor homopolar es el motor eléctrico más simple que existe: solo necesita 3 componentes (pila, imán y alambre) y ¡gira solo! Fue inventado por Michael Faraday en 1821. Hoy construirás el tuyo y lo verás girar como magia.`,
+      sabiasQue: {
+        titulo: '¿Sabías que...?',
+        contenido: 'Michael Faraday construyó el primer motor homopolar en 1821, ¡hace más de 200 años! Solo usó una pila, un imán y alambre. El mismo experimento que tú harás hoy.'
+      },
+      paraQueSirve: `• Entender la fuerza de Lorentz (electricidad + magnetismo = movimiento).
+• Construir el motor más simple del mundo.
+• Aprender sobre motores eléctricos básicos.`
+      ,
+      desarrollo: {
+        subtemas: [
+          {
+            titulo: '5.1 ¿Qué es un Motor Homopolar?',
+            contenido: `<p>Un motor homopolar tiene <strong>un solo polo magnético</strong> (de ahí "homo-polar"):</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Componentes:</strong> Pila (energía), imán (campo magnético), alambre (conductor).</li>
+                <li><strong>Funcionamiento:</strong> La corriente del alambre interactúa con el campo del imán, creando fuerza que hace girar el alambre.</li>
+                <li><strong>Sin engranajes:</strong> Gira directamente, sin partes móviles complejas.</li>
+              </ul>`
+          },
+          {
+            titulo: '5.2 La Fuerza de Lorentz',
+            contenido: `<p>Cuando un cable con corriente está en un campo magnético, experimenta una fuerza:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Corriente (I):</strong> Electrones moviéndose por el cable.</li>
+                <li><strong>Campo magnético (B):</strong> Del imán.</li>
+                <li><strong>Fuerza (F):</strong> Empuja el cable perpendicular a ambos.</li>
+              </ul>
+              <p><strong>Fórmula simple:</strong> F = I × B (más corriente o imán más fuerte = más fuerza).</p>`
+          },
+          {
+            titulo: '5.3 Construcción del Motor',
+            contenido: `<p>Pasos para armar tu motor homopolar:</p>
+              <ol style="padding-left: 1.5rem;">
+                <li>Pega el imán de neodimio en el polo negativo (-) de la pila botón.</li>
+                <li>Dobla el alambre en forma de corazón o espiral.</li>
+                <li>Coloca el alambre de forma que toque el polo positivo (+) arriba y el imán abajo.</li>
+                <li>¡El alambre empieza a girar solo!</li>
+              </ol>
+              <p><strong>Secreto:</strong> El alambre debe estar balanceado para girar suavemente.</p>`
+          }
+        ]
+      },
+      caracteristicas: [
+        { titulo: 'Ultra simple', explicacion: 'Solo 3 componentes.' },
+        { titulo: 'Gira solo', explicacion: 'Sin necesidad de encender/apagar.' },
+        { titulo: 'Sin engranajes', explicacion: 'Movimiento directo.' },
+        { titulo: 'Económico', explicacion: 'Menos de $3 en materiales.' },
+        { titulo: 'Educativo', explicacion: 'Demuestra fuerza de Lorentz.' }
+      ],
+      ventajasDesventajas: {
+        ventajas: [
+          { titulo: 'Fácil de construir', explicacion: '5 minutos de armado.' },
+          { titulo: 'Visual', explicacion: 'Ves el movimiento claramente.' },
+          { titulo: 'Económico', explicacion: 'Materiales baratos.' },
+          { titulo: 'Educativo', explicacion: 'Enseña electromagnetismo.' }
+        ],
+        desventajas: [
+          { titulo: 'Gira lento', explicacion: 'No es muy rápido.' },
+          { titulo: 'Se calienta', explicacion: 'La pila se calienta rápido.' },
+          { titulo: 'Pila se agota', explicacion: 'Dura pocos minutos.' },
+          { titulo: 'Requiere balance', explicacion: 'El alambre debe estar centrado.' }
+        ]
+      },
+      cuadroComparativo: {
+        titulo: 'Motor Homopolar vs Motor de Juguete',
+        columnas: ['Característica', 'Motor Homopolar', 'Motor de Juguete'],
+        filas: [
+          ['Componentes', '3 (pila, imán, alambre)', 'Muchos (bobina, escobillas, imanes)'],
+          ['Velocidad', 'Lenta', 'Rápida'],
+          ['Fuerza', 'Muy débil', 'Fuerte'],
+          ['Duración', 'Minutos', 'Horas'],
+          ['Costo', '$3', '$5-20']
+        ]
+      },
+      videos: [
+        { titulo: 'Motor Homopolar Casero', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '04:30' },
+        { titulo: 'Fuerza de Lorentz Explicada', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '05:45' },
+        { titulo: 'Michael Faraday y el Primer Motor', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '06:20' }
+      ],
+
+      materiales: [
+        '1 pila botón CR2032 (3V)',
+        '1 imán de neodimio pequeño (10 mm de diámetro)',
+        '15 cm de alambre de cobre delgado (calibre 22-24, sin aislante)',
+        'Alicate de punta (para doblar alambre, uso del docente)',
+        'Lija (para pelar alambre si tiene aislante)',
+        'Base de cartón (opcional, para estabilidad)',
+        'Cinta adhesiva'
+      ],
+      diseno: 'assets/img/robotica/bas-05/p5-motor-homopolar.png',
+      vistaDocente: {
+        preparacion: [
+          '⚠️ ANTES DE CLASE: Probar el motor homopolar modelo para verificar que funcione.',
+          '📦 PREPARAR KITS: Armar 5 kits con pila botón, imán, alambre ya pelado y pre-doblado en forma de corazón.',
+          '🧲 IMANES: Los imanes de neodimio son MUY fuertes. Mantener alejados de celulares, tarjetas de crédito y marcapasos.',
+          '⚠️ SEGURIDAD: La pila botón es PELIGROSA si se traga (niños pequeños). Supervisar siempre. La pila se CALIENTA: máximo 30 segundos de uso.',
+          '🔧 REPUESTOS: Tener pilas botón e imanes de repuesto.',
+          '📋 IMPRIMIR: Diagrama de motor homopolar con forma del alambre.',
+          '💡 TIP: Preparar alambre pre-doblado en forma de corazón para ahorrar tiempo.'
+        ],
+        pasos: [
+          '⏱️ 5 min · MOTIVACIÓN: Muestra el motor homopolar funcionando. El alambre gira solo "como magia". Pregunta: "¿Qué hace que gire? ¿Hay motor adentro?"',
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra: pila (+) → alambre → imán → pila (-). Explica la fuerza de Lorentz: corriente + campo magnético = fuerza que hace girar.',
+          '⏱️ 5 min · PASO 1 - PREPARAR IMÁN: Pega el imán de neodimio en el polo NEGATIVO (-) de la pila botón (el lado plano). El imán debe quedar bien centrado.',
+          '⏱️ 10 min · PASO 2 - DOBLAR ALAMBRE: Cada estudiante dobla el alambre en forma de corazón o espiral (el docente ayuda con alicate). El alambre debe tener un punto de apoyo en el centro (polo +) y tocar el imán en la base.',
+          '⏱️ 10 min · PASO 3 - MONTAR MOTOR: Coloca el alambre de forma que la punta superior toque el polo positivo (+) de la pila (la parte con el botón) y la base toque el imán. ¡El alambre debe empezar a girar!',
+          '⏱️ 5 min · PASO 4 - AJUSTAR: Si no gira, ajusta el balance del alambre. Debe tocar ligeramente el imán, no muy fuerte ni muy débil.',
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué motor gira más rápido? Experimenta: ¿qué pasa si inviertes el imán? ¿Y si usas 2 pilas? Reflexión: "¿Dónde usamos motores en la vida diaria?"'
+        ],
+        erroresComunes: [
+          '❌ Alambre muy pesado: No gira. Solución: usar alambre delgado (calibre 24).',
+          '❌ Alambre mal balanceado: Se cae o no gira. Solución: centrar bien el punto de apoyo.',
+          '❌ Contacto muy fuerte con imán: Frena el giro. Solución: alambre debe tocar LIGERAMENTE.',
+          '❌ Contacto muy débil: No hay corriente. Solución: ajustar para que toque bien.',
+          '❌ Imán al revés: El motor gira al otro lado (no está mal, pero confunde). Solución: voltear imán.',
+          '❌ Pila se calienta: Normal, pero desconectar después de 30 segundos.',
+          '❌ Alambre con aislante: No conduce. Solución: lijar bien los extremos.',
+          '❌ Imanes de neodimio muy fuertes: Se pegan entre sí o a metales. Solución: manipular con cuidado.'
+        ],
+        evaluacion: 'Rúbrica (5 puntos): El motor gira continuamente (3 pts), el estudiante explica la fuerza de Lorentz (1 pt), el alambre está bien balanceado (1 pt). Total: 5 pts.'
+      },
+      vistaEstudiante: {
+        tema: 'Motor homopolar: construyo el motor más simple del mundo.',
+        diseno: 'assets/img/robotica/bas-05/p5-motor-homopolar.png',
+        materiales: ['Pila botón', 'Imán de neodimio', 'Alambre de cobre', 'Alicate (profe)'],
+        pasos: [
+          'Pega el imán en el polo negativo (-) de la pila botón.',
+          'Dobla el alambre en forma de corazón (el profe te ayuda).',
+          'Coloca el alambre: punta arriba toca el polo (+), base abajo toca el imán.',
+          '¡Observa: el alambre gira solo!',
+          'Ajusta el balance si no gira bien.',
+          'Experimenta: ¿qué pasa si inviertes el imán?'
+        ],
+        mision: 'Tu motor debe girar al menos 10 segundos seguidos. ¡Haz una carrera: qué motor gira más rápido! ¿Puedes hacer que gire al revés?',
+        requiereActivacion: true
+      },
+      evaluacion: { bancoPreguntasId: 'rob-bas05-trimestre-3-tema5', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
+    },
+
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 3 - PROYECTO 6
+    // ═══════════════════════════════════════════════════════
+    {
+      id: 'rob-bas05-t3-p6',
+      titulo: 'Lámpara de mano con dinamo de bicicleta',
+      trimestre: 3,
+      unidad: 3,
+      codigoCurricular: 'R.5.3.2',
+      tiempoMin: 45,
+      presupuestoEstimado: '$8 (dinamo reciclado + LED)',
+      objetivo: 'Construir una lámpara de mano usando un dinamo de bicicleta reciclado que genera electricidad al girar una manivela.',
+
+      introduccion: `¿Alguna vez se fue la luz en tu casa y no tenías linterna? Los dinamos de bicicleta generan electricidad cuando giras las ruedas. Hoy reutilizarás un dinamo viejo para crear una lámpara de mano que nunca necesita pilas: ¡tú generas la energía!`,
+      sabiasQue: {
+        titulo: '¿Sabías que...?',
+        contenido: 'Las bicicletas con dinamo pueden generar hasta 3 vatios de potencia. ¡Suficiente para cargar un celular en 5 horas de pedaleo! Algunos ciclistas usan esto para cargar sus teléfonos en viajes largos.'
+      },
+      paraQueSirve: `• Aprender sobre generación de energía mecánica.
+• Reciclar partes de bicicletas viejas.
+• Construir una lámpara útil y ecológica.`
+      ,
+      desarrollo: {
+        subtemas: [
+          {
+            titulo: '6.1 ¿Qué es un Dinamo?',
+            contenido: `<p>Un dinamo es un <strong>generador eléctrico</strong> que convierte movimiento en electricidad:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>En bicicletas:</strong> Una ruedita frota contra la llanta y genera electricidad para la luz.</li>
+                <li><strong>Principio:</strong> Mismo que el generador manual de 4to EGB, pero más eficiente.</li>
+                <li><strong>Ventaja:</strong> No necesita pilas, solo tu fuerza.</li>
+              </ul>`
+          },
+          {
+            titulo: '6.2 Partes del Dinamo',
+            contenido: `<p>Un dinamo de bicicleta tiene:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Rueda de fricción:</strong> Toca la llanta de la bicicleta.</li>
+                <li><strong>Imán interno:</strong> Gira dentro de bobinas de cobre.</li>
+                <li><strong>Bobinas:</strong> Generan electricidad cuando el imán gira.</li>
+                <li><strong>Salida:</strong> 2 cables que llevan la electricidad a la luz.</li>
+              </ul>`
+          },
+          {
+            titulo: '6.3 Construcción de la Lámpara',
+            contenido: `<p>Vamos a hacer una lámpara de mano:</p>
+              <ol style="padding-left: 1.5rem;">
+                <li>Consigue un dinamo de bicicleta viejo (pide en talleres de bicicletas).</li>
+                <li>Conecta un LED de alta luminosidad a los cables del dinamo.</li>
+                <li>Agrega una manivela (puede ser de madera o plástico).</li>
+                <li>Monta todo en una base de cartón o botella plástica.</li>
+                <li>¡Gira la manivela y la luz se enciende!</li>
+              </ol>`
+          }
+        ]
+      },
+      caracteristicas: [
+        { titulo: 'Ecológica', explicacion: 'No usa pilas, genera su propia energía.' },
+        { titulo: 'Manual', explicacion: 'Tú giras la manivela.' },
+        { titulo: 'Reciclada', explicacion: 'Usa partes de bicicleta vieja.' },
+        { titulo: 'Útil', explicacion: 'Sirve en emergencias.' },
+        { titulo: 'Educativa', explicacion: 'Enseña generación de energía.' }
+      ],
+      ventajasDesventajas: {
+        ventajas: [
+          { titulo: 'Sin pilas', explicacion: 'Nunca se queda sin energía.' },
+          { titulo: 'Ecológica', explicacion: 'No contamina.' },
+          { titulo: 'Económica', explicacion: 'Materiales reciclados.' },
+          { titulo: 'Útil en emergencias', explicacion: 'Funciona cuando no hay luz.' }
+        ],
+        desventajas: [
+          { titulo: 'Requiere esfuerzo', explicacion: 'Tienes que girar la manivela.' },
+          { titulo: 'Luz variable', explicacion: 'Brilla más si giras rápido.' },
+          { titulo: 'No es muy brillante', explicacion: 'Solo un LED pequeño.' },
+          { titulo: 'Se cansa la mano', explicacion: 'Después de 1-2 minutos.' }
+        ]
+      },
+      cuadroComparativo: {
+        titulo: 'Tipos de Linternas',
+        columnas: ['Tipo', 'Fuente de Energía', 'Duración', 'Costo'],
+        filas: [
+          ['De pilas', 'Baterías', 'Horas', '$5-20'],
+          ['Recargable', 'Batería recargable', 'Horas', '$10-50'],
+          ['Solar', 'Panel solar', 'Días', '$15-40'],
+          ['Dinamo (tu proyecto)', 'Tu fuerza', 'Mientras gires', '$8 (reciclado)'],
+          ['De manivela comercial', 'Tu fuerza', 'Mientras gires', '$20-50']
+        ]
+      },
+      videos: [
+        { titulo: 'Dinamo de Bicicleta Explicado', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '05:50' },
+        { titulo: 'Linterna con Dinamo Casero', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '06:30' },
+        { titulo: 'Energía Mecánica a Eléctrica', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '04:45' }
+      ],
+
+      materiales: [
+        '1 dinamo de bicicleta viejo (pedir en taller de bicicletas)',
+        '1 LED blanco de alta luminosidad (5mm)',
+        '1 resistencia de 100Ω (para proteger el LED)',
+        '1 botella plástica pequeña (de 500 ml, para carcasa)',
+        '1 palito de madera largo (20 cm, para manivela)',
+        '1 tapa de botella (para volante de la manivela)',
+        'Cables delgados (10 cm)',
+        'Cinta adhesiva fuerte o silicón',
+        'Tijeras o cúter (uso del docente)',
+        'Taladro pequeño (uso del docente, para hacer hueco en botella)'
+      ],
+      diseno: 'assets/img/robotica/bas-05/p6-lampara-dinamo.png',
+      vistaDocente: {
+        preparacion: [
+          '⚠️ ANTES DE CLASE: Conseguir 5-10 dinamos de bicicletas viejas (pedir a padres o talleres de bicicletas).',
+          '📦 PREPARAR KITS: Armar 5 kits con dinamo, LED, resistencia, botella, palito, tapa.',
+          '🔧 PRUEBA: Verificar que cada dinamo genere electricidad al girar (conectar LED y girar).',
+          '✂️ PRE-CORTE: Hacer hueco en las botellas para insertar el eje del dinamo (uso del docente con taladro).',
+          '📋 IMPRIMIR: Diagrama de lámpara con dinamo.',
+          '⚠️ SEGURIDAD: El cúter y taladro son solo para el docente. Los dinamos pueden tener bordes filosos.',
+          '💡 TIP: Tener LEDs de repuesto (se queman si conectan al revés).'
+        ],
+        pasos: [
+          '⏱️ 5 min · MOTIVACIÓN: Muestra una linterna de manivela comercial. Gira y se enciende. Pregunta: "¿De dónde saca la energía? ¡No tiene pilas!"',
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra: manivela → dinamo (generador) → LED. Explica que el dinamo convierte tu fuerza en electricidad.',
+          '⏱️ 10 min · PASO 1 - PREPARAR CARCASA: Cada estudiante toma su botella plástica. El docente ya hizo un hueco en el fondo. Inserta el dinamo por el hueco y asegura con cinta.',
+          '⏱️ 10 min · PASO 2 - CONECTAR LED: Conecta el LED a los cables del dinamo (con resistencia de 100Ω en serie para proteger). Prueba: gira el eje del dinamo con el dedo, ¿el LED parpadea?',
+          '⏱️ 10 min · PASO 3 - HACER MANIVELA: Pega la tapa de botella en el eje del dinamo con silicón. Inserta el palito de madera en la tapa (como manivela). Asegura con cinta.',
+          '⏱️ 5 min · PASO 4 - PROBAR: Gira la manivela. ¿El LED se enciende? ¿Qué pasa si giras más rápido? ¿Y si giras al revés?',
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué lámpara brilla más? Reflexión: "¿Por qué es importante tener energía sin depender de pilas?" "¿Qué otras cosas podrías alimentar con un dinamo?"'
+        ],
+        erroresComunes: [
+          '❌ Dinamo no genera: Puede estar dañado. Solución: probar con otro dinamo.',
+          '❌ LED al revés: No enciende. Solución: invertir los cables del LED.',
+          '❌ Manivela floja: Se sale al girar. Solución: pegar bien con silicón.',
+          '❌ Eje del dinamo difícil de girar: Dinamo viejo o sucio. Solución: limpiar o lubricar.',
+          '❌ LED se quema: Girar muy rápido sin resistencia. Solución: SIEMPRE usar resistencia de 100Ω.',
+          '❌ Botella inestable: Se cae al girar. Solución: agregar base de cartón pesado.',
+          '❌ Cables sueltos: No hay contacto. Solución: asegurar con cinta o soldar (docente).'
+        ],
+        evaluacion: 'Rúbrica (5 puntos): La lámpara se enciende al girar la manivela (3 pts), el estudiante explica cómo el dinamo genera electricidad (2 pts). Total: 5 pts.'
+      },
+      vistaEstudiante: {
+        tema: 'Lámpara con dinamo: genero mi propia electricidad con una manivela.',
+        diseno: 'assets/img/robotica/bas-05/p6-lampara-dinamo.png',
+        materiales: ['Dinamo de bicicleta', 'LED', 'Resistencia', 'Botella plástica', 'Palito', 'Tapa'],
+        pasos: [
+          'Inserta el dinamo en la botella (el profe ya hizo el hueco).',
+          'Conecta el LED al dinamo con la resistencia.',
+          'Pega la tapa en el eje del dinamo (volante).',
+          'Inserta el palito en la tapa (manivela).',
+          'Gira la manivela: ¡el LED se enciende!',
+          'Decora tu lámpara con marcadores.'
+        ],
+        mision: 'Tu lámpara debe brillar al girar la manivela. ¿Qué tan rápido tienes que girar para que brille mucho? ¿Puedes leer un libro con tu lámpara?',
         requiereActivacion: true
       },
       evaluacion: { bancoPreguntasId: 'rob-bas05-trimestre-3-tema6', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }

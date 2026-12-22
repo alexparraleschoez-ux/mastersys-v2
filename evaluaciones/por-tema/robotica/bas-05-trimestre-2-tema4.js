@@ -1,9 +1,9 @@
 ﻿export const banco = {
   preguntas: [
-    { pregunta: "¿Qué mide el sensor DHT11?", opciones: ["Solo temperatura", "Solo humedad", "Temperatura y humedad", "Presión"], respuestaCorrecta: 2 },
-    { pregunta: "¿Cuántos pines tiene el DHT11?", opciones: ["2", "3", "4", "5"], respuestaCorrecta: 2 },
-    { pregunta: "¿Qué pin va a 5V de Arduino?", opciones: ["GND", "DATA", "VCC", "NC"], respuestaCorrecta: 2 },
-    { pregunta: "¿Qué librería se usa en Arduino para DHT11?", opciones: ["Servo.h", "DHT.h", "LCD.h", "Motor.h"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué muestra la LCD 16x2?", opciones: ["1 línea de 16 caracteres", "2 líneas de 16 caracteres", "16 líneas de 2 caracteres", "32 caracteres en 1 línea"], respuestaCorrecta: 1 }
+    { pregunta: "¿Qué material usamos como interruptor en la alarma?", opciones: ["Plástico", "Foil de aluminio", "Madera", "Papel"], respuestaCorrecta: 1 },
+    { pregunta: "¿Cuándo suena la alarma?", opciones: ["Cuando la puerta está cerrada", "Cuando la puerta se abre", "Siempre", "Nunca"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué componente produce el sonido?", opciones: ["LED", "Resistencia", "Buzzer", "Pila"], respuestaCorrecta: 2 },
+    { pregunta: "¿Por qué usamos foil de aluminio?", opciones: ["Es barato", "Conduce electricidad", "Es flexible", "Todas las anteriores"], respuestaCorrecta: 3 },
+    { pregunta: "¿Qué tipo de interruptor usa la alarma?", opciones: ["De palanca", "De presión", "De luz", "De sonido"], respuestaCorrecta: 1 }
   ]
 };

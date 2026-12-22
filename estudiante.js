@@ -323,34 +323,48 @@ const SIMULADORES_DISPONIBLES = [
     tipo: 'interactivo',
     url: 'simuladores/robotica/maquinas-simples.html'
     },
-    // 🎮 5TO EGB — Simuladores acordes a 10-11 años
+    // ============================================================
+    // 🎮 SIMULADORES ESPECÍFICOS PARA 5TO EGB (bas-05)
+    // ============================================================
     {
-      id: 'rob-ley-ohm',
-      modulo: 'robotica',
-      moduloNombre: 'Robótica',
-      niveles: ['bas-05', 'bas-06'],
-      trimestre: 1,
-      titulo: 'Simulador Ley de Ohm',
-      descripcion: 'Calcula voltaje, corriente y resistencia. ¡Prueba diferentes valores!',
-      icono: '⚡',
-      color: 'linear-gradient(135deg, #f59e0b, #ef4444)',
-      tipo: 'interactivo',
-      url: 'simuladores/robotica/ley-ohm.html'
+    id: 'rob-brujula',
+    modulo: 'robotica',
+    moduloNombre: 'Robótica',
+    niveles: ['bas-05'],
+    trimestre: 1,
+    titulo: 'Simulador de Brújula Magnética',
+    descripcion: 'Imanta una aguja y observa cómo apunta al norte. ¡Aprende sobre el campo magnético terrestre!',
+    icono: '🧭',
+    color: 'linear-gradient(135deg, #10b981, #059669)',
+    tipo: 'interactivo',
+    url: 'simuladores/robotica/brujula-magnetica.html'
     },
     {
-      id: 'rob-scratch-juegos',
-      modulo: 'robotica',
-      moduloNombre: 'Robótica',
-      niveles: ['bas-05', 'bas-06'],
-      trimestre: 2,
-      titulo: 'Scratch: Juegos con Variables',
-      descripcion: 'Crea juegos con puntaje, vidas y niveles usando variables.',
-      icono: '🎮',
-      color: 'linear-gradient(135deg, #a855f7, #ec4899)',
-      tipo: 'interactivo',
-      url: 'simuladores/robotica/scratch-juegos.html'
+    id: 'rob-morse',
+    modulo: 'robotica',
+    moduloNombre: 'Robótica',
+    niveles: ['bas-05'],
+    trimestre: 2,
+    titulo: 'Simulador de Código Morse',
+    descripcion: 'Escribe mensajes y escúchalos en código Morse. ¡Comunícate como en 1836!',
+    icono: '📡',
+    color: 'linear-gradient(135deg, #f59e0b, #d97706)',
+    tipo: 'interactivo',
+    url: 'simuladores/robotica/codigo-morse.html'
     },
-
+    {
+    id: 'rob-homopolar',
+    modulo: 'robotica',
+    moduloNombre: 'Robótica',
+    niveles: ['bas-05'],
+    trimestre: 3,
+    titulo: 'Simulador de Motor Homopolar',
+    descripcion: 'Construye el motor más simple del mundo. ¡Gira solo con pila, imán y alambre!',
+    icono: '🔄',
+    color: 'linear-gradient(135deg, #ec4899, #db2777)',
+    tipo: 'interactivo',
+    url: 'simuladores/robotica/motor-homopolar.html'
+    },
     // 🔬 6TO EGB — Simuladores acordes a 11-12 años
     {
       id: 'rob-transistor',

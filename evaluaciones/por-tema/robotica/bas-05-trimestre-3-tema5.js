@@ -1,9 +1,9 @@
 ﻿export const banco = {
   preguntas: [
-    { pregunta: "¿Qué tipo de luz usa un control remoto de TV?", opciones: ["Visible", "Ultravioleta", "Infrarroja", "Láser"], respuestaCorrecta: 2 },
-    { pregunta: "¿Qué sensor recibe la señal IR?", opciones: ["DHT11", "Ultrasónico", "TSOP1738", "LDR"], respuestaCorrecta: 2 },
-    { pregunta: "¿Cuál es el alcance típico de un control IR?", opciones: ["1 metro", "10 metros", "100 metros", "1 kilómetro"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué componente controla los motores del robot?", opciones: ["Arduino", "L298N", "DHT11", "LCD"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué pasa si hay luz solar directa sobre el sensor IR?", opciones: ["Funciona mejor", "Se satura y falla", "No pasa nada", "Se quema"], respuestaCorrecta: 1 }
+    { pregunta: "¿Cuántos componentes necesita un motor homopolar?", opciones: ["1", "2", "3", "10"], respuestaCorrecta: 2 },
+    { pregunta: "¿Qué fuerza hace girar el motor homopolar?", opciones: ["Gravedad", "Fuerza de Lorentz", "Viento", "Magnetismo terrestre"], respuestaCorrecta: 1 },
+    { pregunta: "¿Quién inventó el primer motor homopolar?", opciones: ["Thomas Edison", "Nikola Tesla", "Michael Faraday", "Benjamin Franklin"], respuestaCorrecta: 2 },
+    { pregunta: "¿Qué tipo de pila se usa?", opciones: ["AA", "9V", "Botón CR2032", "De carro"], respuestaCorrecta: 2 },
+    { pregunta: "¿Por qué se llama 'homopolar'?", opciones: ["Tiene muchos polos", "Tiene un solo polo magnético", "Es muy pequeño", "Es muy grande"], respuestaCorrecta: 1 }
   ]
 };

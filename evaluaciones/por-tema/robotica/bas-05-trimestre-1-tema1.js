@@ -1,9 +1,9 @@
 ﻿export const banco = {
   preguntas: [
-    { pregunta: "¿Qué fórmula expresa la Ley de Ohm?", opciones: ["V = I × R", "P = V × I", "F = m × a", "E = mc²"], respuestaCorrecta: 0 },
-    { pregunta: "¿Qué mide la resistencia?", opciones: ["Voltaje", "Corriente", "Oposición al flujo", "Potencia"], respuestaCorrecta: 2 },
-    { pregunta: "Si V=9V y R=3Ω, ¿cuánto es I?", opciones: ["3A", "27A", "0.33A", "12A"], respuestaCorrecta: 0 },
-    { pregunta: "¿Qué color representa el número 2 en resistencias?", opciones: ["Negro", "Marrón", "Rojo", "Naranja"], respuestaCorrecta: 2 },
-    { pregunta: "¿Qué pasa si la resistencia es muy baja?", opciones: ["La corriente es muy alta", "El voltaje sube", "Nada", "La pila se carga"], respuestaCorrecta: 0 }
+    { pregunta: "¿Qué hace que una brújula apunte al norte?", opciones: ["El viento", "El campo magnético de la Tierra", "La gravedad", "El sol"], respuestaCorrecta: 1 },
+    { pregunta: "¿Cómo se imanta una aguja?", opciones: ["Calentándola", "Frotando con un imán en una dirección", "Mojándola", "Golpeándola"], respuestaCorrecta: 1 },
+    { pregunta: "¿De qué material debe ser la aguja?", opciones: ["Aluminio", "Plástico", "Acero", "Madera"], respuestaCorrecta: 2 },
+    { pregunta: "¿Por qué la aguja flota en el agua?", opciones: ["Para que se vea bonita", "Para reducir la fricción y girar libre", "No es necesario que flote", "Para que no se oxide"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué pasa si acercas un imán a tu brújula casera?", opciones: ["Nada", "La aguja se desvía", "Se rompe", "Se imanta más"], respuestaCorrecta: 1 }
   ]
 };

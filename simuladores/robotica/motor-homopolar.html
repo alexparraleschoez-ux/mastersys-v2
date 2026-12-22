@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Motor Homopolar</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Comic Sans MS', cursive, sans-serif; background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: #1e293b; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #ec4899; }
+  header h1 { color: #f472b6; font-size: 1.4rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 1rem; }
+  main { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+  .card h3 { color: #1e293b; margin-bottom: 1rem; font-size: 1.2rem; }
+  .motor-area { background: #f8fafc; border: 3px solid #e2e8f0; border-radius: 12px; padding: 2rem; min-height: 400px; position: relative; display: flex; align-items: center; justify-content: center; }
+  .pila { width: 80px; height: 120px; background: linear-gradient(180deg, #10b981 0%, #059669 100%); border-radius: 8px; position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+  .pila .polo-positivo { width: 30px; height: 10px; background: #94a3b8; border-radius: 2px 2px 0 0; position: absolute; top: -10px; }
+  .pila .etiqueta { font-size: 0.9rem; }
+  .iman { width: 100px; height: 50px; background: linear-gradient(90deg, #ef4444 50%, #3b82f6 50%); border-radius: 8px; position: absolute; bottom: 50px; display: flex; align-items: center; justify-content: space-around; color: white; font-weight: 700; font-size: 1.2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+  .alambre { width: 150px; height: 150px; border: 6px solid #f59e0b; border-radius: 50%; position: absolute; background: transparent; transition: transform 0.1s; }
+  .alambre.girando { animation: girarAlambre 0.5s linear infinite; }
+  @keyframes girarAlambre { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .alambre::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; background: #1e293b; border-radius: 50%; }
+  .controles { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+  .btn { padding: 1rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 1.1rem; color: white; transition: all 0.2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+  .btn-activar { background: linear-gradient(135deg, #ec4899, #db2777); }
+  .btn-detener { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .btn-reset { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .info-box { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #cbd5e1; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row b { color: #ec4899; font-family: monospace; font-size: 1.1rem; }
+  .slider-group { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .slider-group label { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 700; }
+  .slider-group input[type=range] { width: 100%; accent-color: #ec4899; }
+  .instrucciones { background: #fce7f3; border-left: 4px solid #ec4899; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.9rem; line-height: 1.6; color: #9d174d; }
+  .instrucciones strong { color: #831843; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🔄 Simulador de Motor Homopolar</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>⚡ Tu Motor Homopolar</h3>
+      <div class="motor-area">
+        <div class="pila" style="top: 50px; right: 50px;">
+          <div class="polo-positivo"></div>
+          <div class="etiqueta">PILA<br>3V</div>
+        </div>
+        <div class="iman">
+          <span>N</span>
+          <span>S</span>
+        </div>
+        <div class="alambre" id="alambre"></div>
+      </div>
+      <div class="controles">
+        <button class="btn btn-activar" onclick="activarMotor()">🔋 Activar Motor</button>
+        <button class="btn btn-detener" onclick="detenerMotor()">⏹️ Detener</button>
+        <button class="btn btn-reset" onclick="resetear()">🔄 Resetear</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📊 Mediciones</h3>
+      <div class="info-box">
+        <div class="info-row"><span>Estado:</span><b id="infoEstado">Detenido</b></div>
+        <div class="info-row"><span>Velocidad:</span><b id="infoVelocidad">0 RPM</b></div>
+        <div class="info-row"><span>Vueltas:</span><b id="infoVueltas">0</b></div>
+        <div class="info-row"><span>Fuerza:</span><b id="infoFuerza">0 N</b></div>
+        <div class="info-row"><span>Tiempo activo:</span><b id="infoTiempo">0 s</b></div>
+      </div>
+
+      <div class="slider-group">
+        <label><span>🔋 Voltaje de la pila:</span><span id="valVoltaje">3.0 V</span></label>
+        <input type="range" id="sliderVoltaje" min="1" max="5" step="0.1" value="3" oninput="actualizarVoltaje()">
+      </div>
+
+      <div class="slider-group">
+        <label><span>🧲 Fuerza del imán:</span><span id="valIman">50%</span></label>
+        <input type="range" id="sliderIman" min="10" max="100" value="50" oninput="actualizarIman()">
+      </div>
+
+      <div class="instrucciones">
+        <strong>📋 Cómo funciona:</strong><br>
+        1. La pila envía corriente por el alambre.<br>
+        2. El imán crea un campo magnético.<br>
+        3. La corriente + campo magnético = fuerza de Lorentz.<br>
+        4. ¡El alambre gira solo!<br><br>
+        <strong>🔬 Experimenta:</strong> Cambia el voltaje y la fuerza del imán para ver cómo afectan la velocidad.
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  let activo = false;
+  let velocidad = 0;
+  let vueltas = 0;
+  let voltaje = 3;
+  let fuerzaIman = 50;
+  let tiempoActivo = 0;
+  let animFrame;
+  let intervaloTiempo;
+
+  function actualizarVoltaje() {
+    voltaje = parseFloat(document.getElementById('sliderVoltaje').value);
+    document.getElementById('valVoltaje').textContent = voltaje.toFixed(1) + ' V';
+    if (activo) calcularVelocidad();
+  }
+
+  function actualizarIman() {
+    fuerzaIman = parseInt(document.getElementById('sliderIman').value);
+    document.getElementById('valIman').textContent = fuerzaIman + '%';
+    if (activo) calcularVelocidad();
+  }
+
+  function activarMotor() {
+    if (activo) return;
+    activo = true;
+    document.getElementById('alambre').classList.add('girando');
+    document.getElementById('infoEstado').textContent = 'Girando 🔄';
+    calcularVelocidad();
+    intervaloTiempo = setInterval(() => {
+      tiempoActivo++;
+      document.getElementById('infoTiempo').textContent = tiempoActivo + ' s';
+    }, 1000);
+    animar();
+  }
+
+  function calcularVelocidad() {
+    velocidad = (voltaje / 3) * (fuerzaIman / 50) * 120;
+    document.getElementById('infoVelocidad').textContent = velocidad.toFixed(0) + ' RPM';
+    const fuerza = (voltaje * fuerzaIman) / 100;
+    document.getElementById('infoFuerza').textContent = fuerza.toFixed(2) + ' N';
+  }
+
+  function animar() {
+    if (!activo) return;
+    vueltas += velocidad / 60 / 10;
+    document.getElementById('infoVueltas').textContent = Math.floor(vueltas);
+    animFrame = requestAnimationFrame(animar);
+  }
+
+  function detenerMotor() {
+    activo = false;
+    document.getElementById('alambre').classList.remove('girando');
+    document.getElementById('infoEstado').textContent = 'Detenido';
+    document.getElementById('infoVelocidad').textContent = '0 RPM';
+    clearInterval(intervaloTiempo);
+    cancelAnimationFrame(animFrame);
+  }
+
+  function resetear() {
+    detenerMotor();
+    vueltas = 0;
+    tiempoActivo = 0;
+    document.getElementById('infoVueltas').textContent = '0';
+    document.getElementById('infoTiempo').textContent = '0 s';
+    document.getElementById('infoFuerza').textContent = '0 N';
+  }
+</script>
+</body>
+</html>

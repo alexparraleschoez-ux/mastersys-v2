@@ -1,9 +1,9 @@
 ﻿export const banco = {
   preguntas: [
-    { pregunta: "¿Qué genera un campo magnético?", opciones: ["Una pila sola", "Corriente eléctrica en un cable", "Un imán permanente", "El aire"], respuestaCorrecta: 1 },
-    { pregunta: "¿Cómo se hace más fuerte un electroimán?", opciones: ["Menos vueltas", "Más vueltas de cable", "Cable más corto", "Pila más pequeña"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué material debe ser el núcleo?", opciones: ["Plástico", "Madera", "Hierro", "Aluminio"], respuestaCorrecta: 2 },
-    { pregunta: "¿Qué pasa si inviertes la pila?", opciones: ["Nada", "Los polos se invierten", "Se quema", "Funciona mejor"], respuestaCorrecta: 1 },
-    { pregunta: "¿Quién descubrió el electromagnetismo?", opciones: ["Newton", "Einstein", "Ørsted", "Tesla"], respuestaCorrecta: 2 }
+    { pregunta: "¿Qué necesita un electroimán para funcionar?", opciones: ["Solo un imán", "Corriente eléctrica", "Solo un clavo", "Agua"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué pasa si aumentas las vueltas de cable?", opciones: ["El imán se debilita", "El imán se fortalece", "No cambia", "Se quema"], respuestaCorrecta: 1 },
+    { pregunta: "¿De qué material debe ser el núcleo?", opciones: ["Plástico", "Madera", "Hierro", "Aluminio"], respuestaCorrecta: 2 },
+    { pregunta: "¿Qué diferencia hay con un imán permanente?", opciones: ["El electroimán se puede apagar", "El permanente es más fuerte", "No hay diferencia", "El electroimán no atrae metal"], respuestaCorrecta: 0 },
+    { pregunta: "¿Dónde se usan electroimanes grandes?", opciones: ["En casas", "En grúas de chatarra", "En juguetes", "En relojes"], respuestaCorrecta: 1 }
   ]
 };
