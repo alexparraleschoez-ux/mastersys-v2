@@ -237,34 +237,48 @@ const SIMULADORES_DISPONIBLES = [
       url: 'simuladores/robotica/bristlebot-virtual.html'
     },
 
-    // ⚡ 4TO EGB
+    // ============================================================
+    // 🎮 SIMULADORES ESPECÍFICOS PARA 4TO EGB (bas-04) — REESTRUCTURADOS
+    // ============================================================
     {
-      id: 'rob-circuitos-serie-paralelo',
-      modulo: 'robotica',
-      moduloNombre: 'Robótica',
-      niveles: ['bas-04', 'bas-05', 'bas-06'],
-      trimestre: 1,
-      titulo: 'Laboratorio de Circuitos',
-      descripcion: 'Arma circuitos en serie y paralelo con LEDs y pilas.',
-      icono: '⚡',
-      color: 'linear-gradient(135deg, #f59e0b, #ef4444)',
-      tipo: 'interactivo',
-      url: 'simuladores/robotica/circuitos-serie-paralelo.html'
+    id: 'rob-circuito-electrico',
+    modulo: 'robotica',
+    moduloNombre: 'Robótica',
+    niveles: ['bas-04'],
+    trimestre: 1,
+    titulo: 'Simulador de Circuito Eléctrico',
+    descripcion: 'Arma un circuito con pila, LED, resistencia e interruptor. ¡Haz que la luz se encienda!',
+    icono: '💡',
+    color: 'linear-gradient(135deg, #fbbf24, #f59e0b)',
+    tipo: 'interactivo',
+    url: 'simuladores/robotica/circuito-electrico.html'
     },
     {
-      id: 'rob-scratch-animaciones',
-      modulo: 'robotica',
-      moduloNombre: 'Robótica',
-      niveles: ['bas-04', 'bas-05', 'bas-06'],
-      trimestre: 2,
-      titulo: 'Scratch: Animaciones Avanzadas',
-      descripcion: 'Crea animaciones complejas con bucles y eventos.',
-      icono: '🎨',
-      color: 'linear-gradient(135deg, #a855f7, #ec4899)',
-      tipo: 'interactivo',
-      url: 'simuladores/robotica/scratch-avanzado.html'
+    id: 'rob-motor-generador',
+    modulo: 'robotica',
+    moduloNombre: 'Robótica',
+    niveles: ['bas-04'],
+    trimestre: 2,
+    titulo: 'Simulador de Motor y Generador',
+    descripcion: 'Construye un motor eléctrico y un generador. ¡Descubre el electromagnetismo!',
+    icono: '⚡',
+    color: 'linear-gradient(135deg, #3b82f6, #06b6d4)',
+    tipo: 'interactivo',
+    url: 'simuladores/robotica/motor-generador.html'
     },
-
+    {
+    id: 'rob-maquinas-simples',
+    modulo: 'robotica',
+    moduloNombre: 'Robótica',
+    niveles: ['bas-04'],
+    trimestre: 3,
+    titulo: 'Simulador de Máquinas Simples',
+    descripcion: 'Experimenta con engranajes, poleas y palancas. ¡Construye un puente levadizo!',
+    icono: '⚙️',
+    color: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
+    tipo: 'interactivo',
+    url: 'simuladores/robotica/maquinas-simples.html'
+    },
     // 🎮 5TO EGB
     {
       id: 'rob-ley-ohm',

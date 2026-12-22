@@ -1,9 +1,9 @@
 ﻿export const banco = {
   preguntas: [
-    { pregunta: "¿Qué pasa si un LED se quema en un circuito en SERIE?", opciones: ["Los demás siguen", "Todos se apagan", "Brillan más", "Explotan"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué tipo de circuito usan las casas?", opciones: ["Serie", "Paralelo", "Mixto", "Ninguno"], respuestaCorrecta: 1 },
-    { pregunta: "¿En qué circuito los LEDs brillan más?", opciones: ["Serie", "Paralelo", "Iguales", "Depende de la pila"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué ventaja tiene el circuito en paralelo?", opciones: ["Usa menos cables", "Si uno falla, los demás siguen", "Es más barato", "Brilla menos"], respuestaCorrecta: 1 },
-    { pregunta: "¿Cuántos caminos tiene la corriente en paralelo?", opciones: ["Uno", "Dos", "Varios independientes", "Ninguno"], respuestaCorrecta: 2 }
+    { pregunta: "¿Qué necesita un circuito para que fluya la electricidad?", opciones: ["Un camino abierto", "Un camino cerrado", "Solo una pila", "Solo un LED"], respuestaCorrecta: 1 },
+    { pregunta: "¿Cuál es el polo positivo de una pila?", opciones: ["El lado plano", "El lado con el botón", "Cualquier lado", "Ninguno"], respuestaCorrecta: 1 },
+    { pregunta: "¿Por qué necesitamos una resistencia con el LED?", opciones: ["Para decorar", "Para que el LED no se queme", "Para que brille más", "No es necesaria"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué hace el interruptor en un circuito?", opciones: ["Genera electricidad", "Abre o cierra el circuito", "Almacena energía", "Nada"], respuestaCorrecta: 1 },
+    { pregunta: "Si el LED no enciende, ¿qué puedes revisar?", opciones: ["Si la pila tiene carga", "Si el LED está bien conectado", "Si los cables hacen contacto", "Todas las anteriores"], respuestaCorrecta: 3 }
   ]
 };

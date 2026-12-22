@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Máquinas Simples</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Comic Sans MS', cursive, sans-serif; background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%); min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: #1e293b; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #8b5cf6; }
+  header h1 { color: #a78bfa; font-size: 1.4rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 1rem; }
+  main { flex: 1; padding: 2rem; max-width: 1400px; margin: 0 auto; width: 100%; }
+  .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .tab { padding: 0.8rem 1.5rem; border: 3px solid #e2e8f0; border-radius: 12px; background: white; cursor: pointer; font-weight: 700; transition: all 0.3s; }
+  .tab:hover { border-color: #8b5cf6; }
+  .tab.activo { border-color: #8b5cf6; background: #8b5cf6; color: white; }
+  .simulador-container { background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: none; }
+  .simulador-container.activo { display: block; }
+  .simulador-container h3 { color: #1e293b; margin-bottom: 1rem; font-size: 1.3rem; }
+  .area-simulacion { background: #f8fafc; border: 3px solid #e2e8f0; border-radius: 12px; padding: 2rem; min-height: 400px; position: relative; display: flex; align-items: center; justify-content: center; }
+  .engranaje { width: 100px; height: 100px; border: 8px solid #f59e0b; border-radius: 50%; position: relative; display: inline-block; margin: 0 20px; }
+  .engranaje::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; background: #1e293b; border-radius: 50%; }
+  .engranaje.diente { border-style: dashed; }
+  .engranaje.grande { width: 150px; height: 150px; }
+  .engranaje.girando { animation: girar 2s linear infinite; }
+  .engranaje.girando-reverso { animation: girarReverso 2s linear infinite; }
+  @keyframes girar { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes girarReverso { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+  .polea { width: 80px; height: 80px; border: 6px solid #3b82f6; border-radius: 50%; position: relative; display: inline-block; margin: 0 50px; }
+  .polea::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 15px; height: 15px; background: #1e293b; border-radius: 50%; }
+  .polea.girando { animation: girar 1.5s linear infinite; }
+  .cuerda { position: absolute; height: 4px; background: #64748b; top: 50%; }
+  .controles { display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+  .btn { padding: 0.8rem 1.5rem; border: none; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 1rem; color: white; transition: all 0.2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-activar { background: linear-gradient(135deg, #10b981, #059669); }
+  .btn-detener { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .info-box { background: #f3e8ff; border-left: 4px solid #8b5cf6; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #e9d5ff; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row b { color: #8b5cf6; font-family: monospace; }
+  .instrucciones { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.9rem; line-height: 1.6; color: #92400e; }
+  .instrucciones strong { color: #78350f; }
+  .puente { width: 300px; height: 20px; background: #8b5cf6; position: relative; transition: transform 1s; transform-origin: left center; }
+  .puente.levantado { transform: rotate(-45deg); }
+  .torre { width: 40px; height: 200px; background: #64748b; position: absolute; bottom: 0; }
+  .torre.izq { left: 50px; }
+  .torre.der { right: 50px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚙️ Simulador de Máquinas Simples</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="tabs">
+    <button class="tab activo" onclick="cambiarTab('engranajes')">⚙️ Engranajes</button>
+    <button class="tab" onclick="cambiarTab('poleas')">🔵 Poleas</button>
+    <button class="tab" onclick="cambiarTab('puente')">🌉 Puente Levadizo</button>
+  </div>
+
+  <div class="simulador-container activo" id="tab-engranajes">
+    <h3>⚙️ Sistema de Engranajes</h3>
+    <div class="area-simulacion">
+      <div class="engranaje grande diente" id="engranaje1"></div>
+      <div class="engranaje diente" id="engranaje2"></div>
+    </div>
+    <div class="controles">
+      <button class="btn btn-activar" onclick="activarEngranajes()">🔄 Activar</button>
+      <button class="btn btn-detener" onclick="detenerEngranajes()">⏹️ Detener</button>
+    </div>
+    <div class="info-box">
+      <div class="info-row"><span>Engranaje grande:</span><b>12 dientes</b></div>
+      <div class="info-row"><span>Engranaje pequeño:</span><b>6 dientes</b></div>
+      <div class="info-row"><span>Relación:</span><b>2:1</b></div>
+      <div class="info-row"><span>Velocidad:</span><b id="velEngranajes">0 RPM</b></div>
+    </div>
+    <div class="instrucciones">
+      <strong>📋 Observa:</strong> Cuando el engranaje grande gira 1 vez, el pequeño gira 2 veces. ¡Esto multiplica la velocidad!
+    </div>
+  </div>
+
+  <div class="simulador-container" id="tab-poleas">
+    <h3>🔵 Sistema de Poleas</h3>
+    <div class="area-simulacion">
+      <div class="polea" id="polea1"></div>
+      <div class="polea" id="polea2"></div>
+      <div class="cuerda" style="width: 150px; left: 50%; transform: translateX(-50%);"></div>
+    </div>
+    <div class="controles">
+      <button class="btn btn-activar" onclick="activarPoleas()">🔄 Activar</button>
+      <button class="btn btn-detener" onclick="detenerPoleas()">⏹️ Detener</button>
+    </div>
+    <div class="info-box">
+      <div class="info-row"><span>Polea motriz:</span><b>Grande</b></div>
+      <div class="info-row"><span>Polea conducida:</span><b>Pequeña</b></div>
+      <div class="info-row"><span>Ventaja:</span><b>Pueden estar separadas</b></div>
+      <div class="info-row"><span>Velocidad:</span><b id="velPoleas">0 RPM</b></div>
+    </div>
+    <div class="instrucciones">
+      <strong>📋 Observa:</strong> Las poleas pueden transmitir movimiento a distancia usando una correa o cuerda. ¡Como en las bicicletas!
+    </div>
+  </div>
+
+  <div class="simulador-container" id="tab-puente">
+    <h3>🌉 Puente Levadizo</h3>
+    <div class="area-simulacion">
+      <div class="torre izq"></div>
+      <div class="torre der"></div>
+      <div class="puente" id="puente"></div>
+    </div>
+    <div class="controles">
+      <button class="btn btn-activar" onclick="levantarPuente()">⬆️ Levantar Puente</button>
+      <button class="btn btn-detener" onclick="bajarPuente()">⬇️ Bajar Puente</button>
+    </div>
+    <div class="info-box">
+      <div class="info-row"><span>Máquina 1:</span><b>Palanca (el puente)</b></div>
+      <div class="info-row"><span>Máquina 2:</span><b>Polea (cambia dirección)</b></div>
+      <div class="info-row"><span>Máquina 3:</span><b>Torno (enrolla cuerda)</b></div>
+      <div class="info-row"><span>Estado:</span><b id="estadoPuente">Bajado</b></div>
+    </div>
+    <div class="instrucciones">
+      <strong>📋 Observa:</strong> El puente usa 3 máquinas simples trabajando juntas. ¡Así funcionaban los castillos medievales!
+    </div>
+  </div>
+</main>
+
+<script>
+  function cambiarTab(tab) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('activo'));
+    document.querySelectorAll('.simulador-container').forEach(c => c.classList.remove('activo'));
+    event.target.classList.add('activo');
+    document.getElementById('tab-' + tab).classList.add('activo');
+  }
+
+  function activarEngranajes() {
+    document.getElementById('engranaje1').classList.add('girando');
+    document.getElementById('engranaje2').classList.add('girando-reverso');
+    document.getElementById('velEngranajes').textContent = '60 RPM';
+  }
+
+  function detenerEngranajes() {
+    document.getElementById('engranaje1').classList.remove('girando');
+    document.getElementById('engranaje2').classList.remove('girando-reverso');
+    document.getElementById('velEngranajes').textContent = '0 RPM';
+  }
+
+  function activarPoleas() {
+    document.getElementById('polea1').classList.add('girando');
+    document.getElementById('polea2').classList.add('girando');
+    document.getElementById('velPoleas').textContent = '120 RPM';
+  }
+
+  function detenerPoleas() {
+    document.getElementById('polea1').classList.remove('girando');
+    document.getElementById('polea2').classList.remove('girando');
+    document.getElementById('velPoleas').textContent = '0 RPM';
+  }
+
+  function levantarPuente() {
+    document.getElementById('puente').classList.add('levantado');
+    document.getElementById('estadoPuente').textContent = 'Levantado ⬆️';
+  }
+
+  function bajarPuente() {
+    document.getElementById('puente').classList.remove('levantado');
+    document.getElementById('estadoPuente').textContent = 'Bajado ⬇️';
+  }
+</script>
+</body>
+</html>

@@ -1,9 +1,9 @@
 ﻿export const banco = {
   preguntas: [
-    { pregunta: "¿Qué necesita un electroimán para funcionar?", opciones: ["Corriente eléctrica", "Un imán permanente", "Agua", "Fuego"], respuestaCorrecta: 0 },
-    { pregunta: "¿Qué material debe ser el núcleo?", opciones: ["Plástico", "Madera", "Hierro", "Aluminio"], respuestaCorrecta: 2 },
-    { pregunta: "¿Qué pasa si aumentas las vueltas del cable?", opciones: ["El imán se debilita", "El imán se fortalece", "No cambia", "Se calienta"], respuestaCorrecta: 1 },
-    { pregunta: "¿Dónde se usan electroimanes grandes?", opciones: ["En casas", "En grúas de chatarra", "En juguetes", "En relojes"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué diferencia hay con un imán permanente?", opciones: ["El electroimán se puede apagar", "El permanente es más fuerte", "No hay diferencia", "El electroimán no atrae metal"], respuestaCorrecta: 0 }
+    { pregunta: "¿Cuántos LEDs tiene un semáforo?", opciones: ["1", "2", "3", "10"], respuestaCorrecta: 2 },
+    { pregunta: "¿Qué tipo de circuito usa el semáforo?", opciones: ["Serie", "Paralelo", "Mixto", "Ninguno"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué color del semáforo significa 'parar'?", opciones: ["Verde", "Amarillo", "Rojo", "Azul"], respuestaCorrecta: 2 },
+    { pregunta: "En circuito paralelo, si un LED se quema, ¿qué pasa?", opciones: ["Todos se apagan", "Los demás siguen encendidos", "Explota la pila", "Nada"], respuestaCorrecta: 1 },
+    { pregunta: "¿Cuántas resistencias necesita el semáforo de 3 LEDs?", opciones: ["1", "2", "3", "0"], respuestaCorrecta: 2 }
   ]
 };

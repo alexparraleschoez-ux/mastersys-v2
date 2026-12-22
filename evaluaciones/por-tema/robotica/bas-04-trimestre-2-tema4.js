@@ -1,9 +1,9 @@
 ﻿export const banco = {
   preguntas: [
-    { pregunta: "¿Qué animal usa ultrasonido para 'ver'?", opciones: ["Perro", "Murciélago", "Gato", "Pájaro"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué mide un sensor ultrasónico?", opciones: ["Temperatura", "Luz", "Distancia", "Sonido"], respuestaCorrecta: 2 },
-    { pregunta: "¿Qué hace el sensor con el sonido?", opciones: ["Lo absorbe", "Lo emite y escucha el eco", "Lo amplifica", "Lo bloquea"], respuestaCorrecta: 1 },
-    { pregunta: "¿Dónde se usan sensores ultrasónicos en autos?", opciones: ["En el motor", "En el parachoques (estacionamiento)", "En las ruedas", "En el volante"], respuestaCorrecta: 1 },
-    { pregunta: "¿Cuál es el rango típico del sensor HC-SR04?", opciones: ["1 mm - 10 cm", "2 cm - 4 m", "10 m - 100 m", "1 km - 10 km"], respuestaCorrecta: 1 }
+    { pregunta: "¿Qué es un generador eléctrico?", opciones: ["Convierte electricidad en movimiento", "Convierte movimiento en electricidad", "Almacena electricidad", "Nada"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué diferencia hay entre motor y generador?", opciones: ["Ninguna", "Motor: electricidad→movimiento, Generador: movimiento→electricidad", "Son lo mismo", "Generador es más grande"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué pasa si giras la manivela más rápido?", opciones: ["Nada", "El LED brilla más", "Se rompe", "Se detiene"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué tipo de energía usa tu generador?", opciones: ["Solar", "Eólica", "Humana (tu fuerza)", "Nuclear"], respuestaCorrecta: 2 },
+    { pregunta: "¿Por qué es energía limpia?", opciones: ["Es barata", "No contamina", "Es rápida", "Es fácil"], respuestaCorrecta: 1 }
   ]
 };

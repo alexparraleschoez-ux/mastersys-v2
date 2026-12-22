@@ -1,8 +1,9 @@
 ﻿// ============================================================
-// 🤖 ROBÓTICA — 4to EGB (bas-04) — Formato MIXTO
-// Teoría académica + Proyecto práctico
-// 2 proyectos por trimestre (6 al año)
-// Edad: 9-10 años
+// 🤖 ROBÓTICA — 4to EGB (bas-04) — Formato MIXTO REALIZABLE
+// Proyectos 100% construibles con materiales reciclados
+// Presupuesto máximo: $20 por proyecto
+// Edad: 9-10 años — Electricidad, magnetismo y mecánica
+// SIN Arduino/ESP32 (muy complejo para esta edad)
 // ============================================================
 
 export const robotica_bas_04 = {
@@ -11,757 +12,913 @@ export const robotica_bas_04 = {
   etiqueta: '4to EGB',
   proyectos: [
 
-    // ==================== TRIMESTRE 1 ====================
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 1 - PROYECTO 1
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas04-t1-p1',
-      titulo: 'Circuitos en serie y paralelo',
+      titulo: 'Circuito eléctrico simple con interruptor',
       trimestre: 1,
       unidad: 1,
       codigoCurricular: 'R.4.1.1',
       tiempoMin: 45,
-      objetivo: 'Construir circuitos eléctricos en serie y paralelo, comprendiendo cómo fluye la corriente en cada configuración.',
+      presupuestoEstimado: '$5 (materiales básicos)',
+      objetivo: 'Construir un circuito eléctrico funcional con pila, cables, LED e interruptor, comprendiendo el flujo de corriente eléctrica.',
 
-      introduccion: `La electricidad necesita un camino cerrado para circular. Cuando conectamos varios componentes (como LEDs o motores), podemos hacerlo de dos formas: en SERIE (uno detrás de otro) o en PARALELO (cada uno con su propio camino). Hoy descubrirás la diferencia construyendo ambos circuitos.`,
+      introduccion: `La electricidad es como el agua que fluye por tuberías, pero en vez de agua son electrones moviéndose por cables. Hoy construirás tu primer circuito eléctrico y harás que una luz se encienda y apague con un interruptor que tú mismo fabricarás.`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'Las luces de Navidad antiguas estaban en SERIE: si una se quemaba, ¡todas se apagaban! Las modernas están en PARALELO: si una falla, las demás siguen encendidas.'
+        contenido: 'Benjamin Franklin descubrió que el rayo es electricidad en 1752, volando una cometa durante una tormenta. ¡Casi lo mata! Por eso inventó el pararrayos.'
       },
-      paraQueSirve: `• Diferenciar circuitos en serie y paralelo.
-• Entender por qué las casas usan circuitos en paralelo.
-• Diagnosticar fallas eléctricas simples.`,
+      paraQueSirve: `• Entender cómo funciona la electricidad en tu casa.
+• Aprender a armar circuitos básicos.
+• Conocer componentes eléctricos: pila, cables, LED, interruptor.`,
       desarrollo: {
         subtemas: [
           {
-            titulo: '1.1 Circuito en Serie',
-            contenido: `<p>Los componentes se conectan <strong>uno después del otro</strong>, formando un solo camino para la electricidad.</p>
+            titulo: '1.1 ¿Qué es un Circuito Eléctrico?',
+            contenido: `<p>Un circuito es un <strong>camino cerrado</strong> por donde fluye la electricidad:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Ventaja:</strong> Simple de construir.</li>
-                <li><strong>Desventaja:</strong> Si un componente falla, todo el circuito se detiene.</li>
-                <li><strong>Ejemplo:</strong> Luces de Navidad antiguas, linternas simples.</li>
-              </ul>`
+                <li><strong>Fuente de energía:</strong> La pila (batería) que da la electricidad.</li>
+                <li><strong>Conductores:</strong> Cables que llevan la electricidad.</li>
+                <li><strong>Carga:</strong> El LED que usa la electricidad (se enciende).</li>
+                <li><strong>Interruptor:</strong> Abre o cierra el circuito (enciende/apaga).</li>
+              </ul>
+              <p><strong>Regla de oro:</strong> Si el circuito está abierto (interruptor apagado), la electricidad NO fluye. Si está cerrado (interruptor encendido), SÍ fluye.</p>`
           },
           {
-            titulo: '1.2 Circuito en Paralelo',
-            contenido: `<p>Cada componente tiene <strong>su propio camino</strong> independiente desde la pila.</p>
+            titulo: '1.2 Partes de una Pila',
+            contenido: `<p>Una pila tiene 2 polos:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Ventaja:</strong> Si un componente falla, los demás siguen funcionando.</li>
-                <li><strong>Desventaja:</strong> Consume más energía de la pila.</li>
-                <li><strong>Ejemplo:</strong> Instalaciones eléctricas de casas, autos, computadoras.</li>
-              </ul>`
+                <li><strong>Polo positivo (+):</strong> El lado con el "botón" saliente.</li>
+                <li><strong>Polo negativo (-):</strong> El lado plano.</li>
+              </ul>
+              <p>La electricidad siempre fluye del polo positivo al negativo. ¡Si conectas al revés, el LED no enciende!</p>`
           },
           {
-            titulo: '1.3 Comparación Práctica',
-            contenido: `<p>En un circuito en SERIE, los LEDs se ven más tenues porque comparten la energía. En PARALELO, cada LED recibe toda la energía de la pila y brilla con más fuerza.</p>`
+            titulo: '1.3 El LED (Diodo Emisor de Luz)',
+            contenido: `<p>El LED es una lucecita que:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Tiene 2 patas:</strong> Una larga (positivo +) y una corta (negativo -).</li>
+                <li><strong>Solo funciona en una dirección:</strong> Si lo conectas al revés, no enciende.</li>
+                <li><strong>Consume poca energía:</strong> Una pila lo mantiene encendido horas.</li>
+              </ul>
+              <p><strong>⚠️ IMPORTANTE:</strong> Nunca conectes un LED directo a la pila sin resistencia, ¡se quema!</p>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: 'Serie: un solo camino', explicacion: 'La electricidad pasa por todos los componentes en orden.' },
-        { titulo: 'Paralelo: múltiples caminos', explicacion: 'Cada componente tiene su propia ruta independiente.' },
-        { titulo: 'Brillo diferente', explicacion: 'En serie los LEDs brillan menos; en paralelo brillan más.' },
-        { titulo: 'Fallas distintas', explicacion: 'Serie: un fallo apaga todo. Paralelo: los demás siguen.' },
-        { titulo: 'Consumo de energía', explicacion: 'Paralelo gasta más batería que serie.' }
+        { titulo: 'Circuito cerrado', explicacion: 'La electricidad fluye en un camino completo.' },
+        { titulo: 'Polaridad', explicacion: 'El LED y la pila tienen lado positivo y negativo.' },
+        { titulo: 'Controlable', explicacion: 'El interruptor permite encender y apagar.' },
+        { titulo: 'Seguro', explicacion: 'Usa voltaje bajo (1.5V), no peligroso.' },
+        { titulo: 'Reutilizable', explicacion: 'Puedes armar y desarmar muchas veces.' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'Serie: fácil de construir', explicacion: 'Pocos cables, ideal para proyectos simples.' },
-          { titulo: 'Paralelo: más confiable', explicacion: 'Un fallo no afecta a los demás componentes.' },
-          { titulo: 'Paralelo: brillo uniforme', explicacion: 'Todos los LEDs brillan con la misma intensidad.' },
-          { titulo: 'Paralelo: independiente', explicacion: 'Puedes encender/apagar cada componente por separado.' }
+          { titulo: 'Fácil de construir', explicacion: 'Solo 4 componentes básicos.' },
+          { titulo: 'Económico', explicacion: 'Materiales cuestan menos de $5.' },
+          { titulo: 'Educativo', explicacion: 'Enseña fundamentos de electricidad.' },
+          { titulo: 'Seguro', explicacion: 'Voltaje bajo, no hay riesgo de shock.' }
         ],
         desventajas: [
-          { titulo: 'Serie: todo o nada', explicacion: 'Un componente roto apaga todo el circuito.' },
-          { titulo: 'Serie: brillo reducido', explicacion: 'Más componentes = menos brillo en cada uno.' },
-          { titulo: 'Paralelo: más cables', explicacion: 'Requiere más conexiones y planificación.' },
-          { titulo: 'Paralelo: gasta más batería', explicacion: 'La pila se agota más rápido.' }
+          { titulo: 'Solo enciende un LED', explicacion: 'No puede alimentar motores grandes.' },
+          { titulo: 'Pila se agota', explicacion: 'Hay que cambiarla cada cierto tiempo.' },
+          { titulo: 'Cables sueltos', explicacion: 'Si se desconectan, no funciona.' },
+          { titulo: 'LED frágil', explicacion: 'Se quema si conectas al revés.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'Serie vs Paralelo',
-        columnas: ['Característica', 'Circuito en Serie', 'Circuito en Paralelo'],
+        titulo: 'Circuito Abierto vs Circuito Cerrado',
+        columnas: ['Característica', 'Circuito Abierto', 'Circuito Cerrado'],
         filas: [
-          ['Caminos de corriente', 'Uno solo', 'Varios independientes'],
-          ['Si un LED se quema', 'Todos se apagan', 'Los demás siguen'],
-          ['Brillo de los LEDs', 'Más tenue', 'Más brillante'],
-          ['Consumo de batería', 'Menor', 'Mayor'],
-          ['Uso común', 'Luces navideñas antiguas', 'Casas, autos, PCs']
+          ['Interruptor', 'Apagado (abierto)', 'Encendido (cerrado)'],
+          ['Flujo de electricidad', 'NO fluye', 'SÍ fluye'],
+          ['LED', 'Apagado', 'Encendido'],
+          ['Ejemplo', 'Luz apagada de tu cuarto', 'Luz encendida de tu cuarto'],
+          ['Analogía', 'Puente levadizo levantado (no pasan autos)', 'Puente bajado (pasan autos)']
         ]
       },
       videos: [
-        { titulo: 'Circuitos en Serie y Paralelo Explicados', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Experimento: Serie vs Paralelo con LEDs', url: 'https://www.youtube.com/watch?v=rw41W8crZ_Y', duracion: '10:18' },
-        { titulo: 'Cómo Funciona la Electricidad en Casa', url: 'https://www.youtube.com/watch?v=6DcGWI7Z3XE', duracion: '07:12' },
-        { titulo: 'Luces de Navidad: ¿Serie o Paralelo?', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
+        { titulo: 'Circuitos Eléctricos para Niños', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '05:30' },
+        { titulo: 'Cómo Funciona un Interruptor', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '03:45' },
+        { titulo: 'LEDs y Resistencias Explicados', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '04:20' }
       ],
 
-      materiales: ['2 pilas AA con portapilas', '4 LEDs rojos', '8 cables con cocodrilo (4 rojos, 4 negros)', 'Cartulina para base', 'Cinta adhesiva', 'Marcador para etiquetar'],
-      diseno: 'assets/img/robotica/bas-04/p1-circuitos-serie-paralelo.png',
+      materiales: [
+        '1 pila AA (1.5V) con portapilas',
+        '1 LED rojo (cualquier color)',
+        '1 resistencia de 220Ω (color: rojo-rojo-marrón)',
+        '2 cables con cocodrilo (rojo y negro)',
+        '1 clip de papel grande (para hacer interruptor)',
+        '2 tachuelas o chinches metálicos',
+        '1 base de cartón (10x15 cm)',
+        'Cinta adhesiva',
+        'Tijeras'
+      ],
+      diseno: 'assets/img/robotica/bas-04/p1-circuito-simple.png',
       vistaDocente: {
         preparacion: [
-          'Armar 2 circuitos modelo (uno en serie, otro en paralelo) para mostrar.',
-          'Verificar que todos los LEDs funcionen antes de clase.',
-          'Pre-cortar cables de 15 cm para agilizar.',
-          'Imprimir diagramas de conexión para cada mesa.'
+          '⚠️ ANTES DE CLASE: Probar cada LED con una pila para verificar que funcionen.',
+          '📦 PREPARAR KITS: Armar 5 kits completos (1 por grupo de 4 estudiantes) con todos los componentes.',
+          '✂️ PRE-CORTE: Cortar la base de cartón en rectángulos de 10x15 cm (1 por estudiante).',
+          '📋 IMPRIMIR: Diagrama de conexión en tamaño grande para proyectar o pegar en pizarra.',
+          '🔧 RESISTENCIAS: Tener resistencias de 220Ω de repuesto (se queman si conectan al revés).',
+          '⚠️ SEGURIDAD: Explicar que NUNCA deben tocar los cables pelados con la pila conectada (aunque es seguro, es buena práctica).'
         ],
         pasos: [
-          '⏱️ 5 min · Muestra las luces de Navidad antiguas (video). Pregunta: ¿por qué si una se quema, todas se apagan?',
-          '⏱️ 10 min · Explica la diferencia entre serie (un camino) y paralelo (varios caminos) con analogía de carreteras.',
-          '⏱️ 15 min · Los niños arman el circuito en SERIE con 2 LEDs. Observan el brillo.',
-          '⏱️ 10 min · Arman el circuito en PARALELO con 2 LEDs. Comparan el brillo.',
-          '⏱️ 5 min · Cierre: ¿por qué las casas usan paralelo? Discusión grupal.'
+          '⏱️ 5 min · MOTIVACIÓN: Muestra una linterna. Enciéndela y apágala. Pregunta: "¿Qué hace que la luz se encienda y se apague?" Deja que toquen el interruptor.',
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra un circuito simple: pila → cable → LED → cable → pila. Explica que la electricidad es como agua que necesita un camino cerrado para fluir.',
+          '⏱️ 10 min · PASO 1 - PREPARAR BASE: Cada estudiante toma su cartón. Pega el portapilas en un extremo con cinta. Identifica el polo (+) y (-) de la pila.',
+          '⏱️ 10 min · PASO 2 - CONECTAR LED: Conecta cable rojo del (+) de la pila a la pata LARGA del LED. Conecta resistencia a la pata CORTA del LED. Conecta cable negro del otro lado de la resistencia al (-) de la pila. ¡El LED debe encender!',
+          '⏱️ 10 min · PASO 3 - FABRICAR INTERRUPTOR: Clava 2 tachuelas en el cartón (separadas 2 cm). Enrolla un extremo del cable rojo en una tachuela. Dobla el clip de papel en forma de "L" y clávalo en la otra tachuela. Al bajar el clip, toca la otra tachuela y cierra el circuito.',
+          '⏱️ 5 min · PRUEBA Y CIERRE: Cada estudiante enciende y apaga su circuito con el interruptor de clip. Preguntas: "¿Qué pasa si quitas el clip?" "¿Por qué el LED no enciende sin el clip?"'
         ],
         erroresComunes: [
-          '❌ LED al revés: la pata larga va al +. Si no enciende, gíralo.',
-          '❌ Cables flojos: no hacen contacto. Asegurar que los cocodrilos muerdan bien el metal.',
-          '❌ Confundir los circuitos: etiquetar cada base con "SERIE" o "PARALELO".'
+          '❌ LED al revés: No enciende. Solución: girar el LED 180° (pata larga va al positivo).',
+          '❌ Resistencia olvidada: El LED se quema al instante. Solución: SIEMPRE poner resistencia en serie.',
+          '❌ Cables sueltos: El circuito no cierra. Solución: asegurar bien los cocodrilos o enrollar cables.',
+          '❌ Interruptor mal hecho: El clip no toca la tachuela. Solución: ajustar distancia entre tachuelas.',
+          '❌ Pila agotada: El LED no enciende. Solución: probar con pila nueva.',
+          '❌ Cortocircuito: Cables positivo y negativo se tocan sin LED. Solución: separar cables, la pila se calienta.'
         ],
-        evaluacion: 'Rúbrica: arma ambos circuitos (3 pts), explica la diferencia (2 pts). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): El circuito enciende el LED (2 pts), el interruptor funciona (2 pts), el estudiante explica el flujo de electricidad (1 pt). Total: 5 pts.'
       },
       vistaEstudiante: {
-        tema: 'Circuitos en serie y paralelo: descubre cómo fluye la electricidad.',
-        diseno: 'assets/img/robotica/bas-04/p1-circuitos-serie-paralelo.png',
-        materiales: ['2 pilas AA', '4 LEDs', '8 cables con cocodrilo', 'Cartulina', 'Cinta'],
+        tema: 'Mi primer circuito eléctrico: hago que un LED se encienda y apague.',
+        diseno: 'assets/img/robotica/bas-04/p1-circuito-simple.png',
+        materiales: ['Pila AA', 'LED rojo', 'Resistencia 220Ω', '2 cables', 'Clip de papel', '2 tachuelas', 'Cartón'],
         pasos: [
-          'Arma el circuito en SERIE: pila → LED1 → LED2 → pila.',
-          'Observa el brillo de los LEDs.',
-          'Arma el circuito en PARALELO: cada LED con su propio camino a la pila.',
-          'Compara: ¿cuál brilla más? ¿Por qué?'
+          'Pega el portapilas en el cartón con cinta.',
+          'Conecta cable rojo del (+) de la pila a la pata LARGA del LED.',
+          'Conecta resistencia a la pata CORTA del LED.',
+          'Conecta cable negro del otro lado de la resistencia al (-) de la pila.',
+          'Clava 2 tachuelas y haz el interruptor con el clip.',
+          '¡Baja el clip y observa cómo se enciende el LED!'
         ],
-        mision: 'Construye ambos circuitos y explica a tu compañero por qué las casas usan paralelo.',
+        mision: 'Tu circuito debe encender y apagar el LED al menos 5 veces seguidas sin fallar. ¡Explica a tu compañero por qué funciona!',
         requiereActivacion: true
       },
       evaluacion: { bancoPreguntasId: 'rob-bas04-trimestre-1-tema1', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
     },
 
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 1 - PROYECTO 2
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas04-t1-p2',
-      titulo: 'Electroimán casero',
+      titulo: 'Semáforo con 3 LEDs',
       trimestre: 1,
       unidad: 1,
       codigoCurricular: 'R.4.1.2',
       tiempoMin: 45,
-      objetivo: 'Construir un electroimán simple y comprender cómo la electricidad genera magnetismo.',
+      presupuestoEstimado: '$8 (3 LEDs + materiales)',
+      objetivo: 'Construir un semáforo funcional con 3 LEDs (rojo, amarillo, verde) que se enciendan en secuencia, comprendiendo circuitos en paralelo.',
 
-      introduccion: `¿Sabías que la electricidad puede crear imanes? Cuando la corriente eléctrica pasa por un cable enrollado, genera un campo magnético. Esto se llama ELECTROIMÁN y se usa en grúas de chatarra, timbres y hasta en los trenes bala de Japón.`,
+      introduccion: `Los semáforos de la calle tienen 3 luces que se encienden en orden: rojo (parar), amarillo (precaución), verde (avanzar). Hoy construirás tu propio semáforo con 3 LEDs y aprenderás a conectar varios componentes en un mismo circuito.`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'El electroimán más grande del mundo está en el CERN (Suiza) y pesa 10,000 toneladas. Se usa para acelerar partículas a la velocidad de la luz.'
+        contenido: 'El primer semáforo eléctrico se instaló en Londres en 1868, ¡antes de que existieran los autos! Usaba gas y explotó después de 23 días.'
       },
-      paraQueSirve: `• Entender la relación entre electricidad y magnetismo.
-• Construir un electroimán funcional.
-• Conocer aplicaciones reales (grúas, timbres, trenes).`,
+      paraQueSirve: `• Aprender a conectar múltiples LEDs en un circuito.
+• Entender la diferencia entre circuito en serie y paralelo.
+• Construir un dispositivo útil (semáforo).`,
       desarrollo: {
         subtemas: [
           {
-            titulo: '2.1 ¿Qué es un Electroimán?',
-            contenido: `<p>Un electroimán es un imán que <strong>solo funciona cuando pasa corriente eléctrica</strong> por un cable enrollado alrededor de un núcleo de hierro.</p>
+            titulo: '2.1 Circuito en Paralelo',
+            contenido: `<p>Cuando conectas varios LEDs, puedes hacerlo de 2 formas:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Núcleo:</strong> Clavo de hierro (el imán se forma aquí).</li>
-                <li><strong>Bobina:</strong> Cable de cobre enrollado muchas vueltas.</li>
-                <li><strong>Corriente:</strong> Pila que hace circular la electricidad.</li>
-              </ul>`
+                <li><strong>En serie:</strong> Uno después del otro. Si uno se quema, todos se apagan. (Como luces de Navidad viejas).</li>
+                <li><strong>En paralelo:</strong> Cada LED tiene su propio camino. Si uno se quema, los demás siguen. (Como las luces de tu casa).</li>
+              </ul>
+              <p><strong>Nuestro semáforo usa paralelo:</strong> Cada LED tiene su propia resistencia y camino independiente.</p>`
           },
           {
-            titulo: '2.2 Cómo Funciona',
-            contenido: `<p>Cuando la electricidad circula por el cable enrollado, crea un campo magnético alrededor del clavo. El clavo se "imanta" y puede atraer objetos metálicos pequeños (clips, alfileres).</p>
-              <p><strong>Regla:</strong> Más vueltas de cable = imán más fuerte.</p>`
+            titulo: '2.2 Colores del Semáforo',
+            contenido: `<p>Cada color tiene un significado:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Rojo:</strong> PARAR. Los autos deben detenerse.</li>
+                <li><strong>Amarillo:</strong> PRECAUCIÓN. Prepárate para parar o avanzar.</li>
+                <li><strong>Verde:</strong> AVANZAR. Los autos pueden pasar.</li>
+              </ul>
+              <p>La secuencia siempre es: Verde → Amarillo → Rojo → Verde...</p>`
           },
           {
-            titulo: '2.3 Aplicaciones Reales',
-            contenido: `<p>Los electroimanes están en todas partes:</p>
+            titulo: '2.3 Interruptor de 3 Posiciones',
+            contenido: `<p>Para cambiar entre los 3 LEDs, usaremos un interruptor especial:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Grúas de chatarra:</strong> Levantan autos y los sueltan al cortar la corriente.</li>
-                <li><strong>Timbres:</strong> El electroimán golpea la campana.</li>
-                <li><strong>Trenes bala:</strong> Flotan sobre rieles magnéticos (levitación).</li>
-                <li><strong>Parlantes:</strong> Convierten electricidad en sonido usando electroimanes.</li>
-              </ul>`
+                <li><strong>Posición 1:</strong> Conecta el LED rojo.</li>
+                <li><strong>Posición 2:</strong> Conecta el LED amarillo.</li>
+                <li><strong>Posición 3:</strong> Conecta el LED verde.</li>
+              </ul>
+              <p>Puedes hacerlo con 3 clips de papel o un interruptor rotativo.</p>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: 'Temporal', explicacion: 'Solo es imán cuando pasa corriente.' },
-        { titulo: 'Controlable', explicacion: 'Se puede encender/apagar con un interruptor.' },
-        { titulo: 'Ajustable', explicacion: 'Más vueltas o más corriente = más fuerza.' },
-        { titulo: 'Reversible', explicacion: 'Cambiar la polaridad de la pila invierte los polos.' },
-        { titulo: 'Calienta', explicacion: 'El cable se calienta con uso prolongado.' }
+        { titulo: '3 LEDs independientes', explicacion: 'Cada color tiene su propio circuito.' },
+        { titulo: 'Secuencia controlada', explicacion: 'Tú decides qué luz se enciende.' },
+        { titulo: 'Paralelo', explicacion: 'Si un LED falla, los demás siguen.' },
+        { titulo: 'Funcional', explicacion: 'Simula un semáforo real.' },
+        { titulo: 'Educativo', explicacion: 'Enseña circuitos en paralelo.' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'Se puede apagar', explicacion: 'A diferencia de un imán permanente.' },
-          { titulo: 'Fuerza ajustable', explicacion: 'Más vueltas = más potencia.' },
-          { titulo: 'Versátil', explicacion: 'Se usa en grúas, timbres, motores, parlantes.' },
-          { titulo: 'Económico', explicacion: 'Materiales baratos (clavo, cable, pila).' }
+          { titulo: 'Más complejo que 1 LED', explicacion: 'Aprende circuitos múltiples.' },
+          { titulo: 'Útil', explicacion: 'Puedes usarlo para juegos de tráfico.' },
+          { titulo: 'Visual', explicacion: '3 colores diferentes.' },
+          { titulo: 'Introduce paralelo', explicacion: 'Concepto importante en electricidad.' }
         ],
         desventajas: [
-          { titulo: 'Requiere energía', explicacion: 'Necesita pila o fuente eléctrica.' },
-          { titulo: 'Se calienta', explicacion: 'Uso prolongado calienta el cable.' },
-          { titulo: 'Fuerza limitada', explicacion: 'No levanta objetos muy pesados.' },
-          { titulo: 'Depende del núcleo', explicacion: 'Solo funciona con materiales ferromagnéticos (hierro).' }
+          { titulo: 'Más cables', explicacion: 'Requiere más conexiones.' },
+          { titulo: 'Más resistencias', explicacion: 'Cada LED necesita la suya.' },
+          { titulo: 'Interruptor complejo', explicacion: 'Debe seleccionar entre 3 LEDs.' },
+          { titulo: 'Consume más energía', explicacion: '3 LEDs gastan más pila.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'Imán Permanente vs Electroimán',
-        columnas: ['Característica', 'Imán Permanente', 'Electroimán'],
+        titulo: 'Serie vs Paralelo',
+        columnas: ['Característica', 'Serie', 'Paralelo (semáforo)'],
         filas: [
-          ['Duración', 'Siempre es imán', 'Solo con corriente'],
-          ['Fuerza', 'Fija', 'Ajustable'],
-          ['Encender/Apagar', 'No se puede', 'Sí, con interruptor'],
-          ['Ejemplo', 'Imán de nevera', 'Grúa de chatarra'],
-          ['Costo', 'Bajo', 'Medio (necesita energía)']
+          ['Conexión', 'Uno después del otro', 'Cada uno con su camino'],
+          ['Si un LED se quema', 'Todos se apagan', 'Los demás siguen'],
+          ['Brillo', 'Más tenue', 'Brillo completo'],
+          ['Uso en casa', 'No (luces viejas)', 'Sí (todas las luces)'],
+          ['Complejidad', 'Simple', 'Moderada']
         ]
       },
       videos: [
-        { titulo: 'Cómo Hacer un Electroimán Casero', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '12:30' },
-        { titulo: 'Electroimanes Explicados para Niños', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Grúas de Chatarra con Electroimán', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'Trenes de Levitación Magnética', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
+        { titulo: 'Circuitos en Paralelo Explicados', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '06:15' },
+        { titulo: 'Cómo Funciona un Semáforo', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:30' },
+        { titulo: '3 LEDs con Un Solo Interruptor', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '05:20' }
       ],
 
-      materiales: ['1 clavo de hierro grande (10 cm)', '1 metro de cable de cobre delgado (esmaltado o con aislante)', '1 pila AA con portapilas', 'Cinta aislante', 'Clips o alfileres para probar', 'Lijas (para pelar el cable)'],
-      diseno: 'assets/img/robotica/bas-04/p2-electroiman.png',
+      materiales: [
+        '3 LEDs (1 rojo, 1 amarillo, 1 verde)',
+        '3 resistencias de 220Ω',
+        '1 pila AA con portapilas',
+        '6 cables con cocodrilo (2 rojos, 2 negros, 2 amarillos)',
+        '3 clips de papel grandes',
+        '6 tachuelas o chinches metálicos',
+        '1 base de cartón (15x20 cm)',
+        'Cinta adhesiva',
+        'Tijeras',
+        'Marcadores para decorar'
+      ],
+      diseno: 'assets/img/robotica/bas-04/p2-semaforo-3leds.png',
       vistaDocente: {
         preparacion: [
-          'Probar el electroimán antes de clase (verificar que levante al menos 3 clips).',
-          'Pelar 2 cm de aislante en cada extremo del cable.',
-          'Tener clips/alfileres en recipientes pequeños para cada mesa.',
-          'Preparar video de grúas de chatarra para motivar.'
+          '⚠️ ANTES DE CLASE: Probar cada LED con pila para verificar colores y funcionamiento.',
+          '📦 PREPARAR KITS: Armar 5 kits con 3 LEDs de diferentes colores, 3 resistencias, cables.',
+          '✂️ PRE-CORTE: Cortar bases de cartón de 15x20 cm (1 por estudiante).',
+          '📋 IMPRIMIR: Diagrama de circuito en paralelo con 3 LEDs.',
+          '🎨 DECORACIÓN: Preparar plantilla de semáforo (caja rectangular con 3 círculos) para que los niños decoren.',
+          '⚠️ SEGURIDAD: Recordar que cada LED necesita su resistencia. Sin resistencia = LED quemado.'
         ],
         pasos: [
-          '⏱️ 5 min · Muestra video de grúa de chatarra levantando autos. Pregunta: ¿cómo lo hace?',
-          '⏱️ 10 min · Explica: electricidad + cable enrollado + clavo = electroimán.',
-          '⏱️ 20 min · Los niños enrollan el cable alrededor del clavo (50 vueltas mínimo). Conectan a la pila.',
-          '⏱️ 10 min · Prueba: acercan clips. ¿Cuántos levanta? Experimentan con más/menos vueltas.'
+          '⏱️ 5 min · MOTIVACIÓN: Muestra un semáforo real (foto o video). Pregunta: "¿Por qué tiene 3 colores? ¿Qué pasa si todos se encienden al mismo tiempo?"',
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra circuito en paralelo: pila → 3 caminos separados → cada uno con su LED y resistencia → vuelve a pila.',
+          '⏱️ 10 min · PASO 1 - PREPARAR BASE: Cada estudiante decora su cartón como un semáforo (caja negra con 3 círculos: rojo arriba, amarillo medio, verde abajo).',
+          '⏱️ 15 min · PASO 2 - CONECTAR LEDs EN PARALELO: Conecta cable rojo del (+) de la pila a 3 tachuelas separadas. En cada tachuela, conecta resistencia → LED → cable negro → tachuela común → (-) de la pila.',
+          '⏱️ 10 min · PASO 3 - INTERRUPTOR DE 3 POSICIONES: Usa 3 clips como interruptores. Cada clip conecta una tachuela del (+) con su LED. Al bajar un clip, ese LED se enciende.',
+          '⏱️ 5 min · PRUEBA Y CIERRE: Cada estudiante prueba su semáforo: rojo (parar), amarillo (precaución), verde (avanzar). Preguntas: "¿Qué pasa si bajas 2 clips al mismo tiempo?"'
         ],
         erroresComunes: [
-          '❌ Cable sin pelar en los extremos: no hace contacto con la pila.',
-          '❌ Pocas vueltas (menos de 30): el imán es muy débil.',
-          '❌ Clavo de aluminio o plástico: no funciona. Debe ser de HIERRO.',
-          '❌ Tocar el cable mucho tiempo: se calienta. Usar intervalos cortos.'
+          '❌ LEDs en serie en vez de paralelo: Todos se encienden juntos o muy tenues. Solución: cada LED debe tener su propio camino desde la pila.',
+          '❌ Resistencia olvidada en algún LED: Ese LED se quema. Solución: verificar que los 3 LEDs tengan resistencia.',
+          '❌ Clips mal conectados: No hacen contacto. Solución: asegurar que el clip toque bien las tachuelas.',
+          '❌ Cables enredados: Difícil seguir el circuito. Solución: usar cables de diferentes colores para cada LED.',
+          '❌ LED al revés: No enciende. Solución: pata larga siempre al positivo.',
+          '❌ Pila débil: Los 3 LEDs no encienden bien. Solución: usar pila nueva.'
         ],
-        evaluacion: 'Rúbrica: el electroimán levanta al menos 3 clips (3 pts), explica cómo funciona (2 pts). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): Los 3 LEDs encienden independientemente (2 pts), el semáforo tiene secuencia correcta (rojo-amarillo-verde) (2 pts), el estudiante explica circuito en paralelo (1 pt). Total: 5 pts.'
       },
       vistaEstudiante: {
-        tema: 'Electroimán casero: convierto un clavo en imán con electricidad.',
-        diseno: 'assets/img/robotica/bas-04/p2-electroiman.png',
-        materiales: ['Clavo de hierro', 'Cable de cobre', 'Pila AA', 'Cinta aislante', 'Clips'],
+        tema: 'Semáforo con 3 LEDs: construyo un semáforo funcional con circuito en paralelo.',
+        diseno: 'assets/img/robotica/bas-04/p2-semaforo-3leds.png',
+        materiales: ['3 LEDs (rojo, amarillo, verde)', '3 resistencias', 'Pila AA', '6 cables', '3 clips', '6 tachuelas', 'Cartón'],
         pasos: [
-          'Enrolla el cable alrededor del clavo (50 vueltas, bien juntas).',
-          'Pela 2 cm de aislante en cada extremo del cable.',
-          'Conecta un extremo al + de la pila y el otro al -.',
-          'Acerca clips al clavo: ¡se vuelven imán!'
+          'Decora tu cartón como un semáforo (3 círculos de colores).',
+          'Conecta el cable rojo del (+) de la pila a 3 tachuelas separadas.',
+          'En cada tachuela: resistencia → LED → cable negro → tachuela común → (-) de la pila.',
+          'Usa 3 clips como interruptores: cada uno controla un LED.',
+          'Prueba: baja un clip y observa qué LED se enciende.',
+          '¡Crea la secuencia: rojo (parar), amarillo (precaución), verde (avanzar)!'
         ],
-        mision: 'Haz que tu electroimán levante la mayor cantidad de clips posible. ¡Prueba con más vueltas!',
+        mision: 'Tu semáforo debe funcionar correctamente: solo un LED encendido a la vez, en la secuencia correcta. ¡Explícale a tu compañero por qué usamos circuito en paralelo!',
         requiereActivacion: true
       },
       evaluacion: { bancoPreguntasId: 'rob-bas04-trimestre-1-tema2', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
     },
 
-    // ==================== TRIMESTRE 2 ====================
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 2 - PROYECTO 3
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas04-t2-p3',
-      titulo: 'Programación con Scratch: animaciones',
+      titulo: 'Motor eléctrico casero con imán y bobina',
       trimestre: 2,
       unidad: 2,
       codigoCurricular: 'R.4.2.1',
       tiempoMin: 45,
-      objetivo: 'Crear una animación simple en Scratch usando bloques de movimiento, apariencia y sonido.',
+      presupuestoEstimado: '$3 (imán + alambre)',
+      objetivo: 'Construir un motor eléctrico simple usando un imán, una bobina de alambre y una pila, comprendiendo la relación entre electricidad y magnetismo.',
 
-      introduccion: `Scratch es un lenguaje de programación visual creado por el MIT para que niños como tú aprendan a programar creando juegos, historias y animaciones. Hoy harás que un personaje se mueva, hable y haga sonidos.`,
+      introduccion: `¿Sabías que los motores eléctricos están en todas partes? Ventiladores, licuadoras, carros de juguete, incluso tu celular tiene un motorcito que vibra. Todos funcionan con el mismo principio: electricidad + imán = movimiento. Hoy construirás tu propio motor.`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'Scratch fue creado en 2007 por el MIT (Instituto Tecnológico de Massachusetts) y hoy tiene más de 100 millones de proyectos creados por niños en todo el mundo.'
+        contenido: 'Michael Faraday inventó el primer motor eléctrico en 1821. ¡Era tan simple que cabía en la palma de su mano, igual que el que tú construirás!'
       },
-      paraQueSirve: `• Iniciarse en la programación de forma visual.
-• Crear animaciones y juegos simples.
-• Desarrollar pensamiento lógico y creativo.`,
+      paraQueSirve: `• Entender cómo funcionan los motores eléctricos.
+• Descubrir la relación entre electricidad y magnetismo.
+• Construir un dispositivo que gira solo con una pila y un imán.`
+      ,
       desarrollo: {
         subtemas: [
           {
-            titulo: '3.1 ¿Qué es Scratch?',
-            contenido: `<p>Scratch es una plataforma donde programas arrastrando <strong>bloques de colores</strong> como piezas de rompecabezas. Cada bloque da una orden al personaje (llamado "sprite").</p>
+            titulo: '3.1 ¿Cómo Funciona un Motor?',
+            contenido: `<p>Un motor convierte <strong>energía eléctrica en movimiento</strong>:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Bloques azules:</strong> Movimiento (avanzar, girar, ir a x,y).</li>
-                <li><strong>Bloques morados:</strong> Apariencia (decir, cambiar disfraz, tamaño).</li>
-                <li><strong>Bloques rosados:</strong> Sonido (tocar sonido, cambiar volumen).</li>
-                <li><strong>Bloques amarillos:</strong> Control (repetir, si...entonces).</li>
+                <li><strong>Imán:</strong> Crea un campo magnético (fuerza invisible que atrae metales).</li>
+                <li><strong>Bobina:</strong> Alambre enrollado que, cuando pasa electricidad, se convierte en imán temporal.</li>
+                <li><strong>Interacción:</strong> Los 2 imanes se repelen y atraen, haciendo girar la bobina.</li>
+              </ul>
+              <p><strong>Secuencia:</strong> Pila → electricidad → bobina se imanta → repele al imán fijo → gira → se desimanta → vuelve a empezar.</p>`
+          },
+          {
+            titulo: '3.2 La Bobina',
+            contenido: `<p>La bobina es el corazón del motor:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Material:</strong> Alambre de cobre delgado (puedes sacar de un cable viejo).</li>
+                <li><strong>Forma:</strong> Enrollado en círculo (10-15 vueltas).</li>
+                <li><strong>Extremos:</strong> Deben estar pelados (sin esmalte) para que conduzcan electricidad.</li>
+                <li><strong>Eje:</strong> Los extremos sirven como eje de rotación.</li>
               </ul>`
           },
           {
-            titulo: '3.2 Mi Primera Animación',
-            contenido: `<p>Vamos a crear una animación donde el personaje:</p>
-              <ol style="padding-left: 1.5rem;">
-                <li>Aparece en el centro.</li>
-                <li>Se mueve 10 pasos.</li>
-                <li>Dice "¡Hola!" por 2 segundos.</li>
-                <li>Toca un sonido.</li>
-                <li>Vuelve al inicio y repite.</li>
-              </ol>`
-          },
-          {
-            titulo: '3.3 Eventos y Bucles',
-            contenido: `<p>Los <strong>eventos</strong> son señales que inician el programa (ej: "al hacer clic en bandera verde"). Los <strong>bucles</strong> repiten acciones (ej: "repetir 10 veces").</p>
-              <p>Combinando eventos + bloques + bucles, puedes crear animaciones complejas.</p>`
+            titulo: '3.3 El Imán',
+            contenido: `<p>El imán crea el campo magnético fijo:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Tipo:</strong> Imán de neodimio (fuerte) o imán de ferrita (común).</li>
+                <li><strong>Posición:</strong> Debajo de la bobina.</li>
+                <li><strong>Efecto:</strong> Atrae y repele la bobina cuando se imanta.</li>
+              </ul>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: 'Visual (bloques de colores)', explicacion: 'No hay que escribir código, solo arrastrar.' },
-        { titulo: 'Gratuito y online', explicacion: 'Funciona en cualquier navegador sin instalar nada.' },
-        { titulo: 'Comunidad global', explicacion: 'Millones de proyectos compartidos.' },
-        { titulo: 'Multimedia', explicacion: 'Puedes usar imágenes, sonidos y videos.' },
-        { titulo: 'Ideal para principiantes', explicacion: 'Diseñado para niños de 8-16 años.' }
+        { titulo: 'Convierte electricidad en movimiento', explicacion: 'Es la función básica de un motor.' },
+        { titulo: 'Usa electromagnetismo', explicacion: 'Electricidad crea magnetismo temporal.' },
+        { titulo: 'Gira continuamente', explicacion: 'Mientras haya electricidad, sigue girando.' },
+        { titulo: 'Simple', explicacion: 'Solo 3 componentes: pila, imán, bobina.' },
+        { titulo: 'Económico', explicacion: 'Materiales cuestan menos de $3.' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'Fácil de aprender', explicacion: 'Los bloques encajan como rompecabezas.' },
-          { titulo: 'Creativo', explicacion: 'Puedes hacer juegos, historias, animaciones.' },
-          { titulo: 'Colaborativo', explicacion: 'Compartes proyectos con otros niños.' },
-          { titulo: 'Desarrolla lógica', explicacion: 'Piensas en secuencias y condiciones.' }
+          { titulo: 'Fácil de construir', explicacion: 'Pocos materiales.' },
+          { titulo: 'Visual', explicacion: 'Ves el movimiento claramente.' },
+          { titulo: 'Educativo', explicacion: 'Enseña electromagnetismo.' },
+          { titulo: 'Funciona de verdad', explicacion: 'Gira solo con una pila AA.' }
         ],
         desventajas: [
-          { titulo: 'Limitado para proyectos grandes', explicacion: 'No sirve para apps profesionales.' },
-          { titulo: 'Requiere internet', explicacion: 'La versión online necesita conexión.' },
-          { titulo: 'Puede ser lento', explicacion: 'Proyectos muy complejos se ejecutan lento.' },
-          { titulo: 'No enseña sintaxis', explicacion: 'No prepara para lenguajes como Python.' }
+          { titulo: 'Gira lento', explicacion: 'No es tan rápido como un motor comercial.' },
+          { titulo: 'Se calienta', explicacion: 'La bobina se calienta después de 1-2 minutos.' },
+          { titulo: 'Requiere ajuste', explicacion: 'La bobina debe estar balanceada.' },
+          { titulo: 'Imán necesario', explicacion: 'Sin imán no funciona.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'Scratch vs Python',
-        columnas: ['Característica', 'Scratch', 'Python'],
+        titulo: 'Mi Motor vs Motor de Licuadora',
+        columnas: ['Característica', 'Mi Motor Casero', 'Motor de Licuadora'],
         filas: [
-          ['Tipo', 'Visual (bloques)', 'Textual (código)'],
-          ['Edad recomendada', '8-16 años', '12+ años'],
-          ['Facilidad', 'Muy fácil', 'Requiere aprendizaje'],
-          ['Uso', 'Educativo, juegos simples', 'Profesional, IA, web'],
-          ['Instalación', 'Ninguna (online)', 'Requiere instalar']
+          ['Componentes', '3 (pila, imán, bobina)', 'Muchos (cobre, hierro, carbón, etc.)'],
+          ['Velocidad', 'Lenta (1-2 vueltas/seg)', 'Rápida (1000+ vueltas/seg)'],
+          ['Potencia', 'Muy baja', 'Alta (licua hielo)'],
+          ['Costo', '$3', '$50-100'],
+          ['Uso', 'Aprender', 'Trabajo real']
         ]
       },
       videos: [
-        { titulo: 'Scratch para Principiantes: Mi Primer Proyecto', url: 'https://www.youtube.com/watch?v=fsuroRYmagw', duracion: '08:37' },
-        { titulo: 'Cómo Hacer una Animación en Scratch', url: 'https://www.youtube.com/watch?v=GlneC5eA-ZA', duracion: '06:01' },
-        { titulo: 'Bloques de Movimiento y Apariencia', url: 'https://www.youtube.com/watch?v=4fvxluVqmMw', duracion: '10:20' },
-        { titulo: 'Eventos y Bucles en Scratch', url: 'https://www.youtube.com/watch?v=eVxFqq_3IQg', duracion: '09:42' }
+        { titulo: 'Motor Eléctrico Casero Fácil', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '05:45' },
+        { titulo: 'Electromagnetismo Explicado', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:50' },
+        { titulo: 'Cómo Funcionan los Motores', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '06:20' }
       ],
 
-      materiales: ['1 tablet/PC por estudiante', 'Acceso a scratch.mit.edu', 'Proyector para demostración', 'Cuenta gratuita en Scratch (opcional)'],
-      diseno: 'assets/img/robotica/bas-04/p3-scratch-animacion.png',
-      simuladorExterno: 'https://scratch.mit.edu/projects/editor/',
+      materiales: [
+        '1 metro de alambre de cobre delgado (puedes sacar de cable viejo)',
+        '1 imán pequeño (de neodimio o ferrita)',
+        '1 pila AA con portapilas',
+        '2 clips de papel grandes (para soportes)',
+        '1 base de cartón (10x10 cm)',
+        'Cinta adhesiva',
+        'Tijeras',
+        'Lija o cuchillo (para pelar alambre, uso del docente)',
+        'Opcional: hélice de papel para ver el movimiento'
+      ],
+      diseno: 'assets/img/robotica/bas-04/p3-motor-electrico.png',
       vistaDocente: {
         preparacion: [
-          'Crear cuenta docente en scratch.mit.edu y probar el editor.',
-          'Preparar un proyecto ejemplo (animación simple) para mostrar.',
-          'Verificar que todas las tablets/PC tengan internet.',
-          'Imprimir guía rápida de bloques para cada estudiante.'
+          '⚠️ ANTES DE CLASE: Probar el motor modelo para verificar que funcione.',
+          '📦 PREPARAR KITS: Armar 5 kits con alambre, imán, clips, pila.',
+          '✂️ PRE-PELAR: Pelar los extremos del alambre de cobre (2 cm en cada extremo). Los niños NO deben usar cuchillo.',
+          '🧲 IMANES: Tener imanes de repuesto (se pueden desmagnetizar o perder).',
+          '📋 IMPRIMIR: Diagrama de motor con bobina, imán y soportes.',
+          '⚠️ SEGURIDAD: La bobina se CALIENTA después de 1-2 minutos. Enseñar a desconectar la pila si se calienta.'
         ],
         pasos: [
-          '⏱️ 5 min · Abre scratch.mit.edu en el proyector. Muestra el personaje (gato) y los bloques.',
-          '⏱️ 10 min · Explica: bloques azules = movimiento, morados = apariencia, rosados = sonido.',
-          '⏱️ 20 min · Los niños crean su animación: [al hacer clic en bandera] → [mover 10 pasos] → [decir "¡Hola!"] → [tocar sonido].',
-          '⏱️ 10 min · Agregan un bucle: [repetir 10 veces] para que la animación se repita.'
+          '⏱️ 5 min · MOTIVACIÓN: Muestra un ventilador o licuadora funcionando. Pregunta: "¿Qué hace que giren?" Explica que adentro hay un motor como el que construirán.',
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra: pila → alambre → bobina → imán → movimiento. Explica que la electricidad convierte la bobina en imán temporal.',
+          '⏱️ 10 min · PASO 1 - HACER LA BOBINA: Cada estudiante enrolla el alambre de cobre alrededor de un marcador (10-15 vueltas). Retira el marcador. Deja 3 cm de alambre libre en cada extremo. Pela los extremos con lija (el docente ayuda).',
+          '⏱️ 10 min · PASO 2 - PREPARAR SOPORTES: Dobla 2 clips en forma de "L" invertida. Pégalos en la base de cartón (separados 4 cm). Estos serán los soportes del eje.',
+          '⏱️ 10 min · PASO 3 - MONTAR MOTOR: Coloca la bobina sobre los soportes (los extremos pelados tocan los clips). Pon el imán debajo de la bobina. Conecta los clips a la pila con cables. ¡La bobina debe girar!',
+          '⏱️ 5 min · PRUEBA Y CIERRE: Cada estudiante observa su motor girar. Pega una hélice de papel en la bobina para ver mejor el movimiento. Preguntas: "¿Qué pasa si inviertes la pila?" "¿Qué pasa si quitas el imán?"'
         ],
         erroresComunes: [
-          '❌ Olvidar el bloque "al hacer clic en bandera verde": el programa no inicia.',
-          '❌ Bloques desconectados: deben encajar como rompecabezas.',
-          '❌ No guardar el proyecto: se pierde al cerrar el navegador.'
+          '❌ Bobina mal balanceada: No gira o gira raro. Solución: enrollar bien, que sea simétrica.',
+          '❌ Extremos no pelados: No hay contacto eléctrico. Solución: lijar bien los 2 cm finales.',
+          '❌ Imán muy lejos: No hay fuerza magnética. Solución: poner imán justo debajo de la bobina (1-2 mm).',
+          '❌ Clips mal doblados: La bobina se cae. Solución: doblar clips firmes, que sostengan bien.',
+          '❌ Pila conectada al revés: La bobina gira al otro lado (no está mal, pero confunde). Solución: verificar polaridad.',
+          '❌ Bobina se calienta: Normal después de 1-2 minutos. Solución: desconectar pila, dejar enfriar 30 segundos.',
+          '❌ Alambre muy grueso: Muy pesado, no gira. Solución: usar alambre delgado (22-26 AWG).'
         ],
-        evaluacion: 'Rúbrica: la animación se ejecuta (3 pts), usa al menos 3 tipos de bloques (2 pts). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): El motor gira continuamente (3 pts), el estudiante explica el principio electromagnético (2 pts). Total: 5 pts. Bono: +1 pt si agrega hélice y mueve algo.'
       },
       vistaEstudiante: {
-        tema: 'Animación en Scratch: hago que mi personaje se mueva y hable.',
-        diseno: 'assets/img/robotica/bas-04/p3-scratch-animacion.png',
-        materiales: ['Tablet/PC', 'scratch.mit.edu', 'Guía de bloques'],
+        tema: 'Motor eléctrico casero: hago girar una bobina con electricidad y un imán.',
+        diseno: 'assets/img/robotica/bas-04/p3-motor-electrico.png',
+        materiales: ['Alambre de cobre', 'Imán', 'Pila AA', '2 clips', 'Cartón', 'Lija'],
         pasos: [
-          'Abre scratch.mit.edu y haz clic en "Crear".',
-          'Arrastra el bloque "al hacer clic en bandera verde".',
-          'Agrega: mover 10 pasos, decir "¡Hola!" por 2 segundos.',
-          'Presiona la bandera verde y mira tu animación.'
+          'Enrolla el alambre 10-15 veces alrededor de un marcador.',
+          'Deja 3 cm libres en cada extremo y pélalos con lija.',
+          'Dobla 2 clips en "L" y pégalos en el cartón (soportes).',
+          'Coloca la bobina sobre los clips (eje de rotación).',
+          'Pon el imán debajo de la bobina.',
+          'Conecta los clips a la pila. ¡La bobina gira!'
         ],
-        mision: 'Crea una animación donde tu personaje baile y diga tu nombre. ¡Compártela con la clase!',
+        mision: 'Tu motor debe girar al menos 10 segundos seguidos. ¡Agrega una hélice de papel y haz que mueva algo!',
         requiereActivacion: true
       },
       evaluacion: { bancoPreguntasId: 'rob-bas04-trimestre-2-tema3', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
     },
 
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 2 - PROYECTO 4
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas04-t2-p4',
-      titulo: 'Sensor de distancia ultrasónico',
+      titulo: 'Generador eléctrico manual (dinamo)',
       trimestre: 2,
       unidad: 2,
       codigoCurricular: 'R.4.2.2',
       tiempoMin: 45,
-      objetivo: 'Conocer cómo funciona un sensor ultrasónico y construir un medidor de distancia simple.',
+      presupuestoEstimado: '$5 (motor reciclado + materiales)',
+      objetivo: 'Construir un generador eléctrico que convierta movimiento manual en electricidad, encendiendo un LED al girar una manivela.',
 
-      introduccion: `Los murciélagos y delfines usan el ultrasonido para "ver" en la oscuridad: emiten un sonido y miden cuánto tarda en rebotar. Los robots hacen lo mismo con sensores ultrasónicos. Hoy aprenderás cómo funcionan y construirás uno.`,
+      introduccion: `¿Alguna vez te has preguntado cómo se genera la electricidad que llega a tu casa? En las centrales eléctricas usan turbinas gigantes que giran con agua, viento o vapor. Hoy construirás tu propia central eléctrica en miniatura: un generador que convierte tu fuerza en electricidad.`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'Los autos modernos tienen sensores ultrasónicos en el parachoques para estacionarse. ¡Pitan más rápido cuando estás cerca del objeto!'
+        contenido: 'La represa hidroeléctrica de Itaipú (entre Brasil y Paraguay) genera suficiente electricidad para 15 millones de hogares. ¡Usa el mismo principio que tu generador manual!'
       },
-      paraQueSirve: `• Entender cómo los robots miden distancias.
-• Conocer aplicaciones del ultrasonido (ecografías, sonar).
-• Construir un medidor de distancia simple.`,
+      paraQueSirve: `• Entender cómo se genera la electricidad.
+• Construir un dispositivo que produce energía limpia.
+• Aprender la diferencia entre motor y generador.`
+      ,
       desarrollo: {
         subtemas: [
           {
-            titulo: '4.1 ¿Qué es el Ultrasonido?',
-            contenido: `<p>El ultrasonido es un <strong>sonido que los humanos no podemos escuchar</strong> (frecuencia mayor a 20,000 Hz). Los murciélagos, delfines y algunos perros sí lo escuchan.</p>
+            titulo: '4.1 ¿Qué es un Generador?',
+            contenido: `<p>Un generador es lo <strong>opuesto a un motor</strong>:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Aplicaciones médicas:</strong> Ecografías para ver bebés en el vientre.</li>
-                <li><strong>Aplicaciones industriales:</strong> Detectar grietas en metales.</li>
-                <li><strong>Aplicaciones robóticas:</strong> Medir distancias, evitar obstáculos.</li>
-              </ul>`
-          },
-          {
-            titulo: '4.2 Sensor Ultrasónico HC-SR04',
-            contenido: `<p>Es el sensor más usado en robótica educativa. Tiene 2 "ojos":</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>Emisor:</strong> Envía un sonido ultrasónico.</li>
-                <li><strong>Receptor:</strong> Escucha el eco (rebote).</li>
+                <li><strong>Motor:</strong> Electricidad → Movimiento (gira).</li>
+                <li><strong>Generador:</strong> Movimiento (gira) → Electricidad.</li>
               </ul>
-              <p><strong>Fórmula:</strong> Distancia = (Tiempo × Velocidad del sonido) ÷ 2</p>`
+              <p><strong>Principio:</strong> Cuando mueves un imán cerca de una bobina de alambre, se genera electricidad. Esto se llama <strong>inducción electromagnética</strong> (descubierto por Faraday en 1831).</p>`
           },
           {
-            titulo: '4.3 Medidor de Distancia Casero',
-            contenido: `<p>Podemos simular un sensor ultrasónico con un cronómetro y una pared:</p>
+            titulo: '4.2 Cómo Funciona',
+            contenido: `<p>Pasos de la generación:</p>
               <ol style="padding-left: 1.5rem;">
-                <li>Para frente a una pared a 2 metros.</li>
-                <li>Da una palmada fuerte y cronometra el eco.</li>
-                <li>El sonido viaja a 343 m/s. Calcula: distancia = (tiempo × 343) ÷ 2.</li>
-              </ol>`
+                <li>Giras la manivela.</li>
+                <li>La manivela hace girar el imán.</li>
+                <li>El imán gira cerca de la bobina.</li>
+                <li>Se genera electricidad en la bobina.</li>
+                <li>La electricidad enciende el LED.</li>
+              </ol>
+              <p><strong>Más rápido gires = más electricidad = LED más brillante.</strong></p>`
+          },
+          {
+            titulo: '4.3 Motor Reciclado como Generador',
+            contenido: `<p>¡Cualquier motor DC puede ser generador!</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Sacas el motor</strong> de un juguete viejo.</li>
+                <li><strong>Giras el eje</strong> con la mano (en vez de darle electricidad).</li>
+                <li><strong>Los cables del motor</strong> ahora generan electricidad.</li>
+                <li><strong>Conectas un LED</strong> y se enciende al girar.</li>
+              </ul>
+              <p>Es el mismo motor del proyecto anterior, ¡pero usado al revés!</p>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: 'No invasivo', explicacion: 'No necesita tocar el objeto para medir.' },
-        { titulo: 'Preciso', explicacion: 'Mide con error de ±3 mm.' },
-        { titulo: 'Rango limitado', explicacion: 'Funciona entre 2 cm y 4 metros.' },
-        { titulo: 'Afectado por temperatura', explicacion: 'El sonido viaja más rápido en aire caliente.' },
-        { titulo: 'No funciona en vacío', explicacion: 'El sonido necesita un medio (aire, agua).' }
+        { titulo: 'Convierte movimiento en electricidad', explicacion: 'Energía mecánica → energía eléctrica.' },
+        { titulo: 'Energía limpia', explicacion: 'No usa combustible, solo tu fuerza.' },
+        { titulo: 'Manual', explicacion: 'Tú giras la manivela.' },
+        { titulo: 'Reciclado', explicacion: 'Usa motor de juguete viejo.' },
+        { titulo: 'Educativo', explicacion: 'Enseña generación de energía.' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'Sin contacto físico', explicacion: 'No daña el objeto medido.' },
-          { titulo: 'Funciona en oscuridad', explicacion: 'No necesita luz.' },
-          { titulo: 'Económico', explicacion: 'El sensor HC-SR04 cuesta menos de $2.' },
-          { titulo: 'Fácil de usar', explicacion: 'Solo 4 pines: VCC, GND, Trigger, Echo.' }
+          { titulo: 'Energía gratis', explicacion: 'Solo necesitas tu fuerza.' },
+          { titulo: 'No contamina', explicacion: 'Cero emisiones.' },
+          { titulo: 'Funciona siempre', explicacion: 'No depende del clima (como solar/eólica).' },
+          { titulo: 'Recicla juguetes', explicacion: 'Reutiliza motores viejos.' }
         ],
         desventajas: [
-          { titulo: 'Rango limitado', explicacion: 'No mide más de 4 metros.' },
-          { titulo: 'Afectado por superficies blandas', explicacion: 'La tela absorbe el sonido.' },
-          { titulo: 'Interferencias', explicacion: 'Otros ultrasonidos pueden confundirlo.' },
-          { titulo: 'Ángulo estrecho', explicacion: 'Solo mide en línea recta (15°).' }
+          { titulo: 'Requiere esfuerzo', explicacion: 'Tienes que girar la manivela.' },
+          { titulo: 'Poca energía', explicacion: 'Solo enciende un LED pequeño.' },
+          { titulo: 'No es continuo', explicacion: 'Se detiene cuando dejas de girar.' },
+          { titulo: 'Cansancio', explicacion: 'Después de 1-2 minutos te cansas.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'Tipos de Sensores de Distancia',
-        columnas: ['Sensor', 'Rango', 'Precisión', 'Uso Común'],
+        titulo: 'Tipos de Generadores',
+        columnas: ['Tipo', 'Fuente de Movimiento', 'Escala', 'Uso'],
         filas: [
-          ['Ultrasónico', '2 cm - 4 m', '±3 mm', 'Robots, autos'],
-          ['Infrarrojo', '10 cm - 80 cm', '±1 cm', 'Detectar obstáculos'],
-          ['Láser', 'Hasta 100 m', '±1 mm', 'Topografía, construcción'],
-          ['Radar', 'Hasta km', 'Variable', 'Aviones, barcos']
+          ['Manual (tu proyecto)', 'Tu fuerza', 'Miniatura', 'Educativo'],
+          ['Bicicleta', 'Pedaleo', 'Pequeña', 'Cargar celular'],
+          ['Eólico', 'Viento', 'Gigante', 'Ciudades'],
+          ['Hidroeléctrico', 'Agua', 'Enorme', 'Países'],
+          ['Térmico', 'Vapor', 'Muy grande', 'Industria']
         ]
       },
       videos: [
-        { titulo: 'Cómo Funciona el Sensor Ultrasónico', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Medir Distancia con Ultrasonido', url: 'https://www.youtube.com/watch?v=rw41W8crZ_Y', duracion: '10:18' },
-        { titulo: 'Murciélagos y Ecolocalización', url: 'https://www.youtube.com/watch?v=6DcGWI7Z3XE', duracion: '07:12' },
-        { titulo: 'Sensores en Autos: Estacionamiento', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
+        { titulo: 'Generador Eléctrico Casero', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '06:30' },
+        { titulo: 'Cómo Funciona una Central Eléctrica', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '05:15' },
+        { titulo: 'Energía Renovable Explicada', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '04:40' }
       ],
 
-      materiales: ['1 sensor ultrasónico HC-SR04 (opcional)', '1 Arduino Nano o micro:bit (opcional)', 'Cables jumper', 'Cronómetro (celular)', 'Cinta métrica', 'Pared o superficie plana'],
-      diseno: 'assets/img/robotica/bas-04/p4-sensor-ultrasonico.png',
+      materiales: [
+        '1 motor DC pequeño (reciclado de juguete viejo)',
+        '1 LED rojo o verde',
+        '1 resistencia de 100Ω (opcional, para proteger LED)',
+        '2 cables con cocodrilo',
+        '1 caja de cartón pequeña (para la base)',
+        '1 palito de brocheta largo (para manivela)',
+        '1 tapa de botella (para volante)',
+        'Cinta adhesiva',
+        'Tijeras',
+        'Silicón frío o cinta'
+      ],
+      diseno: 'assets/img/robotica/bas-04/p4-generador-manual.png',
       vistaDocente: {
         preparacion: [
-          'Tener 2-3 sensores ultrasónicos HC-SR04 para demostración.',
-          'Pre-cargar código de prueba en Arduino/micro:bit.',
-          'Preparar cinta métrica y cronómetro para actividad sin sensor.',
-          'Imprimir tabla de cálculo de distancia.'
+          '⚠️ ANTES DE CLASE: Conseguir 5-10 juguetes viejos con motores (autos, robots, muñecas). Extraer los motores.',
+          '📦 PREPARAR KITS: Armar 5 kits con motor reciclado, LED, cables, palito, tapa.',
+          '🔧 PRUEBA: Verificar que cada motor genere electricidad al girar el eje (conectar LED y girar).',
+          '📋 IMPRIMIR: Diagrama de generador con manivela, motor, LED.',
+          '⚠️ SEGURIDAD: Los motores reciclados pueden tener bordes filosos. Revisar antes de entregar.',
+          '💡 TIP: Tener LEDs de repuesto (se queman si conectan al revés o sin resistencia).'
         ],
         pasos: [
-          '⏱️ 5 min · Muestra un murciélago (video). Pregunta: ¿cómo "ve" en la oscuridad?',
-          '⏱️ 10 min · Explica: emite sonido → rebota → mide tiempo → calcula distancia.',
-          '⏱️ 15 min · Actividad sin sensor: palmada + cronómetro + cálculo.',
-          '⏱️ 15 min · Demostración con sensor real: mide distancia a diferentes objetos.'
+          '⏱️ 5 min · MOTIVACIÓN: Muestra una bicicleta con luz dinámica. Gira la rueda y la luz se enciende. Pregunta: "¿De dónde saca la electricidad? ¡No tiene pilas!"',
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra: manivela → motor (al revés) → LED. Explica que el motor ahora es generador: movimiento → electricidad.',
+          '⏱️ 10 min · PASO 1 - PREPARAR MOTOR: Cada estudiante toma su motor reciclado. Identifica los 2 cables (o terminales). Conecta el LED a los cables del motor (prueba: gira el eje con el dedo, el LED debe parpadear).',
+          '⏱️ 10 min · PASO 2 - HACER MANIVELA: Pega la tapa de botella en el eje del motor con silicón. Inserta el palito de brocheta en la tapa (como manivela). Asegura con cinta.',
+          '⏱️ 10 min · PASO 3 - MONTAR BASE: Pega el motor en la caja de cartón (base estable). Asegura que la manivela gire libremente. Conecta LED en la parte superior.',
+          '⏱️ 5 min · PRUEBA Y CIERRE: Cada estudiante gira la manivela. ¿El LED se enciende? ¿Qué pasa si giras más rápido? ¿Y si giras al revés? Competencia: ¿quién hace brillar más el LED?'
         ],
         erroresComunes: [
-          '❌ Sensor mal conectado: los 4 pines tienen orden específico.',
-          '❌ Superficie blanda (tela, espuma): absorbe el sonido, no hay eco.',
-          '❌ Medir en ángulo: el sensor debe apuntar directo al objeto.'
+          '❌ Motor no genera: Puede estar dañado. Solución: probar con otro motor.',
+          '❌ LED al revés: No enciende. Solución: invertir los cables del LED.',
+          '❌ Manivela muy floja: Se sale al girar. Solución: pegar bien con silicón.',
+          '❌ Eje del motor difícil de girar: Motor muy viejo o sucio. Solución: lubricar con aceite de máquina (1 gota).',
+          '❌ LED se quema: Girar muy rápido sin resistencia. Solución: agregar resistencia de 100Ω en serie.',
+          '❌ Base inestable: El motor se mueve al girar. Solución: pegar bien con silicón o cinta doble cara.',
+          '❌ Cables sueltos: No hay contacto. Solución: usar cocodrilos o soldar (docente).'
         ],
-        evaluacion: 'Rúbrica: explica cómo funciona (3 pts), realiza medición correcta (2 pts). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): El generador enciende el LED al girar (3 pts), el estudiante explica la diferencia entre motor y generador (2 pts). Total: 5 pts. Bono: +1 pt si hace brillar el LED muy fuerte girando rápido.'
       },
       vistaEstudiante: {
-        tema: 'Sensor ultrasónico: mido distancias como un murciélago.',
-        diseno: 'assets/img/robotica/bas-04/p4-sensor-ultrasonico.png',
-        materiales: ['Sensor ultrasónico (demo)', 'Cronómetro', 'Cinta métrica', 'Pared'],
+        tema: 'Generador eléctrico manual: convierto mi fuerza en electricidad.',
+        diseno: 'assets/img/robotica/bas-04/p4-generador-manual.png',
+        materiales: ['Motor reciclado', 'LED', '2 cables', 'Palito', 'Tapa de botella', 'Caja de cartón'],
         pasos: [
-          'Para frente a la pared a 2 metros.',
-          'Da una palmada fuerte y activa el cronómetro.',
-          'Escucha el eco y detén el cronómetro.',
-          'Calcula: distancia = (tiempo × 343) ÷ 2.'
+          'Conecta el LED a los cables del motor.',
+          'Gira el eje del motor con el dedo: ¿el LED parpadea?',
+          'Pega la tapa de botella en el eje (volante).',
+          'Inserta el palito en la tapa (manivela).',
+          'Pega el motor en la caja de cartón (base).',
+          'Gira la manivela: ¡el LED se enciende!'
         ],
-        mision: 'Mide la distancia a 3 objetos diferentes usando el método del eco. ¡Compara con la cinta métrica!',
+        mision: 'Tu generador debe encender el LED al girar la manivela. ¿Qué pasa si giras más rápido? ¿Puedes hacer que brille muy fuerte?',
         requiereActivacion: true
       },
       evaluacion: { bancoPreguntasId: 'rob-bas04-trimestre-2-tema4', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
     },
 
-    // ==================== TRIMESTRE 3 ====================
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 3 - PROYECTO 5
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas04-t3-p5',
-      titulo: 'Robot seguidor de línea',
+      titulo: 'Sistema de engranajes y poleas',
       trimestre: 3,
       unidad: 3,
       codigoCurricular: 'R.4.3.1',
       tiempoMin: 45,
-      objetivo: 'Construir y programar un robot que siga una línea negra en el piso usando sensores de luz.',
+      presupuestoEstimado: '$4 (cartón + palitos)',
+      objetivo: 'Construir un sistema de engranajes y poleas con cartón que transmita movimiento, comprendiendo cómo se multiplican la fuerza y la velocidad.',
 
-      introduccion: `Los robots seguidores de línea se usan en fábricas para transportar materiales sin choques. Hoy construirás uno con cartón, motores y sensores de luz que seguirá una pista negra.`,
+      introduccion: `Las bicicletas, los autos y las máquinas industriales usan engranajes y poleas para transmitir movimiento. Los engranajes son ruedas con dientes que encajan entre sí. Las poleas son ruedas con una ranura para una correa o cuerda. Hoy construirás ambos sistemas con cartón.`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'Los robots seguidores de línea compiten en torneos mundiales. ¡El récord de velocidad es de 3.5 metros por segundo (12.6 km/h)!'
+        contenido: 'Los antiguos egipcios usaron poleas para construir las pirámides hace 4,500 años. ¡Sin poleas, no habrían podido levantar piedras de 2 toneladas!'
       },
-      paraQueSirve: `• Integrar sensores, actuadores y programación.
-• Construir un robot funcional completo.
-• Participar en competencias de robótica.`,
+      paraQueSirve: `• Entender cómo se transmite el movimiento en máquinas.
+• Aprender la diferencia entre engranajes y poleas.
+• Construir mecanismos que multiplican fuerza o velocidad.`
+      ,
       desarrollo: {
         subtemas: [
           {
-            titulo: '5.1 ¿Cómo Funciona un Seguidor de Línea?',
-            contenido: `<p>El robot tiene 2 sensores de luz en la parte frontal:</p>
+            titulo: '5.1 ¿Qué son los Engranajes?',
+            contenido: `<p>Los engranajes son <strong>ruedas con dientes</strong> que encajan entre sí:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Superficie blanca:</strong> Refleja mucha luz → sensor detecta "blanco".</li>
-                <li><strong>Línea negra:</strong> Absorbe luz → sensor detecta "negro".</li>
+                <li><strong>Función:</strong> Transmitir movimiento de un eje a otro.</li>
+                <li><strong>Ventaja:</strong> Pueden cambiar la velocidad o la fuerza.</li>
+                <li><strong>Ejemplo:</strong> Engranaje grande (lento, fuerte) → engranaje pequeño (rápido, débil).</li>
               </ul>
-              <p><strong>Lógica:</strong> Si sensor izquierdo ve negro → gira derecha. Si sensor derecho ve negro → gira izquierda. Si ambos ven blanco → avanza recto.</p>`
+              <p><strong>Regla:</strong> Si un engranaje tiene el doble de dientes que otro, gira a la mitad de velocidad pero con el doble de fuerza.</p>`
           },
           {
-            titulo: '5.2 Construcción del Chasis',
-            contenido: `<p>Materiales del chasis:</p>
+            titulo: '5.2 ¿Qué son las Poleas?',
+            contenido: `<p>Las poleas son <strong>ruedas con una ranura</strong> para una correa o cuerda:</p>
               <ul style="padding-left: 1.5rem;">
-                <li>Base de cartón (15x10 cm).</li>
-                <li>2 motores DC con ruedas.</li>
-                <li>1 rueda loca frontal (para equilibrio).</li>
-                <li>Portapilas y batería 9V.</li>
-              </ul>`
+                <li><strong>Función:</strong> Transmitir movimiento a distancia (sin engranajes).</li>
+                <li><strong>Ventaja:</strong> Pueden estar separadas (no necesitan encajar).</li>
+                <li><strong>Ejemplo:</strong> Polea grande (lenta, fuerte) → correa → polea pequeña (rápida, débil).</li>
+              </ul>
+              <p><strong>Usos:</strong> Bicicletas (cadena y piñones), ascensores, grúas, ventiladores.</p>`
           },
           {
-            titulo: '5.3 Programación',
-            contenido: `<p>Algoritmo básico:</p>
-              <ol style="padding-left: 1.5rem;">
-                <li>Leer sensor izquierdo y derecho.</li>
-                <li>Si ambos ven blanco → avanzar.</li>
-                <li>Si izquierdo ve negro → girar derecha.</li>
-                <li>Si derecho ve negro → girar izquierda.</li>
-                <li>Repetir desde paso 1.</li>
-              </ol>`
+            titulo: '5.3 Multiplicación de Fuerza vs Velocidad',
+            contenido: `<p>Depende del tamaño de los engranajes/poleas:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Grande → Pequeño:</strong> Más velocidad, menos fuerza. (Ej: bicicleta en terreno plano).</li>
+                <li><strong>Pequeño → Grande:</strong> Más fuerza, menos velocidad. (Ej: bicicleta subiendo cuesta).</li>
+              </ul>
+              <p><strong>Fórmula simple:</strong> Relación = Dientes del grande ÷ Dientes del pequeño</p>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: 'Autónomo', explicacion: 'No necesita control remoto.' },
-        { titulo: 'Preciso', explicacion: 'Sigue la línea con error de ±1 cm.' },
-        { titulo: 'Rápido', explicacion: 'Puede alcanzar 12 km/h en competencias.' },
-        { titulo: 'Simple', explicacion: 'Solo 2 sensores y 2 motores.' },
-        { titulo: 'Económico', explicacion: 'Costo total menos de $20.' }
+        { titulo: 'Transmite movimiento', explicacion: 'De un eje a otro.' },
+        { titulo: 'Cambia velocidad', explicacion: 'Puede acelerar o desacelerar.' },
+        { titulo: 'Cambia fuerza', explicacion: 'Puede multiplicar la fuerza.' },
+        { titulo: 'Mecánico', explicacion: 'No usa electricidad.' },
+        { titulo: 'Reciclado', explicacion: 'Hecho con cartón y palitos.' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'No necesita GPS', explicacion: 'Funciona en interiores sin señal.' },
-          { titulo: 'Bajo costo', explicacion: 'Materiales accesibles.' },
-          { titulo: 'Fácil de programar', explicacion: 'Algoritmo simple.' },
-          { titulo: 'Aplicaciones reales', explicacion: 'Fábricas, almacenes, hospitales.' }
+          { titulo: 'Fácil de construir', explicacion: 'Solo cartón y palitos.' },
+          { titulo: 'Visual', explicacion: 'Ves cómo giran los engranajes.' },
+          { titulo: 'Educativo', explicacion: 'Enseña mecánica básica.' },
+          { titulo: 'Funcional', explicacion: 'Realmente transmite movimiento.' }
         ],
         desventajas: [
-          { titulo: 'Requiere línea visible', explicacion: 'No funciona en superficies irregulares.' },
-          { titulo: 'Velocidad limitada', explicacion: 'Muy rápido = se sale de la línea.' },
-          { titulo: 'No evita obstáculos', explicacion: 'Necesita sensores adicionales.' },
-          { titulo: 'Calibración necesaria', explicacion: 'Los sensores deben ajustarse.' }
+          { titulo: 'Cartón se desgasta', explicacion: 'Los dientes se rompen con uso.' },
+          { titulo: 'No es preciso', explicacion: 'Los dientes de cartón no encajan perfecto.' },
+          { titulo: 'Fricción', explicacion: 'Los palitos pueden atascarse.' },
+          { titulo: 'Limitado', explicacion: 'No puede transmitir mucha fuerza.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'Tipos de Navegación Robótica',
-        columnas: ['Método', 'Ventaja', 'Desventaja', 'Uso'],
+        titulo: 'Engranajes vs Poleas',
+        columnas: ['Característica', 'Engranajes', 'Poleas'],
         filas: [
-          ['Seguidor de línea', 'Simple, barato', 'Requiere pista', 'Fábricas'],
-          ['GPS', 'Global, preciso', 'No funciona en interiores', 'Autos, drones'],
-          ['Visión artificial', 'Flexible, inteligente', 'Costoso, complejo', 'Robots avanzados'],
-          ['Láser (LIDAR)', 'Muy preciso', 'Muy costoso', 'Aspiradoras robot']
+          ['Conexión', 'Dientes encajan', 'Correa o cuerda'],
+          ['Distancia', 'Deben estar juntos', 'Pueden estar separados'],
+          ['Precisión', 'Alta (no patina)', 'Media (puede patinar)'],
+          ['Ruido', 'Más ruidoso', 'Más silencioso'],
+          ['Uso común', 'Relojes, autos', 'Bicicletas, ascensores']
         ]
       },
       videos: [
-        { titulo: 'Robot Seguidor de Línea: Construcción', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '12:30' },
-        { titulo: 'Programación de Seguidor de Línea', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Competencias de Robótica Seguidor', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'Sensores de Luz en Robótica', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
+        { titulo: 'Engranajes Explicados para Niños', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '05:20' },
+        { titulo: 'Cómo Funcionan las Poleas', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:45' },
+        { titulo: 'Bicicleta: Engranajes en Acción', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '06:10' }
       ],
 
-      materiales: ['1 chasis de cartón (15x10 cm)', '2 motores DC con ruedas', '1 rueda loca frontal', '2 sensores de luz (LDR)', '1 Arduino Nano o micro:bit', 'Pila 9V con conector', 'Cables jumper', 'Cinta negra aislante', 'Cinta adhesiva'],
-      diseno: 'assets/img/robotica/bas-04/p5-robot-seguidor.png',
+      materiales: [
+        'Cartón grueso (de cajas)',
+        '4 palitos de brocheta (para ejes)',
+        '2 tapas de botella grandes (para poleas)',
+        '2 tapas de botella pequeñas (para poleas)',
+        '1 banda elástica gruesa (o cordón)',
+        'Tijeras (uso del docente)',
+        'Regla',
+        'Compás o plato para dibujar círculos',
+        'Marcador',
+        'Cinta adhesiva',
+        'Silicón frío'
+      ],
+      diseno: 'assets/img/robotica/bas-04/p5-engranajes-poleas.png',
       vistaDocente: {
         preparacion: [
-          'Armar un robot modelo funcional para demostrar.',
-          'Crear pista de cinta negra en el piso (círculo de 2 metros de diámetro).',
-          'Pre-cargar código base en Arduino/micro:bit.',
-          'Tener sensores LDR de repuesto y pilas extra.'
+          '⚠️ ANTES DE CLASE: Dibujar plantillas de engranajes en cartón (grande: 8 cm diámetro, 12 dientes; pequeño: 4 cm diámetro, 6 dientes).',
+          '✂️ PRE-CORTE: Cortar 2 engranajes grandes y 2 pequeños por estudiante. Los niños de 9 años pueden cortar con tijeras si el cartón no es muy grueso.',
+          '📦 PREPARAR KITS: Armar 5 kits con engranajes cortados, palitos, tapas, banda elástica.',
+          '📋 IMPRIMIR: Diagrama de sistema de engranajes y poleas.',
+          '🔧 PRUEBA: Armar un modelo funcional para demostrar.',
+          '⚠️ SEGURIDAD: Los palitos de brocheta son puntiagudos. Supervisar su uso.'
         ],
         pasos: [
-          '⏱️ 5 min · Muestra el robot modelo siguiendo la pista. Pregunta: ¿cómo sabe dónde está la línea?',
-          '⏱️ 10 min · Explica: sensores de luz detectan blanco (refleja) vs negro (absorbe).',
-          '⏱️ 20 min · Construcción: arman chasis, instalan motores, conectan sensores en la parte frontal.',
-          '⏱️ 10 min · Prueba en la pista: ajustan sensibilidad de sensores hasta que siga bien.'
+          '⏱️ 5 min · MOTIVACIÓN: Muestra una bicicleta. Gira los pedales y observa cómo gira la rueda trasera. Pregunta: "¿Cómo se transmite el movimiento de los pedales a la rueda?"',
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra: engranaje grande → engranaje pequeño (velocidad). Polea grande → correa → polea pequeña (también velocidad).',
+          '⏱️ 15 min · PASO 1 - HACER ENGRANAJES: Cada estudiante dibuja 2 círculos en cartón (8 cm y 4 cm). Corta los círculos. Dibuja dientes en el borde (12 dientes en el grande, 6 en el pequeño). Recorta los dientes.',
+          '⏱️ 10 min · PASO 2 - MONTAR ENGRANAJES: Inserta un palito en el centro de cada engranaje (eje). Coloca los engranajes en la base de cartón de forma que los dientes encajen. Gira uno: ¿el otro gira?',
+          '⏱️ 10 min · PASO 3 - HACER POLEAS: Usa las tapas de botella como poleas. Conecta la tapa grande y la pequeña con la banda elástica. Gira una: ¿la otra gira?',
+          '⏱️ 5 min · PRUEBA Y CIERRE: Compara engranajes vs poleas. Preguntas: "¿Cuál es más preciso?" "¿Cuál puede estar más separado?" "¿Qué pasa si usas 2 engranajes del mismo tamaño?"'
         ],
         erroresComunes: [
-          '❌ Sensores muy altos: no detectan la línea. Poner a 1 cm del piso.',
-          '❌ Pista muy delgada: los sensores no la ven. Cinta de mínimo 3 cm.',
-          '❌ Motores con distinta velocidad: el robot se desvía. Ajustar en código.',
-          '❌ Luz ambiental muy fuerte: afecta los sensores. Usar en interior.'
+          '❌ Dientes mal cortados: No encajan. Solución: usar plantilla, cortar con cuidado.',
+          '❌ Ejes muy flojos: Los engranajes se caen. Solución: asegurar palitos con silicón.',
+          '❌ Engranajes muy separados: No encajan los dientes. Solución: ajustar distancia.',
+          '❌ Banda elástica muy floja: Patina en las poleas. Solución: usar banda más ajustada.',
+          '❌ Cartón muy delgado: Los dientes se doblan. Solución: usar cartón grueso o 2 capas.',
+          '❌ Ejes torcidos: Los engranajes no giran bien. Solución: perforar centro con cuidado.',
+          '❌ Poleas de diferente tamaño mal alineadas: La banda se sale. Solución: alinear bien.'
         ],
-        evaluacion: 'Rúbrica: el robot sigue la línea (3 pts), completa una vuelta (2 pts). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): Los engranajes transmiten movimiento (2 pts), las poleas transmiten movimiento (2 pts), el estudiante explica la diferencia (1 pt). Total: 5 pts.'
       },
       vistaEstudiante: {
-        tema: 'Robot seguidor de línea: mi robot sigue una pista negra solo.',
-        diseno: 'assets/img/robotica/bas-04/p5-robot-seguidor.png',
-        materiales: ['Chasis cartón', '2 motores', 'Rueda loca', '2 sensores LDR', 'Arduino', 'Pila 9V', 'Cinta negra'],
+        tema: 'Engranajes y poleas: transmito movimiento con cartón.',
+        diseno: 'assets/img/robotica/bas-04/p5-engranajes-poleas.png',
+        materiales: ['Cartón', '4 palitos', '2 tapas grandes', '2 tapas pequeñas', 'Banda elástica', 'Tijeras'],
         pasos: [
-          'Arma el chasis con cartón y pega los motores.',
-          'Instala los sensores LDR en la parte frontal (apuntando al piso).',
-          'Conecta todo al Arduino y carga el código.',
-          'Pon el robot en la pista y ¡que siga la línea!'
+          'Dibuja y corta 2 engranajes de cartón (grande y pequeño).',
+          'Inserta palitos en el centro (ejes).',
+          'Coloca los engranajes de forma que los dientes encajen.',
+          'Gira uno: ¿el otro gira?',
+          'Usa tapas de botella como poleas.',
+          'Conecta las poleas con banda elástica. ¡Gira una y observa!'
         ],
-        mision: 'Haz que tu robot complete una vuelta entera sin salirse de la línea. ¡Ajusta los sensores si se pierde!',
+        mision: 'Tu sistema de engranajes debe hacer que al girar el grande 1 vuelta, el pequeño gire 2 vueltas. ¡Compruébalo contando!',
         requiereActivacion: true
       },
       evaluacion: { bancoPreguntasId: 'rob-bas04-trimestre-3-tema5', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
     },
 
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 3 - PROYECTO 6
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas04-t3-p6',
-      titulo: 'Proyecto integrador: robot que limpia',
+      titulo: 'Puente levadizo mecánico',
       trimestre: 3,
       unidad: 3,
       codigoCurricular: 'R.4.3.2',
       tiempoMin: 45,
-      objetivo: 'Diseñar y construir un robot simulado que "limpie" un área usando los conocimientos del año.',
+      presupuestoEstimado: '$6 (cartón + palitos + cuerda)',
+      objetivo: 'Construir un puente levadizo funcional usando palancas, poleas y cuerdas, comprendiendo cómo las máquinas simples facilitan el trabajo.',
 
-      introduccion: `Las aspiradoras robot (como Roomba) usan sensores, motores y programación para limpiar casas solas. Hoy diseñarás tu propio robot limpiador usando todo lo aprendido.`,
+      introduccion: `Los puentes levadizos medievales se levantaban con cuerdas y poleas para proteger los castillos. Hoy construirás tu propio puente levadizo usando palancas (palitos), poleas (tapas de botella) y cuerdas (pabilo). ¡Podrás levantarlo y bajarlo con una manivela!`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'La primera aspiradora robot se inventó en 1996 (Electrolux Trilobite). Hoy, más de 30 millones de hogares tienen una.'
+        contenido: 'El puente levadizo más famoso del mundo es el Tower Bridge de Londres. Se levanta para dejar pasar barcos altos por el río Támesis. ¡Tarda solo 1 minuto en abrirse!'
       },
-      paraQueSirve: `• Integrar todos los conocimientos del año.
-• Diseñar un robot con propósito real.
-• Trabajar en equipo resolviendo problemas.`,
+      paraQueSirve: `• Aprender sobre máquinas simples (palanca, polea).
+• Construir un mecanismo funcional.
+• Entender cómo las máquinas facilitan el trabajo.`
+      ,
       desarrollo: {
         subtemas: [
           {
-            titulo: '6.1 Diseño del Robot',
-            contenido: `<p>Tu robot debe:</p>
+            titulo: '6.1 La Palanca',
+            contenido: `<p>Una palanca es una <strong>barra rígida que gira alrededor de un punto</strong> (punto de apoyo):</p>
               <ul style="padding-left: 1.5rem;">
-                <li>Moverse por un área (motores + ruedas).</li>
-                <li>Detectar obstáculos (sensor ultrasónico o de tacto).</li>
-                <li>"Limpiar" (cepillo o mecanismo simulado).</li>
-                <li>No caerse de la mesa (sensor de borde).</li>
-              </ul>`
+                <li><strong>Ejemplo 1:</strong> Sube y baja (como un balancín de parque).</li>
+                <li><strong>Ejemplo 2:</strong> Tijeras (2 palancas unidas).</li>
+                <li><strong>Ejemplo 3:</strong> Tu brazo (el codo es el punto de apoyo).</li>
+              </ul>
+              <p><strong>En nuestro puente:</strong> El puente es la palanca, el eje es el punto de apoyo.</p>`
           },
           {
-            titulo: '6.2 Componentes Necesarios',
-            contenido: `<p>Lista de componentes:</p>
+            titulo: '6.2 La Polea',
+            contenido: `<p>Una polea es una <strong>rueda con una ranura</strong> para una cuerda:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Chasis:</strong> Cartón o plástico reciclado.</li>
-                <li><strong>Motores:</strong> 2 motores DC para ruedas.</li>
-                <li><strong>Sensor frontal:</strong> Ultrasónico o botón de tacto.</li>
-                <li><strong>Sensor de borde:</strong> Infrarrojo apuntando al piso.</li>
-                <li><strong>Cepillo:</strong> Escobilla pequeña giratoria.</li>
-                <li><strong>Batería:</strong> Pila 9V.</li>
-              </ul>`
+                <li><strong>Función:</strong> Cambiar la dirección de la fuerza.</li>
+                <li><strong>Ejemplo:</strong> En vez de levantar algo hacia arriba, tiras de la cuerda hacia abajo.</li>
+                <li><strong>Ventaja:</strong> Es más fácil tirar hacia abajo que levantar hacia arriba.</li>
+              </ul>
+              <p><strong>En nuestro puente:</strong> Las poleas cambian la dirección de la cuerda para levantar el puente.</p>`
           },
           {
-            titulo: '6.3 Programación',
-            contenido: `<p>Algoritmo del robot limpiador:</p>
-              <ol style="padding-left: 1.5rem;">
-                <li>Avanzar en línea recta.</li>
-                <li>Si sensor frontal detecta obstáculo → girar 90°.</li>
-                <li>Si sensor de borde detecta vacío → retroceder y girar.</li>
-                <li>Repetir durante 5 minutos.</li>
-              </ol>`
+            titulo: '6.3 Combinando Máquinas Simples',
+            contenido: `<p>Nuestro puente usa 3 máquinas simples:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Palanca:</strong> El puente que sube y baja.</li>
+                <li><strong>Polea:</strong> Cambia la dirección de la cuerda.</li>
+                <li><strong>Torno (manivela):</strong> Enrolla la cuerda para levantar.</li>
+              </ul>
+              <p><strong>Resultado:</strong> Con poca fuerza levantas un puente pesado.</p>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: 'Autónomo', explicacion: 'Funciona sin control humano.' },
-        { titulo: 'Inteligente', explicacion: 'Toma decisiones basado en sensores.' },
-        { titulo: 'Seguro', explicacion: 'No se cae de la mesa.' },
-        { titulo: 'Eficiente', explicacion: 'Cubre toda el área.' },
-        { titulo: 'Reciclable', explicacion: 'Usa materiales reutilizados.' }
+        { titulo: 'Funcional', explicacion: 'Realmente se levanta y baja.' },
+        { titulo: 'Mecánico', explicacion: 'Usa palancas y poleas, no electricidad.' },
+        { titulo: 'Controlable', explicacion: 'Tú decides cuándo levantarlo.' },
+        { titulo: 'Reciclado', explicacion: 'Hecho con cartón y palitos.' },
+        { titulo: 'Histórico', explicacion: 'Como los puentes medievales.' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'Ahorra tiempo', explicacion: 'Limpia mientras haces otras cosas.' },
-          { titulo: 'Llega a lugares difíciles', explicacion: 'Debajo de camas, sofás.' },
-          { titulo: 'Programable', explicacion: 'Puedes schedulear la limpieza.' },
-          { titulo: 'Ecológico', explicacion: 'Usa materiales reciclados.' }
+          { titulo: 'Educativo', explicacion: 'Enseña máquinas simples.' },
+          { titulo: 'Divertido', explicacion: '¡Se mueve de verdad!' },
+          { titulo: 'Económico', explicacion: 'Materiales reciclados.' },
+          { titulo: 'Creativo', explicacion: 'Puedes decorarlo como un castillo.' }
         ],
         desventajas: [
-          { titulo: 'Complejo de construir', explicacion: 'Requiere varios componentes.' },
-          { titulo: 'Costo moderado', explicacion: 'Motores y sensores cuestan dinero.' },
-          { titulo: 'Mantenimiento', explicacion: 'Cepillos se desgastan.' },
-          { titulo: 'Limitado', explicacion: 'No limpia como una aspiradora real.' }
+          { titulo: 'Frágil', explicacion: 'El cartón se dobla con el peso.' },
+          { titulo: 'Requiere ajuste', explicacion: 'Las cuerdas deben estar bien tensas.' },
+          { titulo: 'No es muy grande', explicacion: 'Limitado por el tamaño del cartón.' },
+          { titulo: 'Manual', explicacion: 'Tienes que girar la manivela.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'Mi Robot vs Roomba Comercial',
-        columnas: ['Característica', 'Mi Robot', 'Roomba'],
+        titulo: 'Máquinas Simples en el Puente',
+        columnas: ['Máquina', 'Función', 'Ejemplo en el Puente'],
         filas: [
-          ['Costo', '$10-20 (reciclado)', '$300-800'],
-          ['Sensores', '1-2 básicos', '10+ avanzados'],
-          ['Programación', 'Bloques visuales', 'App inteligente'],
-          ['Autonomía', '5 minutos', '2 horas'],
-          ['Función', 'Simula limpiar', 'Limpia de verdad']
+          ['Palanca', 'Multiplicar fuerza', 'El puente que sube y baja'],
+          ['Polea', 'Cambiar dirección', 'Tapa de botella con cuerda'],
+          ['Torno', 'Enrollar cuerda', 'Manivela que levanta el puente'],
+          ['Plano inclinado', 'Facilitar subida', 'Rampa del puente (cuando está bajo)']
         ]
       },
       videos: [
-        { titulo: 'Cómo Funciona una Aspiradora Robot', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '12:30' },
-        { titulo: 'Construye Tu Propio Robot Limpiador', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Sensores para Robots: Guía Completa', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'Programación de Robots Autónomos', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
+        { titulo: 'Puentes Levadizos Medievales', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '05:50' },
+        { titulo: 'Máquinas Simples Explicadas', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '06:30' },
+        { titulo: 'Cómo Construir un Puente Levadizo', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:15' }
       ],
 
-      materiales: ['Cartón reciclado (chasis)', '2 motores DC con ruedas', '1 sensor ultrasónico o de tacto', '1 sensor infrarrojo (borde)', '1 cepillo pequeño', 'Pila 9V con conector', 'Cables jumper', 'Cinta adhesiva', 'Tijeras'],
-      diseno: 'assets/img/robotica/bas-04/p6-robot-limpiador.png',
+      materiales: [
+        'Cartón grueso (de caja grande)',
+        '4 palitos de brocheta (para ejes y palancas)',
+        '2 tapas de botella (para poleas)',
+        '1 metro de pabilo o cuerda delgada',
+        '1 palito largo (20 cm) para manivela',
+        'Tijeras (uso del docente)',
+        'Silicón frío o cinta adhesiva fuerte',
+        'Cinta adhesiva',
+        'Regla',
+        'Marcadores para decorar',
+        'Opcional: papel de colores para decorar como castillo'
+      ],
+      diseno: 'assets/img/robotica/bas-04/p6-puente-levadizo.png',
       vistaDocente: {
         preparacion: [
-          'Armar un robot limpiador modelo para demostrar.',
-          'Preparar "área de limpieza" (mesa con obstáculos y bordes).',
-          'Tener componentes de repuesto (motores, sensores, pilas).',
-          'Pre-cargar código base en Arduino/micro:bit.'
+          '⚠️ ANTES DE CLASE: Armar un puente modelo funcional para demostrar.',
+          '📦 PREPARAR KITS: Armar 5 kits con cartón cortado (base, puente, torres), palitos, tapas, pabilo.',
+          '✂️ PRE-CORTE: Cortar las piezas de cartón: base (20x10 cm), puente (15x8 cm), 2 torres (10x8 cm cada una).',
+          '📋 IMPRIMIR: Diagrama de puente levadizo con poleas y manivela.',
+          '🎨 DECORACIÓN: Preparar papel de colores, marcadores, stickers de castillo.',
+          '⚠️ SEGURIDAD: Los palitos de brocheta son puntiagudos. Supervisar su uso.'
         ],
         pasos: [
-          '⏱️ 5 min · Muestra una aspiradora robot real (video). Pregunta: ¿cómo sabe dónde limpiar?',
-          '⏱️ 10 min · Explica el diseño: necesita moverse, detectar obstáculos, no caerse.',
-          '⏱️ 20 min · Los niños arman su robot: chasis, motores, sensores, cepillo.',
-          '⏱️ 10 min · Prueba en el área: ¿limpia bien? ¿evita obstáculos? ¿no se cae?'
+          '⏱️ 5 min · MOTIVACIÓN: Muestra foto o video del Tower Bridge de Londres levantándose. Pregunta: "¿Cómo creen que levantan un puente tan pesado?"',
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra: puente (palanca) + poleas (tapas) + cuerda + manivela (torno). Explica cómo las 3 máquinas simples trabajan juntas.',
+          '⏱️ 10 min · PASO 1 - ARMAR BASE Y TORRES: Cada estudiante pega las 2 torres en la base de cartón (una en cada extremo). Las torres deben estar firmes.',
+          '⏱️ 10 min · PASO 2 - INSTALAR POLEAS: Clava un palito en la parte superior de cada torre (eje). Desliza una tapa de botella en cada palito (polea). Asegura con silicón.',
+          '⏱️ 10 min · PASO 3 - CONECTAR PUENTE: Ata 2 cuerdas a los extremos del puente. Pasa las cuerdas por las poleas. Ata los otros extremos a la manivela (palito largo).',
+          '⏱️ 5 min · PRUEBA Y DECORACIÓN: Gira la manivela: ¿el puente se levanta? Decora como castillo. Competencia: ¿qué puente se levanta más suave?'
         ],
         erroresComunes: [
-          '❌ Sensor de borde muy alto: no detecta el vacío. Poner a 1 cm del piso.',
-          '❌ Cepillo muy grande: frena el robot. Usar escobilla pequeña.',
-          '❌ Peso desbalanceado: el robot gira en círculo. Distribuir componentes.',
-          '❌ Cables sueltos: se desconectan al moverse. Asegurar con cinta.'
+          '❌ Torres débiles: Se caen al levantar el puente. Solución: reforzar con cartón doble o silicón.',
+          '❌ Poleas muy apretadas: No giran. Solución: dejar holgura entre tapa y palito.',
+          '❌ Cuerda muy floja: El puente no se levanta bien. Solución: tensar bien la cuerda.',
+          '❌ Manivela muy corta: No hay palanca suficiente. Solución: usar palito de 20 cm.',
+          '❌ Puente muy pesado: No se levanta fácil. Solución: usar cartón delgado para el puente.',
+          '❌ Cuerda se enreda: No sube bien. Solución: guiar la cuerda con cuidado.',
+          '❌ Poleas desalineadas: La cuerda se sale. Solución: alinear bien las tapas.'
         ],
-        evaluacion: 'Rúbrica: el robot se mueve (2 pts), detecta obstáculos (2 pts), no se cae (1 pt). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): El puente se levanta y baja suavemente (3 pts), el estudiante identifica las 3 máquinas simples (palanca, polea, torno) (2 pts). Total: 5 pts. Bono: +1 pt si decora como castillo.'
       },
       vistaEstudiante: {
-        tema: 'Robot limpiador: diseño mi propio robot que limpia solo.',
-        diseno: 'assets/img/robotica/bas-04/p6-robot-limpiador.png',
-        materiales: ['Cartón', '2 motores', 'Sensor ultrasónico', 'Sensor infrarrojo', 'Cepillo', 'Pila 9V', 'Cables'],
+        tema: 'Puente levadizo mecánico: construyo un puente que sube y baja con poleas.',
+        diseno: 'assets/img/robotica/bas-04/p6-puente-levadizo.png',
+        materiales: ['Cartón', '4 palitos', '2 tapas', 'Pabilo', 'Palito largo', 'Silicón', 'Tijeras'],
         pasos: [
-          'Diseña tu robot en papel: dibuja chasis, ubicación de sensores.',
-          'Arma el chasis con cartón y pega los motores.',
-          'Instala sensor frontal (obstáculos) y sensor de borde (no caer).',
-          'Agrega el cepillo y conecta todo al Arduino.',
-          'Prueba en el área: ¿limpia? ¿evita obstáculos? ¿no se cae?'
+          'Pega las 2 torres en la base de cartón.',
+          'Clava un palito en cada torre (eje de polea).',
+          'Desliza una tapa en cada palito (poleas).',
+          'Ata cuerdas al puente y pásalas por las poleas.',
+          'Conecta las cuerdas a la manivela.',
+          'Gira la manivela: ¡el puente se levanta!'
         ],
-        mision: 'Construye un robot que limpie un área de 1 metro cuadrado sin caerse de la mesa. ¡Usa todo lo aprendido!',
+        mision: 'Tu puente debe levantarse completamente al girar la manivela. ¡Decóralo como un castillo medieval y explica cómo funcionan las poleas!',
         requiereActivacion: true
       },
       evaluacion: { bancoPreguntasId: 'rob-bas04-trimestre-3-tema6', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }

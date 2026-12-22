@@ -1,9 +1,9 @@
 ﻿export const banco = {
   preguntas: [
-    { pregunta: "¿Qué hace una aspiradora robot?", opciones: ["Limpia sola", "Cocina", "Lava ropa", "Riega plantas"], respuestaCorrecta: 0 },
-    { pregunta: "¿Qué sensor usa para no caer de la mesa?", opciones: ["Ultrasónico", "Infrarrojo de borde", "De luz", "De sonido"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué año se inventó la primera aspiradora robot?", opciones: ["1980", "1996", "2005", "2010"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué materiales puedes usar para el chasis?", opciones: ["Solo metal", "Cartón reciclado", "Solo plástico", "Solo madera"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué algoritmo usa el robot limpiador?", opciones: ["Avanzar siempre", "Avanzar, detectar obstáculo, girar", "Girar sin parar", "Quedarse quieto"], respuestaCorrecta: 1 }
+    { pregunta: "¿Qué máquinas simples usa el puente levadizo?", opciones: ["Solo palanca", "Palanca, polea y torno", "Solo polea", "Ninguna"], respuestaCorrecta: 1 },
+    { pregunta: "¿Para qué servían los puentes levadizos en los castillos?", opciones: ["Decoración", "Protección (no dejaban entrar enemigos)", "Para cruzar ríos", "Para jugar"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué hace la polea en el puente?", opciones: ["Nada", "Cambia la dirección de la cuerda", "Levanta el puente sola", "Decora"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué es el torno?", opciones: ["Una rueda", "Una manivela que enrolla cuerda", "Un palito", "Una tapa"], respuestaCorrecta: 1 },
+    { pregunta: "¿Por qué es más fácil levantar el puente con poleas?", opciones: ["No es más fácil", "Las poleas multiplican la fuerza", "Porque son bonitas", "No sé"], respuestaCorrecta: 1 }
   ]
 };

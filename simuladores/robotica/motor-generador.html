@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Motor y Generador</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Comic Sans MS', cursive, sans-serif; background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: #1e293b; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #3b82f6; }
+  header h1 { color: #60a5fa; font-size: 1.4rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 1rem; }
+  main { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+  .card h3 { color: #1e293b; margin-bottom: 1rem; font-size: 1.2rem; }
+  .modo-selector { display: flex; gap: 1rem; margin-bottom: 1rem; }
+  .modo-btn { flex: 1; padding: 1rem; border: 3px solid #e2e8f0; border-radius: 12px; background: white; cursor: pointer; font-weight: 700; transition: all 0.3s; }
+  .modo-btn:hover { border-color: #3b82f6; }
+  .modo-btn.activo { border-color: #3b82f6; background: #dbeafe; }
+  .simulador-area { background: #f8fafc; border: 3px solid #e2e8f0; border-radius: 12px; padding: 2rem; min-height: 400px; position: relative; display: flex; align-items: center; justify-content: center; }
+  .bobina { width: 120px; height: 120px; border: 8px solid #f59e0b; border-radius: 50%; position: relative; transition: transform 0.1s; }
+  .bobina.girando { animation: girar 0.5s linear infinite; }
+  @keyframes girar { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .iman { width: 80px; height: 40px; background: linear-gradient(90deg, #ef4444 50%, #3b82f6 50%); border-radius: 8px; position: absolute; bottom: 50px; left: 50%; transform: translateX(-50%); }
+  .iman::before { content: 'N'; position: absolute; left: 20px; top: 10px; color: white; font-weight: 700; }
+  .iman::after { content: 'S'; position: absolute; right: 20px; top: 10px; color: white; font-weight: 700; }
+  .pila-sim { width: 100px; height: 60px; background: linear-gradient(180deg, #10b981 0%, #059669 100%); border-radius: 8px; position: absolute; top: 50px; right: 50px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; }
+  .led-sim { width: 40px; height: 40px; border-radius: 50%; background: #475569; position: absolute; top: 50px; left: 50px; transition: all 0.3s; }
+  .led-sim.encendido { background: #fbbf24; box-shadow: 0 0 30px #fbbf24; }
+  .manivela { width: 60px; height: 60px; border: 6px solid #64748b; border-radius: 50%; position: absolute; bottom: 50px; right: 50px; cursor: pointer; transition: transform 0.3s; }
+  .manivela::after { content: ''; position: absolute; top: 50%; left: 50%; width: 30px; height: 6px; background: #64748b; transform-origin: left center; }
+  .manivela.girando { animation: girarManivela 1s linear infinite; }
+  @keyframes girarManivela { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .controles { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+  .slider-group { background: #f1f5f9; padding: 1rem; border-radius: 10px; }
+  .slider-group label { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 700; }
+  .slider-group input[type=range] { width: 100%; accent-color: #3b82f6; }
+  .btn { padding: 1rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 1.1rem; color: white; transition: all 0.2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-motor { background: linear-gradient(135deg, #10b981, #059669); }
+  .btn-generador { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .btn-detener { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .info-box { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #cbd5e1; }
+  .info-row b { color: #3b82f6; font-family: monospace; }
+  .instrucciones { background: #dbeafe; border-left: 4px solid #3b82f6; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.9rem; line-height: 1.6; color: #1e40af; }
+  .instrucciones strong { color: #1e3a8a; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚡ Simulador de Motor y Generador</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>🔬 Modo de Simulación</h3>
+      <div class="modo-selector">
+        <button class="modo-btn activo" id="btnModoMotor" onclick="cambiarModo('motor')">🔄 Motor<br><small>Electricidad → Movimiento</small></button>
+        <button class="modo-btn" id="btnModoGenerador" onclick="cambiarModo('generador')">⚡ Generador<br><small>Movimiento → Electricidad</small></button>
+      </div>
+
+      <div class="simulador-area" id="simulador">
+        <div class="bobina" id="bobina"></div>
+        <div class="iman"></div>
+        <div class="pila-sim" id="pilaSim">PILA<br>1.5V</div>
+        <div class="led-sim" id="ledSim"></div>
+        <div class="manivela" id="manivela" onclick="girarManivela()"></div>
+      </div>
+
+      <div class="controles">
+        <button class="btn btn-motor" id="btnMotor" onclick="activarMotor()">🔋 Activar Motor</button>
+        <button class="btn btn-generador" id="btnGenerador" onclick="activarGenerador()" style="display:none;">🔄 Girar Manivela</button>
+        <button class="btn btn-detener" onclick="detener()">⏹️ Detener</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📊 Mediciones</h3>
+      <div class="info-box">
+        <div class="info-row"><span>Modo:</span><b id="infoModo">Motor</b></div>
+        <div class="info-row"><span>Velocidad:</span><b id="infoVelocidad">0 RPM</b></div>
+        <div class="info-row"><span>Voltaje generado:</span><b id="infoVoltaje">0 V</b></div>
+        <div class="info-row"><span>LED:</span><b id="infoLED">Apagado</b></div>
+        <div class="info-row"><span>Energía:</span><b id="infoEnergia">Eléctrica → Mecánica</b></div>
+      </div>
+
+      <div class="slider-group">
+        <label><span>⚡ Voltaje de la pila:</span><span id="valVoltaje">1.5 V</span></label>
+        <input type="range" id="sliderVoltaje" min="0.5" max="3" step="0.1" value="1.5" oninput="actualizarVoltaje()">
+      </div>
+
+      <div class="slider-group">
+        <label><span>🧲 Fuerza del imán:</span><span id="valIman">50%</span></label>
+        <input type="range" id="sliderIman" min="10" max="100" value="50" oninput="actualizarIman()">
+      </div>
+
+      <div class="instrucciones">
+        <strong>🔬 Modo Motor:</strong> La pila envía electricidad a la bobina, se convierte en imán temporal, interactúa con el imán fijo y ¡gira!<br><br>
+        <strong>⚡ Modo Generador:</strong> Tú giras la manivela, la bobina se mueve cerca del imán, se genera electricidad y ¡el LED se enciende!<br><br>
+        <strong>💡 Experimenta:</strong> Cambia el voltaje y la fuerza del imán para ver cómo afectan la velocidad y el brillo del LED.
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  let modo = 'motor';
+  let activo = false;
+  let velocidad = 0;
+  let voltajePila = 1.5;
+  let fuerzaIman = 50;
+  let animFrame;
+
+  function cambiarModo(nuevoModo) {
+    modo = nuevoModo;
+    detener();
+    document.getElementById('btnModoMotor').classList.toggle('activo', modo === 'motor');
+    document.getElementById('btnModoGenerador').classList.toggle('activo', modo === 'generador');
+    document.getElementById('btnMotor').style.display = modo === 'motor' ? 'block' : 'none';
+    document.getElementById('btnGenerador').style.display = modo === 'generador' ? 'block' : 'none';
+    document.getElementById('infoModo').textContent = modo === 'motor' ? 'Motor' : 'Generador';
+    document.getElementById('infoEnergia').textContent = modo === 'motor' ? 'Eléctrica → Mecánica' : 'Mecánica → Eléctrica';
+    document.getElementById('pilaSim').style.display = modo === 'motor' ? 'flex' : 'none';
+    document.getElementById('ledSim').style.display = modo === 'generador' ? 'block' : 'none';
+    document.getElementById('manivela').style.display = modo === 'generador' ? 'block' : 'none';
+  }
+
+  function actualizarVoltaje() {
+    voltajePila = parseFloat(document.getElementById('sliderVoltaje').value);
+    document.getElementById('valVoltaje').textContent = voltajePila.toFixed(1) + ' V';
+  }
+
+  function actualizarIman() {
+    fuerzaIman = parseInt(document.getElementById('sliderIman').value);
+    document.getElementById('valIman').textContent = fuerzaIman + '%';
+  }
+
+  function activarMotor() {
+    if (modo !== 'motor' || activo) return;
+    activo = true;
+    document.getElementById('bobina').classList.add('girando');
+    velocidad = (voltajePila / 1.5) * (fuerzaIman / 50) * 60;
+    document.getElementById('infoVelocidad').textContent = velocidad.toFixed(0) + ' RPM';
+    document.getElementById('infoVoltaje').textContent = voltajePila.toFixed(1) + ' V';
+  }
+
+  function activarGenerador() {
+    if (modo !== 'generador') return;
+    girarManivela();
+  }
+
+  function girarManivela() {
+    if (modo !== 'generador') return;
+    document.getElementById('manivela').classList.add('girando');
+    document.getElementById('bobina').classList.add('girando');
+    velocidad = 120;
+    const voltajeGenerado = (velocidad / 120) * (fuerzaIman / 50) * 3;
+    document.getElementById('infoVelocidad').textContent = velocidad + ' RPM';
+    document.getElementById('infoVoltaje').textContent = voltajeGenerado.toFixed(2) + ' V';
+    
+    if (voltajeGenerado > 1.5) {
+      document.getElementById('ledSim').classList.add('encendido');
+      document.getElementById('infoLED').textContent = 'Encendido 💡';
+    }
+  }
+
+  function detener() {
+    activo = false;
+    velocidad = 0;
+    document.getElementById('bobina').classList.remove('girando');
+    document.getElementById('manivela').classList.remove('girando');
+    document.getElementById('ledSim').classList.remove('encendido');
+    document.getElementById('infoVelocidad').textContent = '0 RPM';
+    document.getElementById('infoVoltaje').textContent = '0 V';
+    document.getElementById('infoLED').textContent = 'Apagado';
+  }
+</script>
+</body>
+</html>
