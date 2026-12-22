@@ -86,7 +86,7 @@
         <strong>📋 Cómo usar:</strong><br>
         1. Agrega objetos metálicos (monedas, llaves) o no metálicos (plástico, madera).<br>
         2. Arrastra los objetos cerca de la bobina.<br>
-        3. Si es metal y está dentro del rango, ¡el LED se enciende!<br>
+        3. Si es metal y está dentro del rango, ¡el LED se enciende y suena la alerta!<br>
         4. Ajusta la sensibilidad y distancia para experimentar.<br><br>
         <strong>🔬 Aprende:</strong> Los detectores de metales usan campos electromagnéticos. Los metales alteran el campo y son detectados.
       </div>
@@ -95,11 +95,32 @@
 </main>
 
 <script>
+  // Web Audio API para sonido de alerta
+  const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  let osciladorAlerta = null;
+
+  function sonidoAlerta() {
+    osciladorAlerta = audioContext.createOscillator();
+    const ganancia = audioContext.createGain();
+    
+    osciladorAlerta.type = 'sine';
+    osciladorAlerta.frequency.value = 1000;
+    ganancia.gain.setValueAtTime(0.3, audioContext.currentTime);
+    ganancia.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+    
+    osciladorAlerta.connect(ganancia);
+    ganancia.connect(audioContext.destination);
+    
+    osciladorAlerta.start();
+    osciladorAlerta.stop(audioContext.currentTime + 0.3);
+  }
+
   let sensibilidad = 50;
   let distanciaMax = 10;
   let objetos = [];
   let objetoArrastrado = null;
   let offset = { x: 0, y: 0 };
+  let ultimoSonido = 0;
 
   function agregarObjeto(tipo) {
     const area = document.getElementById('detectorArea');
@@ -153,6 +174,7 @@
   document.addEventListener('touchend', () => { objetoArrastrado = null; });
 
   function detectar() {
+    const ahora = Date.now();
     const bobina = document.getElementById('bobina');
     const led = document.getElementById('led');
     const bobinaRect = bobina.getBoundingClientRect();
@@ -180,6 +202,12 @@
       document.getElementById('infoEstado').textContent = '⚠️ ¡Metal detectado!';
       document.getElementById('infoObjeto').textContent = '🪙 Metal';
       document.getElementById('infoDistancia').textContent = (distanciaMin / 10).toFixed(1) + ' cm';
+      
+      // Sonido de alerta (con límite para no saturar)
+      if (ahora - ultimoSonido > 500) {
+        sonidoAlerta();
+        ultimoSonido = ahora;
+      }
     } else {
       led.classList.remove('encendido');
       document.getElementById('infoEstado').textContent = 'Buscando...';
@@ -210,6 +238,13 @@
     document.getElementById('infoObjeto').textContent = 'Ninguno';
     document.getElementById('infoDistancia').textContent = '0 cm';
   }
+
+  // Activar AudioContext con primer clic
+  document.addEventListener('click', () => {
+    if (audioContext.state === 'suspended') {
+      audioContext.resume();
+    }
+  }, { once: true });
 </script>
 </body>
 </html>

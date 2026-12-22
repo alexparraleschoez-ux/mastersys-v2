@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Robot Seguidor de Luz</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Comic Sans MS', cursive, sans-serif; background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%); min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: #1e293b; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #8b5cf6; }
+  header h1 { color: #c4b5fd; font-size: 1.4rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 1rem; }
+  main { flex: 1; padding: 2rem; max-width: 1400px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+  .card h3 { color: #1e293b; margin-bottom: 1rem; font-size: 1.2rem; }
+  .robot-area { background: #1e293b; border: 3px solid #334155; border-radius: 12px; padding: 2rem; min-height: 500px; position: relative; overflow: hidden; }
+  .robot { width: 80px; height: 80px; background: linear-gradient(135deg, #8b5cf6, #7c3aed); border-radius: 50%; position: absolute; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; transition: all 0.3s; border: 4px solid #6d28d9; }
+  .robot::before { content: '🤖'; }
+  .luz { width: 100px; height: 100px; background: radial-gradient(circle, #fbbf24 0%, #f59e0b 70%, transparent 100%); border-radius: 50%; position: absolute; cursor: move; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+  .luz::before { content: '💡'; }
+  .ldr { width: 30px; height: 30px; background: #fbbf24; border-radius: 50%; position: absolute; border: 3px solid #f59e0b; }
+  .ldr.izquierdo { top: -15px; left: -15px; }
+  .ldr.derecho { top: -15px; right: -15px; }
+  .controles { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+  .btn { padding: 1rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 1.1rem; color: white; transition: all 0.2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+  .btn-iniciar { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+  .btn-detener { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .btn-reset { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .info-box { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #cbd5e1; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row b { color: #8b5cf6; font-family: monospace; font-size: 1.1rem; }
+  .slider-group { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .slider-group label { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 700; }
+  .slider-group input[type=range] { width: 100%; accent-color: #8b5cf6; }
+  .instrucciones { background: #f3e8ff; border-left: 4px solid #8b5cf6; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.9rem; line-height: 1.6; color: #6b21a8; }
+  .instrucciones strong { color: #581c87; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🤖 Simulador de Robot Seguidor de Luz</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>🤖 Robot en Acción</h3>
+      <div class="robot-area" id="robotArea">
+        <div class="luz" id="luz" style="left: 400px; top: 100px;"></div>
+        <div class="robot" id="robot" style="left: 200px; top: 300px;">
+          <div class="ldr izquierdo"></div>
+          <div class="ldr derecho"></div>
+        </div>
+      </div>
+      <div class="controles">
+        <button class="btn btn-iniciar" onclick="iniciarRobot()">▶️ Iniciar Robot</button>
+        <button class="btn btn-detener" onclick="detenerRobot()">⏹️ Detener</button>
+        <button class="btn btn-reset" onclick="resetear()">🔄 Resetear</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📊 Mediciones</h3>
+      <div class="info-box">
+        <div class="info-row"><span>Estado:</span><b id="infoEstado">Detenido</b></div>
+        <div class="info-row"><span>LDR izquierdo:</span><b id="infoLDRizq">0</b></div>
+        <div class="info-row"><span>LDR derecho:</span><b id="infoLDRder">0</b></div>
+        <div class="info-row"><span>Dirección:</span><b id="infoDireccion">-</b></div>
+        <div class="info-row"><span>Distancia a luz:</span><b id="infoDistancia">0 cm</b></div>
+      </div>
+
+      <div class="slider-group">
+        <label><span>💡 Intensidad de luz:</span><span id="valLuz">100%</span></label>
+        <input type="range" id="sliderLuz" min="10" max="100" value="100" oninput="ajustarLuz()">
+      </div>
+
+      <div class="slider-group">
+        <label><span>🤖 Velocidad del robot:</span><span id="valVelocidad">50%</span></label>
+        <input type="range" id="sliderVelocidad" min="10" max="100" value="50" oninput="ajustarVelocidad()">
+      </div>
+
+      <div class="instrucciones">
+        <strong>📋 Cómo usar:</strong><br>
+        1. Arrastra la 💡 para mover la fuente de luz.<br>
+        2. Presiona "Iniciar Robot" para que siga la luz.<br>
+        3. Observa cómo los LDR detectan la dirección.<br><br>
+        <strong>🔬 Aprende:</strong> El robot compara la luz en ambos LDR. Si el izquierdo recibe más luz, gira izquierda. Si el derecho recibe más, gira derecha. ¡Así sigue la luz!
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Web Audio API para sonido del motor
+  const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  let osciladorMotor = null;
+  let gananciaMotor = null;
+  let motorActivo = false;
+
+  function sonidoMotor(velocidad) {
+    if (!motorActivo) {
+      osciladorMotor = audioContext.createOscillator();
+      gananciaMotor = audioContext.createGain();
+      
+      osciladorMotor.type = 'sawtooth';
+      osciladorMotor.frequency.value = 100 + (velocidad * 10);
+      gananciaMotor.gain.setValueAtTime(0.1, audioContext.currentTime);
+      
+      osciladorMotor.connect(gananciaMotor);
+      gananciaMotor.connect(audioContext.destination);
+      
+      osciladorMotor.start();
+      motorActivo = true;
+    } else {
+      osciladorMotor.frequency.value = 100 + (velocidad * 10);
+    }
+  }
+
+  function detenerMotor() {
+    if (motorActivo && osciladorMotor) {
+      gananciaMotor.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+      osciladorMotor.stop(audioContext.currentTime + 0.3);
+      motorActivo = false;
+    }
+  }
+
+  let robotActivo = false;
+  let robotPos = { x: 200, y: 300 };
+  let luzPos = { x: 400, y: 100 };
+  let velocidadRobot = 50;
+  let intensidadLuz = 100;
+  let animFrame;
+
+  function iniciarRobot() {
+    if (robotActivo) return;
+    robotActivo = true;
+    document.getElementById('infoEstado').textContent = 'Siguiendo luz';
+    moverRobot();
+  }
+
+  function detenerRobot() {
+    robotActivo = false;
+    cancelAnimationFrame(animFrame);
+    detenerMotor();
+    document.getElementById('infoEstado').textContent = 'Detenido';
+    document.getElementById('infoDireccion').textContent = '-';
+  }
+
+  function moverRobot() {
+    if (!robotActivo) return;
+
+    const dx = luzPos.x - robotPos.x;
+    const dy = luzPos.y - robotPos.y;
+    const distancia = Math.sqrt(dx * dx + dy * dy);
+
+    // Simular LDRs
+    const ldrIzq = intensidadLuz * (1 - Math.abs(dx - 20) / 500);
+    const ldrDer = intensidadLuz * (1 - Math.abs(dx + 20) / 500);
+
+    document.getElementById('infoLDRizq').textContent = Math.max(0, ldrIzq).toFixed(0);
+    document.getElementById('infoLDRder').textContent = Math.max(0, ldrDer).toFixed(0);
+    document.getElementById('infoDistancia').textContent = (distancia / 10).toFixed(0) + ' cm';
+
+    // Decidir dirección
+    let direccion = '';
+    if (ldrIzq > ldrDer + 10) {
+      direccion = 'Izquierda';
+      robotPos.x -= 2;
+    } else if (ldrDer > ldrIzq + 10) {
+      direccion = 'Derecha';
+      robotPos.x += 2;
+    } else {
+      direccion = 'Adelante';
+    }
+
+    if (distancia > 100) {
+      robotPos.y -= (velocidadRobot / 50);
+    }
+
+    document.getElementById('infoDireccion').textContent = direccion;
+
+    // Actualizar posición
+    const robot = document.getElementById('robot');
+    robot.style.left = robotPos.x + 'px';
+    robot.style.top = robotPos.y + 'px';
+
+    // Sonido del motor
+    sonidoMotor(velocidadRobot);
+
+    animFrame = requestAnimationFrame(moverRobot);
+  }
+
+  function ajustarLuz() {
+    intensidadLuz = parseInt(document.getElementById('sliderLuz').value);
+    document.getElementById('valLuz').textContent = intensidadLuz + '%';
+  }
+
+  function ajustarVelocidad() {
+    velocidadRobot = parseInt(document.getElementById('sliderVelocidad').value);
+    document.getElementById('valVelocidad').textContent = velocidadRobot + '%';
+  }
+
+  function resetear() {
+    detenerRobot();
+    robotPos = { x: 200, y: 300 };
+    luzPos = { x: 400, y: 100 };
+    document.getElementById('robot').style.left = robotPos.x + 'px';
+    document.getElementById('robot').style.top = robotPos.y + 'px';
+    document.getElementById('luz').style.left = luzPos.x + 'px';
+    document.getElementById('luz').style.top = luzPos.y + 'px';
+    document.getElementById('infoLDRizq').textContent = '0';
+    document.getElementById('infoLDRder').textContent = '0';
+    document.getElementById('infoDistancia').textContent = '0 cm';
+  }
+
+  // Arrastrar luz
+  const luz = document.getElementById('luz');
+  let arrastrando = false;
+  let offset = { x: 0, y: 0 };
+
+  luz.addEventListener('mousedown', (e) => {
+    arrastrando = true;
+    const rect = luz.getBoundingClientRect();
+    offset.x = e.clientX - rect.left;
+    offset.y = e.clientY - rect.top;
+  });
+
+  document.addEventListener('mousemove', (e) => {
+    if (!arrastrando) return;
+    const area = document.getElementById('robotArea');
+    const areaRect = area.getBoundingClientRect();
+    luzPos.x = e.clientX - areaRect.left - offset.x;
+    luzPos.y = e.clientY - areaRect.top - offset.y;
+    luz.style.left = luzPos.x + 'px';
+    luz.style.top = luzPos.y + 'px';
+  });
+
+  document.addEventListener('mouseup', () => { arrastrando = false; });
+
+  // Activar AudioContext con primer clic
+  document.addEventListener('click', () => {
+    if (audioContext.state === 'suspended') {
+      audioContext.resume();
+    }
+  }, { once: true });
+</script>
+</body>
+</html>

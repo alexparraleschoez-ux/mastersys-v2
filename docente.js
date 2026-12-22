@@ -363,34 +363,87 @@ const SIMULADORES_DISPONIBLES = [
     tipo: 'interactivo',
     url: 'simuladores/robotica/piano-vasos.html'
     },
-    // 🚁 7MO EGB
+    // ============================================================
+    // 🎮 SIMULADORES ESPECÍFICOS PARA 7MO EGB (bas-07)
+    // ============================================================
     {
-      id: 'rob-drone',
-      modulo: 'robotica',
-      moduloNombre: 'Robótica',
-      niveles: ['bas-07', 'bas-08', 'bas-09', 'bas-10'],
-      trimestre: 2,
-      titulo: 'Simulador de Drone',
-      descripcion: 'Programa una ruta autónoma con waypoints. ¡Vuela sin chocar!',
-      icono: '🚁',
-      color: 'linear-gradient(135deg, #06b6d4, #3b82f6)',
-      tipo: 'interactivo',
-      url: 'simuladores/robotica/drone.html'
+    id: 'rob-alarma-ldr',
+    modulo: 'robotica',
+    moduloNombre: 'Robótica',
+    niveles: ['bas-07'],
+    trimestre: 1,
+    titulo: 'Simulador de Alarma con LDR',
+    descripcion: 'Construye una alarma que se activa con la oscuridad usando un sensor LDR y transistor.',
+    icono: '🔔',
+    color: 'linear-gradient(135deg, #f59e0b, #d97706)',
+    tipo: 'interactivo',
+    url: 'simuladores/robotica/alarma-ldr.html'
     },
     {
-      id: 'rob-ia-clasificador',
-      modulo: 'robotica',
-      moduloNombre: 'Robótica',
-      niveles: ['bas-07', 'bas-08', 'bas-09', 'bas-10'],
-      trimestre: 3,
-      titulo: 'Entrenador de IA',
-      descripcion: 'Entrena un modelo de Machine Learning para clasificar imágenes.',
-      icono: '🧠',
-      color: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
-      tipo: 'interactivo',
-      url: 'simuladores/robotica/ia-clasificador.html'
+    id: 'rob-motor-stirling',
+    modulo: 'robotica',
+    moduloNombre: 'Robótica',
+    niveles: ['bas-07'],
+    trimestre: 1,
+    titulo: 'Simulador de Motor Stirling',
+    descripcion: 'Construye un motor que funciona con calor de vela. ¡Energía térmica en movimiento!',
+    icono: '🔥',
+    color: 'linear-gradient(135deg, #ef4444, #dc2626)',
+    tipo: 'interactivo',
+    url: 'simuladores/robotica/motor-stirling.html'
     },
-
+    {
+    id: 'rob-telefono-vasos',
+    modulo: 'robotica',
+    moduloNombre: 'Robótica',
+    niveles: ['bas-07'],
+    trimestre: 2,
+    titulo: 'Simulador de Teléfono de Vasos',
+    descripcion: 'Comunícate a distancia con vasos e hilo. ¡Descubre cómo viaja el sonido!',
+    icono: '📞',
+    color: 'linear-gradient(135deg, #3b82f6, #2563eb)',
+    tipo: 'interactivo',
+    url: 'simuladores/robotica/telefono-vasos.html'
+    },
+    {
+    id: 'rob-generador-eolico',
+    modulo: 'robotica',
+    moduloNombre: 'Robótica',
+    niveles: ['bas-07'],
+    trimestre: 2,
+    titulo: 'Simulador de Generador Eólico',
+    descripcion: 'Convierte viento en electricidad con aspas de botella. ¡Energía renovable!',
+    icono: '💨',
+    color: 'linear-gradient(135deg, #10b981, #059669)',
+    tipo: 'interactivo',
+    url: 'simuladores/robotica/generador-eolico.html'
+    },
+    {
+    id: 'rob-semaforo-555',
+    modulo: 'robotica',
+    moduloNombre: 'Robótica',
+    niveles: ['bas-07'],
+    trimestre: 3,
+    titulo: 'Simulador de Semáforo con CI 555',
+    descripcion: 'Construye un semáforo automático con circuito integrado. ¡Tiempos precisos!',
+    icono: '🚦',
+    color: 'linear-gradient(135deg, #10b981, #059669)',
+    tipo: 'interactivo',
+    url: 'simuladores/robotica/semaforo-555.html'
+    },
+    {
+    id: 'rob-seguidor-luz',
+    modulo: 'robotica',
+    moduloNombre: 'Robótica',
+    niveles: ['bas-07'],
+    trimestre: 3,
+    titulo: 'Simulador de Robot Seguidor de Luz',
+    descripcion: 'Construye un robot que sigue la luz usando LDRs. ¡Fototropismo electrónico!',
+    icono: '🤖',
+    color: 'linear-gradient(135deg, #8b5cf6, #7c3aed)',
+    tipo: 'interactivo',
+    url: 'simuladores/robotica/robot-seguidor-luz.html'
+    },
     // 🦾 8VO EGB
     {
       id: 'rob-brazo-industrial',

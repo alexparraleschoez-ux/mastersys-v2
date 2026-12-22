@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Alarma con LDR</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Comic Sans MS', cursive, sans-serif; background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: #1e293b; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #f59e0b; }
+  header h1 { color: #fbbf24; font-size: 1.4rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 1rem; }
+  main { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+  .card h3 { color: #1e293b; margin-bottom: 1rem; font-size: 1.2rem; }
+  .circuito-area { background: #f8fafc; border: 3px solid #e2e8f0; border-radius: 12px; padding: 2rem; min-height: 400px; position: relative; }
+  .ldr { width: 80px; height: 80px; background: radial-gradient(circle, #fbbf24 0%, #f59e0b 100%); border-radius: 50%; position: absolute; top: 50px; left: 50px; border: 5px solid #1e293b; cursor: pointer; transition: all 0.3s; }
+  .ldr.oscuro { background: radial-gradient(circle, #475569 0%, #1e293b 100%); }
+  .transistor { width: 60px; height: 80px; background: #64748b; border-radius: 8px; position: absolute; top: 150px; left: 200px; border: 3px solid #1e293b; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; }
+  .buzzer { width: 70px; height: 70px; background: #475569; border-radius: 50%; position: absolute; top: 50px; right: 50px; border: 5px solid #1e293b; display: flex; align-items: center; justify-content: center; font-size: 2rem; transition: all 0.1s; }
+  .buzzer.sonando { background: #ef4444; box-shadow: 0 0 30px #ef4444; animation: vibrar 0.1s infinite; }
+  @keyframes vibrar { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+  .pila { width: 60px; height: 100px; background: linear-gradient(180deg, #10b981 0%, #059669 100%); border-radius: 8px; position: absolute; bottom: 50px; right: 50px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; border: 3px solid #1e293b; }
+  .controles { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+  .btn { padding: 1rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 1.1rem; color: white; transition: all 0.2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+  .btn-luz { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+  .btn-oscuridad { background: linear-gradient(135deg, #1e293b, #0f172a); }
+  .btn-reset { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .info-box { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #cbd5e1; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row b { color: #f59e0b; font-family: monospace; font-size: 1.1rem; }
+  .slider-group { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .slider-group label { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 700; }
+  .slider-group input[type=range] { width: 100%; accent-color: #f59e0b; }
+  .instrucciones { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.9rem; line-height: 1.6; color: #92400e; }
+  .instrucciones strong { color: #78350f; }
+  .luz-ambiente { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(251, 191, 36, 0.1); pointer-events: none; transition: all 0.5s; border-radius: 9px; }
+  .luz-ambiente.oscura { background: rgba(15, 23, 42, 0.7); }
+</style>
+</head>
+<body>
+<header>
+  <h1>🔔 Simulador de Alarma con LDR</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>🔌 Circuito de la Alarma</h3>
+      <div class="circuito-area" id="circuitoArea">
+        <div class="luz-ambiente" id="luzAmbiente"></div>
+        <div class="ldr" id="ldr" onclick="toggleLuz()"></div>
+        <div class="transistor">T1</div>
+        <div class="buzzer" id="buzzer">🔔</div>
+        <div class="pila">9V</div>
+      </div>
+      <div class="controles">
+        <button class="btn btn-luz" onclick="encenderLuz()">💡 Encender Luz</button>
+        <button class="btn btn-oscuridad" onclick="apagarLuz()">🌙 Apagar Luz (Oscuridad)</button>
+        <button class="btn btn-reset" onclick="resetear()">🔄 Resetear</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📊 Mediciones</h3>
+      <div class="info-box">
+        <div class="info-row"><span>Estado de luz:</span><b id="infoLuz">Brillante</b></div>
+        <div class="info-row"><span>Resistencia LDR:</span><b id="infoResistencia">100 Ω</b></div>
+        <div class="info-row"><span>Voltaje en base:</span><b id="infoVoltaje">0.7 V</b></div>
+        <div class="info-row"><span>Transistor:</span><b id="infoTransistor">Activado</b></div>
+        <div class="info-row"><span>Buzzer:</span><b id="infoBuzzer">Silencio</b></div>
+      </div>
+
+      <div class="slider-group">
+        <label><span>💡 Intensidad de luz:</span><span id="valLuz">100%</span></label>
+        <input type="range" id="sliderLuz" min="0" max="100" value="100" oninput="ajustarLuz()">
+      </div>
+
+      <div class="slider-group">
+        <label><span>🔧 Sensibilidad del LDR:</span><span id="valSensibilidad">50%</span></label>
+        <input type="range" id="sliderSensibilidad" min="10" max="100" value="50" oninput="ajustarSensibilidad()">
+      </div>
+
+      <div class="instrucciones">
+        <strong>📋 Cómo funciona:</strong><br>
+        1. El LDR cambia su resistencia con la luz.<br>
+        2. Con luz: resistencia baja → transistor activado → buzzer apagado.<br>
+        3. Sin luz: resistencia alta → transistor desactivado → buzzer suena.<br><br>
+        <strong>🔬 Experimenta:</strong> Ajusta la intensidad de luz y observa cómo cambia la resistencia del LDR. ¿En qué punto se activa la alarma?
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Web Audio API para sonido del buzzer
+  const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  let osciladorBuzzer = null;
+  let gananciaBuzzer = null;
+  let alarmaActivada = false;
+
+  function sonidoBuzzer() {
+    if (!alarmaActivada) {
+      osciladorBuzzer = audioContext.createOscillator();
+      gananciaBuzzer = audioContext.createGain();
+      
+      osciladorBuzzer.type = 'square';
+      osciladorBuzzer.frequency.value = 1000;
+      gananciaBuzzer.gain.setValueAtTime(0.3, audioContext.currentTime);
+      
+      osciladorBuzzer.connect(gananciaBuzzer);
+      gananciaBuzzer.connect(audioContext.destination);
+      
+      osciladorBuzzer.start();
+      alarmaActivada = true;
+    }
+  }
+
+  function detenerBuzzer() {
+    if (alarmaActivada && osciladorBuzzer) {
+      gananciaBuzzer.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+      osciladorBuzzer.stop(audioContext.currentTime + 0.1);
+      alarmaActivada = false;
+    }
+  }
+
+  let intensidadLuz = 100;
+  let sensibilidad = 50;
+
+  function toggleLuz() {
+    if (intensidadLuz > 50) {
+      apagarLuz();
+    } else {
+      encenderLuz();
+    }
+  }
+
+  function encenderLuz() {
+    intensidadLuz = 100;
+    document.getElementById('sliderLuz').value = 100;
+    document.getElementById('valLuz').textContent = '100%';
+    document.getElementById('ldr').classList.remove('oscuro');
+    document.getElementById('luzAmbiente').classList.remove('oscura');
+    actualizarMediciones();
+    detenerBuzzer();
+    document.getElementById('buzzer').classList.remove('sonando');
+  }
+
+  function apagarLuz() {
+    intensidadLuz = 0;
+    document.getElementById('sliderLuz').value = 0;
+    document.getElementById('valLuz').textContent = '0%';
+    document.getElementById('ldr').classList.add('oscuro');
+    document.getElementById('luzAmbiente').classList.add('oscura');
+    actualizarMediciones();
+    
+    if (sensibilidad > 30) {
+      sonidoBuzzer();
+      document.getElementById('buzzer').classList.add('sonando');
+    }
+  }
+
+  function ajustarLuz() {
+    intensidadLuz = parseInt(document.getElementById('sliderLuz').value);
+    document.getElementById('valLuz').textContent = intensidadLuz + '%';
+    
+    if (intensidadLuz > 50) {
+      document.getElementById('ldr').classList.remove('oscuro');
+      document.getElementById('luzAmbiente').classList.remove('oscura');
+    } else {
+      document.getElementById('ldr').classList.add('oscuro');
+      document.getElementById('luzAmbiente').classList.add('oscura');
+    }
+    
+    actualizarMediciones();
+    
+    const umbral = 100 - sensibilidad;
+    if (intensidadLuz < umbral) {
+      sonidoBuzzer();
+      document.getElementById('buzzer').classList.add('sonando');
+    } else {
+      detenerBuzzer();
+      document.getElementById('buzzer').classList.remove('sonando');
+    }
+  }
+
+  function ajustarSensibilidad() {
+    sensibilidad = parseInt(document.getElementById('sliderSensibilidad').value);
+    document.getElementById('valSensibilidad').textContent = sensibilidad + '%';
+    actualizarMediciones();
+    ajustarLuz();
+  }
+
+  function actualizarMediciones() {
+    const resistenciaLDR = Math.round(100 + (100 - intensidadLuz) * 100);
+    const voltajeBase = (intensidadLuz / 100) * 0.7;
+    const transistorActivado = voltajeBase > 0.3;
+    
+    document.getElementById('infoLuz').textContent = intensidadLuz > 50 ? 'Brillante' : 'Oscura';
+    document.getElementById('infoResistencia').textContent = resistenciaLDR + ' Ω';
+    document.getElementById('infoVoltaje').textContent = voltajeBase.toFixed(2) + ' V';
+    document.getElementById('infoTransistor').textContent = transistorActivado ? 'Activado' : 'Desactivado';
+    document.getElementById('infoBuzzer').textContent = alarmaActivada ? '¡SONANDO! 🔔' : 'Silencio';
+  }
+
+  function resetear() {
+    intensidadLuz = 100;
+    sensibilidad = 50;
+    document.getElementById('sliderLuz').value = 100;
+    document.getElementById('sliderSensibilidad').value = 50;
+    document.getElementById('valLuz').textContent = '100%';
+    document.getElementById('valSensibilidad').textContent = '50%';
+    encenderLuz();
+  }
+
+  // Inicializar
+  actualizarMediciones();
+  
+  // Activar AudioContext con primer clic
+  document.addEventListener('click', () => {
+    if (audioContext.state === 'suspended') {
+      audioContext.resume();
+    }
+  }, { once: true });
+</script>
+</body>
+</html>

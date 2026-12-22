@@ -1,9 +1,9 @@
 ﻿export const banco = {
   preguntas: [
-    { pregunta: "¿En qué se diferencia un motor paso a paso de un motor DC?", opciones: ["Gira más rápido", "Gira en pasos exactos", "Consume más energía", "Es más barato"], respuestaCorrecta: 1 },
-    { pregunta: "¿Cuántos grados tiene un paso típico?", opciones: ["0.5°", "1.8°", "5°", "10°"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué driver se usa comúnmente con motores paso a paso?", opciones: ["L298N", "A4988", "HC-05", "DHT11"], respuestaCorrecta: 1 },
-    { pregunta: "¿Dónde se usan motores paso a paso?", opciones: ["Ventiladores", "Impresoras 3D y CNC", "Juguetes simples", "Linternas"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué pasa si fuerzas un motor paso a paso?", opciones: ["Gira más rápido", "Pierde pasos", "Se carga solo", "Mejora la precisión"], respuestaCorrecta: 1 }
+    { pregunta: "¿Qué es un LDR?", opciones: ["Un motor", "Una resistencia que cambia con la luz", "Un LED", "Una pila"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué pasa con la resistencia del LDR cuando hay mucha luz?", opciones: ["Aumenta", "Disminuye", "No cambia", "Se quema"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué hace el transistor en la alarma?", opciones: ["Genera electricidad", "Actúa como interruptor controlado por luz", "Almacena energía", "Nada"], respuestaCorrecta: 1 },
+    { pregunta: "¿Cuándo suena la alarma?", opciones: ["Cuando hay mucha luz", "Cuando hay oscuridad", "Siempre", "Nunca"], respuestaCorrecta: 1 },
+    { pregunta: "¿Dónde se usan LDR en la vida real?", opciones: ["Solo en juguetes", "Farolas, cámaras, alarmas", "En ningún lado", "Solo en escuelas"], respuestaCorrecta: 1 }
   ]
 };

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Semáforo con CI 555</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Comic Sans MS', cursive, sans-serif; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: #1e293b; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #10b981; }
+  header h1 { color: #6ee7b7; font-size: 1.4rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 1rem; }
+  main { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+  .card h3 { color: #1e293b; margin-bottom: 1rem; font-size: 1.2rem; }
+  .semaforo-area { background: #1e293b; border: 3px solid #334155; border-radius: 12px; padding: 2rem; min-height: 400px; position: relative; display: flex; align-items: center; justify-content: center; }
+  .semaforo { width: 120px; background: #0f172a; border-radius: 20px; padding: 20px; border: 5px solid #334155; }
+  .luz { width: 80px; height: 80px; border-radius: 50%; margin: 10px auto; border: 5px solid #1e293b; transition: all 0.3s; }
+  .luz.roja { background: #7f1d1d; }
+  .luz.roja.encendida { background: #ef4444; box-shadow: 0 0 30px #ef4444; }
+  .luz.amarilla { background: #713f12; }
+  .luz.amarilla.encendida { background: #fbbf24; box-shadow: 0 0 30px #fbbf24; }
+  .luz.verde { background: #14532d; }
+  .luz.verde.encendida { background: #10b981; box-shadow: 0 0 30px #10b981; }
+  .chip-555 { position: absolute; bottom: 20px; right: 20px; background: #1e293b; padding: 10px; border-radius: 8px; border: 2px solid #3b82f6; color: #3b82f6; font-weight: 700; font-family: monospace; }
+  .controles { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+  .btn { padding: 1rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 1.1rem; color: white; transition: all 0.2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+  .btn-iniciar { background: linear-gradient(135deg, #10b981, #059669); }
+  .btn-detener { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .btn-reset { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .info-box { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #cbd5e1; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row b { color: #10b981; font-family: monospace; font-size: 1.1rem; }
+  .slider-group { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .slider-group label { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 700; }
+  .slider-group input[type=range] { width: 100%; accent-color: #10b981; }
+  .instrucciones { background: #d1fae5; border-left: 4px solid #10b981; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.9rem; line-height: 1.6; color: #065f46; }
+  .instrucciones strong { color: #064e3b; }
+  .timer { font-size: 2rem; font-weight: 700; text-align: center; color: #10b981; margin: 1rem 0; font-family: monospace; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🚦 Simulador de Semáforo con CI 555</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>🚦 Semáforo Automático</h3>
+      <div class="semaforo-area">
+        <div class="semaforo">
+          <div class="luz roja" id="luzRoja"></div>
+          <div class="luz amarilla" id="luzAmarilla"></div>
+          <div class="luz verde" id="luzVerde"></div>
+        </div>
+        <div class="chip-555">CI 555</div>
+      </div>
+      <div class="timer" id="timer">⏱️ 0.0 s</div>
+      <div class="controles">
+        <button class="btn btn-iniciar" onclick="iniciarSemaforo()">▶️ Iniciar Semáforo</button>
+        <button class="btn btn-detener" onclick="detenerSemaforo()">⏹️ Detener</button>
+        <button class="btn btn-reset" onclick="resetear()">🔄 Resetear</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📊 Mediciones</h3>
+      <div class="info-box">
+        <div class="info-row"><span>Estado:</span><b id="infoEstado">Detenido</b></div>
+        <div class="info-row"><span>Color actual:</span><b id="infoColor">-</b></div>
+        <div class="info-row"><span>Tiempo en color:</span><b id="infoTiempoColor">0 s</b></div>
+        <div class="info-row"><span>Ciclos completados:</span><b id="infoCiclos">0</b></div>
+        <div class="info-row"><span>Frecuencia 555:</span><b id="infoFrecuencia">1 Hz</b></div>
+      </div>
+
+      <div class="slider-group">
+        <label><span>⏱️ Tiempo de rojo:</span><span id="valRojo">10 s</span></label>
+        <input type="range" id="sliderRojo" min="5" max="30" value="10" oninput="ajustarTiempo('rojo')">
+      </div>
+
+      <div class="slider-group">
+        <label><span>⏱️ Tiempo de verde:</span><span id="valVerde">10 s</span></label>
+        <input type="range" id="sliderVerde" min="5" max="30" value="10" oninput="ajustarTiempo('verde')">
+      </div>
+
+      <div class="instrucciones">
+        <strong>📋 Cómo funciona:</strong><br>
+        1. El CI 555 genera pulsos de tiempo precisos.<br>
+        2. Los pulsos controlan qué LED se enciende.<br>
+        3. La secuencia es: Rojo → Rojo+Amarillo → Verde → Amarillo → Rojo.<br><br>
+        <strong>🔬 Aprende:</strong> El CI 555 es un temporizador que puede crear delays precisos usando resistencias y capacitores.
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Web Audio API para sonido de cambio de luz
+  const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  
+  function sonidoCambio(frecuencia) {
+    const oscilador = audioContext.createOscillator();
+    const ganancia = audioContext.createGain();
+    
+    oscilador.type = 'sine';
+    oscilador.frequency.value = frecuencia;
+    ganancia.gain.setValueAtTime(0.2, audioContext.currentTime);
+    ganancia.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+    
+    oscilador.connect(ganancia);
+    ganancia.connect(audioContext.destination);
+    
+    oscilador.start();
+    oscilador.stop(audioContext.currentTime + 0.2);
+  }
+
+  let activo = false;
+  let colorActual = 'rojo';
+  let tiempoColor = 0;
+  let ciclos = 0;
+  let tiempoRojo = 10;
+  let tiempoVerde = 10;
+  let intervaloSemaforo;
+  let tiempoTotal = 0;
+
+  const secuencia = [
+    { color: 'rojo', tiempo: () => tiempoRojo },
+    { color: 'amarillo', tiempo: () => 2 },
+    { color: 'verde', tiempo: () => tiempoVerde },
+    { color: 'amarillo', tiempo: () => 3 }
+  ];
+  let indiceSecuencia = 0;
+
+  function iniciarSemaforo() {
+    if (activo) return;
+    activo = true;
+    document.getElementById('infoEstado').textContent = 'Funcionando';
+    sonidoCambio(800);
+    
+    intervaloSemaforo = setInterval(() => {
+      tiempoTotal += 0.1;
+      tiempoColor += 0.1;
+      document.getElementById('timer').textContent = '⏱️ ' + tiempoTotal.toFixed(1) + ' s';
+      document.getElementById('infoTiempoColor').textContent = tiempoColor.toFixed(1) + ' s';
+      
+      const tiempoNecesario = secuencia[indiceSecuencia].tiempo();
+      if (tiempoColor >= tiempoNecesario) {
+        cambiarColor();
+      }
+    }, 100);
+  }
+
+  function cambiarColor() {
+    // Apagar todas las luces
+    document.getElementById('luzRoja').classList.remove('encendida');
+    document.getElementById('luzAmarilla').classList.remove('encendida');
+    document.getElementById('luzVerde').classList.remove('encendida');
+    
+    // Avanzar en secuencia
+    indiceSecuencia = (indiceSecuencia + 1) % secuencia.length;
+    colorActual = secuencia[indiceSecuencia].color;
+    tiempoColor = 0;
+    
+    if (indiceSecuencia === 0) {
+      ciclos++;
+      document.getElementById('infoCiclos').textContent = ciclos;
+    }
+    
+    // Encender luz correspondiente
+    if (colorActual === 'rojo') {
+      document.getElementById('luzRoja').classList.add('encendida');
+      sonidoCambio(600);
+    } else if (colorActual === 'amarillo') {
+      document.getElementById('luzAmarilla').classList.add('encendida');
+      sonidoCambio(700);
+    } else if (colorActual === 'verde') {
+      document.getElementById('luzVerde').classList.add('encendida');
+      sonidoCambio(900);
+    }
+    
+    document.getElementById('infoColor').textContent = colorActual.charAt(0).toUpperCase() + colorActual.slice(1);
+  }
+
+  function detenerSemaforo() {
+    activo = false;
+    clearInterval(intervaloSemaforo);
+    document.getElementById('infoEstado').textContent = 'Detenido';
+  }
+
+  function ajustarTiempo(color) {
+    if (color === 'rojo') {
+      tiempoRojo = parseInt(document.getElementById('sliderRojo').value);
+      document.getElementById('valRojo').textContent = tiempoRojo + ' s';
+    } else if (color === 'verde') {
+      tiempoVerde = parseInt(document.getElementById('sliderVerde').value);
+      document.getElementById('valVerde').textContent = tiempoVerde + ' s';
+    }
+  }
+
+  function resetear() {
+    detenerSemaforo();
+    tiempoTotal = 0;
+    tiempoColor = 0;
+    ciclos = 0;
+    indiceSecuencia = 0;
+    colorActual = 'rojo';
+    document.getElementById('timer').textContent = '⏱️ 0.0 s';
+    document.getElementById('infoCiclos').textContent = '0';
+    document.getElementById('infoColor').textContent = '-';
+    document.getElementById('infoTiempoColor').textContent = '0 s';
+    document.getElementById('luzRoja').classList.remove('encendida');
+    document.getElementById('luzAmarilla').classList.remove('encendida');
+    document.getElementById('luzVerde').classList.remove('encendida');
+  }
+
+  // Inicializar con rojo encendido
+  document.getElementById('luzRoja').classList.add('encendida');
+  document.getElementById('infoColor').textContent = 'Rojo';
+  
+  // Activar AudioContext con primer clic
+  document.addEventListener('click', () => {
+    if (audioContext.state === 'suspended') {
+      audioContext.resume();
+    }
+  }, { once: true });
+</script>
+</body>
+</html>

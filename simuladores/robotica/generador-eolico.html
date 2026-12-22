@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Generador Eólico</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Comic Sans MS', cursive, sans-serif; background: linear-gradient(135deg, #a7f3d0 0%, #6ee7b7 100%); min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: #1e293b; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #10b981; }
+  header h1 { color: #6ee7b7; font-size: 1.4rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 1rem; }
+  main { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+  .card h3 { color: #1e293b; margin-bottom: 1rem; font-size: 1.2rem; }
+  .generador-area { background: #f8fafc; border: 3px solid #e2e8f0; border-radius: 12px; padding: 2rem; min-height: 400px; position: relative; display: flex; align-items: center; justify-content: center; }
+  .aspas { width: 150px; height: 150px; position: relative; }
+  .aspa { width: 60px; height: 20px; background: linear-gradient(90deg, #10b981, #059669); position: absolute; border-radius: 10px; transform-origin: left center; }
+  .aspa:nth-child(1) { top: 65px; left: 75px; transform: rotate(0deg); }
+  .aspa:nth-child(2) { top: 65px; left: 75px; transform: rotate(120deg); }
+  .aspa:nth-child(3) { top: 65px; left: 75px; transform: rotate(240deg); }
+  .aspas.girando .aspa:nth-child(1) { animation: girarAspa1 1s linear infinite; }
+  .aspas.girando .aspa:nth-child(2) { animation: girarAspa2 1s linear infinite; }
+  .aspas.girando .aspa:nth-child(3) { animation: girarAspa3 1s linear infinite; }
+  @keyframes girarAspa1 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes girarAspa2 { from { transform: rotate(120deg); } to { transform: rotate(480deg); } }
+  @keyframes girarAspa3 { from { transform: rotate(240deg); } to { transform: rotate(600deg); } }
+  .motor { width: 80px; height: 80px; background: linear-gradient(135deg, #64748b, #475569); border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 5px solid #1e293b; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 0.8rem; }
+  .led { width: 40px; height: 40px; background: #475569; border-radius: 50%; position: absolute; top: 20px; right: 20px; border: 3px solid #1e293b; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; transition: all 0.3s; }
+  .led.encendido { background: #fbbf24; box-shadow: 0 0 30px #fbbf24; }
+  .viento { position: absolute; top: 50%; left: 0; width: 100%; height: 4px; background: rgba(59, 130, 246, 0.3); transform: translateY(-50%); }
+  .controles { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+  .btn { padding: 1rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 1.1rem; color: white; transition: all 0.2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+  .btn-ventilador { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .btn-detener { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .btn-reset { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .info-box { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #cbd5e1; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row b { color: #10b981; font-family: monospace; font-size: 1.1rem; }
+  .slider-group { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .slider-group label { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 700; }
+  .slider-group input[type=range] { width: 100%; accent-color: #10b981; }
+  .instrucciones { background: #d1fae5; border-left: 4px solid #10b981; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.9rem; line-height: 1.6; color: #065f46; }
+  .instrucciones strong { color: #064e3b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>💨 Simulador de Generador Eólico</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>💨 Generador Eólico</h3>
+      <div class="generador-area">
+        <div class="viento" id="viento" style="display:none;"></div>
+        <div class="aspas" id="aspas">
+          <div class="aspa"></div>
+          <div class="aspa"></div>
+          <div class="aspa"></div>
+          <div class="motor">MOTOR</div>
+        </div>
+        <div class="led" id="led">💡</div>
+      </div>
+      <div class="controles">
+        <button class="btn btn-ventilador" onclick="encenderVentilador()">💨 Encender Ventilador</button>
+        <button class="btn btn-detener" onclick="detenerVentilador()">⏹️ Detener</button>
+        <button class="btn btn-reset" onclick="resetear()">🔄 Resetear</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📊 Mediciones</h3>
+      <div class="info-box">
+        <div class="info-row"><span>Estado:</span><b id="infoEstado">Detenido</b></div>
+        <div class="info-row"><span>Velocidad del viento:</span><b id="infoViento">0 km/h</b></div>
+        <div class="info-row"><span>RPM de aspas:</span><b id="infoRPM">0 RPM</b></div>
+        <div class="info-row"><span>Voltaje generado:</span><b id="infoVoltaje">0 V</b></div>
+        <div class="info-row"><span>LED:</span><b id="infoLED">Apagado</b></div>
+      </div>
+
+      <div class="slider-group">
+        <label><span>💨 Velocidad del viento:</span><span id="valViento">0 km/h</span></label>
+        <input type="range" id="sliderViento" min="0" max="100" value="0" oninput="ajustarViento()">
+      </div>
+
+      <div class="instrucciones">
+        <strong>📋 Cómo funciona:</strong><br>
+        1. Enciende el ventilador para simular el viento.<br>
+        2. Las aspas giran y mueven el motor (generador).<br>
+        3. El motor genera electricidad.<br>
+        4. ¡El LED se enciende!<br><br>
+        <strong>🔬 Aprende:</strong> Más viento = más RPM = más voltaje. El motor DC funciona al revés como generador: movimiento → electricidad.
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Web Audio API para sonido del viento y motor
+  const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  let osciladorViento = null;
+  let gananciaViento = null;
+  let vientoActivo = false;
+
+  function sonidoViento(velocidad) {
+    if (!vientoActivo) {
+      osciladorViento = audioContext.createOscillator();
+      gananciaViento = audioContext.createGain();
+      const filtro = audioContext.createBiquadFilter();
+      
+      osciladorViento.type = 'sawtooth';
+      osciladorViento.frequency.value = 100 + (velocidad * 5);
+      filtro.type = 'lowpass';
+      filtro.frequency.value = 500;
+      gananciaViento.gain.setValueAtTime(0.1, audioContext.currentTime);
+      
+      osciladorViento.connect(filtro);
+      filtro.connect(gananciaViento);
+      gananciaViento.connect(audioContext.destination);
+      
+      osciladorViento.start();
+      vientoActivo = true;
+    } else {
+      osciladorViento.frequency.value = 100 + (velocidad * 5);
+    }
+  }
+
+  function detenerViento() {
+    if (vientoActivo && osciladorViento) {
+      gananciaViento.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+      osciladorViento.stop(audioContext.currentTime + 0.5);
+      vientoActivo = false;
+    }
+  }
+
+  let velocidadViento = 0;
+  let rpm = 0;
+  let voltaje = 0;
+
+  function encenderVentilador() {
+    velocidadViento = parseInt(document.getElementById('sliderViento').value);
+    if (velocidadViento === 0) {
+      alert('Ajusta la velocidad del viento primero');
+      return;
+    }
+    
+    document.getElementById('viento').style.display = 'block';
+    document.getElementById('aspas').classList.add('girando');
+    document.getElementById('infoEstado').textContent = 'Generando';
+    
+    rpm = velocidadViento * 10;
+    voltaje = (velocidadViento / 100) * 3;
+    
+    document.getElementById('infoViento').textContent = velocidadViento + ' km/h';
+    document.getElementById('infoRPM').textContent = rpm + ' RPM';
+    document.getElementById('infoVoltaje').textContent = voltaje.toFixed(2) + ' V';
+    
+    if (voltaje > 1.5) {
+      document.getElementById('led').classList.add('encendido');
+      document.getElementById('infoLED').textContent = 'Encendido 💡';
+    }
+    
+    sonidoViento(velocidadViento);
+  }
+
+  function detenerVentilador() {
+    velocidadViento = 0;
+    rpm = 0;
+    voltaje = 0;
+    document.getElementById('viento').style.display = 'none';
+    document.getElementById('aspas').classList.remove('girando');
+    document.getElementById('led').classList.remove('encendido');
+    document.getElementById('infoEstado').textContent = 'Detenido';
+    document.getElementById('infoViento').textContent = '0 km/h';
+    document.getElementById('infoRPM').textContent = '0 RPM';
+    document.getElementById('infoVoltaje').textContent = '0 V';
+    document.getElementById('infoLED').textContent = 'Apagado';
+    document.getElementById('sliderViento').value = 0;
+    document.getElementById('valViento').textContent = '0 km/h';
+    detenerViento();
+  }
+
+  function ajustarViento() {
+    velocidadViento = parseInt(document.getElementById('sliderViento').value);
+    document.getElementById('valViento').textContent = velocidadViento + ' km/h';
+    
+    if (vientoActivo) {
+      encenderVentilador();
+    }
+  }
+
+  function resetear() {
+    detenerVentilador();
+  }
+
+  // Activar AudioContext con primer clic
+  document.addEventListener('click', () => {
+    if (audioContext.state === 'suspended') {
+      audioContext.resume();
+    }
+  }, { once: true });
+</script>
+</body>
+</html>

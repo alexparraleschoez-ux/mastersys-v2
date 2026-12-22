@@ -1,9 +1,9 @@
 ﻿export const banco = {
   preguntas: [
-    { pregunta: "¿Qué significa IoT?", opciones: ["Internet of Things", "Input Output Terminal", "Integrated Online Tool", "Intelligent Operating Tech"], respuestaCorrecta: 0 },
-    { pregunta: "¿Qué conectividad tiene el ESP32?", opciones: ["Solo USB", "WiFi y Bluetooth", "Solo Ethernet", "Solo infrarrojo"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué plataforma en la nube usamos?", opciones: ["Facebook", "ThingSpeak", "TikTok", "WhatsApp"], respuestaCorrecta: 1 },
-    { pregunta: "¿Cuántos pines GPIO tiene el ESP32?", opciones: ["8", "14", "34", "100"], respuestaCorrecta: 2 },
-    { pregunta: "¿Qué protocolo usa IoT para enviar datos?", opciones: ["HTTP, MQTT", "FTP solamente", "SMTP", "Ninguno"], respuestaCorrecta: 0 }
+    { pregunta: "¿Qué tipo de energía usa el motor Stirling?", opciones: ["Eléctrica", "Térmica (calor)", "Eólica", "Solar"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué hace el aire caliente dentro del motor?", opciones: ["Se contrae", "Se expande y empuja el pistón", "Se congela", "Nada"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué ventaja tiene el motor Stirling sobre el de gasolina?", opciones: ["Es más rápido", "No produce emisiones internas", "Es más barato", "Es más pequeño"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué parte actúa como pistón en tu motor casero?", opciones: ["La lata", "El globo", "El CD", "La vela"], respuestaCorrecta: 1 },
+    { pregunta: "¿Dónde usa la NASA motores Stirling?", opciones: ["En aviones", "En misiones espaciales", "En autos", "En barcos"], respuestaCorrecta: 1 }
   ]
 };

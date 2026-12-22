@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Teléfono de Vasos</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Comic Sans MS', cursive, sans-serif; background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: #1e293b; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #3b82f6; }
+  header h1 { color: #93c5fd; font-size: 1.4rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 1rem; }
+  main { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+  .card h3 { color: #1e293b; margin-bottom: 1rem; font-size: 1.2rem; }
+  .telefono-area { background: #f8fafc; border: 3px solid #e2e8f0; border-radius: 12px; padding: 2rem; min-height: 400px; position: relative; display: flex; align-items: center; justify-content: space-around; }
+  .vaso { width: 80px; height: 120px; background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%); border: 3px solid #0284c7; border-radius: 8px 8px 40px 40px; position: relative; cursor: pointer; transition: all 0.3s; }
+  .vaso:hover { transform: scale(1.1); }
+  .vaso.hablando { animation: vibrar 0.1s infinite; background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 100%); }
+  @keyframes vibrar { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(2px); } }
+  .hilo { position: absolute; top: 50%; left: 100px; right: 100px; height: 4px; background: #64748b; transform: translateY(-50%); }
+  .hilo.tenso { background: #3b82f6; height: 6px; }
+  .controles { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+  .btn { padding: 1rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 1.1rem; color: white; transition: all 0.2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+  .btn-hablar { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .btn-escuchar { background: linear-gradient(135deg, #10b981, #059669); }
+  .btn-reset { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .info-box { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #cbd5e1; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row b { color: #3b82f6; font-family: monospace; font-size: 1.1rem; }
+  .slider-group { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .slider-group label { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 700; }
+  .slider-group input[type=range] { width: 100%; accent-color: #3b82f6; }
+  .instrucciones { background: #dbeafe; border-left: 4px solid #3b82f6; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.9rem; line-height: 1.6; color: #1e40af; }
+  .instrucciones strong { color: #1e3a8a; }
+  .mensaje-input { width: 100%; padding: 1rem; border: 3px solid #3b82f6; border-radius: 12px; font-size: 1.1rem; margin-top: 1rem; }
+  .mensaje-input:focus { outline: none; border-color: #2563eb; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📞 Simulador de Teléfono de Vasos</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>📞 Teléfono de Vasos</h3>
+      <div class="telefono-area">
+        <div class="vaso" id="vaso1" onclick="hablar()">🎤</div>
+        <div class="hilo" id="hilo"></div>
+        <div class="vaso" id="vaso2">👂</div>
+      </div>
+      <input type="text" class="mensaje-input" id="mensaje" placeholder="Escribe un mensaje..." maxlength="50">
+      <div class="controles">
+        <button class="btn btn-hablar" onclick="hablar()">🎤 Hablar</button>
+        <button class="btn btn-escuchar" onclick="escuchar()">👂 Escuchar</button>
+        <button class="btn btn-reset" onclick="resetear()">🔄 Resetear</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📊 Mediciones</h3>
+      <div class="info-box">
+        <div class="info-row"><span>Estado:</span><b id="infoEstado">Listo</b></div>
+        <div class="info-row"><span>Distancia:</span><b id="infoDistancia">10 m</b></div>
+        <div class="info-row"><span>Tensión del hilo:</span><b id="infoTension">50%</b></div>
+        <div class="info-row"><span>Volumen:</span><b id="infoVolumen">0 dB</b></div>
+        <div class="info-row"><span>Calidad:</span><b id="infoCalidad">Buena</b></div>
+      </div>
+
+      <div class="slider-group">
+        <label><span>📏 Distancia entre vasos:</span><span id="valDistancia">10 m</span></label>
+        <input type="range" id="sliderDistancia" min="1" max="50" value="10" oninput="ajustarDistancia()">
+      </div>
+
+      <div class="slider-group">
+        <label><span>🪢 Tensión del hilo:</span><span id="valTension">50%</span></label>
+        <input type="range" id="sliderTension" min="10" max="100" value="50" oninput="ajustarTension()">
+      </div>
+
+      <div class="instrucciones">
+        <strong>📋 Cómo usar:</strong><br>
+        1. Escribe un mensaje en el cuadro de texto.<br>
+        2. Presiona "Hablar" para enviar el mensaje.<br>
+        3. Presiona "Escuchar" para recibirlo.<br>
+        4. Ajusta la distancia y tensión para ver cómo afecta la calidad.<br><br>
+        <strong>🔬 Aprende:</strong> El sonido viaja como vibraciones a través del hilo tenso. Más tensión = mejor transmisión. Más distancia = más pérdida de señal.
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Web Audio API para sonido
+  const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  let osciladorVoz = null;
+  let gananciaVoz = null;
+
+  function sonidoVoz(frecuencia, duracion) {
+    osciladorVoz = audioContext.createOscillator();
+    gananciaVoz = audioContext.createGain();
+    
+    osciladorVoz.type = 'sine';
+    osciladorVoz.frequency.value = frecuencia;
+    gananciaVoz.gain.setValueAtTime(0.2, audioContext.currentTime);
+    gananciaVoz.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duracion / 1000);
+    
+    osciladorVoz.connect(gananciaVoz);
+    gananciaVoz.connect(audioContext.destination);
+    
+    osciladorVoz.start();
+    osciladorVoz.stop(audioContext.currentTime + duracion / 1000);
+  }
+
+  let distancia = 10;
+  let tension = 50;
+
+  function hablar() {
+    const mensaje = document.getElementById('mensaje').value;
+    if (!mensaje) {
+      alert('Escribe un mensaje primero');
+      return;
+    }
+    
+    document.getElementById('vaso1').classList.add('hablando');
+    document.getElementById('infoEstado').textContent = 'Hablando...';
+    
+    // Sonido de voz (frecuencia media)
+    sonidoVoz(300, 500);
+    
+    setTimeout(() => {
+      document.getElementById('vaso1').classList.remove('hablando');
+      document.getElementById('infoEstado').textContent = 'Mensaje enviado';
+    }, 500);
+  }
+
+  function escuchar() {
+    const calidad = calcularCalidad();
+    document.getElementById('vaso2').classList.add('hablando');
+    document.getElementById('infoEstado').textContent = 'Escuchando...';
+    document.getElementById('infoCalidad').textContent = calidad;
+    
+    // Sonido de recepción (frecuencia más alta si buena calidad)
+    const frecuencia = calidad === 'Excelente' ? 400 : calidad === 'Buena' ? 350 : 300;
+    sonidoVoz(frecuencia, 500);
+    
+    setTimeout(() => {
+      document.getElementById('vaso2').classList.remove('hablando');
+      document.getElementById('infoEstado').textContent = 'Listo';
+    }, 500);
+  }
+
+  function calcularCalidad() {
+    const perdida = (distancia / 50) * (100 - tension) / 100;
+    if (perdida < 0.2) return 'Excelente';
+    if (perdida < 0.5) return 'Buena';
+    if (perdida < 0.8) return 'Regular';
+    return 'Mala';
+  }
+
+  function ajustarDistancia() {
+    distancia = parseInt(document.getElementById('sliderDistancia').value);
+    document.getElementById('valDistancia').textContent = distancia + ' m';
+    document.getElementById('infoDistancia').textContent = distancia + ' m';
+    actualizarVolumen();
+  }
+
+  function ajustarTension() {
+    tension = parseInt(document.getElementById('sliderTension').value);
+    document.getElementById('valTension').textContent = tension + '%';
+    document.getElementById('infoTension').textContent = tension + '%';
+    
+    const hilo = document.getElementById('hilo');
+    if (tension > 70) {
+      hilo.classList.add('tenso');
+    } else {
+      hilo.classList.remove('tenso');
+    }
+    
+    actualizarVolumen();
+  }
+
+  function actualizarVolumen() {
+    const volumen = Math.max(0, 100 - (distancia * 2) + (tension / 2));
+    document.getElementById('infoVolumen').textContent = volumen.toFixed(0) + ' dB';
+  }
+
+  function resetear() {
+    distancia = 10;
+    tension = 50;
+    document.getElementById('sliderDistancia').value = 10;
+    document.getElementById('sliderTension').value = 50;
+    document.getElementById('valDistancia').textContent = '10 m';
+    document.getElementById('valTension').textContent = '50%';
+    document.getElementById('mensaje').value = '';
+    document.getElementById('infoEstado').textContent = 'Listo';
+    document.getElementById('infoCalidad').textContent = 'Buena';
+    actualizarVolumen();
+  }
+
+  // Inicializar
+  actualizarVolumen();
+  
+  // Activar AudioContext con primer clic
+  document.addEventListener('click', () => {
+    if (audioContext.state === 'suspended') {
+      audioContext.resume();
+    }
+  }, { once: true });
+</script>
+</body>
+</html>

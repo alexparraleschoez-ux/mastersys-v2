@@ -83,6 +83,27 @@
 </main>
 
 <script>
+  // Web Audio API para sonido del buzzer
+  const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  let osciladorBuzzer = null;
+  let gananciaBuzzer = null;
+
+  function sonidoBuzzer(duracion = 200) {
+    osciladorBuzzer = audioContext.createOscillator();
+    gananciaBuzzer = audioContext.createGain();
+    
+    osciladorBuzzer.type = 'square';
+    osciladorBuzzer.frequency.value = 800;
+    gananciaBuzzer.gain.setValueAtTime(0.3, audioContext.currentTime);
+    gananciaBuzzer.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duracion / 1000);
+    
+    osciladorBuzzer.connect(gananciaBuzzer);
+    gananciaBuzzer.connect(audioContext.destination);
+    
+    osciladorBuzzer.start();
+    osciladorBuzzer.stop(audioContext.currentTime + duracion / 1000);
+  }
+
   let juegoActivo = false;
   let tiempo = 0;
   let toques = 0;
@@ -91,6 +112,7 @@
   let aroPos = { x: 50, y: 200 };
   let aroArrastrando = false;
   let offset = { x: 0, y: 0 };
+  let ultimoToque = 0;
 
   const recorrido = [
     { x: 50, y: 200 }, { x: 150, y: 150 }, { x: 250, y: 200 },
@@ -200,6 +222,9 @@
   document.addEventListener('touchend', () => { aroArrastrando = false; });
 
   function verificarColision() {
+    const ahora = Date.now();
+    if (ahora - ultimoToque < 300) return; // Evitar múltiples toques seguidos
+
     let colision = false;
     for (let i = 0; i < recorrido.length - 1; i++) {
       const p1 = recorrido[i];
@@ -217,6 +242,8 @@
       toques++;
       actualizarInfo();
       document.getElementById('infoCircuito').textContent = '⚠️ Cerrado (TOQUE)';
+      sonidoBuzzer(200);
+      ultimoToque = ahora;
       setTimeout(() => {
         buzzer.classList.remove('sonando');
         document.getElementById('infoCircuito').textContent = 'Abierto';
@@ -242,7 +269,15 @@
     return Math.sqrt(dx * dx + dy * dy);
   }
 
+  // Inicializar
   dibujarRecorrido();
+  
+  // Activar AudioContext con primer clic
+  document.addEventListener('click', () => {
+    if (audioContext.state === 'suspended') {
+      audioContext.resume();
+    }
+  }, { once: true });
 </script>
 </body>
 </html>
