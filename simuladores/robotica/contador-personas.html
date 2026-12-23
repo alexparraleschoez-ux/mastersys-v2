@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Simulador de Contador de Personas</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #0f172a, #1e293b); min-height: 100vh; color: #e2e8f0; display: flex; flex-direction: column; }
+  header { background: #0f172a; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #f59e0b; }
+  header h1 { color: #fbbf24; font-size: 1.3rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  main { flex: 1; padding: 1.5rem; max-width: 1100px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 1.2rem; }
+  .card h3 { color: #fbbf24; margin-bottom: 0.8rem; font-size: 1.1rem; }
+  .puerta { background: #0f172a; border: 2px solid #334155; border-radius: 12px; padding: 1.5rem; min-height: 300px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+  .sensores { display: flex; gap: 2rem; margin-bottom: 1rem; }
+  .sensor { width: 50px; height: 50px; background: #475569; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; border: 3px solid #64748b; transition: all 0.2s; }
+  .sensor.activo { background: #10b981; border-color: #059669; box-shadow: 0 0 20px #10b981; }
+  .persona { font-size: 3rem; position: absolute; transition: all 0.8s ease; }
+  .display-7seg { font-family: 'Courier New', monospace; font-size: 4rem; font-weight: 800; color: #10b981; background: #000; padding: 0.5rem 1.5rem; border-radius: 8px; border: 2px solid #10b981; min-width: 120px; text-align: center; }
+  .btn { padding: 0.8rem; border: none; border-radius: 10px; cursor: pointer; font-weight: 700; color: white; width: 100%; margin-top: 0.5rem; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-entrada { background: linear-gradient(135deg, #10b981, #059669); }
+  .btn-salida { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .btn-reset { background: linear-gradient(135deg, #64748b, #475569); }
+  .info-box { background: #0f172a; padding: 0.8rem; border-radius: 8px; margin-top: 0.8rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.3rem 0; border-bottom: 1px solid #334155; font-size: 0.9rem; }
+  .info-row:last-child { border: none; }
+  .info-row b { color: #fbbf24; font-family: monospace; }
+  .instrucciones { background: #1e293b; border-left: 4px solid #f59e0b; padding: 0.8rem; border-radius: 0 8px 8px 0; margin-top: 0.8rem; font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; }
+  .instrucciones strong { color: #fbbf24; }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.9); display: none; align-items: center; justify-content: center; z-index: 99999; }
+  .modal-overlay.activo { display: flex; }
+  .modal-box { background: #1e293b; border: 3px solid #f59e0b; border-radius: 14px; padding: 1.5rem; max-width: 400px; width: 90%; text-align: center; }
+  .modal-icono { font-size: 3rem; margin-bottom: 0.8rem; }
+  .modal-titulo { font-size: 1.2rem; font-weight: 800; margin-bottom: 0.6rem; }
+  .modal-mensaje { color: #cbd5e1; margin-bottom: 1rem; line-height: 1.5; }
+  .modal-btn { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; padding: 0.7rem 1.5rem; border-radius: 8px; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>👥 Contador de Personas con Barrera IR</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>🚪 Puerta con Sensores</h3>
+      <div class="puerta">
+        <div class="sensores">
+          <div class="sensor" id="sensor1">👁️<br><small>S1</small></div>
+          <div class="sensor" id="sensor2">👁️<br><small>S2</small></div>
+        </div>
+        <div class="display-7seg" id="display">0</div>
+      </div>
+      <button class="btn btn-entrada" onclick="simularEntrada()">➕ Simular Entrada</button>
+      <button class="btn btn-salida" onclick="simularSalida()">➖ Simular Salida</button>
+      <button class="btn btn-reset" onclick="resetear()">🔄 Resetear</button>
+    </div>
+    <div class="card">
+      <h3>📊 Estadísticas</h3>
+      <div class="info-box">
+        <div class="info-row"><span>Personas dentro:</span><b id="infoTotal">0</b></div>
+        <div class="info-row"><span>Entradas:</span><b id="infoEntradas">0</b></div>
+        <div class="info-row"><span>Salidas:</span><b id="infoSalidas">0</b></div>
+        <div class="info-row"><span>Último evento:</span><b id="infoEvento">-</b></div>
+        <div class="info-row"><span>Sensor 1:</span><b id="infoS1">Inactivo</b></div>
+        <div class="info-row"><span>Sensor 2:</span><b id="infoS2">Inactivo</b></div>
+      </div>
+      <div class="instrucciones">
+        <strong>📋 Cómo funciona:</strong><br>
+        1. "Simular Entrada": la persona pasa S1 → S2 (cuenta +1).<br>
+        2. "Simular Salida": la persona pasa S2 → S1 (cuenta -1).<br>
+        3. El display de 7 segmentos muestra el total.<br>
+        4. El contador no baja de 0 (no hay personas negativas).<br><br>
+        <strong>🔬 Aprende:</strong> La dirección se determina por el orden de activación de los sensores. S1 primero = entrada, S2 primero = salida.
+      </div>
+    </div>
+  </div>
+</main>
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-icono" id="mIcono">👥</div>
+    <div class="modal-titulo" id="mTitulo"></div>
+    <div class="modal-mensaje" id="mMensaje"></div>
+    <button class="modal-btn" onclick="cerrarModal()">Entendido</button>
+  </div>
+</div>
+<script>
+  const ac = new (window.AudioContext || window.webkitAudioContext)();
+  function beep(f, d) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.15, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01, ac.currentTime + d);
+    o.connect(g); g.connect(ac.destination);
+    o.start(); o.stop(ac.currentTime + d);
+  }
+  function mostrarModal(i, t, m) {
+    document.getElementById('mIcono').textContent = i;
+    document.getElementById('mTitulo').textContent = t;
+    document.getElementById('mMensaje').textContent = m;
+    document.getElementById('modalOverlay').classList.add('activo');
+  }
+  function cerrarModal() { document.getElementById('modalOverlay').classList.remove('activo'); }
+  document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target.id === 'modalOverlay') cerrarModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarModal(); });
+
+  let total = 0, entradas = 0, salidas = 0;
+  function actualizarDisplay() {
+    document.getElementById('display').textContent = total;
+    document.getElementById('infoTotal').textContent = total;
+    document.getElementById('infoEntradas').textContent = entradas;
+    document.getElementById('infoSalidas').textContent = salidas;
+  }
+  function activarSensor(id) {
+    const s = document.getElementById(id);
+    s.classList.add('activo');
+    setTimeout(() => s.classList.remove('activo'), 400);
+  }
+  function simularEntrada() {
+    if (total >= 99) {
+      mostrarModal('⚠️', 'Aforo máximo', 'El contador llegó a 99. No se pueden contar más personas.');
+      return;
+    }
+    activarSensor('sensor1');
+    document.getElementById('infoS1').textContent = 'ACTIVO';
+    setTimeout(() => {
+      activarSensor('sensor2');
+      document.getElementById('infoS2').textContent = 'ACTIVO';
+      setTimeout(() => {
+        total++;
+        entradas++;
+        document.getElementById('infoEvento').textContent = 'Entrada +1';
+        actualizarDisplay();
+        beep(800, 0.15);
+        document.getElementById('infoS1').textContent = 'Inactivo';
+        document.getElementById('infoS2').textContent = 'Inactivo';
+      }, 400);
+    }, 400);
+  }
+  function simularSalida() {
+    if (total <= 0) {
+      mostrarModal('⚠️', 'Sin personas', 'No hay personas para que salgan. El contador no puede ser negativo.');
+      return;
+    }
+    activarSensor('sensor2');
+    document.getElementById('infoS2').textContent = 'ACTIVO';
+    setTimeout(() => {
+      activarSensor('sensor1');
+      document.getElementById('infoS1').textContent = 'ACTIVO';
+      setTimeout(() => {
+        total--;
+        salidas++;
+        document.getElementById('infoEvento').textContent = 'Salida -1';
+        actualizarDisplay();
+        beep(500, 0.15);
+        document.getElementById('infoS1').textContent = 'Inactivo';
+        document.getElementById('infoS2').textContent = 'Inactivo';
+      }, 400);
+    }, 400);
+  }
+  function resetear() {
+    total = 0; entradas = 0; salidas = 0;
+    document.getElementById('infoEvento').textContent = '-';
+    actualizarDisplay();
+    beep(400, 0.1);
+  }
+  document.addEventListener('click', () => { if (ac.state === 'suspended') ac.resume(); }, { once: true });
+  actualizarDisplay();
+</script>
+</body>
+</html>

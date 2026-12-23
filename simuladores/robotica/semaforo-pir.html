@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Simulador de Semáforo Inteligente con PIR</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #0f172a, #1e293b); min-height: 100vh; color: #e2e8f0; display: flex; flex-direction: column; }
+  header { background: #0f172a; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #10b981; }
+  header h1 { color: #6ee7b7; font-size: 1.3rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  main { flex: 1; padding: 1.5rem; max-width: 1100px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 1.2rem; }
+  .card h3 { color: #10b981; margin-bottom: 0.8rem; font-size: 1.1rem; }
+  .semaforo { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; background: #0f172a; padding: 1.5rem; border-radius: 12px; border: 2px solid #334155; }
+  .led { width: 70px; height: 70px; border-radius: 50%; border: 3px solid #475569; transition: all 0.3s; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+  .led.rojo { background: #450a0a; }
+  .led.rojo.encendido { background: #ef4444; box-shadow: 0 0 30px #ef4444; }
+  .led.amarillo { background: #422006; }
+  .led.amarillo.encendido { background: #fbbf24; box-shadow: 0 0 30px #fbbf24; }
+  .led.verde { background: #052e16; }
+  .led.verde.encendido { background: #10b981; box-shadow: 0 0 30px #10b981; }
+  .pir-sensor { width: 80px; height: 50px; background: #475569; border-radius: 8px; margin-top: 1rem; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid #64748b; transition: all 0.2s; }
+  .pir-sensor:hover { background: #64748b; }
+  .pir-sensor.activo { background: #10b981; border-color: #059669; animation: pulse 0.5s; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  .btn { padding: 0.8rem; border: none; border-radius: 10px; cursor: pointer; font-weight: 700; color: white; width: 100%; margin-top: 0.5rem; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-vehiculo { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .btn-reset { background: linear-gradient(135deg, #64748b, #475569); }
+  .info-box { background: #0f172a; padding: 0.8rem; border-radius: 8px; margin-top: 0.8rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.3rem 0; border-bottom: 1px solid #334155; font-size: 0.9rem; }
+  .info-row:last-child { border: none; }
+  .info-row b { color: #10b981; font-family: monospace; }
+  .instrucciones { background: #1e293b; border-left: 4px solid #10b981; padding: 0.8rem; border-radius: 0 8px 8px 0; margin-top: 0.8rem; font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; }
+  .instrucciones strong { color: #10b981; }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.9); display: none; align-items: center; justify-content: center; z-index: 99999; }
+  .modal-overlay.activo { display: flex; }
+  .modal-box { background: #1e293b; border: 3px solid #10b981; border-radius: 14px; padding: 1.5rem; max-width: 400px; width: 90%; text-align: center; }
+  .modal-icono { font-size: 3rem; margin-bottom: 0.8rem; }
+  .modal-titulo { font-size: 1.2rem; font-weight: 800; margin-bottom: 0.6rem; }
+  .modal-mensaje { color: #cbd5e1; margin-bottom: 1rem; line-height: 1.5; }
+  .modal-btn { background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; padding: 0.7rem 1.5rem; border-radius: 8px; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🚦 Semáforo Inteligente con PIR</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>🚦 Semáforo en Acción</h3>
+      <div class="semaforo">
+        <div class="led rojo" id="ledRojo">🔴</div>
+        <div class="led amarillo" id="ledAmarillo">🟡</div>
+        <div class="led verde encendido" id="ledVerde">🟢</div>
+        <div class="pir-sensor" id="pirSensor" onclick="simularVehiculo()">👁️ PIR<br><small>Clic = vehículo</small></div>
+      </div>
+      <button class="btn btn-vehiculo" onclick="simularVehiculo()">🚗 Simular Vehículo</button>
+      <button class="btn btn-reset" onclick="resetear()">🔄 Resetear</button>
+    </div>
+    <div class="card">
+      <h3>📊 Estado del Sistema</h3>
+      <div class="info-box">
+        <div class="info-row"><span>Color actual:</span><b id="infoColor">Verde</b></div>
+        <div class="info-row"><span>PIR:</span><b id="infoPIR">Sin detectar</b></div>
+        <div class="info-row"><span>Vehículos detectados:</span><b id="infoVehiculos">0</b></div>
+        <div class="info-row"><span>Modo:</span><b id="infoModo">Esperando</b></div>
+      </div>
+      <div class="instrucciones">
+        <strong>📋 Cómo funciona:</strong><br>
+        1. El semáforo inicia en verde (vía libre).<br>
+        2. Haz clic en el sensor PIR o en "Simular Vehículo".<br>
+        3. El semáforo cambia: Verde → Amarillo (3s) → Rojo (5s) → Verde.<br>
+        4. Si no hay vehículos, se queda en verde indefinidamente.<br><br>
+        <strong>🔬 Aprende:</strong> Así funcionan los semáforos inteligentes: solo cambian cuando hay demanda, ahorrando energía y tiempo.
+      </div>
+    </div>
+  </div>
+</main>
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-icono" id="mIcono">🚦</div>
+    <div class="modal-titulo" id="mTitulo"></div>
+    <div class="modal-mensaje" id="mMensaje"></div>
+    <button class="modal-btn" onclick="cerrarModal()">Entendido</button>
+  </div>
+</div>
+<script>
+  const ac = new (window.AudioContext || window.webkitAudioContext)();
+  function beep(f, d) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.15, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01, ac.currentTime + d);
+    o.connect(g); g.connect(ac.destination);
+    o.start(); o.stop(ac.currentTime + d);
+  }
+  function mostrarModal(i, t, m) {
+    document.getElementById('mIcono').textContent = i;
+    document.getElementById('mTitulo').textContent = t;
+    document.getElementById('mMensaje').textContent = m;
+    document.getElementById('modalOverlay').classList.add('activo');
+  }
+  function cerrarModal() { document.getElementById('modalOverlay').classList.remove('activo'); }
+  document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target.id === 'modalOverlay') cerrarModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarModal(); });
+
+  let colorActual = 'verde', vehiculos = 0, enSecuencia = false;
+  function apagarTodos() {
+    document.getElementById('ledRojo').classList.remove('encendido');
+    document.getElementById('ledAmarillo').classList.remove('encendido');
+    document.getElementById('ledVerde').classList.remove('encendido');
+  }
+  function simularVehiculo() {
+    if (enSecuencia) {
+      mostrarModal('⏳', 'Secuencia en curso', 'Espera a que termine el ciclo actual antes de detectar otro vehículo.');
+      return;
+    }
+    vehiculos++;
+    document.getElementById('infoVehiculos').textContent = vehiculos;
+    document.getElementById('pirSensor').classList.add('activo');
+    setTimeout(() => document.getElementById('pirSensor').classList.remove('activo'), 500);
+    beep(600, 0.15);
+    ejecutarSecuencia();
+  }
+  function ejecutarSecuencia() {
+    enSecuencia = true;
+    document.getElementById('infoModo').textContent = 'Cambiando...';
+    // Amarillo
+    apagarTodos();
+    document.getElementById('ledAmarillo').classList.add('encendido');
+    document.getElementById('infoColor').textContent = 'Amarillo';
+    document.getElementById('infoPIR').textContent = 'Vehículo detectado';
+    beep(700, 0.1);
+    setTimeout(() => {
+      // Rojo
+      apagarTodos();
+      document.getElementById('ledRojo').classList.add('encendido');
+      document.getElementById('infoColor').textContent = 'Rojo';
+      beep(500, 0.2);
+      setTimeout(() => {
+        // Verde
+        apagarTodos();
+        document.getElementById('ledVerde').classList.add('encendido');
+        document.getElementById('infoColor').textContent = 'Verde';
+        document.getElementById('infoPIR').textContent = 'Sin detectar';
+        document.getElementById('infoModo').textContent = 'Esperando';
+        enSecuencia = false;
+        beep(900, 0.1);
+      }, 5000);
+    }, 3000);
+  }
+  function resetear() {
+    enSecuencia = false;
+    vehiculos = 0;
+    apagarTodos();
+    document.getElementById('ledVerde').classList.add('encendido');
+    document.getElementById('infoColor').textContent = 'Verde';
+    document.getElementById('infoPIR').textContent = 'Sin detectar';
+    document.getElementById('infoVehiculos').textContent = '0';
+    document.getElementById('infoModo').textContent = 'Esperando';
+    beep(400, 0.1);
+  }
+  document.addEventListener('click', () => { if (ac.state === 'suspended') ac.resume(); }, { once: true });
+</script>
+</body>
+</html>

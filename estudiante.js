@@ -601,7 +601,37 @@ const SIMULADORES_DISPONIBLES = [
   color: 'linear-gradient(135deg, #f59e0b, #d97706)',
   tipo: 'interactivo',
   url: 'simuladores/robotica/brazo-bluetooth.html'
-}
+},
+
+// ============================================================
+// 🎮 SIMULADORES ESPECÍFICOS PARA 2DO BTI (bgu-02)
+// ============================================================
+{
+  id: 'rob-semaforo-pir',
+  modulo: 'robotica',
+  moduloNombre: 'Robótica',
+  niveles: ['bgu-02', '2do'],
+  trimestre: 1,
+  titulo: 'Semáforo Inteligente con PIR',
+  descripcion: 'Simula un semáforo que detecta vehículos y cambia solo. ¡Ahorra energía!',
+  icono: '🚦',
+  color: 'linear-gradient(135deg, #10b981, #059669)',
+  tipo: 'interactivo',
+  url: 'simuladores/robotica/semaforo-pir.html'
+},
+{
+  id: 'rob-contador-personas',
+  modulo: 'robotica',
+  moduloNombre: 'Robótica',
+  niveles: ['bgu-02', '2do'],
+  trimestre: 3,
+  titulo: 'Contador de Personas con IR',
+  descripcion: 'Cuenta entradas y salidas con 2 sensores IR. ¡Control de aforo en tiempo real!',
+  icono: '👥',
+  color: 'linear-gradient(135deg, #f59e0b, #d97706)',
+  tipo: 'interactivo',
+  url: 'simuladores/robotica/contador-personas.html'
+},
 ];
 
 window.SIMULADORES_DISPONIBLES = SIMULADORES_DISPONIBLES;
