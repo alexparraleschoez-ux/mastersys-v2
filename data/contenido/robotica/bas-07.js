@@ -1,6 +1,6 @@
 ﻿// ============================================================
 // 🤖 ROBÓTICA — 7mo EGB (bas-07) — Formato MIXTO REALIZABLE
-// Teoría + Proyecto + MANUAL/GUÍA estilo infografía
+// Teoría + Proyecto + MANUAL/GUÍA estilo infografía con SVGs
 // Materiales reciclados - Presupuesto < $20 - Edad: 12-13 años
 // ============================================================
 
@@ -11,7 +11,7 @@ export const robotica_bas_07 = {
   proyectos: [
 
     // ═══════════════════════════════════════════════════════
-    // TRIMESTRE 1 - PROYECTO 1
+    // TRIMESTRE 1 - PROYECTO 1: Alarma de luz con LDR
     // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas07-t1-p1',
@@ -148,7 +148,6 @@ export const robotica_bas_07 = {
       },
       evaluacion: { bancoPreguntasId: 'rob-bas07-trimestre-1-tema1', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 },
 
-      // ✅ MANUAL/GUÍA estilo infografía (estructura que lee topicCard.js)
       manualGuia: {
         presupuesto: '$7',
         tiempoEstimado: '20 minutos',
@@ -175,14 +174,14 @@ export const robotica_bas_07 = {
           ]
         },
         pasosArmado: [
-          { numero: 1, titulo: 'Identifica las 3 patas del transistor NPN', descripcion: 'Toma el transistor con la cara plana hacia ti. De izquierda a derecha las patas son: Emisor (E), Base (B), Colector (C). Inserta el transistor en la protoboard cruzando la ranura central (3 patas en 3 filas distintas).', icono: '🔍', detalle: 'Si lo pones al revés, el buzzer nunca sonará. Verifica con el datasheet del 2N2222: orden E-B-C mirando la parte plana.' },
-          { numero: 2, titulo: 'Arma el divisor de voltaje (¡IMPORTANTE!)', descripcion: 'Conecta la resistencia de 10kΩ entre el riel POSITIVO (+) de la protoboard y la fila de la BASE del transistor. Luego conecta el LDR entre esa MISMA fila de la base y el riel NEGATIVO (-) (tierra).', icono: '🔌', detalle: 'Para que suene con OSCURIDAD, el LDR va hacia tierra y la 10kΩ hacia el positivo. Así: con luz el LDR "jala" la base a tierra (transistor apagado); con oscuridad el LDR se abre y la 10kΩ sube el voltaje de la base (transistor enciende).' },
-          { numero: 3, titulo: 'Conecta el buzzer al colector', descripcion: 'Conecta el cable POSITIVO (+) del buzzer al riel positivo (+) de la pila. Conecta el cable NEGATIVO (-) del buzzer a la resistencia de 1kΩ, y el otro lado de la 1kΩ a la fila del COLECTOR del transistor.', icono: '🔊', detalle: 'El buzzer activo tiene polaridad: el cable rojo es (+). La 1kΩ protege el transistor del pico de corriente del buzzer.' },
-          { numero: 4, titulo: 'Conecta el emisor a tierra', descripcion: 'Conecta la fila del EMISOR del transistor al riel NEGATIVO (-) de la protoboard.', icono: '⚡', detalle: 'Sin esta conexión no hay camino de corriente y el transistor no conduce.' },
-          { numero: 5, titulo: 'Alimenta con la pila de 9V', descripcion: 'Conecta el cable ROJO del conector snap al riel POSITIVO (+) y el cable NEGRO al riel NEGATIVO (-) de la protoboard. Verifica que los rieles estén bien conectados (la mayoría de protoboards tienen rieles partidos en el medio: únelos si es necesario).', icono: '🔋', detalle: 'Si los rieles están divididos, el voltaje no llega a todos los contactos. Revisa con el multímetro que haya 9V en el riel.' },
-          { numero: 6, titulo: 'Prueba con luz y oscuridad', descripcion: 'Con la luz del aula encendida, el buzzer NO debe sonar. Cubre el LDR con el dedo o apaga la luz: el buzzer DEBE sonar. Si está al revés, invierte la posición del LDR y la 10kΩ.', icono: '💡', detalle: 'Este es el punto de verificación clave. Si no pasa, revisa las conexiones de la base (paso 2).' },
-          { numero: 7, titulo: 'Calibra la sensibilidad', descripcion: 'Cambia la resistencia de 10kΩ por 4.7kΩ (más sensible: suena con poca oscuridad) o por 22kΩ (menos sensible: necesita más oscuridad). Anota qué valor te funciona mejor.', icono: '🎯', detalle: 'Fórmula aproximada: la base supera 0.7V cuando R_LDR > (R_fija × (V_base/0.7 - 1)). Ajusta R_fija para tu luz ambiente.' },
-          { numero: 8, titulo: 'Verifica con multímetro', descripcion: 'Mide el voltaje en la base del transistor con luz (debe ser < 0.7V) y con oscuridad (debe ser > 0.7V). Esto confirma que el divisor funciona.', icono: '📊', detalle: 'El docente ayuda con el multímetro. Si la base nunca pasa de 0.7V, la 10kΩ está demasiado grande para tu LDR.' }
+          { numero: 1, titulo: 'Identifica las 3 patas del transistor NPN', descripcion: 'Toma el transistor con la cara plana hacia ti. De izquierda a derecha las patas son: Emisor (E), Base (B), Colector (C). Inserta el transistor en la protoboard cruzando la ranura central (3 patas en 3 filas distintas).', icono: '🔍', tipoAccion: 'generico', componentes: ['Transistor NPN', 'Protoboard'], detalle: 'Si lo pones al revés, el buzzer nunca sonará. Verifica con el datasheet del 2N2222: orden E-B-C mirando la parte plana.' },
+          { numero: 2, titulo: 'Arma el divisor de voltaje (¡IMPORTANTE!)', descripcion: 'Conecta la resistencia de 10kΩ entre el riel POSITIVO (+) de la protoboard y la fila de la BASE del transistor. Luego conecta el LDR entre esa MISMA fila de la base y el riel NEGATIVO (-) (tierra).', icono: '🔌', tipoAccion: 'insertar', componentes: ['Resistencia 10kΩ', 'LDR', 'Protoboard'], detalle: 'Para que suene con OSCURIDAD, el LDR va hacia tierra y la 10kΩ hacia el positivo. Así: con luz el LDR "jala" la base a tierra (transistor apagado); con oscuridad el LDR se abre y la 10kΩ sube el voltaje de la base (transistor enciende).' },
+          { numero: 3, titulo: 'Conecta el buzzer al colector', descripcion: 'Conecta el cable POSITIVO (+) del buzzer al riel positivo (+) de la pila. Conecta el cable NEGATIVO (-) del buzzer a la resistencia de 1kΩ, y el otro lado de la 1kΩ a la fila del COLECTOR del transistor.', icono: '🔊', tipoAccion: 'conectar', componentes: ['Buzzer', 'Resistencia 1kΩ', 'Colector'], detalle: 'El buzzer activo tiene polaridad: el cable rojo es (+). La 1kΩ protege el transistor del pico de corriente del buzzer.' },
+          { numero: 4, titulo: 'Conecta el emisor a tierra', descripcion: 'Conecta la fila del EMISOR del transistor al riel NEGATIVO (-) de la protoboard.', icono: '⚡', tipoAccion: 'conectar', componentes: ['Emisor', 'Riel negativo'], detalle: 'Sin esta conexión no hay camino de corriente y el transistor no conduce.' },
+          { numero: 5, titulo: 'Alimenta con la pila de 9V', descripcion: 'Conecta el cable ROJO del conector snap al riel POSITIVO (+) y el cable NEGRO al riel NEGATIVO (-) de la protoboard. Verifica que los rieles estén bien conectados (la mayoría de protoboards tienen rieles partidos en el medio: únelos si es necesario).', icono: '🔋', tipoAccion: 'conectar', componentes: ['Pila 9V', 'Rieles protoboard'], detalle: 'Si los rieles están divididos, el voltaje no llega a todos los contactos. Revisa con el multímetro que haya 9V en el riel.' },
+          { numero: 6, titulo: 'Prueba con luz y oscuridad', descripcion: 'Con la luz del aula encendida, el buzzer NO debe sonar. Cubre el LDR con el dedo o apaga la luz: el buzzer DEBE sonar. Si está al revés, invierte la posición del LDR y la 10kΩ.', icono: '💡', tipoAccion: 'probar', componentes: ['Linterna', 'LDR'], detalle: 'Este es el punto de verificación clave. Si no pasa, revisa las conexiones de la base (paso 2).' },
+          { numero: 7, titulo: 'Calibra la sensibilidad', descripcion: 'Cambia la resistencia de 10kΩ por 4.7kΩ (más sensible: suena con poca oscuridad) o por 22kΩ (menos sensible: necesita más oscuridad). Anota qué valor te funciona mejor.', icono: '🎯', tipoAccion: 'probar', componentes: ['Resistencias 4.7kΩ', 'Resistencias 22kΩ'], detalle: 'Fórmula aproximada: la base supera 0.7V cuando R_LDR > (R_fija × (V_base/0.7 - 1)). Ajusta R_fija para tu luz ambiente.' },
+          { numero: 8, titulo: 'Verifica con multímetro', descripcion: 'Mide el voltaje en la base del transistor con luz (debe ser < 0.7V) y con oscuridad (debe ser > 0.7V). Esto confirma que el divisor funciona.', icono: '📊', tipoAccion: 'probar', componentes: ['Multímetro', 'Base transistor'], detalle: 'El docente ayuda con el multímetro. Si la base nunca pasa de 0.7V, la 10kΩ está demasiado grande para tu LDR.' }
         ],
         guiaMontaje: {
           titulo: 'Guía para el montaje final (carcasa)',
@@ -200,7 +199,7 @@ export const robotica_bas_07 = {
     },
 
     // ═══════════════════════════════════════════════════════
-    // TRIMESTRE 1 - PROYECTO 2
+    // TRIMESTRE 1 - PROYECTO 2: Motor Stirling
     // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas07-t1-p2',
@@ -371,14 +370,14 @@ export const robotica_bas_07 = {
           ]
         },
         pasosArmado: [
-          { numero: 1, titulo: 'Prepara la lata', descripcion: 'El docente corta la parte superior de la lata y lija los bordes filosos.', icono: '✂️', detalle: 'La lata será el cilindro del motor. Debe quedar limpia y sin bordes cortantes.' },
-          { numero: 2, titulo: 'Estira el globo sobre la lata', descripcion: 'Corta el cuello del globo y estira la parte ancha sobre la abertura de la lata como un tambor.', icono: '🎈', detalle: 'Debe quedar TENSO pero no tanto que se rompa. Esta será la membrana del pistón.' },
-          { numero: 3, titulo: 'Haz un agujero en el centro del globo', descripcion: 'Con el alfiler, haz un pequeño agujero en el centro exacto del globo.', icono: '📍', detalle: 'El agujero debe ser lo suficientemente pequeño para que el palito entre ajustado.' },
-          { numero: 4, titulo: 'Inserta la biela (palito)', descripcion: 'Inserta el palito de brocheta en el agujero del globo. Fíjalo con una gota de silicón.', icono: '🥢', detalle: 'El palito debe quedar perpendicular al globo. Este será el eje que transmite el movimiento.' },
-          { numero: 5, titulo: 'Conecta la biela al volante (CD)', descripcion: 'Pega el otro extremo del palito al CD con silicón, DESCENTRADO (no en el centro exacto).', icono: '💿', detalle: 'Al estar descentrado, el movimiento vertical del globo se convierte en rotación del CD.' },
-          { numero: 6, titulo: 'Monta todo en la base', descripcion: 'Pega la lata en la base de madera/cartón. Asegúrate de que el CD pueda girar libremente.', icono: '🪵', detalle: 'El CD no debe rozar con la base ni con la lata.' },
-          { numero: 7, titulo: 'Enciende la vela', descripcion: 'El docente enciende la vela y la coloca debajo de la lata (a 2-3 cm).', icono: '🕯️', detalle: 'Espera 30-60 segundos hasta que el aire dentro se caliente.' },
-          { numero: 8, titulo: '¡Observa el motor funcionar!', descripcion: 'El aire caliente expande el globo, la biela empuja el CD y ¡el volante gira solo!', icono: '🔄', detalle: 'Si no arranca, sopla suavemente el CD para darle el primer impulso.' }
+          { numero: 1, titulo: 'Prepara la lata', descripcion: 'El docente corta la parte superior de la lata y lija los bordes filosos.', icono: '✂️', tipoAccion: 'cortar', componentes: ['Lata de aluminio'], detalle: 'La lata será el cilindro del motor. Debe quedar limpia y sin bordes cortantes.' },
+          { numero: 2, titulo: 'Estira el globo sobre la lata', descripcion: 'Corta el cuello del globo y estira la parte ancha sobre la abertura de la lata como un tambor.', icono: '🎈', tipoAccion: 'pegar', componentes: ['Globo', 'Lata'], detalle: 'Debe quedar TENSO pero no tanto que se rompa. Esta será la membrana del pistón.' },
+          { numero: 3, titulo: 'Haz un agujero en el centro del globo', descripcion: 'Con el alfiler, haz un pequeño agujero en el centro exacto del globo.', icono: '📍', tipoAccion: 'cortar', componentes: ['Alfiler', 'Globo'], detalle: 'El agujero debe ser lo suficientemente pequeño para que el palito entre ajustado.' },
+          { numero: 4, titulo: 'Inserta la biela (palito)', descripcion: 'Inserta el palito de brocheta en el agujero del globo. Fíjalo con una gota de silicón.', icono: '🥢', tipoAccion: 'insertar', componentes: ['Palito de brocheta', 'Globo'], detalle: 'El palito debe quedar perpendicular al globo. Este será el eje que transmite el movimiento.' },
+          { numero: 5, titulo: 'Conecta la biela al volante (CD)', descripcion: 'Pega el otro extremo del palito al CD con silicón, DESCENTRADO (no en el centro exacto).', icono: '💿', tipoAccion: 'pegar', componentes: ['CD', 'Palito', 'Silicón'], detalle: 'Al estar descentrado, el movimiento vertical del globo se convierte en rotación del CD.' },
+          { numero: 6, titulo: 'Monta todo en la base', descripcion: 'Pega la lata en la base de madera/cartón. Asegúrate de que el CD pueda girar libremente.', icono: '🪵', tipoAccion: 'pegar', componentes: ['Lata', 'Base', 'CD'], detalle: 'El CD no debe rozar con la base ni con la lata.' },
+          { numero: 7, titulo: 'Enciende la vela', descripcion: 'El docente enciende la vela y la coloca debajo de la lata (a 2-3 cm).', icono: '🕯️', tipoAccion: 'probar', componentes: ['Vela', 'Lata'], detalle: 'Espera 30-60 segundos hasta que el aire dentro se caliente.' },
+          { numero: 8, titulo: '¡Observa el motor funcionar!', descripcion: 'El aire caliente expande el globo, la biela empuja el CD y ¡el volante gira solo!', icono: '🔄', tipoAccion: 'probar', componentes: ['Volante', 'Motor completo'], detalle: 'Si no arranca, sopla suavemente el CD para darle el primer impulso.' }
         ],
         guiaMontaje: {
           titulo: 'Consejos para que funcione mejor',
@@ -395,7 +394,7 @@ export const robotica_bas_07 = {
     },
 
     // ═══════════════════════════════════════════════════════
-    // TRIMESTRE 2 - PROYECTO 3
+    // TRIMESTRE 2 - PROYECTO 3: Teléfono de vasos
     // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas07-t2-p3',
@@ -557,14 +556,14 @@ export const robotica_bas_07 = {
           ]
         },
         pasosArmado: [
-          { numero: 1, titulo: 'Haz un agujero en el fondo de cada vaso', descripcion: 'El docente hace un agujero pequeño (2-3 mm) en el centro del fondo de cada vaso con el alfiler.', icono: '🕳️', detalle: 'El agujero debe ser lo suficientemente pequeño para que el hilo pase ajustado.' },
-          { numero: 2, titulo: 'Pasa el hilo por el primer vaso', descripcion: 'Inserta un extremo del hilo por el agujero del primer vaso (de afuera hacia adentro).', icono: '🧵', detalle: 'Deja unos 5 cm de hilo dentro del vaso para hacer el nudo.' },
-          { numero: 3, titulo: 'Ata el clip dentro del vaso', descripcion: 'Ata un clip en el extremo del hilo (dentro del vaso). El clip evita que el hilo se salga.', icono: '📎', detalle: 'Haz un doble nudo para que el clip no se suelte al tensar el hilo.' },
-          { numero: 4, titulo: 'Repite con el segundo vaso', descripcion: 'Pasa el otro extremo del hilo por el segundo vaso y ata otro clip.', icono: '🔄', detalle: 'Ahora tienes un hilo con un vaso en cada extremo.' },
-          { numero: 5, titulo: 'Tensa el hilo', descripcion: 'Tú y tu compañero se separan y estiran el hilo hasta que quede TENSO como una cuerda de guitarra.', icono: '📏', detalle: 'El hilo DEBE estar tenso. Si está flojo, las vibraciones no viajan.' },
-          { numero: 6, titulo: 'Prueba a 2 metros', descripcion: 'Uno habla en su vaso (sin tocar el hilo), el otro escucha en su vaso. ¿Se escucha bien?', icono: '🗣️', detalle: 'Habla claro y cerca del vaso. No grites, solo habla normal.' },
-          { numero: 7, titulo: 'Prueba a diferentes distancias', descripcion: 'Sepárense 5m, 10m, 15m, 20m. ¿Hasta qué distancia funciona bien?', icono: '🎯', detalle: 'Anoten los resultados: ¿a qué distancia se escuchó mejor?' },
-          { numero: 8, titulo: 'Experimenta con diferentes hilos', descripcion: 'Prueba con hilo de nylon, algodón, seda. ¿Cuál transmite mejor el sonido?', icono: '🔬', detalle: 'El nylon suele funcionar mejor porque es menos elástico.' }
+          { numero: 1, titulo: 'Haz un agujero en el fondo de cada vaso', descripcion: 'El docente hace un agujero pequeño (2-3 mm) en el centro del fondo de cada vaso con el alfiler.', icono: '🕳️', tipoAccion: 'cortar', componentes: ['Vasos', 'Alfiler'], detalle: 'El agujero debe ser lo suficientemente pequeño para que el hilo pase ajustado.' },
+          { numero: 2, titulo: 'Pasa el hilo por el primer vaso', descripcion: 'Inserta un extremo del hilo por el agujero del primer vaso (de afuera hacia adentro).', icono: '🧵', tipoAccion: 'insertar', componentes: ['Hilo', 'Vaso'], detalle: 'Deja unos 5 cm de hilo dentro del vaso para hacer el nudo.' },
+          { numero: 3, titulo: 'Ata el clip dentro del vaso', descripcion: 'Ata un clip en el extremo del hilo (dentro del vaso). El clip evita que el hilo se salga.', icono: '📎', tipoAccion: 'conectar', componentes: ['Clip', 'Hilo'], detalle: 'Haz un doble nudo para que el clip no se suelte al tensar el hilo.' },
+          { numero: 4, titulo: 'Repite con el segundo vaso', descripcion: 'Pasa el otro extremo del hilo por el segundo vaso y ata otro clip.', icono: '🔄', tipoAccion: 'conectar', componentes: ['Segundo vaso', 'Segundo clip'], detalle: 'Ahora tienes un hilo con un vaso en cada extremo.' },
+          { numero: 5, titulo: 'Tensa el hilo', descripcion: 'Tú y tu compañero se separan y estiran el hilo hasta que quede TENSO como una cuerda de guitarra.', icono: '📏', tipoAccion: 'generico', componentes: ['Hilo tenso'], detalle: 'El hilo DEBE estar tenso. Si está flojo, las vibraciones no viajan.' },
+          { numero: 6, titulo: 'Prueba a 2 metros', descripcion: 'Uno habla en su vaso (sin tocar el hilo), el otro escucha en su vaso. ¿Se escucha bien?', icono: '🗣️', tipoAccion: 'probar', componentes: ['2 vasos', 'Hilo tenso'], detalle: 'Habla claro y cerca del vaso. No grites, solo habla normal.' },
+          { numero: 7, titulo: 'Prueba a diferentes distancias', descripcion: 'Sepárense 5m, 10m, 15m, 20m. ¿Hasta qué distancia funciona bien?', icono: '🎯', tipoAccion: 'probar', componentes: ['Regla', 'Compañero'], detalle: 'Anoten los resultados: ¿a qué distancia se escuchó mejor?' },
+          { numero: 8, titulo: 'Experimenta con diferentes hilos', descripcion: 'Prueba con hilo de nylon, algodón, seda. ¿Cuál transmite mejor el sonido?', icono: '🔬', tipoAccion: 'probar', componentes: ['Hilos de distintos materiales'], detalle: 'El nylon suele funcionar mejor porque es menos elástico.' }
         ],
         guiaMontaje: {
           titulo: 'Consejos para que funcione mejor',
@@ -581,7 +580,7 @@ export const robotica_bas_07 = {
     },
 
     // ═══════════════════════════════════════════════════════
-    // TRIMESTRE 2 - PROYECTO 4
+    // TRIMESTRE 2 - PROYECTO 4: Generador eólico mini
     // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas07-t2-p4',
@@ -748,14 +747,14 @@ export const robotica_bas_07 = {
           ]
         },
         pasosArmado: [
-          { numero: 1, titulo: 'Corta las aspas de la botella', descripcion: 'El docente corta la botella plástica en 3-4 aspas curvas usando el cúter.', icono: '✂️', detalle: 'Las aspas deben ser curvas (como una hélice) para captar mejor el viento.' },
-          { numero: 2, titulo: 'Lija los bordes filosos', descripcion: 'Lija los bordes de las aspas con lija para que no corten.', icono: '📐', detalle: 'Los bordes filosos pueden cortar los dedos. Lija bien todos los bordes.' },
-          { numero: 3, titulo: 'Inserta el palito en el eje del motor', descripcion: 'Inserta el palito de brocheta en el eje del motor DC (el agujero pequeño que gira).', icono: '🥢', detalle: 'El palito debe quedar firme. Si está flojo, agrega una gota de silicón.' },
-          { numero: 4, titulo: 'Pega las aspas al palito', descripcion: 'Pega las 3-4 aspas al palito con silicón, formando una hélice (como un ventilador).', icono: '🌀', detalle: 'Las aspas deben estar inclinadas 15-30° para "empujar" el viento. Todas en la misma dirección.' },
-          { numero: 5, titulo: 'Conecta el LED al motor', descripcion: 'Conecta el LED al motor: pata larga del LED al cable rojo del motor (+), pata corta al cable negro (-).', icono: '💡', detalle: 'El LED tiene polaridad. Si no enciende, invierte los cables.' },
-          { numero: 6, titulo: 'Pega el motor en la base', descripcion: 'Pega el motor en la base de cartón/madera con silicón o cinta adhesiva fuerte.', icono: '🪵', detalle: 'Asegúrate de que las aspas puedan girar libremente sin tocar la base.' },
-          { numero: 7, titulo: 'Prueba con el ventilador', descripcion: 'Pide al profe que use el ventilador para soplar tus aspas. ¿El LED se enciende?', icono: '💨', detalle: 'Si no enciende, verifica: 1) ¿Las aspas giran? 2) ¿El LED está bien conectado? 3) ¿El ventilador está cerca (20-30 cm)?' },
-          { numero: 8, titulo: 'Mide el voltaje generado', descripcion: 'El profe mide el voltaje con el multímetro. ¿Cuántos voltios genera tu generador?', icono: '📊', detalle: 'Un generador casero típico genera 0.5-3V. Un LED necesita ~2V para encender.' }
+          { numero: 1, titulo: 'Corta las aspas de la botella', descripcion: 'El docente corta la botella plástica en 3-4 aspas curvas usando el cúter.', icono: '✂️', tipoAccion: 'cortar', componentes: ['Botella plástica', 'Cúter'], detalle: 'Las aspas deben ser curvas (como una hélice) para captar mejor el viento.' },
+          { numero: 2, titulo: 'Lija los bordes filosos', descripcion: 'Lija los bordes de las aspas con lija para que no corten.', icono: '📐', tipoAccion: 'generico', componentes: ['Lija', 'Aspas'], detalle: 'Los bordes filosos pueden cortar los dedos. Lija bien todos los bordes.' },
+          { numero: 3, titulo: 'Inserta el palito en el eje del motor', descripcion: 'Inserta el palito de brocheta en el eje del motor DC (el agujero pequeño que gira).', icono: '🥢', tipoAccion: 'insertar', componentes: ['Palito', 'Eje del motor'], detalle: 'El palito debe quedar firme. Si está flojo, agrega una gota de silicón.' },
+          { numero: 4, titulo: 'Pega las aspas al palito', descripcion: 'Pega las 3-4 aspas al palito con silicón, formando una hélice (como un ventilador).', icono: '🌀', tipoAccion: 'pegar', componentes: ['Aspas', 'Palito', 'Silicón'], detalle: 'Las aspas deben estar inclinadas 15-30° para "empujar" el viento. Todas en la misma dirección.' },
+          { numero: 5, titulo: 'Conecta el LED al motor', descripcion: 'Conecta el LED al motor: pata larga del LED al cable rojo del motor (+), pata corta al cable negro (-).', icono: '💡', tipoAccion: 'conectar', componentes: ['LED', 'Motor DC', 'Cables'], detalle: 'El LED tiene polaridad. Si no enciende, invierte los cables.' },
+          { numero: 6, titulo: 'Pega el motor en la base', descripcion: 'Pega el motor en la base de cartón/madera con silicón o cinta adhesiva fuerte.', icono: '🪵', tipoAccion: 'pegar', componentes: ['Motor', 'Base', 'Silicón'], detalle: 'Asegúrate de que las aspas puedan girar libremente sin tocar la base.' },
+          { numero: 7, titulo: 'Prueba con el ventilador', descripcion: 'Pide al profe que use el ventilador para soplar tus aspas. ¿El LED se enciende?', icono: '💨', tipoAccion: 'probar', componentes: ['Ventilador', 'Generador'], detalle: 'Si no enciende, verifica: 1) ¿Las aspas giran? 2) ¿El LED está bien conectado? 3) ¿El ventilador está cerca (20-30 cm)?' },
+          { numero: 8, titulo: 'Mide el voltaje generado', descripcion: 'El profe mide el voltaje con el multímetro. ¿Cuántos voltios genera tu generador?', icono: '📊', tipoAccion: 'probar', componentes: ['Multímetro', 'Generador'], detalle: 'Un generador casero típico genera 0.5-3V. Un LED necesita ~2V para encender.' }
         ],
         guiaMontaje: {
           titulo: 'Consejos para generar más energía',
@@ -772,7 +771,7 @@ export const robotica_bas_07 = {
     },
 
     // ═══════════════════════════════════════════════════════
-    // TRIMESTRE 3 - PROYECTO 5
+    // TRIMESTRE 3 - PROYECTO 5: Semáforo con CI 555
     // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas07-t3-p5',
@@ -949,14 +948,14 @@ export const robotica_bas_07 = {
           ]
         },
         pasosArmado: [
-          { numero: 1, titulo: 'Identifica las 8 patas del CI 555', descripcion: 'El CI 555 tiene 8 patas. La muesca (hendidura) indica dónde está la pata 1.', icono: '🔍', detalle: 'Pata 1: GND, Pata 2: Trigger, Pata 3: Output, Pata 4: Reset, Pata 5: Control, Pata 6: Threshold, Pata 7: Discharge, Pata 8: VCC.' },
-          { numero: 2, titulo: 'Inserta el CI 555 en la protoboard', descripcion: 'Coloca el CI 555 cruzando el centro de la protoboard (las patas 1-4 a un lado, 5-8 al otro).', icono: '🔌', detalle: 'Asegúrate de que la muesca quede hacia arriba. No dobles las patas.' },
-          { numero: 3, titulo: 'Conecta la alimentación', descripcion: 'Conecta la pata 8 (VCC) al positivo (+) de la pila 9V. Conecta la pata 1 (GND) al negativo (-).', icono: '🔋', detalle: 'Usa cables rojo para positivo y negro para negativo.' },
-          { numero: 4, titulo: 'Conecta el circuito de temporización', descripcion: 'Conecta R1 (10kΩ) entre patas 7 y 8. Conecta R2 (10kΩ) entre patas 6 y 7. Conecta C1 (100μF) entre pata 6 y tierra.', icono: '⏱️', detalle: 'Los capacitores tienen polaridad: la banda negativa va al lado negativo.' },
-          { numero: 5, titulo: 'Conecta el LED rojo', descripcion: 'Conecta el LED rojo a la pata 3 (Output) con resistencia de 220Ω en serie.', icono: '🔴', detalle: 'La pata larga del LED es el positivo. La resistencia protege el LED.' },
-          { numero: 6, titulo: 'Conecta LEDs amarillo y verde', descripcion: 'Conecta los otros 2 LEDs con transistores para la secuencia automática.', icono: '🟡', detalle: 'Usa el diagrama del profe para conectar los transistores correctamente.' },
-          { numero: 7, titulo: 'Prueba el semáforo', descripcion: 'Conecta la pila. ¿Los LEDs cambian de color automáticamente? Mide los tiempos con cronómetro.', icono: '🚦', detalle: 'Secuencia esperada: Rojo (10s) → Amarillo (2s) → Verde (10s) → Amarillo (3s) → Rojo.' },
-          { numero: 8, titulo: 'Monta la carcasa', descripcion: 'Coloca el circuito en la caja de cartón pintada de negro. Los LEDs deben verse por los agujeros.', icono: '📦', detalle: 'Haz 3 agujeros en la caja para que salgan los LEDs (rojo arriba, amarillo medio, verde abajo).' }
+          { numero: 1, titulo: 'Identifica las 8 patas del CI 555', descripcion: 'El CI 555 tiene 8 patas. La muesca (hendidura) indica dónde está la pata 1.', icono: '🔍', tipoAccion: 'generico', componentes: ['CI 555'], detalle: 'Pata 1: GND, Pata 2: Trigger, Pata 3: Output, Pata 4: Reset, Pata 5: Control, Pata 6: Threshold, Pata 7: Discharge, Pata 8: VCC.' },
+          { numero: 2, titulo: 'Inserta el CI 555 en la protoboard', descripcion: 'Coloca el CI 555 cruzando el centro de la protoboard (las patas 1-4 a un lado, 5-8 al otro).', icono: '🔌', tipoAccion: 'insertar', componentes: ['CI 555', 'Protoboard'], detalle: 'Asegúrate de que la muesca quede hacia arriba. No dobles las patas.' },
+          { numero: 3, titulo: 'Conecta la alimentación', descripcion: 'Conecta la pata 8 (VCC) al positivo (+) de la pila 9V. Conecta la pata 1 (GND) al negativo (-).', icono: '🔋', tipoAccion: 'conectar', componentes: ['Pata 8', 'Pata 1', 'Pila 9V'], detalle: 'Usa cables rojo para positivo y negro para negativo.' },
+          { numero: 4, titulo: 'Conecta el circuito de temporización', descripcion: 'Conecta R1 (10kΩ) entre patas 7 y 8. Conecta R2 (10kΩ) entre patas 6 y 7. Conecta C1 (100μF) entre pata 6 y tierra.', icono: '⏱️', tipoAccion: 'conectar', componentes: ['R1', 'R2', 'C1', 'Patas 6, 7, 8'], detalle: 'Los capacitores tienen polaridad: la banda negativa va al lado negativo.' },
+          { numero: 5, titulo: 'Conecta el LED rojo', descripcion: 'Conecta el LED rojo a la pata 3 (Output) con resistencia de 220Ω en serie.', icono: '🔴', tipoAccion: 'conectar', componentes: ['LED rojo', 'Resistencia 220Ω', 'Pata 3'], detalle: 'La pata larga del LED es el positivo. La resistencia protege el LED.' },
+          { numero: 6, titulo: 'Conecta LEDs amarillo y verde', descripcion: 'Conecta los otros 2 LEDs con transistores para la secuencia automática.', icono: '🟡', tipoAccion: 'conectar', componentes: ['LED amarillo', 'LED verde', 'Transistores'], detalle: 'Usa el diagrama del profe para conectar los transistores correctamente.' },
+          { numero: 7, titulo: 'Prueba el semáforo', descripcion: 'Conecta la pila. ¿Los LEDs cambian de color automáticamente? Mide los tiempos con cronómetro.', icono: '🚦', tipoAccion: 'probar', componentes: ['Pila', 'Cronómetro'], detalle: 'Secuencia esperada: Rojo (10s) → Amarillo (2s) → Verde (10s) → Amarillo (3s) → Rojo.' },
+          { numero: 8, titulo: 'Monta la carcasa', descripcion: 'Coloca el circuito en la caja de cartón pintada de negro. Los LEDs deben verse por los agujeros.', icono: '📦', tipoAccion: 'pegar', componentes: ['Caja de cartón', 'Circuito'], detalle: 'Haz 3 agujeros en la caja para que salgan los LEDs (rojo arriba, amarillo medio, verde abajo).' }
         ],
         guiaMontaje: {
           titulo: 'Consejos para que funcione bien',
@@ -973,7 +972,7 @@ export const robotica_bas_07 = {
     },
 
     // ═══════════════════════════════════════════════════════
-    // TRIMESTRE 3 - PROYECTO 6
+    // TRIMESTRE 3 - PROYECTO 6: Robot seguidor de luz
     // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas07-t3-p6',
@@ -1145,14 +1144,14 @@ export const robotica_bas_07 = {
           ]
         },
         pasosArmado: [
-          { numero: 1, titulo: 'Arma el chasis del robot', descripcion: 'Pega los 2 motores DC en los lados de la base de cartón (uno a la izquierda, otro a la derecha).', icono: '🛠️', detalle: 'Los motores deben estar alineados y mirando hacia adelante. Usa silicón para pegarlos firmemente.' },
-          { numero: 2, titulo: 'Instala las ruedas', descripcion: 'Conecta una rueda (tapa de botella) a cada motor. Agrega la rueda loca (canica) en la parte frontal.', icono: '🎡', detalle: 'Las ruedas deben girar libremente. Si están muy apretadas, el robot no se moverá.' },
-          { numero: 3, titulo: 'Conecta los 2 LDR en la parte frontal', descripcion: 'Pega los 2 LDR en la parte frontal del robot, separados 5-10 cm entre sí.', icono: '👁️', detalle: 'Los LDR deben mirar hacia adelante. Sepáralos bien para que detecten la dirección de la luz.' },
-          { numero: 4, titulo: 'Conecta cada LDR a un transistor', descripcion: 'Conecta cada LDR con su resistencia de 10kΩ a la base de un transistor.', icono: '🔌', detalle: 'LDR izquierdo → transistor izquierdo. LDR derecho → transistor derecho.' },
-          { numero: 5, titulo: 'Conecta cada transistor a un motor', descripcion: 'Conecta el colector de cada transistor a su motor con resistencia de 220Ω en serie.', icono: '⚡', detalle: 'Transistor izquierdo → motor izquierdo. Transistor derecho → motor derecho.' },
-          { numero: 6, titulo: 'Conecta todo a la pila de 9V', descripcion: 'Conecta el positivo (+) de la pila al circuito y el negativo (-) a tierra.', icono: '🔋', detalle: 'Verifica la polaridad. Si conectas al revés, los motores girarán al revés.' },
-          { numero: 7, titulo: 'Prueba el robot en la oscuridad', descripcion: 'Apaga la luz del aula. Usa la linterna: ¿el robot se mueve hacia la luz?', icono: '🔦', detalle: 'Si no se mueve, verifica: 1) ¿La pila tiene carga? 2) ¿Los LDR están bien conectados? 3) ¿Los motores giran?' },
-          { numero: 8, titulo: 'Ajusta la posición de los LDR', descripcion: 'Si el robot no sigue bien la luz, ajusta la posición o separación de los LDR.', icono: '🎯', detalle: 'Más separados = detecta mejor la dirección. Menos separados = responde más rápido.' }
+          { numero: 1, titulo: 'Arma el chasis del robot', descripcion: 'Pega los 2 motores DC en los lados de la base de cartón (uno a la izquierda, otro a la derecha).', icono: '🛠️', tipoAccion: 'pegar', componentes: ['Motores DC', 'Base de cartón', 'Silicón'], detalle: 'Los motores deben estar alineados y mirando hacia adelante. Usa silicón para pegarlos firmemente.' },
+          { numero: 2, titulo: 'Instala las ruedas', descripcion: 'Conecta una rueda (tapa de botella) a cada motor. Agrega la rueda loca (canica) en la parte frontal.', icono: '🎡', tipoAccion: 'pegar', componentes: ['Ruedas', 'Motores', 'Rueda loca'], detalle: 'Las ruedas deben girar libremente. Si están muy apretadas, el robot no se moverá.' },
+          { numero: 3, titulo: 'Conecta los 2 LDR en la parte frontal', descripcion: 'Pega los 2 LDR en la parte frontal del robot, separados 5-10 cm entre sí.', icono: '👁️', tipoAccion: 'pegar', componentes: ['2 LDR', 'Parte frontal'], detalle: 'Los LDR deben mirar hacia adelante. Sepáralos bien para que detecten la dirección de la luz.' },
+          { numero: 4, titulo: 'Conecta cada LDR a un transistor', descripcion: 'Conecta cada LDR con su resistencia de 10kΩ a la base de un transistor.', icono: '🔌', tipoAccion: 'conectar', componentes: ['LDR', 'Resistencia 10kΩ', 'Base transistor'], detalle: 'LDR izquierdo → transistor izquierdo. LDR derecho → transistor derecho.' },
+          { numero: 5, titulo: 'Conecta cada transistor a un motor', descripcion: 'Conecta el colector de cada transistor a su motor con resistencia de 220Ω en serie.', icono: '⚡', tipoAccion: 'conectar', componentes: ['Colector', 'Motor', 'Resistencia 220Ω'], detalle: 'Transistor izquierdo → motor izquierdo. Transistor derecho → motor derecho.' },
+          { numero: 6, titulo: 'Conecta todo a la pila de 9V', descripcion: 'Conecta el positivo (+) de la pila al circuito y el negativo (-) a tierra.', icono: '🔋', tipoAccion: 'conectar', componentes: ['Pila 9V', 'Circuito', 'Tierra'], detalle: 'Verifica la polaridad. Si conectas al revés, los motores girarán al revés.' },
+          { numero: 7, titulo: 'Prueba el robot en la oscuridad', descripcion: 'Apaga la luz del aula. Usa la linterna: ¿el robot se mueve hacia la luz?', icono: '🔦', tipoAccion: 'probar', componentes: ['Linterna', 'Robot', 'Aula oscura'], detalle: 'Si no se mueve, verifica: 1) ¿La pila tiene carga? 2) ¿Los LDR están bien conectados? 3) ¿Los motores giran?' },
+          { numero: 8, titulo: 'Ajusta la posición de los LDR', descripcion: 'Si el robot no sigue bien la luz, ajusta la posición o separación de los LDR.', icono: '🎯', tipoAccion: 'probar', componentes: ['LDR', 'Posición'], detalle: 'Más separados = detecta mejor la dirección. Menos separados = responde más rápido.' }
         ],
         guiaMontaje: {
           titulo: 'Consejos para que el robot siga bien la luz',
