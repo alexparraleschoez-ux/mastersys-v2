@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinemática Inversa — Brazo 2 DOF</title>
+<style>
+  :root{
+    --fondo:#0b1120; --panel:#151f38; --panel2:#1d2a4a; --borde:#2f3f66;
+    --texto:#e8eeff; --texto2:#9fb0d8;
+    --violeta:#8b5cf6; --cian:#22d3ee; --ambar:#fbbf24; --verde:#34d399;
+    --rojo:#f43f5e; --azul:#3b82f6; --magenta:#e879f9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:
+      radial-gradient(1200px 600px at 15% -10%, #1e2a52 0%, transparent 60%),
+      radial-gradient(900px 500px at 90% 110%, #2a1b4d 0%, transparent 55%),
+      var(--fondo);
+    min-height:100vh;color:var(--texto);display:flex;flex-direction:column}
+  ::-webkit-scrollbar{width:12px;height:12px}
+  ::-webkit-scrollbar-track{background:#0e1730;border-radius:8px}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--violeta),var(--cian));border-radius:8px;border:2px solid #0e1730}
+  ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--magenta),var(--cian))}
+  header{position:sticky;top:0;z-index:50;background:rgba(11,17,32,.92);backdrop-filter:blur(10px);
+    padding:.9rem 1.4rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+    border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--violeta),var(--cian),var(--ambar)) 1}
+  header h1{font-size:1.25rem;background:linear-gradient(90deg,var(--cian),var(--violeta),var(--magenta));
+    -webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+  .hdr-btns{display:flex;gap:.5rem}
+  .btn-top{border:none;padding:.55rem 1rem;border-radius:9px;cursor:pointer;font-weight:700;font-size:.9rem;color:#08101f}
+  .btn-audio{background:linear-gradient(135deg,var(--verde),var(--cian))}
+  .btn-audio.off{background:linear-gradient(135deg,#64748b,#475569);color:#cbd5e1}
+  .btn-cerrar{background:linear-gradient(135deg,var(--rojo),#be123c);color:#fff}
+  main{flex:1;padding:1.4rem;max-width:1400px;margin:0 auto;width:100%}
+  .grid{display:grid;grid-template-columns:1fr 380px;gap:1.2rem}
+  @media(max-width:1000px){.grid{grid-template-columns:1fr}}
+  .card{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--borde);
+    border-radius:16px;padding:1.2rem;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .card h3{font-size:1.05rem;margin-bottom:.9rem;display:flex;align-items:center;gap:.5rem;color:var(--cian)}
+  canvas{width:100%;height:440px;display:block;background:#080e1c;border-radius:12px;border:1px solid var(--borde);cursor:crosshair}
+  .controles{display:flex;flex-direction:column;gap:.65rem;max-height:none}
+  .ctrl{background:#0f1830;border:1px solid var(--borde);border-radius:10px;padding:.6rem .75rem}
+  .ctrl label{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;color:var(--texto2);margin-bottom:.35rem}
+  .ctrl label b{color:var(--ambar);font-family:ui-monospace,monospace}
+  .ctrl input[type=range]{width:100%;accent-color:var(--violeta);height:6px}
+  .fila{display:flex;gap:.5rem}
+  .fila>*{flex:1}
+  select,input[type=number]{width:100%;background:#0b1226;color:var(--texto);border:1px solid var(--borde);
+    border-radius:8px;padding:.45rem;font-size:.85rem;font-family:inherit}
+  .toggle{display:flex;align-items:center;justify-content:space-between;font-size:.82rem;font-weight:700;color:var(--texto2)}
+  .switch{position:relative;width:44px;height:24px;flex:0 0 44px}
+  .switch input{opacity:0;width:0;height:0}
+  .slider-sw{position:absolute;inset:0;background:#334166;border-radius:24px;cursor:pointer;transition:.25s}
+  .slider-sw:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#cbd5e1;border-radius:50%;transition:.25s}
+  .switch input:checked + .slider-sw{background:linear-gradient(90deg,var(--violeta),var(--cian))}
+  .switch input:checked + .slider-sw:before{transform:translateX(20px);background:#fff}
+  .btn{border:none;border-radius:10px;padding:.7rem;font-weight:800;font-size:.9rem;cursor:pointer;color:#08101f;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-a{background:linear-gradient(135deg,var(--violeta),var(--magenta));color:#fff}
+  .btn-b{background:linear-gradient(135deg,var(--cian),var(--azul));color:#04121f}
+  .btn-c{background:linear-gradient(135deg,var(--ambar),#f97316)}
+  .btn-d{background:linear-gradient(135deg,var(--verde),#10b981)}
+  .btn-e{background:linear-gradient(135deg,#64748b,#475569);color:#e2e8f0}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.8rem}
+  .stat{background:#0b1226;border:1px solid var(--borde);border-radius:9px;padding:.5rem .6rem}
+  .stat span{display:block;font-size:.7rem;color:var(--texto2);text-transform:uppercase;letter-spacing:.5px}
+  .stat b{font-family:ui-monospace,monospace;font-size:1rem;color:var(--verde)}
+  .stat.err b{color:var(--rojo)}
+  .aviso{margin-top:.8rem;padding:.7rem .8rem;border-radius:9px;font-size:.82rem;line-height:1.5;
+    background:rgba(52,211,153,.1);border-left:3px solid var(--verde);color:#bbf7d0}
+  .aviso.mal{background:rgba(244,63,94,.12);border-left-color:var(--rojo);color:#fecdd3}
+  .modal-overlay{position:fixed;inset:0;background:rgba(6,10,20,.9);backdrop-filter:blur(7px);
+    display:none;align-items:center;justify-content:center;z-index:9999;padding:1rem}
+  .modal-overlay.on{display:flex}
+  .modal{background:linear-gradient(160deg,var(--panel),var(--panel2));border:2px solid var(--violeta);
+    border-radius:16px;padding:1.8rem;max-width:430px;width:100%;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.6)}
+  .modal .ico{font-size:3.2rem;margin-bottom:.6rem}
+  .modal h4{font-size:1.15rem;margin-bottom:.6rem}
+  .modal p{color:var(--texto2);font-size:.9rem;line-height:1.55;margin-bottom:1.2rem}
+  .modal button{background:linear-gradient(135deg,var(--violeta),var(--cian));color:#08101f;border:none;
+    padding:.7rem 1.6rem;border-radius:10px;font-weight:800;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <h1>🦾 Cinemática Inversa — Brazo de 2 Grados de Libertad</h1>
+  <div class="hdr-btns">
+    <button class="btn-top btn-audio" id="btnAudio" onclick="toggleAudio()">🔊 Sonido ON</button>
+    <button class="btn-top btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+  </div>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>📐 Espacio de trabajo — haz clic para fijar el objetivo</h3>
+      <canvas id="cv"></canvas>
+      <div class="stats">
+        <div class="stat"><span>Objetivo X</span><b id="sX">15.0 cm</b></div>
+        <div class="stat"><span>Objetivo Y</span><b id="sY">8.0 cm</b></div>
+        <div class="stat"><span>Ángulo q1</span><b id="sQ1">—</b></div>
+        <div class="stat"><span>Ángulo q2</span><b id="sQ2">—</b></div>
+        <div class="stat"><span>Punta real X</span><b id="sRx">—</b></div>
+        <div class="stat"><span>Punta real Y</span><b id="sRy">—</b></div>
+        <div class="stat" id="stErr"><span>Error</span><b id="sErr">—</b></div>
+        <div class="stat"><span>Alcance</span><b id="sAlc">2–22 cm</b></div>
+      </div>
+      <div class="aviso" id="aviso">Punto alcanzable. El brazo calculó los ángulos con la ley de cosenos.</div>
+    </div>
+
+    <div class="card">
+      <h3>🎛️ Panel de control</h3>
+      <div class="controles">
+        <div class="ctrl"><label>Eslabón L1 <b id="vL1">12.0 cm</b></label><input type="range" id="L1" min="6" max="18" step="0.5" value="12"></div>
+        <div class="ctrl"><label>Eslabón L2 <b id="vL2">10.0 cm</b></label><input type="range" id="L2" min="4" max="16" step="0.5" value="10"></div>
+        <div class="ctrl"><label>Objetivo X <b id="vX">15.0 cm</b></label><input type="range" id="tx" min="-24" max="24" step="0.2" value="15"></div>
+        <div class="ctrl"><label>Objetivo Y <b id="vY">8.0 cm</b></label><input type="range" id="ty" min="-24" max="24" step="0.2" value="8"></div>
+        <div class="ctrl"><label>Velocidad de interpolación <b id="vVel">40 pasos</b></label><input type="range" id="vel" min="5" max="120" step="5" value="40"></div>
+        <div class="ctrl"><label>Grosor del brazo <b id="vGr">14 px</b></label><input type="range" id="gr" min="4" max="26" step="1" value="14"></div>
+        <div class="ctrl"><label>Escala de vista <b id="vEsc">14 px/cm</b></label><input type="range" id="esc" min="7" max="22" step="1" value="14"></div>
+        <div class="ctrl"><label>Solución del codo</label>
+          <select id="rama"><option value="1">Codo arriba (+q2)</option><option value="-1">Codo abajo (−q2)</option></select>
+        </div>
+        <div class="ctrl"><label>Tema de color</label>
+          <select id="tema">
+            <option value="violeta">Violeta / Cian</option>
+            <option value="ambar">Ámbar / Rojo</option>
+            <option value="verde">Verde / Azul</option>
+            <option value="magenta">Magenta / Violeta</option>
+          </select>
+        </div>
+        <div class="ctrl toggle">Mostrar anillo de alcance
+          <label class="switch"><input type="checkbox" id="showAnillo" checked><span class="slider-sw"></span></label>
+        </div>
+        <div class="ctrl toggle">Mostrar grilla y ejes
+          <label class="switch"><input type="checkbox" id="showGrid" checked><span class="slider-sw"></span></label>
+        </div>
+        <div class="ctrl toggle">Rastro de la punta
+          <label class="switch"><input type="checkbox" id="showTrail" checked><span class="slider-sw"></span></label>
+        </div>
+        <div class="ctrl toggle">Brazo fantasma (objetivo)
+          <label class="switch"><input type="checkbox" id="showGhost"><span class="slider-sw"></span></label>
+        </div>
+        <div class="fila">
+          <button class="btn btn-a" onclick="demoCuadrado()">◻ Cuadrado</button>
+          <button class="btn btn-b" onclick="demoCirculo()">◯ Círculo</button>
+        </div>
+        <div class="fila">
+          <button class="btn btn-c" onclick="aleatorio()">🎲 Aleatorio</button>
+          <button class="btn btn-e" onclick="resetear()">↺ Reset</button>
+        </div>
+        <button class="btn btn-d" onclick="exportar()">⬇ Exportar PNG</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="modal-overlay" id="mo">
+  <div class="modal">
+    <div class="ico" id="mIco">🦾</div>
+    <h4 id="mTit"></h4>
+    <p id="mMsg"></p>
+    <button onclick="cerrarModal()">Entendido</button>
+  </div>
+</div>
+
+<script>
+/* ---------- Audio ---------- */
+let audioOn = true, ac = null;
+function ctxAudio(){ if(!ac) ac = new (window.AudioContext||window.webkitAudioContext)(); return ac; }
+function beep(f, d, tipo){
+  if(!audioOn) return;
+  try{
+    const c = ctxAudio();
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = tipo||'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(.12, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, c.currentTime + d);
+    o.connect(g); g.connect(c.destination);
+    o.start(); o.stop(c.currentTime + d);
+  }catch(e){}
+}
+function toggleAudio(){
+  audioOn = !audioOn;
+  const b = document.getElementById('btnAudio');
+  b.textContent = audioOn ? '🔊 Sonido ON' : '🔇 Sonido OFF';
+  b.classList.toggle('off', !audioOn);
+  if(audioOn) beep(700,.12);
+}
+document.addEventListener('click', ()=>{ if(ac && ac.state==='suspended') ac.resume(); }, {once:true});
+
+/* ---------- Modal ---------- */
+function modal(ico,tit,msg){
+  document.getElementById('mIco').textContent=ico;
+  document.getElementById('mTit').textContent=tit;
+  document.getElementById('mMsg').textContent=msg;
+  document.getElementById('mo').classList.add('on');
+}
+function cerrarModal(){ document.getElementById('mo').classList.remove('on'); }
+document.getElementById('mo').addEventListener('click',e=>{ if(e.target.id==='mo') cerrarModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') cerrarModal(); });
+
+/* ---------- Estado ---------- */
+const cv = document.getElementById('cv'), cx = cv.getContext('2d');
+const P = {
+  L1:12, L2:10, tx:15, ty:8, vel:40, gr:14, esc:14,
+  rama:1, tema:'violeta',
+  anillo:true, grid:true, trail:true, ghost:false
+};
+const TEMAS = {
+  violeta:{a:'#8b5cf6', b:'#22d3ee', c:'#e879f9'},
+  ambar:{a:'#fbbf24', b:'#f43f5e', c:'#fb923c'},
+  verde:{a:'#34d399', b:'#3b82f6', c:'#a3e635'},
+  magenta:{a:'#e879f9', b:'#8b5cf6', c:'#f472b6'}
+};
+let q1=0, q2=0, q1a=0, q2a=0, alcanzable=true;
+let anim=null, ruta=[], idxRuta=0, tRuta=0;
+let rastro=[];
+
+function escala(){ return P.esc; }
+function origen(){ return { x: cv.width/2, y: cv.height*0.72 }; }
+
+function cinInv(x,y){
+  const r2 = x*x + y*y, r = Math.sqrt(r2);
+  const rMax = P.L1+P.L2, rMin = Math.abs(P.L1-P.L2);
+  if(r > rMax || r < rMin) return null;
+  let c2 = (r2 - P.L1*P.L1 - P.L2*P.L2)/(2*P.L1*P.L2);
+  if(c2 < -1 || c2 > 1) return null;
+  const a2 = Math.acos(c2) * P.rama;
+  const a1 = Math.atan2(y,x) - Math.atan2(P.L2*Math.sin(a2), P.L1 + P.L2*Math.cos(a2));
+  return { q1: a1*180/Math.PI, q2: a2*180/Math.PI };
+}
+function cinDir(a1,a2){
+  const r1 = a1*Math.PI/180, r2 = a2*Math.PI/180;
+  const x1 = P.L1*Math.cos(r1), y1 = P.L1*Math.sin(r1);
+  return { x1, y1, x2: x1 + P.L2*Math.cos(r1+r2), y2: y1 + P.L2*Math.sin(r1+r2) };
+}
+
+function resolver(instantaneo){
+  const sol = cinInv(P.tx, P.ty);
+  alcanzable = !!sol;
+  const av = document.getElementById('aviso');
+  const stErr = document.getElementById('stErr');
+  if(!sol){
+    av.className = 'aviso mal';
+    const r = Math.hypot(P.tx,P.ty);
+    av.textContent = r > P.L1+P.L2
+      ? 'Punto INALCANZABLE: está más lejos que L1+L2. Acerque el objetivo.'
+      : 'Punto INALCANZABLE: está dentro del hueco central |L1−L2|. Aleje el objetivo.';
+    stErr.classList.add('err');
+    beep(180,.18,'square');
+    dibujar(); actualizarStats(null);
+    return;
+  }
+  av.className = 'aviso';
+  av.textContent = 'Punto alcanzable. Ley de cosenos aplicada: cos(q2) = (X²+Y²−L1²−L2²) / (2·L1·L2).';
+  stErr.classList.remove('err');
+  q1 = sol.q1; q2 = sol.q2;
+  if(instantaneo){ q1a=q1; q2a=q2; dibujar(); actualizarStats(sol); return; }
+  interpolar();
+}
+
+function interpolar(){
+  if(anim) cancelAnimationFrame(anim);
+  const i1 = q1a, i2 = q2a, pasos = P.vel;
+  let k = 0;
+  function paso(){
+    k++;
+    const t = Math.min(k/pasos, 1);
+    const e = t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
+    q1a = i1 + (q1-i1)*e;
+    q2a = i2 + (q2-i2)*e;
+    const d = cinDir(q1a,q2a);
+    if(P.trail){ rastro.push({x:d.x2,y:d.y2}); if(rastro.length>500) rastro.shift(); }
+    dibujar(); actualizarStats({q1,q2});
+    if(t<1) anim = requestAnimationFrame(paso);
+    else { anim=null; beep(880,.08); }
+  }
+  anim = requestAnimationFrame(paso);
+}
+
+function actualizarStats(sol){
+  document.getElementById('sX').textContent = P.tx.toFixed(1)+' cm';
+  document.getElementById('sY').textContent = P.ty.toFixed(1)+' cm';
+  document.getElementById('sAlc').textContent = Math.abs(P.L1-P.L2).toFixed(0)+'–'+(P.L1+P.L2).toFixed(0)+' cm';
+  const d = cinDir(q1a,q2a);
+  document.getElementById('sRx').textContent = d.x2.toFixed(1)+' cm';
+  document.getElementById('sRy').textContent = d.y2.toFixed(1)+' cm';
+  if(sol){
+    document.getElementById('sQ1').textContent = sol.q1.toFixed(1)+'°';
+    document.getElementById('sQ2').textContent = sol.q2.toFixed(1)+'°';
+    const err = Math.hypot(d.x2-P.tx, d.y2-P.ty);
+    document.getElementById('sErr').textContent = err.toFixed(2)+' cm';
+  }else{
+    document.getElementById('sQ1').textContent = 'sin solución';
+    document.getElementById('sQ2').textContent = 'sin solución';
+    document.getElementById('sErr').textContent = 'inalcanzable';
+  }
+}
+
+function dibujar(){
+  const T = TEMAS[P.tema], o = origen(), s = escala();
+  cx.clearRect(0,0,cv.width,cv.height);
+  cx.fillStyle = '#080e1c'; cx.fillRect(0,0,cv.width,cv.height);
+
+  if(P.grid){
+    cx.strokeStyle = 'rgba(47,63,102,.55)'; cx.lineWidth = 1;
+    for(let g=-30; g<=30; g++){
+      const X = o.x + g*s, Y = o.y - g*s;
+      if(X>=0 && X<=cv.width){ cx.beginPath(); cx.moveTo(X,0); cx.lineTo(X,cv.height); cx.stroke(); }
+      if(Y>=0 && Y<=cv.height){ cx.beginPath(); cx.moveTo(0,Y); cx.lineTo(cv.width,Y); cx.stroke(); }
+    }
+    cx.strokeStyle = 'rgba(159,176,216,.5)'; cx.lineWidth = 1.5;
+    cx.beginPath(); cx.moveTo(0,o.y); cx.lineTo(cv.width,o.y); cx.stroke();
+    cx.beginPath(); cx.moveTo(o.x,0); cx.lineTo(o.x,cv.height); cx.stroke();
+    cx.fillStyle = '#9fb0d8'; cx.font = '11px ui-monospace, monospace';
+    for(let g=-25; g<=25; g+=5){
+      if(g===0) continue;
+      cx.fillText(g+'', o.x+g*s+2, o.y+13);
+      cx.fillText(g+'', o.x+4, o.y-g*s-3);
+    }
+  }
+
+  if(P.anillo){
+    cx.strokeStyle = 'rgba(52,211,153,.35)'; cx.lineWidth = 2; cx.setLineDash([6,5]);
+    cx.beginPath(); cx.arc(o.x,o.y,(P.L1+P.L2)*s,0,Math.PI*2); cx.stroke();
+    const rMin = Math.abs(P.L1-P.L2);
+    if(rMin>0.2){ cx.strokeStyle='rgba(244,63,94,.35)'; cx.beginPath(); cx.arc(o.x,o.y,rMin*s,0,Math.PI*2); cx.stroke(); }
+    cx.setLineDash([]);
+  }
+
+  if(P.trail && rastro.length>1){
+    cx.lineWidth = 2.5; cx.lineCap='round';
+    for(let i=1;i<rastro.length;i++){
+      const a = i/rastro.length;
+      cx.strokeStyle = 'rgba(232,121,249,'+(a*0.75)+')';
+      cx.beginPath();
+      cx.moveTo(o.x+rastro[i-1].x*s, o.y-rastro[i-1].y*s);
+      cx.lineTo(o.x+rastro[i].x*s, o.y-rastro[i].y*s);
+      cx.stroke();
+    }
+  }
+
+  const d = cinDir(q1a,q2a);
+  const p1 = { x:o.x+d.x1*s, y:o.y-d.y1*s };
+  const p2 = { x:o.x+d.x2*s, y:o.y-d.y2*s };
+
+  if(P.ghost && alcanzable){
+    const dg = cinDir(q1,q2);
+    cx.globalAlpha = .28; cx.strokeStyle = T.c; cx.lineWidth = P.gr; cx.lineCap='round';
+    cx.beginPath(); cx.moveTo(o.x,o.y); cx.lineTo(o.x+dg.x1*s, o.y-dg.y1*s);
+    cx.lineTo(o.x+dg.x2*s, o.y-dg.y2*s); cx.stroke();
+    cx.globalAlpha = 1;
+  }
+
+  cx.lineCap='round';
+  cx.strokeStyle = T.a; cx.lineWidth = P.gr;
+  cx.beginPath(); cx.moveTo(o.x,o.y); cx.lineTo(p1.x,p1.y); cx.stroke();
+  cx.strokeStyle = T.b; cx.lineWidth = Math.max(3,P.gr-4);
+  cx.beginPath(); cx.moveTo(p1.x,p1.y); cx.lineTo(p2.x,p2.y); cx.stroke();
+
+  // base
+  cx.fillStyle = '#2f3f66'; cx.fillRect(o.x-30, o.y, 60, 14);
+  // articulaciones
+  [[o.x,o.y],[p1.x,p1.y]].forEach(p=>{
+    cx.fillStyle='#fbbf24'; cx.beginPath(); cx.arc(p[0],p[1],7,0,Math.PI*2); cx.fill();
+    cx.strokeStyle='#0b1120'; cx.lineWidth=2; cx.stroke();
+  });
+  // punta
+  cx.fillStyle = alcanzable ? '#34d399' : '#f43f5e';
+  cx.beginPath(); cx.arc(p2.x,p2.y,6,0,Math.PI*2); cx.fill();
+
+  // objetivo
+  const ox = o.x+P.tx*s, oy = o.y-P.ty*s;
+  cx.strokeStyle = alcanzable ? T.c : '#f43f5e'; cx.lineWidth=2;
+  cx.beginPath(); cx.arc(ox,oy,11,0,Math.PI*2); cx.stroke();
+  cx.beginPath(); cx.moveTo(ox-16,oy); cx.lineTo(ox+16,oy);
+  cx.moveTo(ox,oy-16); cx.lineTo(ox,oy+16); cx.stroke();
+  cx.fillStyle = alcanzable ? T.c : '#f43f5e';
+  cx.font='bold 11px ui-monospace, monospace';
+  cx.fillText('('+P.tx.toFixed(1)+', '+P.ty.toFixed(1)+')', ox+16, oy-14);
+}
+
+function resize(){
+  const r = cv.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio||1, 2);
+  cv.width = Math.round(r.width*dpr); cv.height = Math.round(440*dpr);
+  cx.setTransform(dpr,0,0,dpr,0,0);
+  cv.width = Math.round(r.width); cv.height = 440;
+  dibujar(); actualizarStats(alcanzable?{q1,q2}:null);
+}
+window.addEventListener('resize', resize);
+
+/* ---------- Controles ---------- */
+function bind(id, key, fmt, instant){
+  const el = document.getElementById(id);
+  el.addEventListener('input', ()=>{
+    P[key] = parseFloat(el.value);
+    document.getElementById('v'+id.charAt(0).toUpperCase()+id.slice(1)).textContent = fmt(P[key]);
+    if(key==='L1'||key==='L2'||key==='tx'||key==='ty'){ resolver(false); }
+    else { dibujar(); actualizarStats(alcanzable?{q1,q2}:null); }
+  });
+}
+bind('L1','L1',v=>v.toFixed(1)+' cm');
+bind('L2','L2',v=>v.toFixed(1)+' cm');
+bind('tx','tx',v=>v.toFixed(1)+' cm');
+bind('ty','ty',v=>v.toFixed(1)+' cm');
+bind('vel','vel',v=>v+' pasos');
+bind('gr','gr',v=>v+' px');
+bind('esc','esc',v=>v+' px/cm');
+
+document.getElementById('rama').addEventListener('change',e=>{ P.rama=parseInt(e.target.value); resolver(false); });
+document.getElementById('tema').addEventListener('change',e=>{ P.tema=e.target.value; dibujar(); beep(600,.08); });
+document.getElementById('showAnillo').addEventListener('change',e=>{ P.anillo=e.target.checked; dibujar(); });
+document.getElementById('showGrid').addEventListener('change',e=>{ P.grid=e.target.checked; dibujar(); });
+document.getElementById('showTrail').addEventListener('change',e=>{ P.trail=e.target.checked; if(!P.trail) rastro=[]; dibujar(); });
+document.getElementById('showGhost').addEventListener('change',e=>{ P.ghost=e.target.checked; dibujar(); });
+
+cv.addEventListener('click', e=>{
+  const r = cv.getBoundingClientRect(), o = origen(), s = escala();
+  P.tx = parseFloat(((e.clientX-r.left-o.x)/s).toFixed(1));
+  P.ty = parseFloat((-(e.clientY-r.top-o.y)/s).toFixed(1));
+  document.getElementById('tx').value = P.tx;
+  document.getElementById('ty').value = P.ty;
+  document.getElementById('vTx').textContent = P.tx.toFixed(1)+' cm';
+  document.getElementById('vTy').textContent = P.ty.toFixed(1)+' cm';
+  beep(520,.06);
+  resolver(false);
+});
+
+/* ---------- Trayectorias ---------- */
+function pararRuta(){ ruta=[]; idxRuta=0; if(anim){cancelAnimationFrame(anim);anim=null;} }
+function seguirRuta(){
+  if(idxRuta>=ruta.length){ ruta=[]; modal('✅','Trayectoria completada','El brazo recorrió todos los puntos calculando la cinemática inversa en cada uno.'); return; }
+  const p = ruta[idxRuta++];
+  P.tx=p.x; P.ty=p.y;
+  document.getElementById('tx').value=P.tx; document.getElementById('ty').value=P.ty;
+  document.getElementById('vTx').textContent=P.tx.toFixed(1)+' cm';
+  document.getElementById('vTy').textContent=P.ty.toFixed(1)+' cm';
+  resolver(false);
+  setTimeout(seguirRuta, Math.max(280, P.vel*16+180));
+}
+function demoCuadrado(){
+  pararRuta(); rastro=[];
+  const c = (P.L1+P.L2)*0.62, lado = Math.min(6, c*0.4);
+  ruta = [{x:c,y:0},{x:c,y:lado},{x:c-lado,y:lado},{x:c-lado,y:0},{x:c,y:0}];
+  idxRuta=0; modal('◻','Cuadrado de '+lado.toFixed(1)+' cm','El brazo dibujará un cuadrado enviando solo las coordenadas de las esquinas.');
+  seguirRuta();
+}
+function demoCirculo(){
+  pararRuta(); rastro=[];
+  const R = (P.L1+P.L2)*0.18, cxp = (P.L1+P.L2)*0.6;
+  ruta=[]; for(let a=0;a<=360;a+=20) ruta.push({x:cxp+R*Math.cos(a*Math.PI/180), y:R+R*Math.sin(a*Math.PI/180)});
+  idxRuta=0; modal('◯','Círculo interpolado','19 puntos alrededor de un círculo. Cada uno se resuelve con cinemática inversa.');
+  seguirRuta();
+}
+function aleatorio(){
+  pararRuta();
+  const rMin=Math.abs(P.L1-P.L2)+1, rMax=P.L1+P.L2-1;
+  const r = rMin + Math.random()*(rMax-rMin);
+  const a = (Math.random()*160-20)*Math.PI/180;
+  P.tx=parseFloat((r*Math.cos(a)).toFixed(1));
+  P.ty=parseFloat((r*Math.sin(a)).toFixed(1));
+  document.getElementById('tx').value=P.tx; document.getElementById('ty').value=P.ty;
+  document.getElementById('vTx').textContent=P.tx.toFixed(1)+' cm';
+  document.getElementById('vTy').textContent=P.ty.toFixed(1)+' cm';
+  beep(760,.1); resolver(false);
+}
+function resetear(){
+  pararRuta(); rastro=[];
+  Object.assign(P,{L1:12,L2:10,tx:15,ty:8,vel:40,gr:14,esc:14,rama:1,tema:'violeta',anillo:true,grid:true,trail:true,ghost:false});
+  const vals={L1:12,L2:10,tx:15,ty:8,vel:40,gr:14,esc:14};
+  for(const k in vals) document.getElementById(k).value=vals[k];
+  document.getElementById('vL1').textContent='12.0 cm';
+  document.getElementById('vL2').textContent='10.0 cm';
+  document.getElementById('vTx').textContent='15.0 cm';
+  document.getElementById('vTy').textContent='8.0 cm';
+  document.getElementById('vVel').textContent='40 pasos';
+  document.getElementById('vGr').textContent='14 px';
+  document.getElementById('vEsc').textContent='14 px/cm';
+  document.getElementById('rama').value='1'; document.getElementById('tema').value='violeta';
+  document.getElementById('showAnillo').checked=true;
+  document.getElementById('showGrid').checked=true;
+  document.getElementById('showTrail').checked=true;
+  document.getElementById('showGhost').checked=false;
+  q1a=0;q2a=0;
+  beep(420,.12); resolver(true);
+}
+function exportar(){
+  const a=document.createElement('a');
+  a.download='brazo-cinematica-inversa.png';
+  a.href=cv.toDataURL('image/png');
+  a.click();
+  beep(1000,.1);
+  modal('⬇','Imagen exportada','Se descargó el estado actual del brazo con su espacio de trabajo y rastro.');
+}
+
+/* ---------- Init ---------- */
+resize(); resolver(true);
+</script>
+</body>
+</html>

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robot Sumo Autónomo — Arena de Combate</title>
+<style>
+  :root{
+    --fondo:#0a0f1c; --panel:#141d33; --panel2:#1c2745; --borde:#2d3d63;
+    --texto:#e9efff; --texto2:#9db0d6;
+    --rojo:#f43f5e; --azul:#3b82f6; --ambar:#fbbf24; --verde:#34d399;
+    --cian:#22d3ee; --violeta:#8b5cf6; --naranja:#fb923c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:
+    radial-gradient(1000px 550px at 12% -10%,#1b2547 0%,transparent 60%),
+    radial-gradient(800px 480px at 92% 112%,#3a1630 0%,transparent 55%),var(--fondo);
+    min-height:100vh;color:var(--texto);display:flex;flex-direction:column}
+  ::-webkit-scrollbar{width:12px;height:12px}
+  ::-webkit-scrollbar-track{background:#0d1526;border-radius:8px}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--rojo),var(--ambar));border-radius:8px;border:2px solid #0d1526}
+  ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--naranja),var(--ambar))}
+  header{position:sticky;top:0;z-index:50;background:rgba(10,15,28,.93);backdrop-filter:blur(10px);
+    padding:.85rem 1.3rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
+    border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--rojo),var(--ambar),var(--cian)) 1}
+  header h1{font-size:1.2rem;font-weight:800;background:linear-gradient(90deg,var(--rojo),var(--ambar),var(--cian));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hdr-btns{display:flex;gap:.5rem}
+  .btn-top{border:none;padding:.5rem .95rem;border-radius:9px;cursor:pointer;font-weight:700;font-size:.88rem}
+  .btn-audio{background:linear-gradient(135deg,var(--verde),var(--cian));color:#07101d}
+  .btn-audio.off{background:linear-gradient(135deg,#64748b,#475569);color:#cbd5e1}
+  .btn-cerrar{background:linear-gradient(135deg,var(--rojo),#be123c);color:#fff}
+  main{flex:1;padding:1.3rem;max-width:1400px;margin:0 auto;width:100%}
+  .grid{display:grid;grid-template-columns:1fr 360px;gap:1.2rem}
+  @media(max-width:1000px){.grid{grid-template-columns:1fr}}
+  .card{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--borde);
+    border-radius:16px;padding:1.15rem;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .card h3{font-size:1.02rem;margin-bottom:.85rem;color:var(--ambar);display:flex;align-items:center;gap:.5rem}
+  canvas{width:100%;height:470px;display:block;background:#060a14;border-radius:12px;border:1px solid var(--borde)}
+  .marcador{display:flex;justify-content:center;align-items:center;gap:1.2rem;margin-bottom:.8rem;flex-wrap:wrap}
+  .score{background:#0b1226;border:2px solid var(--borde);border-radius:12px;padding:.5rem 1.1rem;text-align:center;min-width:120px}
+  .score.tu{border-color:var(--azul)} .score.rival{border-color:var(--rojo)}
+  .score span{display:block;font-size:.68rem;color:var(--texto2);text-transform:uppercase;letter-spacing:.6px}
+  .score b{font-size:1.7rem;font-family:ui-monospace,monospace}
+  .score.tu b{color:var(--azul)} .score.rival b{color:var(--rojo)}
+  .vs{font-size:1.1rem;font-weight:800;color:var(--ambar)}
+  .estado-badge{padding:.45rem .9rem;border-radius:20px;font-weight:800;font-size:.85rem;background:#0b1226;border:1px solid var(--borde)}
+  .controles{display:flex;flex-direction:column;gap:.6rem}
+  .ctrl{background:#0f1830;border:1px solid var(--borde);border-radius:10px;padding:.55rem .7rem}
+  .ctrl label{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;color:var(--texto2);margin-bottom:.3rem}
+  .ctrl label b{color:var(--ambar);font-family:ui-monospace,monospace}
+  .ctrl input[type=range]{width:100%;accent-color:var(--rojo);height:6px}
+  select{width:100%;background:#0b1226;color:var(--texto);border:1px solid var(--borde);border-radius:8px;padding:.42rem;font-size:.84rem;font-family:inherit}
+  .toggle{display:flex;align-items:center;justify-content:space-between;font-size:.8rem;font-weight:700;color:var(--texto2)}
+  .switch{position:relative;width:42px;height:23px;flex:0 0 42px}
+  .switch input{opacity:0;width:0;height:0}
+  .sw{position:absolute;inset:0;background:#334166;border-radius:23px;cursor:pointer;transition:.25s}
+  .sw:before{content:"";position:absolute;width:17px;height:17px;left:3px;top:3px;background:#cbd5e1;border-radius:50%;transition:.25s}
+  .switch input:checked + .sw{background:linear-gradient(90deg,var(--rojo),var(--ambar))}
+  .switch input:checked + .sw:before{transform:translateX(19px);background:#fff}
+  .fila{display:flex;gap:.5rem}.fila>*{flex:1}
+  .btn{border:none;border-radius:10px;padding:.68rem;font-weight:800;font-size:.88rem;cursor:pointer;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-play{background:linear-gradient(135deg,var(--verde),#10b981);color:#06120c}
+  .btn-pause{background:linear-gradient(135deg,var(--ambar),var(--naranja));color:#1a1206}
+  .btn-reset{background:linear-gradient(135deg,#64748b,#475569);color:#e2e8f0}
+  .btn-exp{background:linear-gradient(135deg,var(--cian),var(--azul));color:#04121f}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-top:.75rem}
+  .stat{background:#0b1226;border:1px solid var(--borde);border-radius:9px;padding:.45rem .55rem}
+  .stat span{display:block;font-size:.66rem;color:var(--texto2);text-transform:uppercase;letter-spacing:.5px}
+  .stat b{font-family:ui-monospace,monospace;font-size:.95rem;color:var(--verde)}
+  .log{margin-top:.75rem;background:#060a14;border:1px solid var(--borde);border-radius:9px;padding:.6rem;
+    height:130px;overflow-y:auto;font-family:ui-monospace,monospace;font-size:.74rem;line-height:1.6;color:#a5b4d4}
+  .log div{margin-bottom:.15rem}
+  .log .g{color:var(--verde)} .log .r{color:var(--rojo)} .log .a{color:var(--ambar)} .log .c{color:var(--cian)}
+  .modal-overlay{position:fixed;inset:0;background:rgba(5,8,16,.9);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;z-index:9999;padding:1rem}
+  .modal-overlay.on{display:flex}
+  .modal{background:linear-gradient(160deg,var(--panel),var(--panel2));border:2px solid var(--ambar);border-radius:16px;
+    padding:1.8rem;max-width:430px;width:100%;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.6)}
+  .modal .ico{font-size:3.2rem;margin-bottom:.6rem}
+  .modal h4{font-size:1.15rem;margin-bottom:.6rem}
+  .modal p{color:var(--texto2);font-size:.9rem;line-height:1.55;margin-bottom:1.2rem}
+  .modal button{background:linear-gradient(135deg,var(--ambar),var(--naranja));color:#1a1206;border:none;padding:.7rem 1.6rem;border-radius:10px;font-weight:800;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <h1>🥋 Robot Sumo Autónomo — Arena de Combate</h1>
+  <div class="hdr-btns">
+    <button class="btn-top btn-audio" id="btnAudio" onclick="toggleAudio()">🔊 Sonido ON</button>
+    <button class="btn-top btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+  </div>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <div class="marcador">
+        <div class="score tu"><span>Tu robot (azul)</span><b id="scoreTu">0</b></div>
+        <div class="vs">VS</div>
+        <div class="score rival"><span>Rival (rojo)</span><b id="scoreRival">0</b></div>
+        <div class="estado-badge" id="badgeEstado">⏸ En espera</div>
+      </div>
+      <canvas id="cv"></canvas>
+      <div class="stats">
+        <div class="stat"><span>Tiempo de ronda</span><b id="sTiempo">0.0 s</b></div>
+        <div class="stat"><span>Ronda</span><b id="sRonda">1 / 5</b></div>
+        <div class="stat"><span>Estado tuyo</span><b id="sEstTu">—</b></div>
+        <div class="stat"><span>Estado rival</span><b id="sEstRiv">—</b></div>
+        <div class="stat"><span>Ataques tuyos</span><b id="sAtk">0</b></div>
+        <div class="stat"><span>Salvadas de borde</span><b id="sSave">0</b></div>
+      </div>
+      <div class="log" id="log"><div class="c">Arena lista. Configura tu estrategia y presiona COMBATIR.</div></div>
+    </div>
+
+    <div class="card">
+      <h3>🎛️ Estrategia y parámetros</h3>
+      <div class="controles">
+        <div class="ctrl"><label>Agresividad (vel. ataque) <b id="vAgr">255</b></label><input type="range" id="agr" min="120" max="255" step="5" value="255"></div>
+        <div class="ctrl"><label>Velocidad de búsqueda <b id="vBus">150</b></label><input type="range" id="bus" min="60" max="220" step="5" value="150"></div>
+        <div class="ctrl"><label>Umbral de borde <b id="vBor">450</b></label><input type="range" id="bor" min="200" max="800" step="10" value="450"></div>
+        <div class="ctrl"><label>Alcance del sensor rival <b id="vDet">180 px</b></label><input type="range" id="det" min="70" max="320" step="10" value="180"></div>
+        <div class="ctrl"><label>Tiempo de retirada <b id="vRet">750 ms</b></label><input type="range" id="ret" min="300" max="1400" step="50" value="750"></div>
+        <div class="ctrl"><label>Masa del robot <b id="vMas">500 g</b></label><input type="range" id="mas" min="250" max="500" step="10" value="500"></div>
+        <div class="ctrl"><label>Tracción de ruedas <b id="vTra">85%</b></label><input type="range" id="tra" min="40" max="100" step="5" value="85"></div>
+        <div class="ctrl"><label>Dificultad del rival</label>
+          <select id="dif"><option value="0.7">Aprendiz</option><option value="1" selected>Competente</option><option value="1.3">Campeón</option></select>
+        </div>
+        <div class="ctrl"><label>Táctica inicial</label>
+          <select id="tac"><option value="frontal">Ataque frontal</option><option value="lateral">Ataque lateral</option><option value="adaptativa" selected>Adaptativa</option></select>
+        </div>
+        <div class="ctrl toggle">Mostrar conos de sensores
+          <label class="switch"><input type="checkbox" id="showSense" checked><span class="sw"></span></label>
+        </div>
+        <div class="ctrl toggle">Mostrar rastro
+          <label class="switch"><input type="checkbox" id="showTrail" checked><span class="sw"></span></label>
+        </div>
+        <div class="ctrl toggle">Cámara lenta (0.4×)
+          <label class="switch"><input type="checkbox" id="slow"><span class="sw"></span></label>
+        </div>
+        <div class="fila">
+          <button class="btn btn-play" id="btnPlay" onclick="combatir()">⚔ COMBATIR</button>
+          <button class="btn btn-pause" onclick="pausar()">⏸ Pausa</button>
+        </div>
+        <div class="fila">
+          <button class="btn btn-reset" onclick="reiniciar()">↺ Reiniciar</button>
+          <button class="btn btn-exp" onclick="exportar()">⬇ PNG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="modal-overlay" id="mo">
+  <div class="modal">
+    <div class="ico" id="mIco">🥋</div>
+    <h4 id="mTit"></h4>
+    <p id="mMsg"></p>
+    <button onclick="cerrarModal()">Entendido</button>
+  </div>
+</div>
+
+<script>
+/* ---------- Audio ---------- */
+let audioOn=true, ac=null;
+function ctxA(){ if(!ac) ac=new (window.AudioContext||window.webkitAudioContext)(); return ac; }
+function beep(f,d,tipo,vol){
+  if(!audioOn) return;
+  try{
+    const c=ctxA(), o=c.createOscillator(), g=c.createGain();
+    o.type=tipo||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(vol||.12,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+d);
+  }catch(e){}
+}
+function ruido(d){
+  if(!audioOn) return;
+  try{
+    const c=ctxA(), n=Math.floor(c.sampleRate*d);
+    const buf=c.createBuffer(1,n,c.sampleRate), data=buf.getChannelData(0);
+    for(let i=0;i<n;i++) data[i]=(Math.random()*2-1)*(1-i/n);
+    const src=c.createBufferSource(); src.buffer=buf;
+    const g=c.createGain(); g.gain.value=.16;
+    src.connect(g); g.connect(c.destination); src.start();
+  }catch(e){}
+}
+function toggleAudio(){
+  audioOn=!audioOn;
+  const b=document.getElementById('btnAudio');
+  b.textContent=audioOn?'🔊 Sonido ON':'🔇 Sonido OFF';
+  b.classList.toggle('off',!audioOn);
+  if(audioOn) beep(700,.12);
+}
+document.addEventListener('click',()=>{ if(ac&&ac.state==='suspended') ac.resume(); },{once:true});
+
+/* ---------- Modal ---------- */
+function modal(i,t,m){
+  document.getElementById('mIco').textContent=i;
+  document.getElementById('mTit').textContent=t;
+  document.getElementById('mMsg').textContent=m;
+  document.getElementById('mo').classList.add('on');
+}
+function cerrarModal(){ document.getElementById('mo').classList.remove('on'); }
+document.getElementById('mo').addEventListener('click',e=>{ if(e.target.id==='mo') cerrarModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') cerrarModal(); });
+
+/* ---------- Canvas ---------- */
+const cv=document.getElementById('cv'), cx=cv.getContext('2d');
+let W=800,H=470,CXC=400,CYC=235,RING=195;
+function resize(){
+  const r=cv.getBoundingClientRect();
+  W=Math.max(320,Math.round(r.width)); H=470;
+  cv.width=W; cv.height=H;
+  CXC=W/2; CYC=H/2; RING=Math.min(W,H)*0.42;
+  dibujar();
+}
+window.addEventListener('resize',resize);
+
+/* ---------- Parámetros ---------- */
+const P={agr:255,bus:150,bor:450,det:180,ret:750,mas:500,tra:85,dif:1,tac:'adaptativa',sense:true,trail:true,slow:false};
+
+/* ---------- Robots ---------- */
+function nuevoRobot(color,esTu){
+  return {
+    x:0,y:0,ang:0,vIzq:0,vDer:0,color,esTu,
+    estado:'BUSCAR',tEstado:0,ataques:0,saves:0,fallidos:0,
+    giroDer:true,rastro:[],fuera:false
+  };
+}
+let tu=nuevoRobot('#3b82f6',true), riv=nuevoRobot('#f43f5e',false);
+let corriendo=false, pausado=false, anim=null;
+let ronda=1, maxRondas=5, scoreTu=0, scoreRiv=0, tRonda=0, ultimo=0;
+let particulas=[];
+
+function colocar(){
+  tu.x=CXC-RING*0.45; tu.y=CYC; tu.ang=0;
+  riv.x=CXC+RING*0.45; riv.y=CYC; riv.ang=Math.PI;
+  [tu,riv].forEach(r=>{ r.estado='BUSCAR'; r.tEstado=0; r.fallidos=0; r.rastro=[]; r.fuera=false; r.vIzq=0; r.vDer=0; });
+  particulas=[]; tRonda=0;
+}
+
+function log(txt,cls){
+  const l=document.getElementById('log');
+  const d=document.createElement('div');
+  d.className=cls||''; d.textContent=txt;
+  l.appendChild(d); l.scrollTop=l.scrollHeight;
+  while(l.children.length>120) l.removeChild(l.firstChild);
+}
+
+/* ---------- Sensores simulados ---------- */
+function distA(a,b){ return Math.hypot(b.x-a.x,b.y-a.y); }
+function veRival(r,otro){
+  const d=distA(r,otro);
+  const alcance = r.esTu ? P.det : P.det*P.dif;
+  if(d>alcance) return false;
+  const angHacia=Math.atan2(otro.y-r.y,otro.x-r.x);
+  let dif=angHacia-r.ang;
+  while(dif>Math.PI) dif-=2*Math.PI;
+  while(dif<-Math.PI) dif+=2*Math.PI;
+  return Math.abs(dif)<0.65;
+}
+function veBorde(r){
+  const adelantado=22;
+  const px=r.x+Math.cos(r.ang)*adelantado, py=r.y+Math.sin(r.ang)*adelantado;
+  const d=Math.hypot(px-CXC,py-CYC);
+  const margen = (800-P.bor)/800*26+4;
+  return d > RING-margen;
+}
+
+/* ---------- IA: máquina de estados ---------- */
+function ia(r,otro,dt){
+  const ahora=tRonda*1000;
+  const enEstado=ahora-r.tEstado;
+  const factor = r.esTu ? 1 : P.dif;
+  const velAtk = r.esTu ? P.agr : Math.min(255,P.agr*P.dif);
+  const velBus = r.esTu ? P.bus : P.bus*P.dif;
+  const velRet = 200;
+
+  if(veBorde(r) && r.estado!=='RETIRAR'){
+    r.estado='RETIRAR'; r.tEstado=ahora; r.saves++;
+    if(r.esTu){ log('🔵 Borde detectado → RETIRAR','c'); beep(300,.1,'square'); }
+  }
+
+  switch(r.estado){
+    case 'BUSCAR':
+      if(r.giroDer){ r.vIzq=velBus; r.vDer=-velBus; }
+      else { r.vIzq=-velBus; r.vDer=velBus; }
+      if(veRival(r,otro)){
+        r.estado='ATACAR'; r.tEstado=ahora; r.ataques++;
+        if(r.esTu){ log('🔵 Rival detectado → ATACAR','g'); beep(900,.09); }
+      } else if(enEstado>2200/factor){
+        r.giroDer=!r.giroDer; r.tEstado=ahora;
+      }
+      break;
+    case 'ATACAR':
+      r.vIzq=velAtk; r.vDer=velAtk;
+      if(!veRival(r,otro)){
+        r.fallidos++; r.estado='BUSCAR'; r.tEstado=ahora;
+        if(r.esTu){
+          log('🔵 Rival perdido → BUSCAR','a');
+          if(P.tac==='adaptativa' && r.fallidos>=3){ r.giroDer=!r.giroDer; r.fallidos=0; log('   Estrategia adaptativa: giro invertido','a'); }
+        }
+      } else if(enEstado>2800){
+        r.estado='ESQUIVAR'; r.tEstado=ahora;
+        if(r.esTu) log('🔵 Reposicionando → ESQUIVAR','a');
+      }
+      break;
+    case 'RETIRAR': {
+      const tRet = r.esTu ? P.ret : P.ret*0.8;
+      if(enEstado<tRet*0.45){ r.vIzq=-velRet; r.vDer=-velRet; }
+      else if(enEstado<tRet){ r.vIzq=velRet; r.vDer=-velRet; }
+      else { r.estado='BUSCAR'; r.tEstado=ahora; if(r.esTu) log('🔵 Borde superado → BUSCAR','g'); }
+      break;
+    }
+    case 'ESQUIVAR':
+      if(enEstado<300){ r.vIzq=velAtk; r.vDer=-velAtk*0.5; }
+      else { r.fallidos=0; r.estado='BUSCAR'; r.tEstado=ahora; }
+      break;
+  }
+}
+
+/* ---------- Física ---------- */
+function mover(r,dt){
+  const traccion=(r.esTu?P.tra:85)/100;
+  const masaFactor=500/(r.esTu?P.mas:500);
+  const escala=0.055*traccion*masaFactor;
+  const v=(r.vIzq+r.vDer)/2*escala;
+  const w=(r.vDer-r.vIzq)/2*0.0055;
+  r.ang+=w*dt*60;
+  r.x+=Math.cos(r.ang)*v*dt*60;
+  r.y+=Math.sin(r.ang)*v*dt*60;
+  if(P.trail){ r.rastro.push({x:r.x,y:r.y}); if(r.rastro.length>140) r.rastro.shift(); }
+}
+function colision(a,b){
+  const d=distA(a,b), min=30;
+  if(d>=min||d===0) return;
+  const nx=(b.x-a.x)/d, ny=(b.y-a.y)/d;
+  const overlap=min-d;
+  const ma=a.esTu?P.mas:500, mb=b.esTu?P.mas:500;
+  const total=ma+mb;
+  a.x-=nx*overlap*(mb/total); a.y-=ny*overlap*(mb/total);
+  b.x+=nx*overlap*(ma/total); b.y+=ny*overlap*(ma/total);
+  const empujeA=(a.vIzq+a.vDer)/2*(ma/500);
+  const empujeB=(b.vIzq+b.vDer)/2*(mb/500);
+  const neto=(empujeA-empujeB)*0.012;
+  b.x+=nx*neto; b.y+=ny*neto;
+  a.x-=nx*neto*0.5; a.y-=ny*neto*0.5;
+  for(let i=0;i<5;i++){
+    particulas.push({x:(a.x+b.x)/2,y:(a.y+b.y)/2,
+      vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*4,vida:1});
+  }
+  if(Math.random()<0.12) ruido(.09);
+}
+function fuera(r){ return Math.hypot(r.x-CXC,r.y-CYC)>RING+8; }
+
+/* ---------- Bucle ---------- */
+function paso(ts){
+  if(!corriendo){ anim=null; return; }
+  if(!ultimo) ultimo=ts;
+  let dt=(ts-ultimo)/1000; ultimo=ts;
+  dt=Math.min(dt,.05);
+  if(P.slow) dt*=0.4;
+  if(!pausado){
+    tRonda+=dt;
+    ia(tu,riv,dt); ia(riv,tu,dt);
+    mover(tu,dt); mover(riv,dt);
+    colision(tu,riv);
+    particulas.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vida-=dt*2.2; });
+    particulas=particulas.filter(p=>p.vida>0);
+    if(fuera(tu)||fuera(riv)||tRonda>60){ finRonda(); }
+    actualizarUI();
+  }
+  dibujar();
+  anim=requestAnimationFrame(paso);
+}
+
+function finRonda(){
+  const tuFuera=fuera(tu), rivFuera=fuera(riv);
+  let msg;
+  if(tuFuera&&!rivFuera){ scoreRiv++; msg='❌ Tu robot salió del ring. Punto para el rival.'; log(msg,'r'); beep(180,.35,'square'); }
+  else if(rivFuera&&!tuFuera){ scoreTu++; msg='🏆 ¡El rival salió del ring! Punto para ti.'; log(msg,'g'); beep(1100,.3); setTimeout(()=>beep(1400,.25),140); }
+  else if(tuFuera&&rivFuera){ msg='⚖ Doble salida: empate, nadie suma.'; log(msg,'a'); beep(400,.25); }
+  else {
+    if(tu.ataques>riv.ataques){ scoreTu++; msg='⏱ Tiempo agotado: ganas por más ataques.'; log(msg,'g'); beep(1000,.25); }
+    else if(riv.ataques>tu.ataques){ scoreRiv++; msg='⏱ Tiempo agotado: el rival atacó más.'; log(msg,'r'); beep(220,.25); }
+    else { msg='⏱ Tiempo agotado: empate técnico.'; log(msg,'a'); }
+  }
+  document.getElementById('scoreTu').textContent=scoreTu;
+  document.getElementById('scoreRival').textContent=scoreRiv;
+  if(ronda>=maxRondas){
+    corriendo=false;
+    const gano=scoreTu>scoreRiv;
+    modal(gano?'🏆':(scoreTu===scoreRiv?'⚖':'💪'),
+      gano?'¡Campeón del torneo!':(scoreTu===scoreRiv?'Empate en el torneo':'Torneo finalizado'),
+      'Resultado final '+scoreTu+' – '+scoreRiv+'. '+msg+' Ajusta tu estrategia y vuelve a competir.');
+    log('=== TORNEO FINALIZADO: '+scoreTu+' – '+scoreRiv+' ===','c');
+    document.getElementById('btnPlay').textContent='⚔ COMBATIR';
+    return;
+  }
+  ronda++;
+  log('--- Ronda '+ronda+' ---','c');
+  colocar();
+  beep(600,.12);
+}
+
+function actualizarUI(){
+  document.getElementById('sTiempo').textContent=tRonda.toFixed(1)+' s';
+  document.getElementById('sRonda').textContent=ronda+' / '+maxRondas;
+  document.getElementById('sEstTu').textContent=tu.estado;
+  document.getElementById('sEstRiv').textContent=riv.estado;
+  document.getElementById('sAtk').textContent=tu.ataques;
+  document.getElementById('sSave').textContent=tu.saves;
+  const b=document.getElementById('badgeEstado');
+  const colores={BUSCAR:'#fbbf24',ATACAR:'#f43f5e',RETIRAR:'#22d3ee',ESQUIVAR:'#8b5cf6'};
+  b.textContent=(pausado?'⏸ Pausa ':'⚔ ')+tu.estado;
+  b.style.borderColor=colores[tu.estado]||'#2d3d63';
+  b.style.color=colores[tu.estado]||'#e9efff';
+}
+
+/* ---------- Dibujo ---------- */
+function dibujar(){
+  cx.clearRect(0,0,W,H);
+  const g=cx.createRadialGradient(CXC,CYC,20,CXC,CYC,RING*1.5);
+  g.addColorStop(0,'#0d1424'); g.addColorStop(1,'#060a14');
+  cx.fillStyle=g; cx.fillRect(0,0,W,H);
+
+  // ring
+  cx.fillStyle='#111827';
+  cx.beginPath(); cx.arc(CXC,CYC,RING,0,Math.PI*2); cx.fill();
+  cx.strokeStyle='#f8fafc'; cx.lineWidth=9;
+  cx.beginPath(); cx.arc(CXC,CYC,RING-4,0,Math.PI*2); cx.stroke();
+  cx.strokeStyle='rgba(251,191,36,.25)'; cx.lineWidth=1.5;
+  cx.beginPath(); cx.arc(CXC,CYC,RING*0.5,0,Math.PI*2); cx.stroke();
+  // líneas de inicio
+  cx.strokeStyle='rgba(248,250,252,.35)'; cx.lineWidth=4;
+  cx.beginPath(); cx.moveTo(CXC-30,CYC-16); cx.lineTo(CXC-30,CYC+16);
+  cx.moveTo(CXC+30,CYC-16); cx.lineTo(CXC+30,CYC+16); cx.stroke();
+
+  [tu,riv].forEach(r=>{
+    if(P.trail&&r.rastro.length>1){
+      cx.lineWidth=2;
+      for(let i=1;i<r.rastro.length;i++){
+        const a=i/r.rastro.length*.5;
+        cx.strokeStyle=r.esTu?'rgba(59,130,246,'+a+')':'rgba(244,63,94,'+a+')';
+        cx.beginPath(); cx.moveTo(r.rastro[i-1].x,r.rastro[i-1].y); cx.lineTo(r.rastro[i].x,r.rastro[i].y); cx.stroke();
+      }
+    }
+  });
+
+  [tu,riv].forEach(r=>{
+    if(P.sense){
+      const alcance=r.esTu?P.det:P.det*P.dif;
+      cx.fillStyle=r.esTu?'rgba(59,130,246,.09)':'rgba(244,63,94,.09)';
+      cx.beginPath(); cx.moveTo(r.x,r.y);
+      cx.arc(r.x,r.y,alcance,r.ang-0.65,r.ang+0.65); cx.closePath(); cx.fill();
+      cx.strokeStyle=r.esTu?'rgba(34,211,238,.5)':'rgba(251,146,60,.5)';
+      cx.lineWidth=1.5;
+      const px=r.x+Math.cos(r.ang)*22, py=r.y+Math.sin(r.ang)*22;
+      cx.beginPath(); cx.arc(px,py,5,0,Math.PI*2); cx.stroke();
+    }
+    cx.save(); cx.translate(r.x,r.y); cx.rotate(r.ang);
+    cx.fillStyle='#0b1120'; cx.fillRect(-14,-17,28,6); cx.fillRect(-14,11,28,6);
+    cx.fillStyle=r.color; cx.fillRect(-15,-13,30,26);
+    cx.strokeStyle='#e9efff'; cx.lineWidth=2; cx.strokeRect(-15,-13,30,26);
+    cx.fillStyle='#fbbf24';
+    cx.beginPath(); cx.moveTo(15,-13); cx.lineTo(23,0); cx.lineTo(15,13); cx.closePath(); cx.fill();
+    cx.restore();
+    cx.fillStyle=r.esTu?'#93c5fd':'#fda4af';
+    cx.font='bold 10px ui-monospace, monospace'; cx.textAlign='center';
+    cx.fillText(r.esTu?'TÚ':'RIVAL',r.x,r.y-24);
+    cx.fillStyle=r.estado==='ATACAR'?'#f43f5e':(r.estado==='RETIRAR'?'#22d3ee':'#fbbf24');
+    cx.font='9px ui-monospace, monospace';
+    cx.fillText(r.estado,r.x,r.y+34);
+    cx.textAlign='left';
+  });
+
+  particulas.forEach(p=>{
+    cx.fillStyle='rgba(251,191,36,'+p.vida+')';
+    cx.beginPath(); cx.arc(p.x,p.y,3*p.vida,0,Math.PI*2); cx.fill();
+  });
+
+  if(!corriendo){
+    cx.fillStyle='rgba(6,10,20,.6)'; cx.fillRect(0,0,W,H);
+    cx.fillStyle='#fbbf24'; cx.font='bold 22px Segoe UI, sans-serif'; cx.textAlign='center';
+    cx.fillText('Presiona ⚔ COMBATIR para iniciar',CXC,CYC-8);
+    cx.fillStyle='#9db0d6'; cx.font='14px Segoe UI, sans-serif';
+    cx.fillText('5 rondas · gana quien saque al rival del ring',CXC,CYC+18);
+    cx.textAlign='left';
+  }
+}
+
+/* ---------- Controles ---------- */
+function bind(id,key,fmt,suf){
+  const el=document.getElementById(id);
+  el.addEventListener('input',()=>{
+    P[key]=parseFloat(el.value);
+    document.getElementById('v'+suf).textContent=fmt(P[key]);
+  });
+}
+bind('agr','agr',v=>v,'Agr');
+bind('bus','bus',v=>v,'Bus');
+bind('bor','bor',v=>v,'Bor');
+bind('det','det',v=>v+' px','Det');
+bind('ret','ret',v=>v+' ms','Ret');
+bind('mas','mas',v=>v+' g','Mas');
+bind('tra','tra',v=>v+'%','Tra');
+document.getElementById('dif').addEventListener('change',e=>{ P.dif=parseFloat(e.target.value); log('Dificultad del rival: '+e.target.selectedOptions[0].text,'a'); });
+document.getElementById('tac').addEventListener('change',e=>{ P.tac=e.target.value; log('Táctica: '+e.target.selectedOptions[0].text,'a'); });
+document.getElementById('showSense').addEventListener('change',e=>{ P.sense=e.target.checked; dibujar(); });
+document.getElementById('showTrail').addEventListener('change',e=>{ P.trail=e.target.checked; if(!P.trail){tu.rastro=[];riv.rastro=[];} dibujar(); });
+document.getElementById('slow').addEventListener('change',e=>{ P.slow=e.target.checked; });
+
+function combatir(){
+  if(corriendo){ return; }
+  if(ronda>maxRondas){ reiniciar(); }
+  corriendo=true; pausado=false; ultimo=0;
+  colocar();
+  document.getElementById('btnPlay').textContent='⚔ En combate';
+  log('=== COMBATE INICIADO (5 s de espera reglamentaria simulada) ===','c');
+  beep(500,.12); setTimeout(()=>beep(700,.12),160); setTimeout(()=>beep(1000,.2),340);
+  modal('🥋','¡Combate iniciado!','Tu robot es autónomo: busca, ataca, se retira del borde y esquiva. Observa la máquina de estados en el marcador y ajusta la estrategia en vivo.');
+  if(anim) cancelAnimationFrame(anim);
+  anim=requestAnimationFrame(paso);
+}
+function pausar(){
+  if(!corriendo) return;
+  pausado=!pausado;
+  log(pausado?'⏸ Combate en pausa':'▶ Combate reanudado','a');
+  beep(pausado?320:660,.1);
+  actualizarUI();
+}
+function reiniciar(){
+  corriendo=false; pausado=false;
+  if(anim){ cancelAnimationFrame(anim); anim=null; }
+  ronda=1; scoreTu=0; scoreRiv=0; tRonda=0; ultimo=0;
+  tu=nuevoRobot('#3b82f6',true); riv=nuevoRobot('#f43f5e',false);
+  colocar();
+  document.getElementById('scoreTu').textContent='0';
+  document.getElementById('scoreRival').textContent='0';
+  document.getElementById('btnPlay').textContent='⚔ COMBATIR';
+  document.getElementById('badgeEstado').textContent='⏸ En espera';
+  document.getElementById('badgeEstado').style.color='#e9efff';
+  document.getElementById('badgeEstado').style.borderColor='#2d3d63';
+  document.getElementById('log').innerHTML='<div class="c">Arena reiniciada. Configura y combate.</div>';
+  actualizarUI(); dibujar();
+  beep(420,.14);
+}
+function exportar(){
+  const a=document.createElement('a');
+  a.download='combate-sumo.png'; a.href=cv.toDataURL('image/png'); a.click();
+  beep(1000,.1);
+  modal('⬇','Captura exportada','Se descargó el estado actual del ring con los robots y sus rastros.');
+}
+
+/* ---------- Init ---------- */
+resize(); colocar(); actualizarUI(); dibujar();
+</script>
+</body>
+</html>

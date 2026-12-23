@@ -1,9 +1,7 @@
-﻿export const banco = {
-  preguntas: [
-    { pregunta: "¿Qué es un enjambre en robótica?", opciones: ["Un robot grande", "Múltiples robots cooperando", "Un tipo de sensor", "Una batería"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué animal inspira la robótica de enjambre?", opciones: ["León", "Hormiga", "Águila", "Caballo"], respuestaCorrecta: 1 },
-    { pregunta: "¿Cuánto cuesta un Kilobot?", opciones: ["$1", "$15", "$150", "$1,500"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué regla NO es parte del comportamiento de enjambre?", opciones: ["Separación", "Alineación", "Competencia", "Cohesión"], respuestaCorrecta: 2 },
-    { pregunta: "¿Qué ventaja tiene un enjambre sobre robot individual?", opciones: ["Es más caro", "Es más robusto ante fallos", "Es más lento", "Es más grande"], respuestaCorrecta: 1 }
-  ]
-};
+﻿export const banco = { preguntas: [
+  { pregunta: "¿Qué calcula la cinemática inversa?", opciones: ["La posición desde los ángulos", "Los ángulos desde la posición deseada", "La velocidad", "El voltaje"], respuestaCorrecta: 1 },
+  { pregunta: "¿Qué ley matemática se usa para resolver q2?", opciones: ["Ley de senos", "Ley de cosenos", "Teorema de Pitágoras", "Ley de Ohm"], respuestaCorrecta: 1 },
+  { pregunta: "¿Cuál es el alcance máximo de un brazo de 2 eslabones?", opciones: ["L1 − L2", "L1 + L2", "L1 × L2", "L1 / L2"], respuestaCorrecta: 1 },
+  { pregunta: "¿Qué pasa si el punto está dentro de |L1 − L2|?", opciones: ["Se alcanza fácil", "Es inalcanzable (hueco central)", "El brazo gira más rápido", "No pasa nada"], respuestaCorrecta: 1 },
+  { pregunta: "¿Por qué se valida acos antes de calcular?", opciones: ["Por velocidad", "Para evitar NaN si el argumento sale de [-1,1]", "Por memoria", "Por el servo"], respuestaCorrecta: 1 }
+]};

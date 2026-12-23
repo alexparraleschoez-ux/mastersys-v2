@@ -1,9 +1,7 @@
-﻿export const banco = {
-  preguntas: [
-    { pregunta: "¿Quién propuso las 3 Leyes de la Robótica?", opciones: ["Elon Musk", "Isaac Asimov", "Bill Gates", "Alan Turing"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué región aprobó la primera Ley de IA en 2024?", opciones: ["EE.UU.", "China", "Unión Europea", "Japón"], respuestaCorrecta: 2 },
-    { pregunta: "¿Qué dilema ético tiene el auto autónomo?", opciones: ["Qué música poner", "A quién atropellar si no hay opción", "Qué color pintar", "Cuánta gasolina usar"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué es el sesgo algorítmico?", opciones: ["Error de código", "Discriminación por IA", "Falla de hardware", "Virus informático"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué es la Singularidad?", opciones: ["Un punto en el espacio", "Cuando IA supera inteligencia humana", "Un tipo de robot", "Una ley física"], respuestaCorrecta: 1 }
-  ]
-};
+﻿export const banco = { preguntas: [
+  { pregunta: "¿Qué detectan los sensores IR apuntando al piso en el sumo?", opciones: ["Al oponente", "La línea blanca del borde del ring", "La temperatura", "La luz ambiente"], respuestaCorrecta: 1 },
+  { pregunta: "¿Cuál es el peso máximo en Mini Sumo?", opciones: ["100 g", "500 g", "1 kg", "3 kg"], respuestaCorrecta: 1 },
+  { pregunta: "¿Qué estado tiene prioridad absoluta en la máquina de estados?", opciones: ["ATACAR", "RETIRAR (borde detectado)", "BUSCAR", "ESQUIVAR"], respuestaCorrecta: 1 },
+  { pregunta: "¿Para qué sirve la rampa frontal?", opciones: ["Decorar", "Meterse bajo el rival y quitarle tracción", "Sostener sensores", "Enfriar motores"], respuestaCorrecta: 1 },
+  { pregunta: "¿Qué hace la estrategia adaptativa tras 3 ataques fallidos?", opciones: ["Se apaga", "Invierte el sentido de giro de búsqueda", "Aumenta el peso", "Cambia de ring"], respuestaCorrecta: 1 }
+]};

@@ -1,9 +1,7 @@
-﻿export const banco = {
-  preguntas: [
-    { pregunta: "¿Qué significa EMG?", opciones: ["Electromiografía", "Energía Mecánica General", "Electrónica Molecular", "Ninguna"], respuestaCorrecta: 0 },
-    { pregunta: "¿Qué detectan los sensores EMG?", opciones: ["Temperatura", "Señales eléctricas de músculos", "Luz", "Sonido"], respuestaCorrecta: 1 },
-    { pregunta: "¿Cuánto cuesta la prótesis Luke Arm?", opciones: ["$1,000", "$10,000", "$100,000", "$1 millón"], respuestaCorrecta: 2 },
-    { pregunta: "¿Qué agencia financió la Luke Arm?", opciones: ["NASA", "DARPA", "FDA", "WHO"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué ventaja tiene una prótesis biónica sobre mecánica?", opciones: ["Es más barata", "Se controla con la mente", "Es más ligera", "No necesita batería"], respuestaCorrecta: 1 }
-  ]
-};
+﻿export const banco = { preguntas: [
+  { pregunta: "¿Qué mide el magnetómetro HMC5883L?", opciones: ["Temperatura", "El campo magnético terrestre", "Distancia", "Humedad"], respuestaCorrecta: 1 },
+  { pregunta: "¿Qué función convierte los ejes X e Y en rumbo?", opciones: ["sqrt()", "atan2()", "map()", "delay()"], respuestaCorrecta: 1 },
+  { pregunta: "¿Qué es la odometría?", opciones: ["Medir temperatura", "Calcular distancia por pulsos de rueda", "Detectar colores", "Medir voltaje"], respuestaCorrecta: 1 },
+  { pregunta: "¿Por qué se aleja el magnetómetro de los motores?", opciones: ["Por peso", "Los imanes de los motores desvían la lectura", "Por calor", "Por estética"], respuestaCorrecta: 1 },
+  { pregunta: "¿Qué es un waypoint?", opciones: ["Un sensor", "Un punto de la ruta con rumbo y distancia", "Un motor", "Un tipo de batería"], respuestaCorrecta: 1 }
+]};

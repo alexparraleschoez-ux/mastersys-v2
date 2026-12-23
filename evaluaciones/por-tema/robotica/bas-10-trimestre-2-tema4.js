@@ -1,9 +1,7 @@
-﻿export const banco = {
-  preguntas: [
-    { pregunta: "¿De qué material son los robots blandos?", opciones: ["Metal", "Silicona o goma", "Madera", "Vidrio"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué animal inspira los soft robots?", opciones: ["León", "Pulpo", "Águila", "Tiburón"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué tipo de actuador usa un tentáculo neumático?", opciones: ["Eléctrico", "Aire comprimido", "Magnético", "Térmico"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué ventaja tiene un robot blando?", opciones: ["Es más fuerte", "Es seguro para humanos", "Es más rápido", "Es más barato"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué desventaja tienen los robots blandos?", opciones: ["Son muy pesados", "Tienen fuerza limitada", "Son muy caros", "Son muy rápidos"], respuestaCorrecta: 1 }
-  ]
-};
+﻿export const banco = { preguntas: [
+  { pregunta: "¿Qué mide el MPU6050?", opciones: ["Solo temperatura", "Aceleración y velocidad angular en 3 ejes", "Solo luz", "Solo presión"], respuestaCorrecta: 1 },
+  { pregunta: "¿Cuál es el problema del giróscopo solo?", opciones: ["Mucho ruido", "Deriva acumulativa", "Es lento", "Consume mucho"], respuestaCorrecta: 1 },
+  { pregunta: "¿Qué hace el filtro complementario?", opciones: ["Filtra colores", "Combina giróscopo (98%) y acelerómetro (2%)", "Apaga motores", "Mide distancia"], respuestaCorrecta: 1 },
+  { pregunta: "¿A qué frecuencia debe correr el lazo de estabilización?", opciones: ["1 Hz", "100 Hz o más", "0.1 Hz", "1 vez por minuto"], respuestaCorrecta: 1 },
+  { pregunta: "¿Para qué sirve el anti-windup en el PID?", opciones: ["Aumentar Kp", "Limitar la integral para que no se descontrole", "Apagar el sensor", "Medir el ángulo"], respuestaCorrecta: 1 }
+]};

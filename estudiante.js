@@ -547,31 +547,31 @@ const SIMULADORES_DISPONIBLES = [
 
     // 🧬 10MO EGB — Simuladores acordes a 15-16 años
     {
-      id: 'rob-protesis-bionica',
-      modulo: 'robotica',
-      moduloNombre: 'Robótica',
-      niveles: ['bas-10'],
-      trimestre: 1,
-      titulo: 'Diseñador de Prótesis Biónica',
-      descripcion: 'Diseña una mano robótica con sensores EMG. ¡Controla los dedos con señales musculares!',
-      icono: '🦾',
-      color: 'linear-gradient(135deg, #10b981, #06b6d4)',
-      tipo: 'interactivo',
-      url: 'simuladores/robotica/protesis-bionica.html'
-    },
-    {
-      id: 'rob-enjambre',
-      modulo: 'robotica',
-      moduloNombre: 'Robótica',
-      niveles: ['bas-10'],
-      trimestre: 2,
-      titulo: 'Simulador de Enjambre de Drones',
-      descripcion: 'Programa 10 drones cooperando para búsqueda y rescate. ¡Encuentra a los sobrevivientes!',
-      icono: '🐝',
-      color: 'linear-gradient(135deg, #f59e0b, #ef4444)',
-      tipo: 'interactivo',
-      url: 'simuladores/robotica/enjambre-drones.html'
-    }
+  id: 'rob-brazo-cinematica',
+  modulo: 'robotica',
+  moduloNombre: 'Robótica',
+  niveles: ['bas-10'],
+  trimestre: 2,
+  titulo: 'Cinemática Inversa — Brazo 2 DOF',
+  descripcion: 'Fija coordenadas y observa cómo el brazo calcula sus ángulos. Dibuja cuadrados y círculos.',
+  icono: '🦾',
+  color: 'linear-gradient(135deg, #8b5cf6, #22d3ee)',
+  tipo: 'interactivo',
+  url: 'simuladores/robotica/brazo-cinematica.html'
+},
+{
+  id: 'rob-sumo-arena',
+  modulo: 'robotica',
+  moduloNombre: 'Robótica',
+  niveles: ['bas-10'],
+  trimestre: 3,
+  titulo: 'Arena de Robot Sumo Autónomo',
+  descripcion: 'Torneo de 5 rondas con máquina de estados. Ajusta agresividad, tracción y táctica en vivo.',
+  icono: '🥋',
+  color: 'linear-gradient(135deg, #f43f5e, #fbbf24)',
+  tipo: 'interactivo',
+  url: 'simuladores/robotica/robot-sumo.html'
+},
 ];
 
 window.SIMULADORES_DISPONIBLES = SIMULADORES_DISPONIBLES;
