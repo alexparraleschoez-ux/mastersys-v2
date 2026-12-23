@@ -1,7 +1,8 @@
 /**
  * COMPONENTE TARJETA DE TEMA - VERSIÓN MODAL
  * El contenido se abre en un modal, no inline.
- * 🤖 v4 — Robótica con formato MIXTO completo + MANUAL/GUÍA
+ * 🤖 v5 — Robótica con formato MIXTO + MANUAL/GUÍA estilo infografía
+ *    con activación docente para estudiantes.
  */
 import { getTopics } from '../data/registry.js';
 
@@ -41,6 +42,10 @@ export class TopicCard {
     return `${this.moduleId}-${this.level}-t${this.trimestre}-${this.numTema}-PROCESO`.toLowerCase();
   }
 
+  claveManual() {
+    return `${this.moduleId}-${this.level}-t${this.trimestre}-MANUAL`.toLowerCase();
+  }
+
   checkIfActive() {
     const temasActivos = JSON.parse(localStorage.getItem('temas_activos_docente') || '{}');
     const match = this.data.id.match(/(\d+)$/);
@@ -57,6 +62,11 @@ export class TopicCard {
   procesoActivadoParaEstudiante() {
     const temasActivos = JSON.parse(localStorage.getItem('temas_activos_docente') || '{}');
     return temasActivos[this.claveProceso()] === true;
+  }
+
+  manualActivadoParaEstudiante() {
+    const temasActivos = JSON.parse(localStorage.getItem('temas_activos_docente') || '{}');
+    return temasActivos[this.claveManual()] === true;
   }
 
   render() {
@@ -268,13 +278,11 @@ window.abrirModalTema = function(temaId, moduloId, level, trimestre) {
     const vd = tema.vistaDocente || {};
     const tieneProyecto = !!(tema.vistaDocente || tema.vistaEstudiante);
 
-    // 1) Tema + objetivo
     secciones += `<div style="margin-bottom:1.25rem; padding:1rem; background:#f8fafc; border-radius:8px; border-left:3px solid #06b6d4;">
       <h4 style="color:#0e7490; margin:0 0 0.5rem 0; font-size:1rem;">🤖 ${ve.tema || tema.titulo}</h4>
       ${tema.objetivo ? `<p style="margin:0; color:#334155; line-height:1.6; font-size:0.9rem;"><strong>🎯 Objetivo:</strong> ${tema.objetivo}</p>` : ''}
     </div>`;
 
-    // 2) Introducción
     if (tema.introduccion) {
       secciones += `<div style="margin-bottom:1.25rem; padding:1rem; background:#f8fafc; border-radius:8px; border-left:3px solid #1e40af;">
         <h4 style="color:#1e40af; margin:0 0 0.5rem 0; font-size:1rem;">📖 Introducción</h4>
@@ -282,7 +290,6 @@ window.abrirModalTema = function(temaId, moduloId, level, trimestre) {
       </div>`;
     }
 
-    // 3) ¿Sabías que...?
     if (tema.sabiasQue) {
       secciones += `<div style="margin-bottom:1.25rem; padding:1rem; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px;">
         <h4 style="color:#1e40af; margin:0 0 0.5rem 0; font-size:1rem;">💡 ${tema.sabiasQue.titulo || '¿Sabías que...?'}</h4>
@@ -290,7 +297,6 @@ window.abrirModalTema = function(temaId, moduloId, level, trimestre) {
       </div>`;
     }
 
-    // 4) ¿Para qué te va a servir?
     if (tema.paraQueSirve) {
       secciones += `<div style="margin-bottom:1.25rem; padding:1rem; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px;">
         <h4 style="color:#166534; margin:0 0 0.5rem 0; font-size:1rem;">🎯 ¿Para qué te va a servir?</h4>
@@ -298,25 +304,14 @@ window.abrirModalTema = function(temaId, moduloId, level, trimestre) {
       </div>`;
     }
 
-    // 5) Desarrollo
     secciones += renderDesarrollo(tema);
-
-    // 6) Características
     secciones += renderCaracteristicas(tema);
-
-    // 7) Ventajas/Desventajas
     secciones += renderVentajasDesventajas(tema);
-
-    // 8) Cuadro Comparativo
     secciones += renderCuadroComparativo(tema);
-
-    // 9) Videos
     secciones += renderVideos(tema.videos);
-
-    // 10) Diseño del proyecto
     secciones += renderDisenoRob(tema.diseno || ve.diseno);
 
-    // 10.5) 📖 BOTÓN MANUAL/GUÍA (aparece después de la imagen)
+    // 📖 BOTÓN MANUAL/GUÍA (aparece después de la imagen)
     if (tema.manualGuia) {
       secciones += `<div style="margin-bottom:1.25rem; text-align:center;">
         <button style="background:linear-gradient(135deg,#8b5cf6,#7c3aed); color:white; border:none; padding:0.9rem 2rem; border-radius:12px; cursor:pointer; font-weight:800; font-size:1.05rem; box-shadow:0 4px 12px rgba(139,92,246,0.4); transition:transform 0.2s;"
@@ -324,14 +319,13 @@ window.abrirModalTema = function(temaId, moduloId, level, trimestre) {
           onclick="abrirManualGuia('${temaId}', '${moduloId}', '${level}', ${trimestre})">
           📖 Ver MANUAL / GUÍA del proyecto
         </button>
-        <p style="font-size:0.8rem; color:#64748b; margin-top:0.4rem;">Pasos detallados de armado para docente y estudiante</p>
+        <p style="font-size:0.8rem; color:#64748b; margin-top:0.4rem;">Instrucciones de armado paso a paso</p>
       </div>`;
     }
 
-    // 11) Materiales
-    secciones += renderMaterialesRob(tema.materiales || ve.materiales);
+        // 11) Materiales  ← ELIMINADO: ya aparece dentro del MANUAL/GUÍA
+    // secciones += renderMaterialesRob(tema.materiales || ve.materiales);
 
-    // 12) Vista diferenciada
     if (tieneProyecto) {
       const tc = new TopicCard(tema, moduloId, level);
 
@@ -392,10 +386,24 @@ window.abrirModalTema = function(temaId, moduloId, level, trimestre) {
               ${yaActivo ? '🔒 Ocultar proceso al estudiante' : '🔓 Activar proceso para estudiantes'}
             </button>
           </div>`;
+
+        // ✅ NUEVO: Botón para activar/ocultar el MANUAL para estudiantes (solo docente)
+        if (tema.manualGuia) {
+          const manualActivo = tc.manualActivadoParaEstudiante();
+          secciones += `
+            <div style="margin-bottom:1.25rem; padding:1rem; background:#fef3c7; border:2px solid #f59e0b; border-radius:10px; text-align:center;">
+              <p style="margin:0 0 0.75rem 0; color:#92400e; font-weight:600; font-size:0.9rem;">
+                ${manualActivo ? '✅ El MANUAL/GUÍA de armado YA está visible para los estudiantes.' : '🔒 El MANUAL/GUÍA de armado NO está visible para los estudiantes todavía.'}
+              </p>
+              <button class="btn" style="padding:0.6rem 1.5rem; font-weight:700; color:white; border:none; border-radius:8px; cursor:pointer; background:${manualActivo ? '#f59e0b' : '#8b5cf6'};"
+                onclick="toggleManualEstudiante('${temaId}', '${moduloId}', '${level}', ${trimestre}, ${!manualActivo})">
+                ${manualActivo ? '🔒 Ocultar manual al estudiante' : '🔓 Activar manual para estudiantes'}
+              </button>
+            </div>`;
+        }
       }
     }
 
-    // 13) Conclusión
     if (tema.conclusion) {
       secciones += `<div style="margin-bottom:1.25rem; padding:1rem; background:#f0fdfa; border:1px solid #99f6e4; border-radius:8px;">
         <h4 style="color:#115e59; margin:0 0 0.5rem 0; font-size:1rem;">🧠 Cierre de la clase</h4>
@@ -403,7 +411,6 @@ window.abrirModalTema = function(temaId, moduloId, level, trimestre) {
       </div>`;
     }
 
-    // 14) Simulador externo
     if (tema.simuladorExterno) {
       secciones += `<div style="margin-bottom:1.25rem; padding:1rem; background:#ecfeff; border:1px solid #a5f3fc; border-radius:8px; text-align:center;">
         <h4 style="color:#0e7490; margin:0 0 0.5rem 0; font-size:1rem;">🕹️ Simulador interactivo</h4>
@@ -412,7 +419,6 @@ window.abrirModalTema = function(temaId, moduloId, level, trimestre) {
     }
 
   } else {
-    // 📚 FORMATO NORMAL
     if (tema.introduccion) {
       secciones += `<div style="margin-bottom:1.25rem; padding:1rem; background:#f8fafc; border-radius:8px; border-left:3px solid #1e40af;">
         <h4 style="color:#1e40af; margin:0 0 0.5rem 0; font-size:1rem;">📖 Introducción</h4>
@@ -438,7 +444,6 @@ window.abrirModalTema = function(temaId, moduloId, level, trimestre) {
     secciones += renderVideos(tema.videos);
   }
 
-  // Botón de evaluación
   const fnQuiz = (typeof window.abrirQuizEst === 'function') ? 'abrirQuizEst' : 'abrirQuiz';
   const preg = tema.evaluacion ? tema.evaluacion.preguntasAMostrar : 5;
   const tpo = tema.evaluacion ? tema.evaluacion.tiempoPorPregunta : 110;
@@ -486,20 +491,42 @@ window.toggleProcesoEstudiante = function(temaId, moduloId, level, trimestre, ac
   abrirModalTema(temaId, moduloId, level, trimestre);
 };
 
+// ============================================================
+// 🔓 Activar/ocultar el MANUAL/GUÍA para el estudiante
+// ============================================================
+window.toggleManualEstudiante = function(temaId, moduloId, level, trimestre, activar) {
+  const claveManual = `${moduloId}-${level}-t${trimestre}-MANUAL`.toLowerCase();
+  const temasActivos = JSON.parse(localStorage.getItem('temas_activos_docente') || '{}');
+  temasActivos[claveManual] = activar;
+  localStorage.setItem('temas_activos_docente', JSON.stringify(temasActivos));
+  if (window.Sync) Sync.guardarTema(claveManual, activar);
+  const bc = new BroadcastChannel('temas_activos');
+  bc.postMessage({ tipo: 'ACTUALIZACION', key: claveManual, value: activar, ts: Date.now() });
+  // Reabrir el modal para reflejar el cambio
+  const overlay = document.getElementById('modalTemaOverlay');
+  if (overlay) overlay.remove();
+  document.body.style.overflow = '';
+  setTimeout(() => abrirModalTema(temaId, moduloId, level, trimestre), 100);
+};
+
 window.cerrarModalTema = function() {
   const m = document.getElementById('modalTemaOverlay');
   if (m) m.remove();
   document.body.style.overflow = '';
 };
 
-// Cerrar modal de tema con Escape
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') window.cerrarModalTema();
 });
 
 // ============================================================
-// 📖 MODAL DE MANUAL/GUÍA DEL PROYECTO
+// 📖 MODAL DE MANUAL/GUÍA ESTILO INFOGRAFÍA
 // ============================================================
+window.cerrarManualGuia = function() {
+  const mm = document.getElementById('modalManualGuia');
+  if (mm) mm.remove();
+};
+
 window.abrirManualGuia = function(temaId, moduloId, level, trimestre) {
   let tema = null;
   try {
@@ -513,90 +540,236 @@ window.abrirManualGuia = function(temaId, moduloId, level, trimestre) {
   const anterior = document.getElementById('modalManualGuia');
   if (anterior) anterior.remove();
 
-  const li = (arr, cls) => (arr || []).map(x => `<li style="margin-bottom:0.45rem;${cls || ''}">${x}</li>`).join('');
-  const ol = (arr) => (arr || []).map((p, i) => `<li style="margin-bottom:0.6rem;"><strong style="color:#059669;">Paso ${i + 1}:</strong> ${p}</li>`).join('');
+  // Verificar si el docente activó el manual para estudiantes
+  const temasActivos = JSON.parse(localStorage.getItem('temas_activos_docente') || '{}');
+  const claveManual = `${moduloId}-${level}-t${trimestre}-MANUAL`.toLowerCase();
+  const manualActivado = temasActivos[claveManual] === true;
+  const esEstudiante = (typeof window.abrirQuizEst === 'function');
+
+  // Si es estudiante y el manual NO está activado → mostrar bloqueo
+  if (esEstudiante && !manualActivado) {
+    const html = `
+    <div id="modalManualGuia" style="position:fixed; inset:0; background:rgba(15,23,42,0.9); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; z-index:2147483647; padding:1rem;">
+      <div style="background:white; border-radius:16px; max-width:500px; width:100%; padding:2rem; box-shadow:0 25px 80px rgba(0,0,0,0.5); position:relative; text-align:center;">
+        <button id="btnCerrarManual" style="position:absolute; top:1rem; right:1rem; background:#ef4444; border:none; color:white; width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:1.2rem; font-weight:700;">✕</button>
+        <div style="font-size:4rem; margin-bottom:1rem;">🔒</div>
+        <h2 style="color:#1e293b; margin-bottom:1rem;">Manual no disponible</h2>
+        <p style="color:#64748b; font-size:1rem; line-height:1.6;">El docente aún no ha activado el manual de armado para este proyecto. Revisa más tarde.</p>
+      </div>
+    </div>`;
+    document.body.insertAdjacentHTML('beforeend', html);
+    const btn = document.getElementById('btnCerrarManual');
+    if (btn) btn.addEventListener('click', window.cerrarManualGuia);
+    return;
+  }
+
+  // Renderizar pasos de armado
+  const pasosHTML = (m.pasosArmado || []).map(paso => `
+    <div style="display:flex; gap:1.5rem; margin-bottom:2rem; align-items:flex-start;">
+      <div style="flex-shrink:0; width:60px; height:60px; background:linear-gradient(135deg,#8b5cf6,#7c3aed); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.5rem; color:white; font-weight:800; box-shadow:0 4px 12px rgba(139,92,246,0.3);">
+        ${paso.icono || paso.numero}
+      </div>
+      <div style="flex:1;">
+        <h4 style="color:#1e293b; margin:0 0 0.5rem 0; font-size:1.1rem;">Paso ${paso.numero}: ${paso.titulo}</h4>
+        <p style="color:#475569; margin:0 0 0.5rem 0; font-size:0.95rem; line-height:1.6;">${paso.descripcion}</p>
+        ${paso.detalle ? `<div style="background:#f1f5f9; padding:0.8rem; border-radius:8px; border-left:3px solid #8b5cf6; font-size:0.85rem; color:#64748b;"><strong>💡 Detalle:</strong> ${paso.detalle}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+
+  // Renderizar materiales
+  const materialesHTML = (m.preparacion && m.preparacion.materiales ? m.preparacion.materiales : []).map(mat => `
+    <li style="margin-bottom:0.5rem; color:#334155; font-size:0.9rem;">🧩 ${mat}</li>
+  `).join('');
+
+  // Renderizar herramientas
+  const herramientasHTML = m.preparacion && m.preparacion.herramientas ? m.preparacion.herramientas.map(h => `
+    <li style="margin-bottom:0.5rem; color:#334155; font-size:0.9rem;">🔧 ${h}</li>
+  `).join('') : '';
+
+  // Renderizar guía de montaje
+  const montajeHTML = m.guiaMontaje && m.guiaMontaje.pasos ? m.guiaMontaje.pasos.map((p, i) => `
+    <li style="margin-bottom:0.6rem; color:#064e3b; font-size:0.9rem;">${p}</li>
+  `).join('') : '';
+
+  // ✅ NUEVO: Tabla resumen de los 6 proyectos de 7mo EGB
+  const tablaResumen7mo = `
+    <div style="margin-bottom:2rem;">
+      <h3 style="color:#1e293b; font-size:1.3rem; margin:0 0 1rem 0; padding-bottom:0.5rem; border-bottom:3px solid #10b981;">📊 Resumen de Proyectos - 7mo EGB</h3>
+      <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; font-size:0.9rem;">
+          <thead>
+            <tr style="background:#10b981; color:white;">
+              <th style="padding:0.8rem; text-align:left; border:1px solid #059669;">#</th>
+              <th style="padding:0.8rem; text-align:left; border:1px solid #059669;">Proyecto</th>
+              <th style="padding:0.8rem; text-align:left; border:1px solid #059669;">Materiales clave</th>
+              <th style="padding:0.8rem; text-align:center; border:1px solid #059669;">Presupuesto</th>
+              <th style="padding:0.8rem; text-align:left; border:1px solid #059669;">Concepto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:#f0fdf4;">
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-weight:700;">1</td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0;"><strong>Alarma de luz con LDR</strong></td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">LDR, transistor NPN, buzzer, resistencias, pila 9V</td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; text-align:center; font-weight:700; color:#059669;">$7</td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">Sensores de luz, circuitos con transistor</td>
+            </tr>
+            <tr>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-weight:700;">2</td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0;"><strong>Motor Stirling casero</strong></td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">Lata, globo, CD, palito, vela, base</td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; text-align:center; font-weight:700; color:#059669;">$10</td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">Energía térmica → mecánica</td>
+            </tr>
+            <tr style="background:#f0fdf4;">
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-weight:700;">3</td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0;"><strong>Teléfono de vasos</strong></td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">2 vasos, hilo 10m, 2 clips, aguja</td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; text-align:center; font-weight:700; color:#059669;">$2</td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">Vibraciones y transmisión de sonido</td>
+            </tr>
+            <tr>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-weight:700;">4</td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0;"><strong>Generador eólico mini</strong></td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">Motor DC, LED, botella, palito, base</td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; text-align:center; font-weight:700; color:#059669;">$8</td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">Energía eólica, generación eléctrica</td>
+            </tr>
+            <tr style="background:#f0fdf4;">
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-weight:700;">5</td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0;"><strong>Semáforo con CI 555</strong></td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">CI 555, 3 LEDs, resistencias, capacitores</td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; text-align:center; font-weight:700; color:#059669;">$12</td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">Circuitos integrados, temporización</td>
+            </tr>
+            <tr>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-weight:700;">6</td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0;"><strong>Robot seguidor de luz</strong></td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">2 motores, 2 LDR, 2 transistores, ruedas</td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; text-align:center; font-weight:700; color:#059669;">$15</td>
+              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">Robótica básica, sensores LDR</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr style="background:#1e293b; color:white; font-weight:700;">
+              <td colspan="3" style="padding:0.8rem; border:1px solid #0f172a; text-align:right;">TOTAL APROXIMADO (6 proyectos):</td>
+              <td style="padding:0.8rem; border:1px solid #0f172a; text-align:center; font-size:1.1rem;">$54</td>
+              <td style="padding:0.8rem; border:1px solid #0f172a; font-size:0.85rem;">Muchos materiales se reutilizan entre proyectos</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p style="margin-top:0.8rem; font-size:0.85rem; color:#64748b; font-style:italic;">
+        💡 <strong>Nota:</strong> El presupuesto es aproximado. Muchos materiales (cables, cinta, tijeras) se reutilizan entre proyectos, reduciendo el costo real.
+      </p>
+    </div>
+  `;
 
   const html = `
-  <div id="modalManualGuia" style="position:fixed; inset:0; background:rgba(15,23,42,0.9); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; z-index:99999; padding:1rem; overflow-y:auto;">
-    <div style="background:white; border-radius:16px; max-width:900px; width:100%; max-height:92vh; overflow-y:auto; box-shadow:0 25px 80px rgba(0,0,0,0.5); position:relative; border:3px solid #8b5cf6;">
-      <div style="background:linear-gradient(135deg,#8b5cf6 0%,#7c3aed 100%); padding:1.5rem; border-radius:13px 13px 0 0; color:white; position:sticky; top:0; z-index:5;">
-        <button onclick="document.getElementById('modalManualGuia').remove()" style="position:absolute; top:1rem; right:1rem; background:rgba(255,255,255,0.2); border:none; color:white; width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:1.2rem; font-weight:700;">✕</button>
-        <div style="font-size:0.85rem; opacity:0.9; margin-bottom:0.4rem;">📖 MANUAL / GUÍA DE ARMADO</div>
-        <h2 style="font-size:1.6rem; margin:0 0 0.6rem 0; padding-right:40px;">${tema.titulo}</h2>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; font-size:0.82rem;">
-          <span style="background:rgba(255,255,255,0.2); padding:0.3rem 0.8rem; border-radius:20px;">🎯 ${tema.objetivo || ''}</span>
-          <span style="background:rgba(255,255,255,0.2); padding:0.3rem 0.8rem; border-radius:20px;">⏱️ ${tema.tiempo || 45} min</span>
-          <span style="background:rgba(255,255,255,0.2); padding:0.3rem 0.8rem; border-radius:20px;">💰 ${m.presupuesto || '$10'}</span>
+  <div id="modalManualGuia" style="position:fixed; inset:0; background:rgba(15,23,42,0.9); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; z-index:2147483647; padding:1rem; overflow-y:auto;">
+    <div style="background:white; border-radius:16px; max-width:900px; width:100%; max-height:92vh; overflow-y:auto; box-shadow:0 25px 80px rgba(0,0,0,0.5); position:relative;">
+
+      <!-- Header estilo infografía -->
+      <div style="background:linear-gradient(135deg,#1e293b 0%,#334155 100%); padding:2rem; border-radius:13px 13px 0 0; color:white; position:relative;">
+        <button id="btnCerrarManualX" style="position:absolute; top:1rem; right:1rem; background:rgba(255,255,255,0.2); border:none; color:white; width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:1.2rem; font-weight:700;">✕</button>
+        <div style="font-size:0.85rem; opacity:0.9; margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:1px;">📋 Instrucciones de Armado</div>
+        <h2 style="font-size:2rem; margin:0 0 1rem 0; padding-right:40px; color:white; font-weight:800;">${tema.titulo}</h2>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <span style="background:rgba(139,92,246,0.3); padding:0.5rem 1rem; border-radius:20px; font-size:0.85rem; font-weight:600;">⏱️ ${m.tiempoEstimado || '15 min'}</span>
+          <span style="background:rgba(16,185,129,0.3); padding:0.5rem 1rem; border-radius:20px; font-size:0.85rem; font-weight:600;">💰 Presupuesto: ${m.presupuesto || '$10'}</span>
+          <span style="background:rgba(245,158,11,0.3); padding:0.5rem 1rem; border-radius:20px; font-size:0.85rem; font-weight:600;">📊 Nivel: ${m.nivel || 'Medio'}</span>
         </div>
       </div>
 
-      <div style="padding:1.5rem;">
-        <div style="display:flex; gap:0.5rem; margin-bottom:1.5rem; border-bottom:2px solid #e2e8f0;">
-          <button id="tabDocente" onclick="mostrarSeccionManual('docente')" style="flex:1; padding:0.8rem; border:none; background:#8b5cf6; color:white; border-radius:8px 8px 0 0; cursor:pointer; font-weight:700; font-size:0.95rem;">👨‍🏫 Guía del Docente</button>
-          <button id="tabEstudiante" onclick="mostrarSeccionManual('estudiante')" style="flex:1; padding:0.8rem; border:none; background:#f1f5f9; color:#64748b; border-radius:8px 8px 0 0; cursor:pointer; font-weight:700; font-size:0.95rem;">👨‍🎓 Guía del Estudiante</button>
+      <div style="padding:2rem;">
+
+        <!-- ✅ NUEVO: Tabla resumen de los 6 proyectos -->
+        ${tablaResumen7mo}
+
+                <!-- ✅ NUEVO: Diseño del proyecto (imagen) -->
+        ${tema.diseno ? `
+        <div style="margin-bottom:2rem;">
+          <h3 style="color:#1e293b; font-size:1.3rem; margin:0 0 1rem 0; padding-bottom:0.5rem; border-bottom:3px solid #06b6d4;">🎨 Diseño del proyecto</h3>
+          <div style="background:#f8fafc; border:2px solid #e2e8f0; border-radius:12px; padding:1.5rem; text-align:center;">
+            <img src="${tema.diseno}" alt="Diseño del proyecto ${tema.titulo}" 
+                 style="max-width:100%; height:auto; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.1);"
+                 onerror="this.style.display='none'; this.parentElement.innerHTML='<p style=\\'color:#94a3b8; padding:2rem;\\'>🖼️ Imagen no disponible para este proyecto</p>'">
+            <p style="margin-top:0.8rem; font-size:0.85rem; color:#64748b; font-style:italic;">
+              💡 Esta imagen muestra cómo debe verse tu proyecto terminado. Úsala como referencia durante el armado.
+            </p>
+          </div>
+        </div>
+        ` : ''}
+
+        <!-- ✅ NUEVO: Diseño del proyecto (imagen) -->
+        ${tema.diseno ? `
+        <div style="margin-bottom:2rem;">
+          <h3 style="color:#1e293b; font-size:1.3rem; margin:0 0 1rem 0; padding-bottom:0.5rem; border-bottom:3px solid #06b6d4;">🎨 Diseño del proyecto</h3>
+          <div style="background:#f8fafc; border:2px solid #e2e8f0; border-radius:12px; padding:1.5rem; text-align:center;">
+            <img src="${tema.diseno}" alt="Diseño del proyecto ${tema.titulo}" 
+                 style="max-width:100%; height:auto; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.1);"
+                 onerror="this.style.display='none'; this.parentElement.innerHTML='<p style=\\'color:#94a3b8; padding:2rem;\\'>🖼️ Imagen no disponible para este proyecto</p>'">
+            <p style="margin-top:0.8rem; font-size:0.85rem; color:#64748b; font-style:italic;">
+              💡 Esta imagen muestra cómo debe verse tu proyecto terminado. Úsala como referencia durante el armado.
+            </p>
+          </div>
+        </div>
+        ` : ''}
+
+        <!-- Sección: Preparación -->
+        <div style="margin-bottom:2rem;">
+          <h3 style="color:#1e293b; font-size:1.3rem; margin:0 0 1rem 0; padding-bottom:0.5rem; border-bottom:3px solid #8b5cf6;">🛠️ Preparación</h3>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+            <div style="background:#fef3c7; padding:1rem; border-radius:8px; border-left:4px solid #f59e0b;">
+              <h4 style="color:#92400e; margin:0 0 0.75rem 0; font-size:1rem;">📦 Materiales</h4>
+              <ul style="margin:0; padding-left:1.25rem; color:#78350f;">${materialesHTML}</ul>
+            </div>
+            ${herramientasHTML ? `<div style="background:#dbeafe; padding:1rem; border-radius:8px; border-left:4px solid #3b82f6;">
+              <h4 style="color:#1e40af; margin:0 0 0.75rem 0; font-size:1rem;">🔧 Herramientas</h4>
+              <ul style="margin:0; padding-left:1.25rem; color:#1e3a8a;">${herramientasHTML}</ul>
+            </div>` : ''}
+          </div>
         </div>
 
-        <div id="seccion-docente">
-          <div style="background:#fef3c7; border-left:4px solid #f59e0b; padding:1rem; border-radius:0 8px 8px 0; margin-bottom:1.5rem;">
-            <h3 style="color:#92400e; margin:0 0 0.5rem 0;">⚠️ Preparación Previa del Docente</h3>
-            <ul style="margin:0; padding-left:1.5rem; color:#78350f;">${li(m.preparacionDocente)}</ul>
-          </div>
-          <div style="background:#dbeafe; border-left:4px solid #3b82f6; padding:1rem; border-radius:0 8px 8px 0; margin-bottom:1.5rem;">
-            <h3 style="color:#1e40af; margin:0 0 0.5rem 0;">📦 Lista de Materiales (por kit)</h3>
-            <ul style="margin:0; padding-left:1.5rem; color:#1e3a8a;">${li(m.materiales)}</ul>
-          </div>
-          <div style="background:#d1fae5; border-left:4px solid #10b981; padding:1rem; border-radius:0 8px 8px 0; margin-bottom:1.5rem;">
-            <h3 style="color:#065f46; margin:0 0 0.5rem 0;">🔧 Pasos de Montaje (Docente)</h3>
-            <ol style="margin:0; padding-left:1.5rem; color:#064e3b;">${m.pasosDocente.map((p, i) => `<li style="margin-bottom:0.6rem;"><strong>Paso ${i + 1}:</strong> ${p}</li>`).join('')}</ol>
-          </div>
-          <div style="background:#fee2e2; border-left:4px solid #ef4444; padding:1rem; border-radius:0 8px 8px 0; margin-bottom:1.5rem;">
-            <h3 style="color:#991b1b; margin:0 0 0.5rem 0;">⚠️ Seguridad y Errores Comunes</h3>
-            <ul style="margin:0; padding-left:1.5rem; color:#7f1d1d;">${li(m.seguridad, 'color:#7f1d1d;')}</ul>
-          </div>
-          <div style="background:#f3e8ff; border-left:4px solid #8b5cf6; padding:1rem; border-radius:0 8px 8px 0;">
-            <h3 style="color:#6b21a8; margin:0 0 0.5rem 0;">📊 Evaluación</h3>
-            <p style="color:#581c87; margin:0;">${m.evaluacion}</p>
-          </div>
+        <!-- Sección: Pasos de Armado -->
+        <div style="margin-bottom:2rem;">
+          <h3 style="color:#1e293b; font-size:1.3rem; margin:0 0 1.5rem 0; padding-bottom:0.5rem; border-bottom:3px solid #8b5cf6;">🔧 Cómo Armar el Proyecto</h3>
+          ${pasosHTML}
         </div>
 
-        <div id="seccion-estudiante" style="display:none;">
-          <div style="background:#dbeafe; border-left:4px solid #3b82f6; padding:1rem; border-radius:0 8px 8px 0; margin-bottom:1.5rem;">
-            <h3 style="color:#1e40af; margin:0 0 0.5rem 0;">🎯 Tu Misión</h3>
-            <p style="color:#1e3a8a; margin:0; font-size:1.05rem; font-weight:600;">${m.misionEstudiante}</p>
+        <!-- Sección: Guía de Montaje -->
+        ${m.guiaMontaje ? `<div style="margin-bottom:2rem;">
+          <h3 style="color:#1e293b; font-size:1.3rem; margin:0 0 1rem 0; padding-bottom:0.5rem; border-bottom:3px solid #10b981;">📐 ${m.guiaMontaje.titulo}</h3>
+          <div style="background:#d1fae5; padding:1rem; border-radius:8px; border-left:4px solid #10b981;">
+            <ol style="margin:0; padding-left:1.5rem; color:#064e3b;">${montajeHTML}</ol>
           </div>
-          <div style="background:#fef3c7; border-left:4px solid #f59e0b; padding:1rem; border-radius:0 8px 8px 0; margin-bottom:1.5rem;">
-            <h3 style="color:#92400e; margin:0 0 0.5rem 0;">📦 Materiales que Necesitas</h3>
-            <ul style="margin:0; padding-left:1.5rem; color:#78350f;">${li(m.materiales)}</ul>
-          </div>
-          <div style="background:#d1fae5; border-left:4px solid #10b981; padding:1rem; border-radius:0 8px 8px 0; margin-bottom:1.5rem;">
-            <h3 style="color:#065f46; margin:0 0 0.5rem 0;">🔧 Pasos para Armar tu Proyecto</h3>
-            <ol style="margin:0; padding-left:1.5rem; color:#064e3b;">${ol(m.pasosEstudiante)}</ol>
-          </div>
-          <div style="background:#fce7f3; border-left:4px solid #ec4899; padding:1rem; border-radius:0 8px 8px 0; margin-bottom:1.5rem;">
-            <h3 style="color:#9d174d; margin:0 0 0.5rem 0;">💡 Tips y Trucos</h3>
-            <ul style="margin:0; padding-left:1.5rem; color:#831843;">${li(m.tips)}</ul>
-          </div>
-          <div style="background:#f3e8ff; border-left:4px solid #8b5cf6; padding:1rem; border-radius:0 8px 8px 0;">
-            <h3 style="color:#6b21a8; margin:0 0 0.5rem 0;">🏆 ¡Reto Final!</h3>
-            <p style="color:#581c87; margin:0; font-size:1.05rem; font-weight:600;">${m.retoFinal}</p>
-          </div>
-        </div>
+        </div>` : ''}
+
+        <!-- Sección: Sugerencias -->
+        ${m.sugerencias ? `<div style="background:#f3e8ff; padding:1rem; border-radius:8px; border-left:4px solid #8b5cf6;">
+          <h4 style="color:#6b21a8; margin:0 0 0.5rem 0;">💡 Sugerencias</h4>
+          <p style="color:#581c87; margin:0; font-size:0.95rem; line-height:1.6;">${m.sugerencias}</p>
+        </div>` : ''}
+
       </div>
     </div>
   </div>`;
 
   document.body.insertAdjacentHTML('beforeend', html);
+
+  // Cierre robusto por eventos
+  const overlay = document.getElementById('modalManualGuia');
+  const btnX = document.getElementById('btnCerrarManualX');
+  const btnX2 = document.getElementById('btnCerrarManual');
+  if (btnX) btnX.addEventListener('click', window.cerrarManualGuia);
+  if (btnX2) btnX2.addEventListener('click', window.cerrarManualGuia);
+  if (overlay) overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) window.cerrarManualGuia();
+  });
 };
 
-window.mostrarSeccionManual = function(seccion) {
-  document.getElementById('seccion-docente').style.display = seccion === 'docente' ? 'block' : 'none';
-  document.getElementById('seccion-estudiante').style.display = seccion === 'estudiante' ? 'block' : 'none';
-  const td = document.getElementById('tabDocente'), te = document.getElementById('tabEstudiante');
-  if (seccion === 'docente') { td.style.background = '#8b5cf6'; td.style.color = 'white'; te.style.background = '#f1f5f9'; te.style.color = '#64748b'; }
-  else { te.style.background = '#8b5cf6'; te.style.color = 'white'; td.style.background = '#f1f5f9'; td.style.color = '#64748b'; }
-};
-
-// Cerrar modal de manual con Escape
+// Cerrar manual con Escape
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') {
     const mm = document.getElementById('modalManualGuia');

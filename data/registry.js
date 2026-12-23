@@ -88,6 +88,7 @@ function normalizarProyectoRobotica(proyecto, nivel, trimestre) {
     materiales: proyecto.materiales || [],
     diseno: proyecto.diseno || '',
     codigoCurricular: proyecto.codigoCurricular || '',
+    presupuestoEstimado: proyecto.presupuestoEstimado || '',
     // Campos académicos (formato MIXTO)
     introduccion: proyecto.introduccion || '',
     sabiasQue: proyecto.sabiasQue || null,
@@ -101,6 +102,8 @@ function normalizarProyectoRobotica(proyecto, nivel, trimestre) {
     vistaDocente: proyecto.vistaDocente || null,
     vistaEstudiante: proyecto.vistaEstudiante || null,
     simuladorExterno: proyecto.simuladorExterno || '',
+    // ✅ FIX: propagar el manual/guía al tema normalizado
+    manualGuia: proyecto.manualGuia || null,
     evaluacion: proyecto.evaluacion || {
       preguntasAMostrar: 5,
       tiempoPorPregunta: 110,
