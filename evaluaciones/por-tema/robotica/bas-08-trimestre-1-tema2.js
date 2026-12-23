@@ -1,9 +1,9 @@
 ﻿export const banco = {
   preguntas: [
-    { pregunta: "¿Qué ley física explica cómo un generador produce electricidad?", opciones: ["Ley de Newton", "Ley de Ohm", "Ley de Faraday", "Ley de Coulomb"], respuestaCorrecta: 2 },
-    { pregunta: "¿Cuál es el límite teórico de eficiencia de una turbina eólica?", opciones: ["25%", "59.3% (Límite de Betz)", "75%", "100%"], respuestaCorrecta: 1 },
-    { pregunta: "¿Dónde está el parque eólico más grande de Ecuador?", opciones: ["Quito", "Guayaquil", "Villonaco (Loja)", "Cuenca"], respuestaCorrecta: 2 },
-    { pregunta: "¿Qué mide un multímetro en una turbina?", opciones: ["Temperatura", "Voltaje y corriente", "Presión", "Humedad"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué ventaja tiene la energía eólica sobre el petróleo?", opciones: ["Es más barata", "No produce CO2", "Es más rápida", "Ocupa menos espacio"], respuestaCorrecta: 1 }
+    { pregunta: "¿Qué mide el sensor HC-SR04?", opciones: ["Temperatura", "Humedad", "Distancia", "Luz"], respuestaCorrecta: 2 },
+    { pregunta: "¿Cómo funciona el sensor ultrasónico?", opciones: ["Usa luz láser", "Emite ondas de sonido y mide el eco", "Usa infrarrojos", "Mide presión"], respuestaCorrecta: 1 },
+    { pregunta: "¿Cuál es el rango del HC-SR04?", opciones: ["1 mm a 10 cm", "2 cm a 400 cm", "1 m a 10 m", "10 cm a 1 m"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué fórmula se usa para calcular distancia?", opciones: ["Distancia = tiempo × 2", "Distancia = tiempo / 58", "Distancia = tiempo × 100", "Distancia = tiempo / 2"], respuestaCorrecta: 1 },
+    { pregunta: "¿Cuántos pines tiene el HC-SR04?", opciones: ["2", "3", "4", "6"], respuestaCorrecta: 2 }
   ]
 };

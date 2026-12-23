@@ -1,9 +1,9 @@
 ﻿export const banco = {
   preguntas: [
-    { pregunta: "¿Qué significa AR?", opciones: ["Artificial Reality", "Augmented Reality (Realidad Aumentada)", "Automatic Recognition", "Advanced Rendering"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué juego popular usa AR?", opciones: ["Fortnite", "Minecraft", "Pokémon GO", "Call of Duty"], respuestaCorrecta: 2 },
-    { pregunta: "¿Qué es un marcador en AR?", opciones: ["Un tipo de sensor", "Un patrón que la cámara reconoce", "Un código de barras", "Una etiqueta de precio"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué plataforma usamos para crear AR sin código?", opciones: ["Unity", "CoSpaces Edu", "Blender", "Photoshop"], respuestaCorrecta: 1 },
-    { pregunta: "¿Cuál es la diferencia entre VR y AR?", opciones: ["VR es virtual completo, AR superpone objetos reales", "No hay diferencia", "AR es más caro", "VR usa marcadores"], respuestaCorrecta: 0 }
+    { pregunta: "¿Qué significa PIR?", opciones: ["Programa Inteligente Robot", "Passive Infrared (Infrarrojo Pasivo)", "Personal Identity Reader", "Power Input Relay"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué detecta el sensor PIR?", opciones: ["Movimiento de objetos fríos", "Cambios en radiación infrarroja (calor)", "Sonido", "Luz visible"], respuestaCorrecta: 1 },
+    { pregunta: "¿Cuál es el alcance típico del PIR HC-SR501?", opciones: ["1 metro", "3 metros", "7 metros", "20 metros"], respuestaCorrecta: 2 },
+    { pregunta: "¿Cuántos potenciómetros de ajuste tiene el PIR?", opciones: ["0", "1", "2", "4"], respuestaCorrecta: 2 },
+    { pregunta: "¿Qué hace el potenciómetro de tiempo?", opciones: ["Ajusta la sensibilidad", "Ajusta cuánto dura la señal HIGH", "Ajusta el voltaje", "Ajusta la frecuencia"], respuestaCorrecta: 1 }
   ]
 };

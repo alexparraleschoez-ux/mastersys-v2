@@ -1,10 +1,89 @@
 /**
  * COMPONENTE TARJETA DE TEMA - VERSIÓN MODAL
  * El contenido se abre en un modal, no inline.
- * 🤖 v6 — Robótica con formato MIXTO + MANUAL/GUÍA estilo infografía
- *    con activación docente para estudiantes. (SVGs eliminados)
+ * 🤖 v7 — Robótica con formato MIXTO + MANUAL/GUÍA estilo infografía
+ *    con activación docente para estudiantes + tabla dinámica por grado
  */
 import { getTopics } from '../data/registry.js';
+
+// ============================================================
+// 📊 GENERADOR DE TABLA RESUMEN DINÁMICA POR GRADO
+// ============================================================
+function generarTablaResumen(moduloId, level) {
+  const todosProyectos = [];
+  for (let t = 1; t <= 3; t++) {
+    try {
+      const temas = getTopics(moduloId, level, t);
+      if (temas && temas.length) {
+        temas.forEach(tema => {
+          if (tema.manualGuia) {
+            todosProyectos.push({
+              titulo: tema.titulo,
+              materiales: (tema.manualGuia.preparacion?.materiales || tema.materiales || []).slice(0, 4).join(', '),
+              presupuesto: tema.manualGuia.presupuesto || tema.presupuestoEstimado || '$10',
+              concepto: (tema.objetivo || '').substring(0, 60)
+            });
+          }
+        });
+      }
+    } catch (e) { /* trimestre sin datos */ }
+  }
+
+  if (todosProyectos.length === 0) return '';
+
+  let total = 0;
+  todosProyectos.forEach(p => {
+    const num = parseFloat(p.presupuesto.replace('$', '').replace(',', '.'));
+    if (!isNaN(num)) total += num;
+  });
+
+  const etiquetas = {
+    'bas-02': '2do EGB', 'bas-03': '3ro EGB', 'bas-04': '4to EGB',
+    'bas-05': '5to EGB', 'bas-06': '6to EGB', 'bas-07': '7mo EGB',
+    'bas-08': '8vo EGB', 'bas-09': '9no EGB', 'bas-10': '10mo EGB'
+  };
+  const etiquetaNivel = etiquetas[level] || level;
+
+  const filas = todosProyectos.map((p, i) => `
+    <tr style="background:${i % 2 === 0 ? '#f0fdf4' : 'white'};">
+      <td style="padding:0.8rem; border:1px solid #e2e8f0; font-weight:700;">${i + 1}</td>
+      <td style="padding:0.8rem; border:1px solid #e2e8f0;"><strong>${p.titulo}</strong></td>
+      <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">${p.materiales}</td>
+      <td style="padding:0.8rem; border:1px solid #e2e8f0; text-align:center; font-weight:700; color:#059669;">${p.presupuesto}</td>
+      <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">${p.concepto}</td>
+    </tr>
+  `).join('');
+
+  return `
+    <div style="margin-bottom:2rem;">
+      <h3 style="color:#1e293b; font-size:1.3rem; margin:0 0 1rem 0; padding-bottom:0.5rem; border-bottom:3px solid #10b981;">📊 Resumen de Proyectos - ${etiquetaNivel}</h3>
+      <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; font-size:0.9rem;">
+          <thead>
+            <tr style="background:#10b981; color:white;">
+              <th style="padding:0.8rem; text-align:left; border:1px solid #059669;">#</th>
+              <th style="padding:0.8rem; text-align:left; border:1px solid #059669;">Proyecto</th>
+              <th style="padding:0.8rem; text-align:left; border:1px solid #059669;">Materiales clave</th>
+              <th style="padding:0.8rem; text-align:center; border:1px solid #059669;">Presupuesto</th>
+              <th style="padding:0.8rem; text-align:left; border:1px solid #059669;">Concepto</th>
+            </tr>
+          </thead>
+          <tbody>${filas}</tbody>
+          <tfoot>
+            <tr style="background:#1e293b; color:white; font-weight:700;">
+              <td colspan="3" style="padding:0.8rem; border:1px solid #0f172a; text-align:right;">TOTAL APROXIMADO (${todosProyectos.length} proyectos):</td>
+              <td style="padding:0.8rem; border:1px solid #0f172a; text-align:center; font-size:1.1rem;">$${total.toFixed(0)}</td>
+              <td style="padding:0.8rem; border:1px solid #0f172a; font-size:0.85rem;">Muchos materiales se reutilizan entre proyectos</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p style="margin-top:0.8rem; font-size:0.85rem; color:#64748b; font-style:italic;">
+        💡 <strong>Nota:</strong> El presupuesto es aproximado. Muchos materiales (cables, cinta, tijeras) se reutilizan entre proyectos, reduciendo el costo real.
+      </p>
+    </div>
+  `;
+}
 
 export class TopicCard {
   constructor(topicData, moduleId, level) {
@@ -323,8 +402,6 @@ window.abrirModalTema = function(temaId, moduloId, level, trimestre) {
       </div>`;
     }
 
-    // Materiales ELIMINADO del modal del tema (ya está dentro del MANUAL/GUÍA)
-
     if (tieneProyecto) {
       const tc = new TopicCard(tema, moduloId, level);
 
@@ -561,6 +638,9 @@ window.abrirManualGuia = function(temaId, moduloId, level, trimestre) {
     return;
   }
 
+  // ✅ TABLA DINÁMICA según el grado actual
+  const tablaResumen = generarTablaResumen(moduloId, level);
+
   // Renderizar pasos de armado (diseño limpio, sin SVG)
   const pasosHTML = (m.pasosArmado || []).map(paso => `
     <div style="display:flex; gap:1.25rem; margin-bottom:1.75rem; align-items:flex-start; padding-bottom:1.75rem; border-bottom:1px dashed #e2e8f0;">
@@ -591,80 +671,6 @@ window.abrirManualGuia = function(temaId, moduloId, level, trimestre) {
     <li style="margin-bottom:0.6rem; color:#064e3b; font-size:0.9rem;">${p}</li>
   `).join('') : '';
 
-  // Tabla resumen de los 6 proyectos de 7mo EGB
-  const tablaResumen7mo = `
-    <div style="margin-bottom:2rem;">
-      <h3 style="color:#1e293b; font-size:1.3rem; margin:0 0 1rem 0; padding-bottom:0.5rem; border-bottom:3px solid #10b981;">📊 Resumen de Proyectos - 7mo EGB</h3>
-      <div style="overflow-x:auto;">
-        <table style="width:100%; border-collapse:collapse; font-size:0.9rem;">
-          <thead>
-            <tr style="background:#10b981; color:white;">
-              <th style="padding:0.8rem; text-align:left; border:1px solid #059669;">#</th>
-              <th style="padding:0.8rem; text-align:left; border:1px solid #059669;">Proyecto</th>
-              <th style="padding:0.8rem; text-align:left; border:1px solid #059669;">Materiales clave</th>
-              <th style="padding:0.8rem; text-align:center; border:1px solid #059669;">Presupuesto</th>
-              <th style="padding:0.8rem; text-align:left; border:1px solid #059669;">Concepto</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr style="background:#f0fdf4;">
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-weight:700;">1</td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0;"><strong>Alarma de luz con LDR</strong></td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">LDR, transistor NPN, buzzer, resistencias, pila 9V</td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; text-align:center; font-weight:700; color:#059669;">$7</td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">Sensores de luz, circuitos con transistor</td>
-            </tr>
-            <tr>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-weight:700;">2</td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0;"><strong>Motor Stirling casero</strong></td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">Lata, globo, CD, palito, vela, base</td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; text-align:center; font-weight:700; color:#059669;">$10</td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">Energía térmica → mecánica</td>
-            </tr>
-            <tr style="background:#f0fdf4;">
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-weight:700;">3</td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0;"><strong>Teléfono de vasos</strong></td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">2 vasos, hilo 10m, 2 clips, aguja</td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; text-align:center; font-weight:700; color:#059669;">$2</td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">Vibraciones y transmisión de sonido</td>
-            </tr>
-            <tr>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-weight:700;">4</td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0;"><strong>Generador eólico mini</strong></td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">Motor DC, LED, botella, palito, base</td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; text-align:center; font-weight:700; color:#059669;">$8</td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">Energía eólica, generación eléctrica</td>
-            </tr>
-            <tr style="background:#f0fdf4;">
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-weight:700;">5</td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0;"><strong>Semáforo con CI 555</strong></td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">CI 555, 3 LEDs, resistencias, capacitores</td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; text-align:center; font-weight:700; color:#059669;">$12</td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">Circuitos integrados, temporización</td>
-            </tr>
-            <tr>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-weight:700;">6</td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0;"><strong>Robot seguidor de luz</strong></td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">2 motores, 2 LDR, 2 transistores, ruedas</td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; text-align:center; font-weight:700; color:#059669;">$15</td>
-              <td style="padding:0.8rem; border:1px solid #e2e8f0; font-size:0.85rem;">Robótica básica, sensores LDR</td>
-            </tr>
-          </tbody>
-          <tfoot>
-            <tr style="background:#1e293b; color:white; font-weight:700;">
-              <td colspan="3" style="padding:0.8rem; border:1px solid #0f172a; text-align:right;">TOTAL APROXIMADO (6 proyectos):</td>
-              <td style="padding:0.8rem; border:1px solid #0f172a; text-align:center; font-size:1.1rem;">$54</td>
-              <td style="padding:0.8rem; border:1px solid #0f172a; font-size:0.85rem;">Muchos materiales se reutilizan entre proyectos</td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
-      <p style="margin-top:0.8rem; font-size:0.85rem; color:#64748b; font-style:italic;">
-        💡 <strong>Nota:</strong> El presupuesto es aproximado. Muchos materiales (cables, cinta, tijeras) se reutilizan entre proyectos, reduciendo el costo real.
-      </p>
-    </div>
-  `;
-
   const html = `
   <div id="modalManualGuia" style="position:fixed; inset:0; background:rgba(15,23,42,0.9); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; z-index:2147483647; padding:1rem; overflow-y:auto;">
     <div style="background:white; border-radius:16px; max-width:900px; width:100%; max-height:92vh; overflow-y:auto; box-shadow:0 25px 80px rgba(0,0,0,0.5); position:relative;">
@@ -683,8 +689,8 @@ window.abrirManualGuia = function(temaId, moduloId, level, trimestre) {
 
       <div style="padding:2rem;">
 
-        <!-- Tabla resumen de los 6 proyectos -->
-        ${tablaResumen7mo}
+        <!-- ✅ Tabla resumen DINÁMICA del grado actual -->
+        ${tablaResumen}
 
         <!-- Diseño del proyecto (imagen) -->
         ${tema.diseno ? `

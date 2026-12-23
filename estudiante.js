@@ -488,32 +488,34 @@ const SIMULADORES_DISPONIBLES = [
     tipo: 'interactivo',
     url: 'simuladores/robotica/robot-seguidor-luz.html'
     },
-    // 🦾 8VO EGB — Simuladores acordes a 13-14 años
+    // ============================================================
+    // 🎮 SIMULADORES ESPECÍFICOS PARA 8VO EGB (bas-08)
+    // ============================================================
     {
-      id: 'rob-brazo-industrial',
-      modulo: 'robotica',
-      moduloNombre: 'Robótica',
-      niveles: ['bas-08', 'bas-09', 'bas-10'],
-      trimestre: 1,
-      titulo: 'Simulador de Brazo Robótico Industrial',
-      descripcion: 'Controla un brazo de 3 DOF con cinemática inversa. ¡Lleva la pinza a la posición exacta!',
-      icono: '🦾',
-      color: 'linear-gradient(135deg, #f59e0b, #ef4444)',
-      tipo: 'interactivo',
-      url: 'simuladores/robotica/brazo-industrial.html'
+    id: 'rob-semaforo-arduino',
+    modulo: 'robotica',
+    moduloNombre: 'Robótica',
+    niveles: ['bas-08'],
+    trimestre: 1,
+    titulo: 'Simulador de Semáforo Arduino',
+    descripcion: 'Programa un semáforo peatonal con botón. ¡Aprende lógica de Arduino!',
+    icono: '🚦',
+    color: 'linear-gradient(135deg, #06b6d4, #3b82f6)',
+    tipo: 'interactivo',
+    url: 'simuladores/robotica/semaforo-arduino.html'
     },
     {
-      id: 'rob-vehiculo-autonomo',
-      modulo: 'robotica',
-      moduloNombre: 'Robótica',
-      niveles: ['bas-08', 'bas-09', 'bas-10'],
-      trimestre: 2,
-      titulo: 'Simulador de Vehículo Autónomo',
-      descripcion: 'Programa un auto con LIDAR que evita obstáculos. ¡Completa el circuito sin chocar!',
-      icono: '🚗',
-      color: 'linear-gradient(135deg, #3b82f6, #06b6d4)',
-      tipo: 'interactivo',
-      url: 'simuladores/robotica/vehiculo-autonomo.html'
+    id: 'rob-esquivador',
+    modulo: 'robotica',
+    moduloNombre: 'Robótica',
+    niveles: ['bas-08'],
+    trimestre: 3,
+    titulo: 'Simulador de Robot Esquivador',
+    descripcion: 'Observa cómo un robot esquiva obstáculos con sensor ultrasónico.',
+    icono: '🤖',
+    color: 'linear-gradient(135deg, #f59e0b, #ef4444)',
+    tipo: 'interactivo',
+    url: 'simuladores/robotica/robot-esquivador.html'
     },
 
     // 🤝 9NO EGB — Simuladores acordes a 14-15 años

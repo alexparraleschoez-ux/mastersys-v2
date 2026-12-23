@@ -1,9 +1,9 @@
 ﻿export const banco = {
   preguntas: [
-    { pregunta: "¿Qué significa LIDAR?", opciones: ["Light Detection and Ranging", "Linear Distance Radar", "Laser Image Display", "Ninguna"], respuestaCorrecta: 0 },
-    { pregunta: "¿Qué empresa tiene autos autónomos Nivel 4?", opciones: ["Ford", "Waymo (Google)", "Toyota", "Honda"], respuestaCorrecta: 1 },
-    { pregunta: "¿Cuántos niveles de autonomía define la SAE?", opciones: ["3", "5", "6", "10"], respuestaCorrecta: 2 },
-    { pregunta: "¿Qué sensor funciona mejor en lluvia?", opciones: ["Cámara", "LIDAR", "Radar", "Ultrasónico"], respuestaCorrecta: 2 },
-    { pregunta: "¿Cuál es el dilema ético de los autos autónomos?", opciones: ["¿Qué música poner?", "¿A quién atropellar si no hay opción?", "¿Qué color pintar?", "¿Cuánta gasolina usar?"], respuestaCorrecta: 1 }
+    { pregunta: "¿Qué mide el sensor DHT11?", opciones: ["Solo temperatura", "Solo humedad", "Temperatura y humedad", "Presión atmosférica"], respuestaCorrecta: 2 },
+    { pregunta: "¿Cuál es el rango de temperatura del DHT11?", opciones: ["-40 a 80°C", "0 a 50°C", "0 a 100°C", "-20 a 60°C"], respuestaCorrecta: 1 },
+    { pregunta: "¿Qué librería se usa en Arduino para el DHT11?", opciones: ["Wire.h", "DHT.h", "Servo.h", "LiquidCrystal.h"], respuestaCorrecta: 1 },
+    { pregunta: "¿Cada cuánto tiempo se puede leer el DHT11?", opciones: ["Cada 100 ms", "Cada 1 segundo", "Cada 2 segundos", "Cada 10 segundos"], respuestaCorrecta: 2 },
+    { pregunta: "¿Qué valor devuelve dht.readTemperature()?", opciones: ["Un entero", "Un float (decimal)", "Un string", "Un booleano"], respuestaCorrecta: 1 }
   ]
 };

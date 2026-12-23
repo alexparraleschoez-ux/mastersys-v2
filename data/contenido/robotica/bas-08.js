@@ -1,8 +1,8 @@
 ﻿// ============================================================
-// 🤖 ROBÓTICA — 8vo EGB (bas-08) — Formato MIXTO
-// Teoría académica + Proyecto práctico
-// 2 proyectos por trimestre (6 al año)
-// Edad: 13-14 años — Nivel ingeniería básica
+// 🤖 ROBÓTICA — 8vo EGB (bas-08) — Formato MIXTO REALIZABLE
+// Introducción a Arduino y microcontroladores
+// Materiales económicos - Presupuesto < $20
+// Edad: 13-14 años
 // ============================================================
 
 export const robotica_bas_08 = {
@@ -11,790 +11,1153 @@ export const robotica_bas_08 = {
   etiqueta: '8vo EGB',
   proyectos: [
 
-    // ==================== TRIMESTRE 1 ====================
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 1 - PROYECTO 1: Semáforo peatonal con Arduino
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas08-t1-p1',
-      titulo: 'Brazo robótico industrial con cinemática',
+      titulo: 'Semáforo peatonal con Arduino',
       trimestre: 1,
       unidad: 1,
       codigoCurricular: 'R.8.1.1',
       tiempoMin: 45,
-      objetivo: 'Comprender la cinemática de un brazo robótico de 3 grados de libertad y programar movimientos precisos con Arduino.',
+      presupuestoEstimado: '$15',
+      objetivo: 'Programar un Arduino para controlar un semáforo peatonal con LEDs rojo, amarillo y verde, comprendiendo la lógica de programación básica.',
 
-      introduccion: `Los brazos robóticos industriales como los de KUKA, ABB y Fanuc ensamblan autos, sueldan piezas y empacan productos en fábricas de todo el mundo. Hoy construirás un mini-brazo de 3 articulaciones (base, hombro, codo) y aprenderás cómo se calculan los ángulos para llegar a una posición exacta.`,
+      introduccion: `Los semáforos de las calles son controlados por microcontroladores que ejecutan programas simples. Hoy usarás un Arduino (un microcontrolador programable) para crear tu propio semáforo peatonal con botones y LEDs. Aprenderás los fundamentos de la programación.`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'El brazo robótico más grande del mundo mide 12 metros de altura y puede levantar 2,300 kg. Se usa para construir aviones Boeing y Airbus.'
+        contenido: 'El primer semáforo eléctrico se instaló en Londres en 1868, ¡antes de que existieran los autos! Usaba gas y explotó después de 23 días. Los semáforos modernos usan microcontroladores como el Arduino.'
       },
-      paraQueSirve: `• Entender cinemática directa e inversa.
-• Programar movimientos precisos con servomotores.
-• Conocer aplicaciones industriales de la robótica.`,
+      paraQueSirve: `• Aprender los fundamentos de programación con Arduino.
+• Entender cómo funcionan los semáforos reales.
+• Construir un sistema de control con botones y LEDs.`,
       desarrollo: {
         subtemas: [
           {
-            titulo: '1.1 Grados de Libertad (DOF)',
-            contenido: `<p>Cada articulación de un robot es un <strong>grado de libertad</strong>:</p>
+            titulo: '1.1 ¿Qué es Arduino?',
+            contenido: `<p>Arduino es una <strong>plataforma de microcontroladores</strong> que permite programar dispositivos electrónicos:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>1 DOF:</strong> Solo gira en un eje (como un servo).</li>
-                <li><strong>3 DOF:</strong> Base + hombro + codo (como un brazo humano).</li>
-                <li><strong>6 DOF:</strong> Brazos industriales completos (posición + orientación).</li>
+                <li><strong>Microcontrolador:</strong> Una pequeña computadora en un chip.</li>
+                <li><strong>Programable:</strong> Le das instrucciones con código.</li>
+                <li><strong>Entradas/Salidas:</strong> Puede leer sensores (botones) y controlar actuadores (LEDs, motores).</li>
+                <li><strong>Open source:</strong> Software y hardware libres.</li>
               </ul>
-              <p>Más DOF = más flexibilidad, pero más complejo de programar.</p>`
+              <p><strong>Arduino Uno:</strong> El modelo más común, tiene 14 pines digitales y 6 analógicos.</p>`
           },
           {
-            titulo: '1.2 Cinemática Directa',
-            contenido: `<p>Conoces los ángulos de cada articulación → calculas la posición final (X, Y, Z).</p>
-              <p><strong>Ejemplo:</strong> Si base=45°, hombro=30°, codo=60° → ¿dónde está la pinza?</p>
-              <p>Fórmula simplificada: X = L1·cos(θ1) + L2·cos(θ1+θ2)</p>`
+            titulo: '1.2 Estructura de un Programa Arduino',
+            contenido: `<p>Todo programa de Arduino tiene 2 partes:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>setup():</strong> Se ejecuta UNA vez al inicio. Configura los pines.</li>
+                <li><strong>loop():</strong> Se ejecuta INFINITAMENTE. Contiene la lógica principal.</li>
+              </ul>
+              <p><strong>Ejemplo:</strong></p>
+              <code style="background:#f1f5f9; padding:0.5rem; border-radius:4px; display:block; margin:0.5rem 0;">
+void setup() {<br>
+&nbsp;&nbsp;pinMode(13, OUTPUT); // Configura pin 13 como salida<br>
+}<br><br>
+void loop() {<br>
+&nbsp;&nbsp;digitalWrite(13, HIGH); // Enciende LED<br>
+&nbsp;&nbsp;delay(1000); // Espera 1 segundo<br>
+&nbsp;&nbsp;digitalWrite(13, LOW); // Apaga LED<br>
+&nbsp;&nbsp;delay(1000); // Espera 1 segundo<br>
+}
+              </code>`
           },
           {
-            titulo: '1.3 Cinemática Inversa',
-            contenido: `<p>Conoces la posición deseada (X, Y) → calculas los ángulos necesarios.</p>
-              <p><strong>Ejemplo:</strong> Quiero que la pinza esté en (20cm, 15cm) → ¿qué ángulos uso?</p>
-              <p>Esto es más complejo y requiere trigonometría (ley de cosenos).</p>`
+            titulo: '1.3 Lógica del Semáforo Peatonal',
+            contenido: `<p>El semáforo peatonal tiene 2 modos:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Modo automático:</strong> Cambia de verde a amarillo a rojo cada cierto tiempo.</li>
+                <li><strong>Modo peatonal:</strong> Cuando se presiona el botón, el semáforo de autos se pone en rojo y el peatonal en verde.</li>
+              </ul>
+              <p><strong>Secuencia:</strong> Verde (30s) → Amarillo (5s) → Rojo (30s) → Verde...</p>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: 'Precisión milimétrica', explicacion: 'Los brazos industriales tienen ±0.1mm de error.' },
-        { titulo: 'Repetibilidad', explicacion: 'Pueden hacer el mismo movimiento miles de veces igual.' },
-        { titulo: 'Carga útil', explicacion: 'Desde gramos (electrónica) hasta toneladas (autos).' },
-        { titulo: 'Velocidad controlada', explicacion: 'Aceleración y desaceleración suaves.' },
-        { titulo: 'Programable', explicacion: 'Secuencias de movimientos guardadas.' }
+        { titulo: 'Programable', explicacion: 'Puedes cambiar los tiempos y la lógica.' },
+        { titulo: 'Interactivo', explicacion: 'Responde al botón del peatón.' },
+        { titulo: 'Automático', explicacion: 'Funciona solo sin intervención.' },
+        { titulo: 'Educativo', explicacion: 'Enseña programación básica.' },
+        { titulo: 'Escalable', explicacion: 'Puedes agregar más funciones.' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'Automatización industrial', explicacion: 'Producen 24/7 sin cansarse.' },
-          { titulo: 'Precisión superior', explicacion: 'Más exactos que un humano.' },
-          { titulo: 'Seguridad', explicacion: 'Trabajan en entornos peligrosos.' },
-          { titulo: 'Eficiencia', explicacion: 'Reducen costos de producción.' }
+          { titulo: 'Aprende programación', explicacion: 'Fundamentos de código.' },
+          { titulo: 'Control preciso', explicacion: 'Tiempos exactos con delay().' },
+          { titulo: 'Reutilizable', explicacion: 'Puedes reprogramarlo para otros proyectos.' },
+          { titulo: 'Comunidad grande', explicacion: 'Muchos tutoriales y ejemplos.' }
         ],
         desventajas: [
-          { titulo: 'Costo elevado', explicacion: 'Un brazo industrial cuesta $20,000-$500,000.' },
-          { titulo: 'Requiere programación', explicacion: 'Necesita ingenieros especializados.' },
-          { titulo: 'Mantenimiento', explicacion: 'Piezas mecánicas se desgastan.' },
-          { titulo: 'Rigidez', explicacion: 'Solo hace lo programado, no improvisa.' }
+          { titulo: 'Requiere computadora', explicacion: 'Para programar el Arduino.' },
+          { titulo: 'Curva de aprendizaje', explicacion: 'Hay que aprender sintaxis básica.' },
+          { titulo: 'Costo inicial', explicacion: 'Arduino cuesta $10-15.' },
+          { titulo: 'Depende de energía', explicacion: 'Necesita pila o USB.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'Tipos de Brazos Robóticos',
-        columnas: ['Tipo', 'DOF', 'Uso', 'Costo'],
+        titulo: 'Arduino vs Microcontroladores Industriales',
+        columnas: ['Característica', 'Arduino Uno', 'PLC Industrial'],
         filas: [
-          ['Cartesiano', '3 (X,Y,Z)', 'Impresoras 3D, CNC', '$500-$5,000'],
-          ['Cilíndrico', '3 (R,θ,Z)', 'Ensamblaje', '$1,000-$10,000'],
-          ['Articulado (tu proyecto)', '3-6', 'Soldadura, pintura', '$5,000-$100,000'],
-          ['SCARA', '4', 'Electrónica, empaque', '$3,000-$30,000'],
-          ['Delta (paralelo)', '3-4', 'Alimentos, farmacia', '$10,000-$50,000']
+          ['Costo', '$10-15', '$200-1000'],
+          ['Facilidad', 'Fácil (principiantes)', 'Complejo (ingenieros)'],
+          ['Aplicación', 'Educativo, prototipos', 'Fábricas, automatización'],
+          ['Programación', 'C++ simplificado', 'Ladder, STL'],
+          ['Comunidad', 'Enorme (open source)', 'Limitada (privativo)']
         ]
       },
       videos: [
-        { titulo: 'Brazos Robóticos Industriales Explicados', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '12:30' },
-        { titulo: 'Cinemática Directa e Inversa', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Arduino + 3 Servos: Brazo Robótico', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'Fábrica Automatizada con Robots', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
+        { titulo: 'Arduino para Principiantes', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '10:30' },
+        { titulo: 'Semáforo con Arduino', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '08:45' },
+        { titulo: 'Programación Básica Arduino', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '12:20' }
       ],
 
-      materiales: ['3 servomotores SG90 (180°)', '1 Arduino Nano', '1 shield de servos PCA9685 (opcional)', 'Palitos de helado o acrílico (estructura)', 'Tornillos M3 y tuercas', 'Cables jumper', 'Pila 9V con conector', 'Potenciómetros (3) para control manual'],
-      diseno: 'assets/img/robotica/bas-08/p1-brazo-industrial.png',
+      materiales: ['1 Arduino Uno (o compatible)', '1 cable USB para programar', '3 LEDs (1 rojo, 1 amarillo, 1 verde)', '3 resistencias de 220Ω', '1 botón pulsador', '1 resistencia de 10kΩ (pull-down)', '1 protoboard mediana', 'Cables jumper (10 unidades)', '1 pila de 9V con conector (opcional)', 'Computadora con Arduino IDE instalado'],
+      diseno: 'assets/img/robotica/bas-08/p1-semaforo-arduino.png',
       vistaDocente: {
         preparacion: [
-          'Armar un brazo modelo de 3 DOF para demostrar.',
-          'Pre-cargar código de cinemática directa en Arduino.',
-          'Imprimir plantilla de piezas de acrílico/cartón.',
-          'Tener potenciómetros calibrados (0-1023 → 0-180°).'
+          '⚠️ ANTES DE CLASE: Instalar Arduino IDE en todas las computadoras del laboratorio.',
+          '📦 PREPARAR KITS: Armar 5 kits con Arduino, LEDs, resistencias, botón, protoboard.',
+          '💻 CÓDIGO BASE: Tener el código del semáforo listo para copiar/pegar.',
+          '📋 IMPRIMIR: Diagrama de conexión de pines y sintaxis básica de Arduino.',
+          '⚠️ SEGURIDAD: Arduino usa 5V (seguro), pero explicar no tocar pines con manos mojadas.',
+          '🔧 REPUESTOS: Tener 2-3 Arduinos de repuesto y LEDs extras.'
         ],
         pasos: [
-          '⏱️ 5 min · Muestra video de fábrica con brazos KUKA. Pregunta: ¿cuántos grados de libertad tienen?',
-          '⏱️ 10 min · Explica cinemática directa: ángulos → posición. Dibuja en pizarra.',
-          '⏱️ 20 min · Los niños arman el brazo: base (servo 1), hombro (servo 2), codo (servo 3).',
-          '⏱️ 10 min · Conectan potenciómetros: cada uno controla un servo. Mueven y observan.'
+          '⏱️ 5 min · MOTIVACIÓN: Muestra un semáforo real (foto/video). Pregunta: "¿Cómo sabe cuándo cambiar de color? ¿Hay una persona adentro?" Explica que usa un microcontrolador.',
+          '⏱️ 10 min · EXPLICACIÓN: Dibuja en pizarra la estructura de Arduino: setup() y loop(). Explica pinMode(), digitalWrite(), delay().',
+          '⏱️ 10 min · PASO 1 - CONEXIÓN HARDWARE: Cada estudiante conecta: LED rojo → pin 13, LED amarillo → pin 12, LED verde → pin 11, botón → pin 2. Todos con resistencias de 220Ω.',
+          '⏱️ 15 min · PASO 2 - PROGRAMACIÓN BÁSICA: Abren Arduino IDE. Copian el código base del semáforo (verde 5s → amarillo 2s → rojo 5s). Suben el código al Arduino.',
+          '⏱️ 10 min · PASO 3 - AGREGAR BOTÓN: Modifican el código para que al presionar el botón, el semáforo se ponga en rojo inmediatamente (modo peatonal).',
+          '⏱️ 5 min · PRUEBA: Cada grupo prueba su semáforo. ¿Cambia automáticamente? ¿Responde al botón?',
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué grupo tiene el semáforo más realista? Reflexión: "¿Qué otros dispositivos usan microcontroladores?"'
         ],
         erroresComunes: [
-          '❌ Servos sin calibrar: el brazo se mueve raro. Calibrar en 90° antes de armar.',
-          '❌ Estructura débil: los servos no tienen fuerza. Usar acrílico o cartón grueso.',
-          '❌ Potenciómetros mal conectados: señal inestable. Usar pines analógicos A0-A2.',
-          '❌ Alimentación insuficiente: los servos tiemblan. Usar fuente externa de 5V/2A.'
+          '❌ Arduino no se conecta: Verificar puerto COM en Tools > Port.',
+          '❌ LEDs no encienden: Revisar polaridad (pata larga = positivo).',
+          '❌ Código no compila: Revisar sintaxis (punto y coma, llaves).',
+          '❌ Botón no responde: Verificar resistencia pull-down de 10kΩ.',
+          '❌ LEDs muy tenues: Usar resistencias de 220Ω, no de 1kΩ.',
+          '❌ Secuencia incorrecta: Revisar orden en loop() y valores de delay().'
         ],
-        evaluacion: 'Rúbrica: el brazo tiene 3 DOF funcionales (3 pts), responde a potenciómetros (2 pts). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): El semáforo cambia de color automáticamente (2 pts), el botón funciona para modo peatonal (2 pts), el código está bien comentado (1 pt). Total: 5 pts.'
       },
       vistaEstudiante: {
-        tema: 'Brazo robótico industrial: programo movimientos precisos con cinemática.',
-        diseno: 'assets/img/robotica/bas-08/p1-brazo-industrial.png',
-        materiales: ['3 servos SG90', 'Arduino Nano', 'Palitos/acrílico', 'Tornillos M3', '3 potenciómetros'],
+        tema: 'Semáforo peatonal: programo un Arduino para controlar LEDs.',
+        diseno: 'assets/img/robotica/bas-08/p1-semaforo-arduino.png',
+        materiales: ['Arduino Uno', '3 LEDs', '3 resistencias 220Ω', '1 botón', '1 resistencia 10kΩ', 'Protoboard', 'Cables'],
         pasos: [
-          'Arma la base con el primer servo (gira horizontal).',
-          'Monta el hombro (segundo servo) sobre la base.',
-          'Conecta el codo (tercer servo) al hombro.',
-          'Conecta los 3 potenciómetros a A0, A1, A2.',
-          'Carga el código y mueve los potenciómetros.'
+          'Conecta LED rojo al pin 13, amarillo al 12, verde al 11.',
+          'Conecta el botón al pin 2 con resistencia pull-down.',
+          'Abre Arduino IDE y copia el código base.',
+          'Sube el código al Arduino (botón Upload).',
+          'Observa: ¿los LEDs cambian automáticamente?',
+          'Presiona el botón: ¿el semáforo se pone en rojo?'
         ],
-        mision: 'Programa una secuencia: el brazo debe recoger un objeto de la posición A y dejarlo en la posición B automáticamente.',
+        mision: 'Tu semáforo debe cambiar de verde a amarillo a rojo automáticamente. Al presionar el botón, debe ponerse en rojo inmediatamente. ¡Modifica los tiempos para que sea más realista!',
         requiereActivacion: true
       },
-      evaluacion: { bancoPreguntasId: 'rob-bas08-trimestre-1-tema1', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
+      evaluacion: { bancoPreguntasId: 'rob-bas08-trimestre-1-tema1', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 },
+
+      manualGuia: {
+        presupuesto: '$15',
+        tiempoEstimado: '30 minutos',
+        nivel: 'Medio',
+        preparacion: {
+          titulo: 'Preparación',
+          materiales: [
+            '1 Arduino Uno (o compatible)',
+            '1 cable USB para programar',
+            '3 LEDs (1 rojo, 1 amarillo, 1 verde)',
+            '3 resistencias de 220Ω (para LEDs)',
+            '1 botón pulsador',
+            '1 resistencia de 10kΩ (pull-down para botón)',
+            '1 protoboard mediana',
+            '10 cables jumper',
+            '1 pila de 9V con conector (opcional)',
+            'Computadora con Arduino IDE instalado'
+          ],
+          herramientas: [
+            'Arduino IDE (software gratuito)',
+            'Cable USB tipo B (para programar)',
+            'Diagrama de pines de Arduino'
+          ]
+        },
+        pasosArmado: [
+          { numero: 1, titulo: 'Instala Arduino IDE', descripcion: 'Descarga e instala Arduino IDE desde arduino.cc. Conecta el Arduino a la computadora con el cable USB.', icono: '💻', tipoAccion: 'generico', componentes: ['Arduino', 'Computadora'], detalle: 'Selecciona el puerto correcto en Tools > Port. En Windows suele ser COM3 o COM4.' },
+          { numero: 2, titulo: 'Conecta el LED rojo', descripcion: 'Inserta el LED rojo en la protoboard. Conecta la pata larga (ánodo) al pin 13 del Arduino con una resistencia de 220Ω. Conecta la pata corta (cátodo) a GND.', icono: '🔴', tipoAccion: 'conectar', componentes: ['LED rojo', 'Resistencia 220Ω', 'Pin 13'], detalle: 'La resistencia protege el LED. Sin ella, se quema.' },
+          { numero: 3, titulo: 'Conecta el LED amarillo', descripcion: 'Repite el proceso con el LED amarillo, conectándolo al pin 12.', icono: '🟡', tipoAccion: 'conectar', componentes: ['LED amarillo', 'Resistencia 220Ω', 'Pin 12'], detalle: 'Usa cables de diferentes colores para no confundirte.' },
+          { numero: 4, titulo: 'Conecta el LED verde', descripcion: 'Repite el proceso con el LED verde, conectándolo al pin 11.', icono: '🟢', tipoAccion: 'conectar', componentes: ['LED verde', 'Resistencia 220Ω', 'Pin 11'], detalle: 'Ahora tienes 3 LEDs conectados a los pines 11, 12, 13.' },
+          { numero: 5, titulo: 'Conecta el botón pulsador', descripcion: 'Inserta el botón en la protoboard. Conecta una pata al pin 2 del Arduino y la otra a GND con una resistencia de 10kΩ (pull-down).', icono: '🔘', tipoAccion: 'conectar', componentes: ['Botón', 'Resistencia 10kΩ', 'Pin 2'], detalle: 'La resistencia pull-down evita lecturas falsas cuando el botón no está presionado.' },
+          { numero: 6, titulo: 'Escribe el código básico', descripcion: 'Abre Arduino IDE. Escribe el código: setup() con pinMode() para los 4 pines, loop() con secuencia verde→amarillo→rojo usando digitalWrite() y delay().', icono: '📝', tipoAccion: 'generico', componentes: ['Arduino IDE', 'Código'], detalle: 'Usa delay(5000) para 5 segundos, delay(2000) para 2 segundos.' },
+          { numero: 7, titulo: 'Sube el código al Arduino', descripcion: 'Conecta el Arduino por USB. Presiona el botón Upload (→) en Arduino IDE. Espera a que diga "Done uploading".', icono: '⬆️', tipoAccion: 'probar', componentes: ['Arduino', 'USB', 'IDE'], detalle: 'Si hay error, revisa el puerto en Tools > Port y el board en Tools > Board.' },
+          { numero: 8, titulo: 'Prueba el semáforo', descripcion: 'Observa: ¿los LEDs cambian de color automáticamente? Presiona el botón: ¿el semáforo se pone en rojo inmediatamente?', icono: '🚦', tipoAccion: 'probar', componentes: ['Semáforo', 'Botón'], detalle: 'Si no funciona, revisa las conexiones y el código.' }
+        ],
+        guiaMontaje: {
+          titulo: 'Consejos para que funcione bien',
+          pasos: [
+            'Usa cables de diferentes colores: rojo para positivo, negro para GND.',
+            'Organiza los componentes en la protoboard de forma ordenada.',
+            'Comenta el código con // para explicar qué hace cada parte.',
+            'Prueba cada LED individualmente antes de hacer la secuencia completa.',
+            'Guarda el código con un nombre descriptivo (semaforo_peatonal.ino).'
+          ]
+        },
+        sugerencias: 'Para hacer el semáforo más realista, agrega un buzzer que suene cuando el peatón puede cruzar. También puedes agregar un display de 7 segmentos para mostrar cuenta regresiva.'
+      }
     },
 
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 1 - PROYECTO 2: Medidor de distancia ultrasónico
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas08-t1-p2',
-      titulo: 'Energía eólica: turbina y generador',
+      titulo: 'Medidor de distancia ultrasónico',
       trimestre: 1,
       unidad: 1,
       codigoCurricular: 'R.8.1.2',
       tiempoMin: 45,
-      objetivo: 'Construir una turbina eólica que genere electricidad y medir su eficiencia con un multímetro.',
+      presupuestoEstimado: '$12',
+      objetivo: 'Construir un medidor de distancia usando un sensor ultrasónico HC-SR04 y Arduino, comprendiendo cómo funcionan los sensores de distancia.',
 
-      introduccion: `La energía eólica convierte el viento en electricidad usando turbinas. Ecuador tiene parques eólicos en Villonaco (Loja) y Baltra (Galápagos) que generan energía limpia. Hoy construirás tu propia turbina y medirás cuánta electricidad produce.`,
+      introduccion: `Los murciélagos y delfines usan ultrasonido para navegar y cazar. Los robots y autos autónomos usan sensores similares. Hoy construirás un medidor de distancia que usa ondas ultrasónicas para medir qué tan lejos está un objeto.`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'La turbina eólica más grande del mundo (Haliade-X de GE) tiene aspas de 107 metros de largo y genera 12 MW: suficiente para 16,000 hogares.'
+        contenido: 'El sensor HC-SR04 puede medir distancias de 2 cm a 400 cm con una precisión de 3 mm. Los autos Tesla usan sensores similares para el estacionamiento automático.'
       },
-      paraQueSirve: `• Entender energías renovables y sostenibilidad.
-• Construir un generador eléctrico simple.
-• Medir voltaje y corriente con multímetro.`
+      paraQueSirve: `• Aprender a usar sensores ultrasónicos.
+• Construir un dispositivo de medición preciso.
+• Entender cómo funcionan los robots que evitan obstáculos.`
       ,
       desarrollo: {
         subtemas: [
           {
-            titulo: '2.1 ¿Cómo Funciona una Turbina Eólica?',
-            contenido: `<p>El viento hace girar las aspas → rotación → generador → electricidad:</p>
+            titulo: '2.1 ¿Cómo Funciona el Sensor Ultrasónico?',
+            contenido: `<p>El sensor HC-SR04 funciona así:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Aspas:</strong> Capturan la energía cinética del viento.</li>
-                <li><strong>Rotor:</strong> Eje que gira con las aspas.</li>
-                <li><strong>Generador:</strong> Convierte movimiento en electricidad (ley de Faraday).</li>
-                <li><strong>Controlador:</strong> Regula el voltaje para baterías.</li>
-              </ul>`
-          },
-          {
-            titulo: '2.2 Ley de Faraday (Inducción Electromagnética)',
-            contenido: `<p>Cuando un imán se mueve cerca de una bobina de cobre, genera electricidad. Esto es lo que pasa dentro del generador:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li>Más vueltas de alambre = más voltaje.</li>
-                <li>Imán más fuerte = más corriente.</li>
-                <li>Giro más rápido = más potencia.</li>
-              </ul>`
-          },
-          {
-            titulo: '2.3 Eficiencia de la Turbina',
-            contenido: `<p>No todo el viento se convierte en electricidad. La eficiencia típica es:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>Límite de Betz:</strong> Máximo teórico 59.3%.</li>
-                <li><strong>Turbinas reales:</strong> 35-45% de eficiencia.</li>
-                <li><strong>Tu turbina escolar:</strong> 10-20% (normal).</li>
-              </ul>`
-          }
-        ]
-      },
-      caracteristicas: [
-        { titulo: 'Energía limpia', explicacion: 'No produce CO2 ni contaminación.' },
-        { titulo: 'Renovable', explicacion: 'El viento no se agota.' },
-        { titulo: 'Variable', explicacion: 'Depende del clima (no siempre hay viento).' },
-        { titulo: 'Escalable', explicacion: 'Desde turbinas pequeñas hasta parques gigantes.' },
-        { titulo: 'Bajo mantenimiento', explicacion: 'Pocas piezas móviles.' }
-      ],
-      ventajasDesventajas: {
-        ventajas: [
-          { titulo: 'Sostenible', explicacion: 'No agota recursos naturales.' },
-          { titulo: 'Costo operativo bajo', explicacion: 'El viento es gratis.' },
-          { titulo: 'Instalación modular', explicacion: 'Puedes agregar más turbinas.' },
-          { titulo: 'Generación distribuida', explicacion: 'Cada casa puede tener la suya.' }
-        ],
-        desventajas: [
-          { titulo: 'Intermitente', explicacion: 'No funciona sin viento.' },
-          { titulo: 'Impacto visual', explicacion: 'Turbinas grandes afectan el paisaje.' },
-          { titulo: 'Ruido', explicacion: 'Las aspas generan sonido.' },
-          { titulo: 'Aves y murciélagos', explicacion: 'Pueden chocar con las aspas.' }
-        ]
-      },
-      cuadroComparativo: {
-        titulo: 'Energía Eólica vs Solar vs Fósil',
-        columnas: ['Característica', 'Eólica', 'Solar', 'Petróleo/Gas'],
-        filas: [
-          ['Renovable', 'Sí', 'Sí', 'No'],
-          ['Emisiones CO2', '0', '0', 'Alto'],
-          ['Costo por kWh', '$0.05-0.10', '$0.03-0.08', '$0.10-0.30'],
-          ['Disponibilidad', 'Variable (viento)', 'Diurna', '24/7'],
-          ['Espacio necesario', 'Grande', 'Medio', 'Pequeño']
-        ]
-      },
-      videos: [
-        { titulo: 'Cómo Funciona una Turbina Eólica', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '12:30' },
-        { titulo: 'Construye tu Propio Generador Eólico', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Ley de Faraday Explicada', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'Parques Eólicos en Ecuador', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
-      ],
-
-      materiales: ['1 motor DC pequeño (como generador)', '3-4 aspas de plástico o cartón', '1 eje (palito de brocheta)', '1 base de madera o cartón', 'Cables con cocodrilo', '1 LED', '1 multímetro', 'Ventilador (para simular viento)'],
-      diseno: 'assets/img/robotica/bas-08/p2-turbina-eolica.png',
-      vistaDocente: {
-        preparacion: [
-          'Armar una turbina modelo funcional para demostrar.',
-          'Calibrar multímetros antes de clase.',
-          'Tener ventiladores potentes para simular viento.',
-          'Imprimir tabla de registro de mediciones.'
-        ],
-        pasos: [
-          '⏱️ 5 min · Muestra video de parque eólico. Pregunta: ¿cómo convierte viento en electricidad?',
-          '⏱️ 10 min · Explica la ley de Faraday: imán + bobina + movimiento = electricidad.',
-          '⏱️ 20 min · Los niños arman la turbina: aspas + eje + motor (como generador).',
-          '⏱️ 10 min · Prueban con ventilador: miden voltaje con multímetro. ¿Cuánto genera?'
-        ],
-        erroresComunes: [
-          '❌ Aspas muy pesadas: el motor no gira. Usar cartón delgado o plástico.',
-          '❌ Motor mal conectado: los cables deben ir al multímetro, no a una pila.',
-          '❌ Ventilador muy lejos: poco viento = poco voltaje. Acercar a 30 cm.',
-          '❌ Multímetro en escala incorrecta: usar DC 20V, no AC.'
-        ],
-        evaluacion: 'Rúbrica: la turbina genera voltaje medible (3 pts), explica la ley de Faraday (2 pts). Total: 5 pts.'
-      },
-      vistaEstudiante: {
-        tema: 'Turbina eólica: genero electricidad con el viento.',
-        diseno: 'assets/img/robotica/bas-08/p2-turbina-eolica.png',
-        materiales: ['Motor DC', 'Aspas', 'Eje', 'Base', 'Cables', 'LED', 'Multímetro'],
-        pasos: [
-          'Conecta las aspas al eje del motor.',
-          'Monta el motor en la base.',
-          'Conecta los cables del motor al multímetro (escala DC 20V).',
-          'Usa el ventilador: ¿cuántos voltios genera?'
-        ],
-        mision: 'Diseña aspas más eficientes: prueba con 3, 4 y 5 aspas. ¿Cuál genera más voltaje?',
-        requiereActivacion: true
-      },
-      evaluacion: { bancoPreguntasId: 'rob-bas08-trimestre-1-tema2', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
-    },
-
-    // ==================== TRIMESTRE 2 ====================
-    {
-      id: 'rob-bas08-t2-p3',
-      titulo: 'Realidad Aumentada con marcadores',
-      trimestre: 2,
-      unidad: 2,
-      codigoCurricular: 'R.8.2.1',
-      tiempoMin: 45,
-      objetivo: 'Crear una experiencia de realidad aumentada usando marcadores QR y la cámara del celular.',
-
-      introduccion: `La Realidad Aumentada (AR) superpone objetos virtuales sobre el mundo real. La usas en filtros de Instagram, juegos como Pokémon GO, y en la industria para维修 (mantenimiento) de máquinas. Hoy crearás tu propia app AR con marcadores.`,
-      sabiasQue: {
-        titulo: '¿Sabías que...?',
-        contenido: 'La primera app de Realidad Aumentada fue "ARQuake" en 2000. Hoy, el mercado de AR vale $30 mil millones y crece 40% anual.'
-      },
-      paraQueSirve: `• Entender cómo funciona la realidad aumentada.
-• Crear experiencias interactivas con marcadores.
-• Conocer aplicaciones en educación, medicina y entretenimiento.`
-      ,
-      desarrollo: {
-        subtemas: [
-          {
-            titulo: '3.1 ¿Qué es la Realidad Aumentada?',
-            contenido: `<p>La AR combina el <strong>mundo real</strong> con <strong>objetos virtuales</strong> en tiempo real:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>Realidad Virtual (VR):</strong> Mundo 100% virtual (Oculus, PlayStation VR).</li>
-                <li><strong>Realidad Aumentada (AR):</strong> Mundo real + objetos virtuales (Pokémon GO).</li>
-                <li><strong>Realidad Mixta (MR):</strong> Objetos virtuales interactúan con el mundo real (HoloLens).</li>
-              </ul>`
-          },
-          {
-            titulo: '3.2 Marcadores y Tracking',
-            contenido: `<p>Los marcadores son patrones que la cámara reconoce para saber dónde colocar objetos virtuales:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>QR Codes:</strong> Patrones cuadrados con información.</li>
-                <li><strong>Image Targets:</strong> Cualquier imagen con buen contraste.</li>
-                <li><strong>Surface Detection:</strong> Detecta mesas, pisos, paredes (ARCore, ARKit).</li>
-              </ul>`
-          },
-          {
-            titulo: '3.3 Herramientas para Crear AR',
-            contenido: `<p>Plataformas gratuitas para principiantes:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>Unity + Vuforia:</strong> Profesional, requiere programación.</li>
-                <li><strong>Spark AR (Meta):</strong> Para filtros de Instagram/Facebook.</li>
-                <li><strong>AR.js:</strong> Web-based, funciona en navegador.</li>
-                <li><strong>CoSpaces Edu:</strong> Educativo, sin código.</li>
-              </ul>`
-          }
-        ]
-      },
-      caracteristicas: [
-        { titulo: 'Interactiva', explicacion: 'El usuario interactúa con objetos virtuales.' },
-        { titulo: 'En tiempo real', explicacion: 'Los objetos se actualizan al mover la cámara.' },
-        { titulo: 'Contextual', explicacion: 'Los objetos virtuales se adaptan al entorno real.' },
-        { titulo: 'Inmersiva', explicacion: 'Combina lo real y lo virtual.' },
-        { titulo: 'Accesible', explicacion: 'Funciona en celulares comunes.' }
-      ],
-      ventajasDesventajas: {
-        ventajas: [
-          { titulo: 'Educación interactiva', explicacion: 'Libros, museos y clases cobran vida.' },
-          { titulo: 'Entretenimiento', explicacion: 'Juegos como Pokémon GO.' },
-          { titulo: 'Marketing', explicacion: 'Pruebas virtuales de productos.' },
-          { titulo: 'Medicina', explicacion: 'Cirugías guiadas por AR.' }
-        ],
-        desventajas: [
-          { titulo: 'Requiere cámara y procesador', explicacion: 'No funciona en celulares muy viejos.' },
-          { titulo: 'Consumo de batería', explicacion: 'La AR gasta mucha energía.' },
-          { titulo: 'Precisión limitada', explicacion: 'Los objetos virtuales pueden "flotar".' },
-          { titulo: 'Privacidad', explicacion: 'La cámara ve todo tu entorno.' }
-        ]
-      },
-      cuadroComparativo: {
-        titulo: 'VR vs AR vs MR',
-        columnas: ['Tecnología', 'Mundo Real', 'Objetos Virtuales', 'Ejemplo'],
-        filas: [
-          ['Realidad Virtual (VR)', 'No', 'Sí (100%)', 'Oculus Quest'],
-          ['Realidad Aumentada (AR)', 'Sí', 'Sí (superpuestos)', 'Pokémon GO'],
-          ['Realidad Mixta (MR)', 'Sí', 'Sí (interactúan)', 'Microsoft HoloLens'],
-          ['Realidad Extendida (XR)', 'Variable', 'Variable', 'Término general']
-        ]
-      },
-      videos: [
-        { titulo: 'Realidad Aumentada Explicada', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '12:30' },
-        { titulo: 'Crea tu Primera App AR con AR.js', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Pokémon GO: Cómo Funciona la AR', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'AR en la Educación', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
-      ],
-
-      materiales: ['1 tablet/celular por estudiante', 'Acceso a internet', 'Cuenta gratuita en CoSpaces Edu o AR.js', 'Marcadores QR impresos', 'Proyector para demostración'],
-      diseno: 'assets/img/robotica/bas-08/p3-realidad-aumentada.png',
-      simuladorExterno: 'https://edu.cospaces.io/',
-      vistaDocente: {
-        preparacion: [
-          'Crear cuenta docente en CoSpaces Edu.',
-          'Preparar 5-6 marcadores QR impresos (diferentes diseños).',
-          'Instalar app CoSpaces en tablets/celulares.',
-          'Preparar proyecto AR de ejemplo (un cubo 3D que aparece al escanear).',
-          'Verificar que todas las cámaras funcionen.'
-        ],
-        pasos: [
-          '⏱️ 5 min · Muestra Pokémon GO o un filtro de Instagram. Pregunta: ¿cómo superponen objetos virtuales?',
-          '⏱️ 10 min · Explica AR: cámara detecta marcador → software coloca objeto 3D en esa posición.',
-          '⏱️ 20 min · Los niños crean su proyecto en CoSpaces: suben un modelo 3D (o usan uno de la biblioteca) y lo asocian a un marcador QR.',
-          '⏱️ 10 min · Prueban: escanean el marcador con la tablet → aparece el objeto 3D. ¡Toman fotos/videos!'
-        ],
-        erroresComunes: [
-          '❌ Marcador muy pequeño: la cámara no lo detecta. Usar mínimo 10x10 cm.',
-          '❌ Poca luz: la AR no funciona bien en oscuridad. Usar luz natural o lámpara.',
-          '❌ Marcador arrugado o doblado: debe estar plano para que la cámara lo lea.',
-          '❌ Objeto 3D muy pesado (muchos polígonos): la app se vuelve lenta. Usar modelos simples.'
-        ],
-        evaluacion: 'Rúbrica: el marcador detecta el objeto 3D (3 pts), el objeto se ve estable (2 pts). Total: 5 pts.'
-      },
-      vistaEstudiante: {
-        tema: 'Realidad Aumentada: creo una experiencia AR con marcadores QR.',
-        diseno: 'assets/img/robotica/bas-08/p3-realidad-aumentada.png',
-        materiales: ['Tablet/celular', 'CoSpaces Edu', 'Marcadores QR impresos'],
-        pasos: [
-          'Abre CoSpaces Edu y crea un nuevo proyecto AR.',
-          'Elige un objeto 3D de la biblioteca (animal, vehículo, etc.).',
-          'Asocia el objeto a un marcador QR.',
-          'Imprime el marcador y escanéalo con la tablet.',
-          '¡El objeto 3D aparece en tu mesa!'
-        ],
-        mision: 'Crea una experiencia AR educativa: un marcador que muestre el sistema solar con los planetas girando.',
-        requiereActivacion: true
-      },
-      evaluacion: { bancoPreguntasId: 'rob-bas08-trimestre-2-tema3', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
-    },
-
-    {
-      id: 'rob-bas08-t2-p4',
-      titulo: 'Vehículos autónomos: sensores LIDAR',
-      trimestre: 2,
-      unidad: 2,
-      codigoCurricular: 'R.8.2.2',
-      tiempoMin: 45,
-      objetivo: 'Simular un vehículo autónomo con sensor LIDAR que detecta obstáculos y evita colisiones.',
-
-      introduccion: `Los autos autónomos como los de Tesla, Waymo y Cruise usan LIDAR (Light Detection and Ranging) para "ver" el entorno. Hoy simularás un vehículo que detecta obstáculos y frena automáticamente, igual que un auto de verdad.`,
-      sabiasQue: {
-        titulo: '¿Sabías que...?',
-        contenido: 'El LIDAR del Waymo One emite 2.4 millones de pulsos láser por segundo y puede detectar objetos a 200 metros de distancia con precisión de 2 cm.'
-      },
-      paraQueSirve: `• Entender cómo los autos autónomos perciben el entorno.
-• Simular detección de obstáculos con LIDAR.
-• Programar lógica de evasión de colisiones.`
-      ,
-      desarrollo: {
-        subtemas: [
-          {
-            titulo: '4.1 ¿Qué es el LIDAR?',
-            contenido: `<p><strong>LIDAR</strong> = Light Detection and Ranging. Emite pulsos de luz láser y mide cuánto tardan en rebotar:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>Emisor:</strong> Dispara un pulso láser.</li>
-                <li><strong>Receptor:</strong> Detecta el eco (reflejo).</li>
-                <li><strong>Cálculo:</strong> Distancia = (velocidad de luz × tiempo) / 2.</li>
+                <li><strong>Emisor:</strong> Envía una onda ultrasónica (40 kHz, no audible).</li>
+                <li><strong>Receptor:</strong> Escucha el eco cuando la onda rebota en un objeto.</li>
+                <li><strong>Cálculo:</strong> Distancia = (Tiempo × Velocidad del sonido) / 2.</li>
               </ul>
-              <p>Resultado: un "mapa 3D" del entorno llamado nube de puntos.</p>`
+              <p><strong>Fórmula:</strong> Distancia (cm) = Tiempo (μs) / 58</p>`
           },
           {
-            titulo: '4.2 Niveles de Autonomía',
-            contenido: `<p>La SAE define 6 niveles de conducción autónoma:</p>
+            titulo: '2.2 Pines del HC-SR04',
+            contenido: `<p>El sensor tiene 4 pines:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Nivel 0:</strong> Sin autonomía (tú conduces).</li>
-                <li><strong>Nivel 1:</strong> Asistencia (crucero adaptativo).</li>
-                <li><strong>Nivel 2:</strong> Autonomía parcial (Tesla Autopilot).</li>
-                <li><strong>Nivel 3:</strong> Autonomía condicional (Waymo).</li>
-                <li><strong>Nivel 4:</strong> Alta autonomía (en zonas específicas).</li>
-                <li><strong>Nivel 5:</strong> Autonomía total (sin volante).</li>
+                <li><strong>VCC:</strong> Alimentación (5V del Arduino).</li>
+                <li><strong>Trig:</strong> Trigger (dispara la onda ultrasónica).</li>
+                <li><strong>Echo:</strong> Eco (recibe la señal de retorno).</li>
+                <li><strong>GND:</strong> Tierra (negativo).</li>
               </ul>`
           },
           {
-            titulo: '4.3 Simulación de Vehículo Autónomo',
-            contenido: `<p>Vamos a simular un auto que:</p>
+            titulo: '2.3 Código para Medir Distancia',
+            contenido: `<p>El código hace esto:</p>
               <ol style="padding-left: 1.5rem;">
-                <li>Avanza en línea recta.</li>
-                <li>El LIDAR escanea 360° cada 0.1 segundos.</li>
-                <li>Si detecta obstáculo a <2 metros → frena.</li>
-                <li>Si no hay obstáculo → acelera.</li>
-                <li>Si el obstáculo está a la izquierda → gira derecha (y viceversa).</li>
+                <li>Envía un pulso de 10μs al pin Trig.</li>
+                <li>Espera la respuesta en el pin Echo.</li>
+                <li>Mide el tiempo que tardó.</li>
+                <li>Calcula la distancia con la fórmula.</li>
+                <li>Muestra el resultado en el Monitor Serial.</li>
               </ol>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: 'Alta precisión', explicacion: 'Detecta objetos a 200m con ±2cm de error.' },
-        { titulo: '360° de cobertura', explicacion: 'Escanea todo el entorno.' },
-        { titulo: 'Funciona de noche', explicacion: 'No depende de luz visible.' },
-        { titulo: 'Genera mapa 3D', explicacion: 'Nube de puntos para navegación.' },
-        { titulo: 'Costo elevado', explicacion: 'Un LIDAR cuesta $1,000-$75,000.' }
+        { titulo: 'Preciso', explicacion: 'Mide con precisión de 3 mm.' },
+        { titulo: 'Rango amplio', explicacion: 'De 2 cm a 400 cm.' },
+        { titulo: 'Rápido', explicacion: 'Mide en milisegundos.' },
+        { titulo: 'No contacto', explicacion: 'No necesita tocar el objeto.' },
+        { titulo: 'Económico', explicacion: 'Sensor cuesta $2-3.' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'Seguridad', explicacion: 'Reduce accidentes por error humano (94% de choques).' },
-          { titulo: 'Eficiencia', explicacion: 'Optimiza rutas y reduce consumo de combustible.' },
-          { titulo: 'Accesibilidad', explicacion: 'Personas con discapacidad pueden "conducir".' },
-          { titulo: 'Menos tráfico', explicacion: 'Los autos autónomos se comunican entre sí.' }
+          { titulo: 'Muy preciso', explicacion: 'Error menor a 1%.' },
+          { titulo: 'Fácil de usar', explicacion: 'Solo 4 pines.' },
+          { titulo: 'Barato', explicacion: 'Menos de $3 el sensor.' },
+          { titulo: 'Versátil', explicacion: 'Sirve para muchos proyectos.' }
         ],
         desventajas: [
-          { titulo: 'Costo alto', explicacion: 'Sensores LIDAR son caros.' },
-          { titulo: 'Clima adverso', explicacion: 'Lluvia, nieve y niebla afectan los sensores.' },
-          { titulo: 'Regulación legal', explicacion: 'Leyes aún no claras en muchos países.' },
-          { titulo: 'Ética', explicacion: '¿Qué hace el auto si debe elegir entre atropellar a 1 o 5 personas?' }
+          { titulo: 'Afectado por temperatura', explicacion: 'La velocidad del sonido cambia.' },
+          { titulo: 'No funciona en vacío', explicacion: 'Necesita aire para propagar ondas.' },
+          { titulo: 'Objetos blandos absorben', explicacion: 'Tela, espuma no reflejan bien.' },
+          { titulo: 'Ángulo limitado', explicacion: '15° de cono de detección.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'Sensores de Vehículos Autónomos',
-        columnas: ['Sensor', 'Alcance', 'Precisión', 'Clima', 'Costo'],
+        titulo: 'Tipos de Sensores de Distancia',
+        columnas: ['Sensor', 'Rango', 'Precisión', 'Costo'],
         filas: [
-          ['LIDAR', '200 m', '±2 cm', 'Afectado por lluvia', '$1,000-75,000'],
-          ['Cámara', '100 m', '±10 cm', 'Afectado por luz', '$100-500'],
-          ['Radar', '250 m', '±30 cm', 'Funciona en lluvia', '$200-1,000'],
-          ['Ultrasónico', '5 m', '±1 cm', 'Funciona en lluvia', '$10-50']
+          ['Ultrasónico HC-SR04', '2-400 cm', '±3 mm', '$2-3'],
+          ['Infrarrojo Sharp', '10-80 cm', '±1 cm', '$5-8'],
+          ['Láser VL53L0X', '2-200 cm', '±1 mm', '$8-12'],
+          ['Radar', '1-100 m', '±10 cm', '$50+']
         ]
       },
       videos: [
-        { titulo: 'Cómo Funciona el LIDAR en Autos Autónomos', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '12:30' },
-        { titulo: 'Waymo: Auto Autónomo Nivel 4', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Tesla Autopilot vs Waymo', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'Ética de los Autos Autónomos', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
+        { titulo: 'Sensor Ultrasónico HC-SR04', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '07:30' },
+        { titulo: 'Medidor de Distancia con Arduino', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '09:15' },
+        { titulo: 'Cómo Funciona el Ultrasonido', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '06:40' }
       ],
 
-      materiales: ['1 tablet/PC por estudiante', 'Acceso a simulador web de vehículos autónomos', 'Proyector', 'Mapa impreso con obstáculos', 'Guía de programación de lógica de evasión'],
-      diseno: 'assets/img/robotica/bas-08/p4-vehiculo-autonomo.png',
-      simuladorExterno: 'https://self-driving-car-simulator.com/',
+      materiales: ['1 Arduino Uno', '1 sensor ultrasónico HC-SR04', '1 protoboard pequeña', 'Cables jumper (6 unidades)', '1 cable USB para programar', 'Computadora con Arduino IDE', 'Objetos para medir (libros, cajas, etc.)', 'Regla (para verificar mediciones)'],
+      diseno: 'assets/img/robotica/bas-08/p2-medidor-ultrasonico.png',
       vistaDocente: {
         preparacion: [
-          'Crear cuenta en simulador web de vehículos autónomos.',
-          'Preparar mapa con 5-6 obstáculos (conos, peatones, otros autos).',
-          'Imprimir guía de lógica de evasión (if-else).',
-          'Verificar que todas las tablets/PC tengan internet.'
+          '⚠️ ANTES DE CLASE: Probar el medidor modelo para verificar precisión.',
+          '📦 PREPARAR KITS: Armar 5 kits con Arduino, HC-SR04, protoboard, cables.',
+          '💻 CÓDIGO BASE: Tener el código del medidor listo para copiar/pegar.',
+          '📋 IMPRIMIR: Diagrama de conexión del HC-SR04 y fórmula de distancia.',
+          '📏 OBJETOS: Preparar objetos de diferentes tamaños para medir.',
+          '⚠️ SEGURIDAD: El sensor usa 5V (seguro). No apuntar a los ojos.',
+          '🔧 REPUESTOS: Tener 2-3 sensores HC-SR04 de repuesto.'
         ],
         pasos: [
-          '⏱️ 5 min · Muestra video de Waymo conduciendo solo. Pregunta: ¿cómo "ve" el camino?',
-          '⏱️ 10 min · Explica LIDAR: pulsos láser + tiempo de retorno = distancia.',
-          '⏱️ 20 min · Los niños programan la lógica del auto en el simulador: si obstáculo <2m → frenar.',
-          '⏱️ 10 min · Prueban el simulador: el auto debe evitar todos los obstáculos sin chocar.'
+          '⏱️ 5 min · MOTIVACIÓN: Muestra un murciélago (video). Pregunta: "¿Cómo navegan en la oscuridad?" Explica el ultrasonido.',
+          '⏱️ 10 min · EXPLICACIÓN: Dibuja en pizarra cómo funciona el HC-SR04: emite onda → rebota → recibe eco → calcula distancia.',
+          '⏱️ 10 min · PASO 1 - CONEXIÓN HARDWARE: Cada estudiante conecta: VCC→5V, Trig→pin 9, Echo→pin 10, GND→GND.',
+          '⏱️ 15 min · PASO 2 - PROGRAMACIÓN: Abren Arduino IDE. Copian el código base que envía pulso, mide tiempo y calcula distancia.',
+          '⏱️ 10 min · PASO 3 - PRUEBA: Abren Monitor Serial (9600 baud). Apuntan el sensor a diferentes objetos. ¿Las mediciones son correctas?',
+          '⏱️ 5 min · PASO 4 - VERIFICACIÓN: Usan una regla para medir la distancia real. Comparan con la lectura del sensor. ¿Cuál es el error?',
+          '⏱️ 5 min · CIERRE: Competencia: ¿quién mide con más precisión? Reflexión: "¿Dónde se usan sensores ultrasónicos en la vida real?"'
         ],
         erroresComunes: [
-          '❌ Lógica de evasión incompleta: el auto frena pero no gira. Agregar dirección.',
-          '❌ Umbral de distancia muy alto: el auto frena muy lejos. Usar 2 metros.',
-          '❌ No considerar velocidad: el auto frena de golpe. Agregar desaceleración gradual.',
-          '❌ Obstáculos muy juntos: el auto no tiene tiempo de reaccionar. Separar 3+ metros.'
+          '❌ Sensor no responde: Verificar conexiones VCC y GND.',
+          '❌ Lecturas erráticas: Cable Echo muy largo. Usar cables cortos.',
+          '❌ Distancia incorrecta: Revisar fórmula (tiempo/58 para cm).',
+          '❌ Monitor Serial vacío: Verificar baud rate (9600).',
+          '❌ Sensor mide mal: Apuntar bien al objeto, evitar ángulos.',
+          '❌ Interferencias: Otros sensores ultrasónicos cerca pueden afectar.'
         ],
-        evaluacion: 'Rúbrica: el auto evita 4+ obstáculos (3 pts), la lógica de evasión es correcta (2 pts). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): El sensor mide correctamente (3 pts), el estudiante explica la fórmula (2 pts). Total: 5 pts.'
       },
       vistaEstudiante: {
-        tema: 'Vehículo autónomo: programo un auto que detecta obstáculos con LIDAR.',
-        diseno: 'assets/img/robotica/bas-08/p4-vehiculo-autonomo.png',
-        materiales: ['Tablet/PC', 'Simulador web', 'Mapa de obstáculos', 'Guía de lógica'],
+        tema: 'Medidor de distancia: uso ultrasonido para medir objetos.',
+        diseno: 'assets/img/robotica/bas-08/p2-medidor-ultrasonico.png',
+        materiales: ['Arduino', 'HC-SR04', 'Protoboard', 'Cables', 'USB'],
         pasos: [
-          'Abre el simulador de vehículo autónomo.',
-          'Programa la lógica: si distancia < 2m → frenar.',
-          'Agrega dirección: si obstáculo a la izquierda → girar derecha.',
-          'Prueba el simulador: ¿el auto evita todos los obstáculos?'
+          'Conecta VCC del sensor a 5V del Arduino.',
+          'Conecta Trig al pin 9, Echo al pin 10, GND a GND.',
+          'Abre Arduino IDE y copia el código del medidor.',
+          'Sube el código al Arduino.',
+          'Abre Monitor Serial (9600 baud).',
+          'Apunta el sensor a objetos y observa las mediciones.'
         ],
-        mision: 'Programa un auto que complete un circuito de 1 km sin chocar. ¡Usa LIDAR, cámara y radar!',
+        mision: 'Tu medidor debe medir la distancia a 5 objetos diferentes con error menor a 2 cm. ¡Compara con una regla!',
         requiereActivacion: true
       },
-      evaluacion: { bancoPreguntasId: 'rob-bas08-trimestre-2-tema4', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
+      evaluacion: { bancoPreguntasId: 'rob-bas08-trimestre-1-tema2', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 },
+
+      manualGuia: {
+        presupuesto: '$12',
+        tiempoEstimado: '25 minutos',
+        nivel: 'Medio',
+        preparacion: {
+          titulo: 'Preparación',
+          materiales: [
+            '1 Arduino Uno',
+            '1 sensor ultrasónico HC-SR04',
+            '1 protoboard pequeña',
+            '6 cables jumper',
+            '1 cable USB para programar',
+            'Computadora con Arduino IDE',
+            'Objetos para medir (libros, cajas)',
+            'Regla (para verificar)'
+          ],
+          herramientas: [
+            'Arduino IDE (software gratuito)',
+            'Monitor Serial (incluido en IDE)'
+          ]
+        },
+        pasosArmado: [
+          { numero: 1, titulo: 'Identifica los pines del HC-SR04', descripcion: 'El sensor tiene 4 pines: VCC, Trig, Echo, GND. Ubícalos mirando el sensor de frente.', icono: '🔍', tipoAccion: 'generico', componentes: ['HC-SR04'], detalle: 'VCC y GND están en los extremos. Trig y Echo están en el medio.' },
+          { numero: 2, titulo: 'Conecta la alimentación', descripcion: 'Conecta VCC del sensor al pin 5V del Arduino. Conecta GND del sensor al pin GND del Arduino.', icono: '🔌', tipoAccion: 'conectar', componentes: ['VCC', '5V', 'GND'], detalle: 'Usa cable rojo para VCC y negro para GND.' },
+          { numero: 3, titulo: 'Conecta el pin Trig', descripcion: 'Conecta el pin Trig del sensor al pin 9 del Arduino.', icono: '📡', tipoAccion: 'conectar', componentes: ['Trig', 'Pin 9'], detalle: 'Trig es el que envía la onda ultrasónica.' },
+          { numero: 4, titulo: 'Conecta el pin Echo', descripcion: 'Conecta el pin Echo del sensor al pin 10 del Arduino.', icono: '👂', tipoAccion: 'conectar', componentes: ['Echo', 'Pin 10'], detalle: 'Echo es el que recibe el eco. Usa cable diferente al de Trig.' },
+          { numero: 5, titulo: 'Escribe el código', descripcion: 'Abre Arduino IDE. Escribe el código: configura pines 9 y 10, envía pulso de 10μs, mide tiempo de Echo, calcula distancia.', icono: '💻', tipoAccion: 'generico', componentes: ['Arduino IDE', 'Código'], detalle: 'Fórmula: distancia = duración / 58.0 (para cm).' },
+          { numero: 6, titulo: 'Sube el código', descripcion: 'Conecta Arduino por USB. Selecciona puerto en Tools > Port. Presiona Upload.', icono: '⬆️', tipoAccion: 'probar', componentes: ['USB', 'Arduino'], detalle: 'Espera "Done uploading". Si hay error, revisa puerto y board.' },
+          { numero: 7, titulo: 'Abre Monitor Serial', descripcion: 'Presiona el ícono de lupa (Monitor Serial) en Arduino IDE. Configura 9600 baud.', icono: '📊', tipoAccion: 'probar', componentes: ['Monitor Serial'], detalle: 'Deberías ver lecturas de distancia cada segundo.' },
+          { numero: 8, titulo: 'Prueba el medidor', descripcion: 'Apunta el sensor a diferentes objetos. Compara con una regla. ¿Las mediciones son precisas?', icono: '📏', tipoAccion: 'probar', componentes: ['Sensor', 'Objetos', 'Regla'], detalle: 'El sensor es preciso a ±3 mm. Errores mayores indican mala conexión.' }
+        ],
+        guiaMontaje: {
+          titulo: 'Consejos para mediciones precisas',
+          pasos: [
+            'Apunta el sensor perpendicular al objeto (90°).',
+            'Evita objetos muy blandos (tela, espuma) que absorben el sonido.',
+            'No uses el sensor bajo la lluvia o humedad extrema.',
+            'Mantén el sensor limpio de polvo y suciedad.',
+            'Si las lecturas saltan, promedia 3-5 mediciones.'
+          ]
+        },
+        sugerencias: 'Para mejorar la precisión, usa la librería NewPing en vez de código manual. También puedes agregar un display LCD para ver la distancia sin computadora.'
+      }
     },
 
-    // ==================== TRIMESTRE 3 ====================
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 2 - PROYECTO 3: Alarma de presencia con PIR
+    // ═══════════════════════════════════════════════════════
+    {
+      id: 'rob-bas08-t2-p3',
+      titulo: 'Alarma de presencia con sensor PIR',
+      trimestre: 2,
+      unidad: 2,
+      codigoCurricular: 'R.8.2.1',
+      tiempoMin: 45,
+      presupuestoEstimado: '$10',
+      objetivo: 'Construir una alarma que detecte movimiento usando un sensor PIR (infrarrojo pasivo) y Arduino, comprendiendo cómo funcionan los sistemas de seguridad.',
+
+      introduccion: `Las alarmas de seguridad de casas y tiendas usan sensores PIR para detectar intrusos. Estos sensores detectan el calor corporal de las personas. Hoy construirás tu propia alarma que suena cuando alguien se mueve frente a ella.`,
+      sabiasQue: {
+        titulo: '¿Sabías que...?',
+        contenido: 'Los sensores PIR pueden detectar movimiento hasta 7 metros de distancia. Se usan en alarmas, luces automáticas y puertas que se abren solas en los centros comerciales.'
+      },
+      paraQueSirve: `• Aprender a usar sensores de movimiento.
+• Construir un sistema de seguridad funcional.
+• Entender cómo funciona la detección infrarroja.`
+      ,
+      desarrollo: {
+        subtemas: [
+          {
+            titulo: '3.1 ¿Qué es un Sensor PIR?',
+            contenido: `<p>PIR = <strong>Passive Infrared</strong> (Infrarrojo Pasivo):</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Detecta:</strong> Cambios en la radiación infrarroja (calor).</li>
+                <li><strong>No emite:</strong> Solo recibe (por eso es "pasivo").</li>
+                <li><strong>Funciona:</strong> Cuando una persona (37°C) entra en su campo de visión.</li>
+                <li><strong>Salida:</strong> Pin HIGH (5V) cuando detecta movimiento, LOW (0V) cuando no.</li>
+              </ul>`
+          },
+          {
+            titulo: '3.2 Pines del PIR (HC-SR501)',
+            contenido: `<p>El sensor tiene 3 pines y 2 potenciómetros:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>VCC:</strong> Alimentación (5V-12V).</li>
+                <li><strong>OUT:</strong> Salida digital (HIGH/LOW).</li>
+                <li><strong>GND:</strong> Tierra.</li>
+                <li><strong>Potenciómetro 1:</strong> Sensibilidad (distancia de detección).</li>
+                <li><strong>Potenciómetro 2:</strong> Tiempo (cuánto dura la señal HIGH).</li>
+              </ul>`
+          },
+          {
+            titulo: '3.3 Código de la Alarma',
+            contenido: `<p>El código hace esto:</p>
+              <ol style="padding-left: 1.5rem;">
+                <li>Lee el pin OUT del sensor.</li>
+                <li>Si es HIGH (movimiento detectado): enciende LED y buzzer.</li>
+                <li>Si es LOW (sin movimiento): apaga LED y buzzer.</li>
+                <li>Repite continuamente.</li>
+              </ol>`
+          }
+        ]
+      },
+      caracteristicas: [
+        { titulo: 'Detección pasiva', explicacion: 'No emite señal, solo recibe.' },
+        { titulo: 'Largo alcance', explicacion: 'Hasta 7 metros.' },
+        { titulo: 'Bajo consumo', explicacion: 'Solo 50μA en reposo.' },
+        { titulo: 'Ajustable', explicacion: 'Sensibilidad y tiempo configurables.' },
+        { titulo: 'Económico', explicacion: 'Sensor cuesta $2-3.' }
+      ],
+      ventajasDesventajas: {
+        ventajas: [
+          { titulo: 'Detecta personas', explicacion: 'No se activa con mascotas pequeñas.' },
+          { titulo: 'No necesita línea de vista', explicacion: 'Detecta a través de vidrio.' },
+          { titulo: 'Bajo costo', explicacion: 'Menos de $3 el sensor.' },
+          { titulo: 'Fácil de usar', explicacion: 'Solo 3 pines.' }
+        ],
+        desventajas: [
+          { titulo: 'No detecta objetos fríos', explicacion: 'Solo detecta calor corporal.' },
+          { titulo: 'Falsas alarmas', explicacion: 'Corrientes de aire caliente pueden activarlo.' },
+          { titulo: 'Ángulo limitado', explicacion: '120° de cobertura.' },
+          { titulo: 'Retraso', explicacion: 'Tarda 1-2 segundos en detectar.' }
+        ]
+      },
+      cuadroComparativo: {
+        titulo: 'Tipos de Sensores de Movimiento',
+        columnas: ['Sensor', 'Detección', 'Alcance', 'Costo'],
+        filas: [
+          ['PIR (infrarrojo pasivo)', 'Calor corporal', '7 m', '$2-3'],
+          ['Ultrasónico', 'Cualquier objeto', '4 m', '$2-3'],
+          ['Microondas', 'Cualquier objeto', '10 m', '$5-8'],
+          ['Cámara con IA', 'Personas/autos', 'Variable', '$50+']
+        ]
+      },
+      videos: [
+        { titulo: 'Sensor PIR Explicado', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '06:45' },
+        { titulo: 'Alarma con Arduino y PIR', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '08:30' },
+        { titulo: 'Sistemas de Seguridad Caseros', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:15' }
+      ],
+
+      materiales: ['1 Arduino Uno', '1 sensor PIR HC-SR501', '1 buzzer activo 5V', '1 LED rojo', '1 resistencia de 220Ω', '1 protoboard pequeña', 'Cables jumper (6 unidades)', '1 cable USB', 'Computadora con Arduino IDE', '1 caja de cartón (carcasa)', 'Pila de 9V (opcional)'],
+      diseno: 'assets/img/robotica/bas-08/p3-alarma-pir.png',
+      vistaDocente: {
+        preparacion: [
+          '⚠️ ANTES DE CLASE: Probar la alarma modelo para verificar detección.',
+          '📦 PREPARAR KITS: Armar 5 kits con Arduino, PIR, buzzer, LED, protoboard.',
+          '💻 CÓDIGO BASE: Tener el código de la alarma listo.',
+          '📋 IMPRIMIR: Diagrama de conexión del PIR y código comentado.',
+          '📦 CARCASA: Preparar cajas de cartón para montar la alarma.',
+          '⚠️ SEGURIDAD: El buzzer puede sonar fuerte. Avisar a estudiantes sensibles.',
+          '🔧 REPUESTOS: Tener 2-3 sensores PIR de repuesto.'
+        ],
+        pasos: [
+          '⏱️ 5 min · MOTIVACIÓN: Muestra video de alarma de seguridad activándose. Pregunta: "¿Cómo sabe que hay un intruso?" Explica el sensor PIR.',
+          '⏱️ 10 min · EXPLICACIÓN: Dibuja en pizarra cómo funciona el PIR: detecta calor corporal → envía señal HIGH → Arduino activa alarma.',
+          '⏱️ 10 min · PASO 1 - CONEXIÓN HARDWARE: Cada estudiante conecta: PIR (VCC→5V, OUT→pin 2, GND→GND), LED (pin 13), buzzer (pin 8).',
+          '⏱️ 15 min · PASO 2 - PROGRAMACIÓN: Abren Arduino IDE. Copian el código que lee el pin 2 y activa LED+buzzer cuando detecta movimiento.',
+          '⏱️ 10 min · PASO 3 - PRUEBA: Suben el código. Pasan la mano frente al sensor. ¿Se activa la alarma? Ajustan sensibilidad con el potenciómetro.',
+          '⏱️ 5 min · PASO 4 - MONTAJE: Colocan todo en la caja de cartón. Dejan el PIR expuesto. Hacen agujero para el buzzer.',
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué alarma detecta más rápido? Reflexión: "¿Cómo mejorarías esta alarma para tu casa?"'
+        ],
+        erroresComunes: [
+          '❌ PIR no detecta: Verificar VCC y GND. Esperar 30s de calentamiento.',
+          '❌ Alarma siempre activa: Bajar sensibilidad con potenciómetro.',
+          '❌ Buzzer no suena: Verificar polaridad y pin correcto.',
+          '❌ LED no enciende: Revisar resistencia de 220Ω.',
+          '❌ Falsas alarmas: Evitar corrientes de aire caliente.',
+          '❌ Sensor muy sensible: Ajustar potenciómetro de sensibilidad.'
+        ],
+        evaluacion: 'Rúbrica (5 puntos): La alarma detecta movimiento (3 pts), el estudiante explica cómo funciona el PIR (2 pts). Total: 5 pts.'
+      },
+      vistaEstudiante: {
+        tema: 'Alarma de presencia: detecto movimiento con sensor infrarrojo.',
+        diseno: 'assets/img/robotica/bas-08/p3-alarma-pir.png',
+        materiales: ['Arduino', 'Sensor PIR', 'Buzzer', 'LED', 'Resistencia', 'Protoboard'],
+        pasos: [
+          'Conecta el PIR: VCC→5V, OUT→pin 2, GND→GND.',
+          'Conecta LED rojo al pin 13 con resistencia 220Ω.',
+          'Conecta buzzer al pin 8.',
+          'Copia el código de la alarma en Arduino IDE.',
+          'Sube el código y espera 30 segundos.',
+          'Pasa la mano frente al sensor: ¡debe sonar!'
+        ],
+        mision: 'Tu alarma debe detectar cuando alguien pasa frente a ella. Ajusta la sensibilidad para que no se active con falsas alarmas.',
+        requiereActivacion: true
+      },
+      evaluacion: { bancoPreguntasId: 'rob-bas08-trimestre-2-tema3', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 },
+
+      manualGuia: {
+        presupuesto: '$10',
+        tiempoEstimado: '20 minutos',
+        nivel: 'Fácil',
+        preparacion: {
+          titulo: 'Preparación',
+          materiales: [
+            '1 Arduino Uno',
+            '1 sensor PIR HC-SR501',
+            '1 buzzer activo 5V',
+            '1 LED rojo',
+            '1 resistencia de 220Ω',
+            '1 protoboard pequeña',
+            '6 cables jumper',
+            '1 cable USB',
+            '1 caja de cartón (carcasa)'
+          ],
+          herramientas: [
+            'Arduino IDE',
+            'Destornillador pequeño (para ajustar potenciómetros)',
+            'Cúter (para hacer agujeros en la caja)'
+          ]
+        },
+        pasosArmado: [
+          { numero: 1, titulo: 'Identifica los pines del PIR', descripcion: 'El sensor HC-SR501 tiene 3 pines: VCC (positivo), OUT (señal), GND (negativo). También tiene 2 potenciómetros.', icono: '🔍', tipoAccion: 'generico', componentes: ['Sensor PIR'], detalle: 'Los potenciómetros ajustan sensibilidad (izquierda) y tiempo (derecha).' },
+          { numero: 2, titulo: 'Conecta la alimentación del PIR', descripcion: 'Conecta VCC del sensor al pin 5V del Arduino. Conecta GND del sensor al pin GND.', icono: '🔌', tipoAccion: 'conectar', componentes: ['VCC', '5V', 'GND'], detalle: 'Usa cable rojo para VCC, negro para GND.' },
+          { numero: 3, titulo: 'Conecta la señal del PIR', descripcion: 'Conecta el pin OUT del sensor al pin 2 del Arduino.', icono: '📡', tipoAccion: 'conectar', componentes: ['OUT', 'Pin 2'], detalle: 'Este pin enviará HIGH cuando detecte movimiento.' },
+          { numero: 4, titulo: 'Conecta el LED de alarma', descripcion: 'Conecta el LED rojo al pin 13 del Arduino con resistencia de 220Ω en serie.', icono: '💡', tipoAccion: 'conectar', componentes: ['LED', 'Resistencia 220Ω', 'Pin 13'], detalle: 'Pata larga del LED al pin 13, pata corta a GND con resistencia.' },
+          { numero: 5, titulo: 'Conecta el buzzer', descripcion: 'Conecta el buzzer activo al pin 8 del Arduino. El cable rojo al pin 8, negro a GND.', icono: '🔊', tipoAccion: 'conectar', componentes: ['Buzzer', 'Pin 8'], detalle: 'El buzzer activo tiene polaridad. Rojo = positivo.' },
+          { numero: 6, titulo: 'Escribe el código de la alarma', descripcion: 'Abre Arduino IDE. Escribe: lee pin 2, si es HIGH activa pin 13 (LED) y pin 8 (buzzer), si es LOW apaga todo.', icono: '💻', tipoAccion: 'generico', componentes: ['Arduino IDE', 'Código'], detalle: 'Usa digitalRead(2) para leer el sensor.' },
+          { numero: 7, titulo: 'Sube el código y espera', descripcion: 'Conecta Arduino por USB. Sube el código. Espera 30-60 segundos (el PIR necesita calentarse).', icono: '⏳', tipoAccion: 'probar', componentes: ['USB', 'Arduino'], detalle: 'Durante el calentamiento, el LED parpadeará. Es normal.' },
+          { numero: 8, titulo: 'Prueba la alarma', descripcion: 'Pasa la mano frente al sensor. ¿Se enciende el LED y suena el buzzer? Ajusta sensibilidad con el potenciómetro.', icono: '🚨', tipoAccion: 'probar', componentes: ['Sensor', 'Mano'], detalle: 'Gira el potenciómetro de sensibilidad para ajustar el alcance.' }
+        ],
+        guiaMontaje: {
+          titulo: 'Consejos para una alarma efectiva',
+          pasos: [
+            'Coloca el sensor a 2-2.5 metros de altura para mejor cobertura.',
+            'Evita apuntar el sensor hacia ventanas con sol directo.',
+            'Ajusta el tiempo con el potenciómetro derecho (3-300 segundos).',
+            'Usa una caja opaca para ocultar el circuito.',
+            'Agrega un switch para activar/desactivar la alarma.'
+          ]
+        },
+        sugerencias: 'Para hacer la alarma más profesional, agrega un módulo GSM para que envíe un SMS cuando detecte movimiento. También puedes usar un sensor PIR doble para cubrir más área.'
+      }
+    },
+
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 2 - PROYECTO 4: Termómetro digital con DHT11
+    // ═══════════════════════════════════════════════════════
+    {
+      id: 'rob-bas08-t2-p4',
+      titulo: 'Termómetro digital con sensor DHT11',
+      trimestre: 2,
+      unidad: 2,
+      codigoCurricular: 'R.8.2.2',
+      tiempoMin: 45,
+      presupuestoEstimado: '$10',
+      objetivo: 'Construir un termómetro digital que mida temperatura y humedad usando el sensor DHT11 y Arduino, mostrando los datos en el Monitor Serial.',
+
+      introduccion: `Las estaciones meteorológicas modernas usan sensores digitales para medir temperatura y humedad. El sensor DHT11 es económico y preciso. Hoy construirás tu propia estación meteorológica que muestra los datos en tu computadora.`,
+      sabiasQue: {
+        titulo: '¿Sabías que...?',
+        contenido: 'El DHT11 mide temperatura de 0-50°C (±2°C) y humedad de 20-90% (±5%). Es el mismo tipo de sensor que usan las estaciones meteorológicas automáticas.'
+      },
+      paraQueSirve: `• Aprender a usar sensores digitales.
+• Construir una estación meteorológica simple.
+• Entender cómo se miden temperatura y humedad.`
+      ,
+      desarrollo: {
+        subtemas: [
+          {
+            titulo: '4.1 ¿Qué es el Sensor DHT11?',
+            contenido: `<p>El DHT11 es un sensor digital que mide:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Temperatura:</strong> 0-50°C con precisión de ±2°C.</li>
+                <li><strong>Humedad:</strong> 20-90% con precisión de ±5%.</li>
+                <li><strong>Salida:</strong> Digital (solo 1 pin de datos).</li>
+                <li><strong>Alimentación:</strong> 3.3V-5V.</li>
+              </ul>`
+          },
+          {
+            titulo: '4.2 Librería DHT para Arduino',
+            contenido: `<p>Para usar el DHT11 necesitas una librería:</p>
+              <ul style="padding-left: 1.5rem;">
+                <li><strong>Instalación:</strong> Sketch > Include Library > Manage Libraries > buscar "DHT sensor library".</li>
+                <li><strong>Funciones:</strong> dht.readTemperature() y dht.readHumidity().</li>
+                <li><strong>Retorno:</strong> Valores en float (decimales).</li>
+              </ul>`
+          },
+          {
+            titulo: '4.3 Código del Termómetro',
+            contenido: `<p>El código hace esto:</p>
+              <ol style="padding-left: 1.5rem;">
+                <li>Inicializa el sensor DHT11 en el pin 4.</li>
+                <li>Cada 2 segundos lee temperatura y humedad.</li>
+                <li>Muestra los valores en el Monitor Serial.</li>
+                <li>Repite continuamente.</li>
+              </ol>`
+          }
+        ]
+      },
+      caracteristicas: [
+        { titulo: 'Digital', explicacion: 'Salida digital, no analógica.' },
+        { titulo: 'Doble medición', explicacion: 'Temperatura y humedad.' },
+        { titulo: 'Económico', explicacion: 'Sensor cuesta $2-3.' },
+        { titulo: 'Fácil de usar', explicacion: 'Solo 1 pin de datos.' },
+        { titulo: 'Preciso', explicacion: '±2°C y ±5% humedad.' }
+      ],
+      ventajasDesventajas: {
+        ventajas: [
+          { titulo: 'Mide 2 variables', explicacion: 'Temp y humedad juntas.' },
+          { titulo: 'Bajo costo', explicacion: 'Menos de $3.' },
+          { titulo: 'Fácil integración', explicacion: 'Librería disponible.' },
+          { titulo: 'Bajo consumo', explicacion: '2.5mA máximo.' }
+        ],
+        desventajas: [
+          { titulo: 'Lento', explicacion: 'Mide cada 2 segundos máximo.' },
+          { titulo: 'Rango limitado', explicacion: '0-50°C, 20-90%.' },
+          { titulo: 'Precisión media', explicacion: '±2°C no es profesional.' },
+          { titulo: 'Sensible a condensación', explicacion: 'No usar en ambientes muy húmedos.' }
+        ]
+      },
+      cuadroComparativo: {
+        titulo: 'Sensores de Temperatura',
+        columnas: ['Sensor', 'Rango', 'Precisión', 'Costo'],
+        filas: [
+          ['DHT11', '0-50°C', '±2°C', '$2-3'],
+          ['DHT22', '-40-80°C', '±0.5°C', '$8-10'],
+          ['LM35', '-55-150°C', '±0.5°C', '$3-5'],
+          ['Termopar K', '-200-1350°C', '±2°C', '$10-20']
+        ]
+      },
+      videos: [
+        { titulo: 'Sensor DHT11 con Arduino', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '08:20' },
+        { titulo: 'Estación Meteorológica Casera', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '10:15' },
+        { titulo: 'Cómo Funciona el DHT11', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '06:30' }
+      ],
+
+      materiales: ['1 Arduino Uno', '1 sensor DHT11', '1 protoboard pequeña', 'Cables jumper (4 unidades)', '1 cable USB', 'Computadora con Arduino IDE', 'Librería DHT instalada', '1 caja pequeña (carcasa)', 'Opcional: display LCD 16x2'],
+      diseno: 'assets/img/robotica/bas-08/p4-termometro-dht11.png',
+      vistaDocente: {
+        preparacion: [
+          '⚠️ ANTES DE CLASE: Instalar librería DHT en todas las computadoras.',
+          '📦 PREPARAR KITS: Armar 5 kits con Arduino, DHT11, protoboard, cables.',
+          '💻 CÓDIGO BASE: Tener el código del termómetro listo.',
+          '📋 IMPRIMIR: Diagrama de conexión del DHT11 y código comentado.',
+          '🌡️ TERMÓMETRO REAL: Tener 2-3 termómetros para comparar mediciones.',
+          '⚠️ SEGURIDAD: DHT11 usa 5V (seguro). No sumergir en agua.',
+          '🔧 REPUESTOS: Tener 2-3 sensores DHT11 de repuesto.'
+        ],
+        pasos: [
+          '⏱️ 5 min · MOTIVACIÓN: Muestra una estación meteorológica (foto/video). Pregunta: "¿Cómo mide la temperatura y humedad automáticamente?"',
+          '⏱️ 10 min · EXPLICACIÓN: Dibuja en pizarra el DHT11: 4 pines (VCC, DATA, NC, GND). Explica que mide temp y humedad.',
+          '⏱️ 10 min · PASO 1 - CONEXIÓN HARDWARE: Cada estudiante conecta: VCC→5V, DATA→pin 4, GND→GND. Agrega resistencia de 10kΩ entre VCC y DATA (pull-up).',
+          '⏱️ 15 min · PASO 2 - INSTALAR LIBRERÍA: En Arduino IDE: Sketch > Include Library > Manage Libraries > buscar "DHT sensor library" > Install.',
+          '⏱️ 10 min · PASO 3 - PROGRAMACIÓN: Copian el código base que lee temperatura y humedad cada 2 segundos y muestra en Serial.',
+          '⏱️ 5 min · PASO 4 - PRUEBA: Abren Monitor Serial (9600 baud). Ven las lecturas. Comparan con termómetro real.',
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué termómetro es más preciso? Reflexión: "¿Cómo usarías esto para monitorear el clima de tu ciudad?"'
+        ],
+        erroresComunes: [
+          '❌ Librería no instalada: Error de compilación. Instalar DHT library.',
+          '❌ Lecturas erráticas: Falta resistencia pull-up de 10kΩ.',
+          '❌ Sensor no responde: Verificar conexión de DATA al pin correcto.',
+          '❌ Valores -999: Sensor desconectado o dañado.',
+          '❌ Temperatura incorrecta: Sensor cerca de fuente de calor (Arduino, USB).',
+          '❌ Humedad siempre 99%: Sensor expuesto a condensación.'
+        ],
+        evaluacion: 'Rúbrica (5 puntos): El termómetro mide correctamente (3 pts), el estudiante explica cómo funciona el DHT11 (2 pts). Total: 5 pts.'
+      },
+      vistaEstudiante: {
+        tema: 'Termómetro digital: mido temperatura y humedad con Arduino.',
+        diseno: 'assets/img/robotica/bas-08/p4-termometro-dht11.png',
+        materiales: ['Arduino', 'DHT11', 'Protoboard', 'Cables', 'Resistencia 10kΩ'],
+        pasos: [
+          'Conecta DHT11: VCC→5V, DATA→pin 4, GND→GND.',
+          'Agrega resistencia de 10kΩ entre VCC y DATA.',
+          'Instala librería DHT en Arduino IDE.',
+          'Copia el código del termómetro.',
+          'Sube el código y abre Monitor Serial.',
+          'Observa: ¿la temperatura coincide con el ambiente?'
+        ],
+        mision: 'Tu termómetro debe medir la temperatura del aula con error menor a 2°C. Compara con un termómetro real.',
+        requiereActivacion: true
+      },
+      evaluacion: { bancoPreguntasId: 'rob-bas08-trimestre-2-tema4', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 },
+
+      manualGuia: {
+        presupuesto: '$10',
+        tiempoEstimado: '20 minutos',
+        nivel: 'Fácil',
+        preparacion: {
+          titulo: 'Preparación',
+          materiales: [
+            '1 Arduino Uno',
+            '1 sensor DHT11',
+            '1 protoboard pequeña',
+            '4 cables jumper',
+            '1 resistencia de 10kΩ',
+            '1 cable USB',
+            'Computadora con Arduino IDE'
+          ],
+          herramientas: [
+            'Arduino IDE',
+            'Librería DHT sensor library',
+            'Termómetro real (para comparar)'
+          ]
+        },
+        pasosArmado: [
+          { numero: 1, titulo: 'Identifica los pines del DHT11', descripcion: 'El sensor tiene 4 pines: VCC (positivo), DATA (señal), NC (no conectado), GND (negativo). Mira la etiqueta en el sensor.', icono: '🔍', tipoAccion: 'generico', componentes: ['DHT11'], detalle: 'NC significa "Not Connected". No lo uses.' },
+          { numero: 2, titulo: 'Conecta la alimentación', descripcion: 'Conecta VCC del DHT11 al pin 5V del Arduino. Conecta GND del DHT11 al pin GND.', icono: '🔌', tipoAccion: 'conectar', componentes: ['VCC', '5V', 'GND'], detalle: 'Usa cable rojo para VCC, negro para GND.' },
+          { numero: 3, titulo: 'Conecta el pin de datos', descripcion: 'Conecta el pin DATA del DHT11 al pin 4 del Arduino.', icono: '📡', tipoAccion: 'conectar', componentes: ['DATA', 'Pin 4'], detalle: 'Este pin enviará los datos de temperatura y humedad.' },
+          { numero: 4, titulo: 'Agrega resistencia pull-up', descripcion: 'Conecta una resistencia de 10kΩ entre el pin VCC y el pin DATA del sensor.', icono: '⚡', tipoAccion: 'conectar', componentes: ['Resistencia 10kΩ', 'VCC', 'DATA'], detalle: 'La resistencia asegura que la señal sea estable.' },
+          { numero: 5, titulo: 'Instala la librería DHT', descripcion: 'En Arduino IDE: Sketch > Include Library > Manage Libraries > busca "DHT sensor library" > Install.', icono: '📚', tipoAccion: 'generico', componentes: ['Arduino IDE', 'Librería'], detalle: 'También instala "Adafruit Unified Sensor" si lo pide.' },
+          { numero: 6, titulo: 'Escribe el código del termómetro', descripcion: 'Copia el código base: incluye librería DHT, configura pin 4, lee temperatura y humedad cada 2 segundos, muestra en Serial.', icono: '💻', tipoAccion: 'generico', componentes: ['Código', 'DHT11'], detalle: 'Usa dht.readTemperature() y dht.readHumidity().' },
+          { numero: 7, titulo: 'Sube el código', descripcion: 'Conecta Arduino por USB. Selecciona puerto. Presiona Upload. Espera "Done uploading".', icono: '⬆️', tipoAccion: 'probar', componentes: ['USB', 'Arduino'], detalle: 'Si hay error, revisa que la librería esté instalada.' },
+          { numero: 8, titulo: 'Observa las mediciones', descripcion: 'Abre Monitor Serial (9600 baud). Verás temperatura y humedad actualizándose cada 2 segundos.', icono: '📊', tipoAccion: 'probar', componentes: ['Monitor Serial'], detalle: 'Compara con un termómetro real. ¿Cuánto es el error?' }
+        ],
+        guiaMontaje: {
+          titulo: 'Consejos para mediciones precisas',
+          pasos: [
+            'No coloques el sensor cerca de fuentes de calor (Arduino, USB, computadora).',
+            'Espera 2 segundos entre mediciones (el DHT11 es lento).',
+            'Usa la resistencia pull-up de 10kΩ para señales estables.',
+            'Si las lecturas son -999, revisa las conexiones.',
+            'Para mayor precisión, usa el sensor DHT22 (más caro pero mejor).'
+          ]
+        },
+        sugerencias: 'Para hacer una estación meteorológica completa, agrega un sensor de presión (BMP280) y un display LCD para ver los datos sin computadora.'
+      }
+    },
+
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 3 - PROYECTO 5: Robot esquivador de obstáculos
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas08-t3-p5',
-      titulo: 'Robótica submarina: ROV (Vehículo Operado Remotamente)',
+      titulo: 'Robot esquivador de obstáculos',
       trimestre: 3,
       unidad: 3,
       codigoCurricular: 'R.8.3.1',
       tiempoMin: 45,
-      objetivo: 'Diseñar un ROV (Remotely Operated Vehicle) que pueda explorar el fondo del mar y transmitir video.',
+      presupuestoEstimado: '$20',
+      objetivo: 'Construir un robot móvil que detecte y esquive obstáculos usando un sensor ultrasónico HC-SR04, Arduino y 2 motores DC.',
 
-      introduccion: `Los ROV son robots submarinos controlados desde un barco. Se usan para explorar el fondo del mar, reparar tuberías de petróleo, rescatar objetos perdidos y estudiar vida marina. El ROV más famoso, "Jason", ha explorado el Titanic a 3,800 metros de profundidad.`,
+      introduccion: `Los robots aspiradora y los autos autónomos usan sensores para detectar obstáculos y esquivarlos. Hoy construirás tu propio robot que se mueve solo y evita chocar con objetos usando ultrasonido.`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'El ROV "Nereus" exploró la Fosa de las Marianas (10,902 m de profundidad) en 2009. La presión allí es 1,000 veces mayor que en la superficie.'
+        contenido: 'La Roomba (robot aspiradora) usa sensores ultrasónicos e infrarrojos para mapear tu casa y evitar muebles. Tu robot funcionará con el mismo principio.'
       },
-      paraQueSirve: `• Entender robótica en ambientes extremos.
-• Diseñar un vehículo resistente al agua.
-• Conocer aplicaciones en oceanografía y rescate.`
+      paraQueSirve: `• Aprender a integrar múltiples componentes (sensores, motores, Arduino).
+• Construir un robot autónomo funcional.
+• Entender la lógica de navegación de robots.`
       ,
       desarrollo: {
         subtemas: [
           {
-            titulo: '5.1 ¿Qué es un ROV?',
-            contenido: `<p><strong>ROV</strong> = Remotely Operated Vehicle (Vehículo Operado Remotamente):</p>
+            titulo: '5.1 Arquitectura del Robot',
+            contenido: `<p>Tu robot tiene 3 partes:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Control:</strong> Operado por humanos desde un barco (no autónomo).</li>
-                <li><strong>Energía:</strong> Cable umbilical que da energía y transmite datos.</li>
-                <li><strong>Cámara:</strong> Transmite video en tiempo real.</li>
-                <li><strong>Brazos:</strong> Algunos tienen manipuladores para agarrar objetos.</li>
+                <li><strong>Cerebro:</strong> Arduino Uno (procesa datos y decide).</li>
+                <li><strong>Sentidos:</strong> Sensor ultrasónico HC-SR04 (detecta obstáculos).</li>
+                <li><strong>Músculos:</strong> 2 motores DC con ruedas (se mueven).</li>
               </ul>`
           },
           {
-            titulo: '5.2 Desafíos del Ambiente Submarino',
-            contenido: `<p>El mar es un ambiente hostil para los robots:</p>
+            titulo: '5.2 Lógica de Esquiva',
+            contenido: `<p>El robot decide así:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Presión:</strong> Aumenta 1 atmósfera cada 10 metros de profundidad.</li>
-                <li><strong>Corrosión:</strong> El agua salada oxida los metales.</li>
-                <li><strong>Visibilidad:</strong> La luz no penetra más de 200 metros.</li>
-                <li><strong>Temperatura:</strong> Puede ser cercana a 0°C en el fondo.</li>
-                <li><strong>Corrientes:</strong> Mueven el ROV y dificultan el control.</li>
-              </ul>`
+                <li><strong>Si distancia > 30 cm:</strong> Avanza recto.</li>
+                <li><strong>Si distancia < 30 cm:</strong> Detente, mira a la izquierda y derecha, gira hacia el lado con más espacio.</li>
+              </ul>
+              <p><strong>Algoritmo:</strong> Avanzar → Detectar → Decidir → Girar → Avanzar...</p>`
           },
           {
-            titulo: '5.3 Diseño de un ROV Escolar',
-            contenido: `<p>Vamos a diseñar un ROV simple:</p>
+            titulo: '5.3 Control de Motores con L298N',
+            contenido: `<p>El driver L298N controla 2 motores:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Flotabilidad:</strong> Debe ser neutra (ni flota ni se hunde).</li>
-                <li><strong>Propulsión:</strong> 2-4 motores con hélices (como drones pero bajo el agua).</li>
-                <li><strong>Impermeabilización:</strong> Caja sellada con silicona para electrónica.</li>
-                <li><strong>Cámara:</strong> Webcam USB dentro de la caja (transmite por cable).</li>
-                <li><strong>Control:</strong> Joystick conectado por cable umbilical.</li>
+                <li><strong>Entradas:</strong> IN1, IN2 (motor A), IN3, IN4 (motor B).</li>
+                <li><strong>Salidas:</strong> OUT1, OUT2 (motor A), OUT3, OUT4 (motor B).</li>
+                <li><strong>Alimentación:</strong> 12V para motores, 5V para Arduino.</li>
               </ul>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: 'Resistente al agua', explicacion: 'Caja sellada con silicona y O-rings.' },
-        { titulo: 'Flotabilidad neutra', explicacion: 'Ni flota ni se hunde (como un submarino).' },
-        { titulo: 'Propulsión vectorial', explicacion: 'Motores en diferentes direcciones para maniobrar.' },
-        { titulo: 'Cable umbilical', explicacion: 'Transmite energía y datos al mismo tiempo.' },
-        { titulo: 'Cámara HD', explicacion: 'Transmite video en tiempo real.' }
+        { titulo: 'Autónomo', explicacion: 'Se mueve solo sin control remoto.' },
+        { titulo: 'Inteligente', explicacion: 'Detecta y esquiva obstáculos.' },
+        { titulo: 'Móvil', explicacion: '2 motores con ruedas.' },
+        { titulo: 'Programable', explicacion: 'Puedes cambiar la lógica.' },
+        { titulo: 'Educativo', explicacion: 'Integra múltiples componentes.' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'Exploración profunda', explicacion: 'Llega donde los humanos no pueden.' },
-          { titulo: 'Seguridad', explicacion: 'No arriesga vidas humanas.' },
-          { titulo: 'Operación continua', explicacion: 'Puede trabajar 24/7.' },
-          { titulo: 'Precisión', explicacion: 'Manipuladores para tareas delicadas.' }
+          { titulo: 'No se traba', explicacion: 'Esquiva obstáculos automáticamente.' },
+          { titulo: 'Divertido', explicacion: 'Se mueve solo.' },
+          { titulo: 'Base para más proyectos', explicacion: 'Puedes agregar más sensores.' },
+          { titulo: 'Aprende robótica real', explicacion: 'Como los robots industriales.' }
         ],
         desventajas: [
-          { titulo: 'Costo elevado', explicacion: 'ROVs profesionales cuestan $100,000+.' },
-          { titulo: 'Cable limitante', explicacion: 'El umbilical puede enredarse.' },
-          { titulo: 'Mantenimiento complejo', explicacion: 'Sellos y electrónica requieren cuidado.' },
-          { titulo: 'Visibilidad limitada', explicacion: 'Agua turbia reduce la cámara.' }
+          { titulo: 'Complejo', explicacion: 'Muchas conexiones.' },
+          { titulo: 'Costoso', explicacion: '$20 en componentes.' },
+          { titulo: 'Requiere programación', explicacion: 'Hay que escribir código.' },
+          { titulo: 'Batería limitada', explicacion: '30-60 minutos de uso.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'ROV vs AUV vs Submarino Tripulado',
-        columnas: ['Tipo', 'Control', 'Profundidad', 'Costo', 'Uso'],
+        titulo: 'Tipos de Robots Móviles',
+        columnas: ['Tipo', 'Control', 'Sensores', 'Costo'],
         filas: [
-          ['ROV', 'Remoto (cable)', 'Hasta 6,000 m', '$50,000-5M', 'Inspección, rescate'],
-          ['AUV', 'Autónomo', 'Hasta 4,000 m', '$100,000-10M', 'Mapeo, investigación'],
-          ['Submarino tripulado', 'Humano', 'Hasta 11,000 m', '$1M-100M', 'Exploración, turismo'],
-          ['ROV escolar (tu proyecto)', 'Remoto (cable)', 'Hasta 10 m', '$100-500', 'Educación']
+          ['Control remoto', 'Humano', 'Ninguno', '$15-30'],
+          ['Seguidor de línea', 'Automático', 'Infrarrojo', '$20-40'],
+          ['Esquivador (tuyo)', 'Automático', 'Ultrasónico', '$20-35'],
+          ['Mapeador', 'Automático', 'LIDAR + Cámara', '$500+']
         ]
       },
       videos: [
-        { titulo: 'ROVs: Exploración del Fondo Marino', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '12:30' },
-        { titulo: 'Jason ROV: Explorando el Titanic', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Construye tu Propio ROV Escolar', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'Fosa de las Marianas: Nereus ROV', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
+        { titulo: 'Robot Esquivador con Arduino', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '12:30' },
+        { titulo: 'Sensor Ultrasónico para Robots', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '08:45' },
+        { titulo: 'Control de Motores con L298N', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '10:20' }
       ],
 
-      materiales: ['1 caja plástica sellada (para electrónica)', '2-4 motores DC pequeños con hélices', '1 webcam USB', 'Cable umbilical (10 m)', 'Joystick USB', 'Silicona impermeable', 'Pesos (tuercas) para flotabilidad', 'Batería recargable'],
-      diseno: 'assets/img/robotica/bas-08/p5-rov-submarino.png',
+      materiales: ['1 Arduino Uno', '1 sensor ultrasónico HC-SR04', '2 motores DC con caja reductora', '2 ruedas', '1 rueda loca (canica o rueda pequeña)', '1 driver de motores L298N', '1 chasis de acrílico o cartón grueso (15x10 cm)', '1 batería LiPo 7.4V o 6 pilas AA', 'Cables jumper (20 unidades)', '1 cable USB', 'Computadora con Arduino IDE', 'Tornillos y tuercas M3', 'Destornillador pequeño'],
+      diseno: 'assets/img/robotica/bas-08/p5-robot-esquivador.png',
       vistaDocente: {
         preparacion: [
-          'Armar un ROV modelo funcional (caja sellada con motores).',
-          'Preparar tanque de agua (piscina inflable pequeña) para pruebas.',
-          'Verificar que la webcam funcione dentro de la caja sellada.',
-          'Tener pesos de repuesto para ajustar flotabilidad.',
-          'Preparar video de ROVs reales en acción.'
+          '⚠️ ANTES DE CLASE: Armar 1 robot modelo funcional y probarlo.',
+          '📦 PREPARAR KITS: Armar 5 kits con Arduino, HC-SR04, 2 motores, L298N, chasis.',
+          '💻 CÓDIGO BASE: Tener el código del robot esquivador listo.',
+          '📋 IMPRIMIR: Diagrama de conexión completo y código comentado.',
+          '🔧 HERRAMIENTAS: Destornilladores, cinta adhesiva, silicón.',
+          '⚠️ SEGURIDAD: Batería LiPo puede calentarse. Supervisar carga.',
+          '🏁 PISTA: Preparar un área con obstáculos para probar los robots.'
         ],
         pasos: [
-          '⏱️ 5 min · Muestra video del ROV Jason explorando el Titanic. Pregunta: ¿cómo funciona bajo el agua?',
-          '⏱️ 10 min · Explica los desafíos: presión, corrosión, visibilidad, flotabilidad.',
-          '⏱️ 20 min · Los niños diseñan su ROV en papel: ubicación de motores, cámara, pesos.',
-          '⏱️ 10 min · Prueba en el tanque: ¿flota? ¿se hunde? ¿se mueve? Ajustan pesos.'
+          '⏱️ 5 min · MOTIVACIÓN: Muestra video de Roomba esquivando muebles. Pregunta: "¿Cómo sabe que hay un obstáculo?"',
+          '⏱️ 10 min · EXPLICACIÓN: Dibuja en pizarra la arquitectura: Arduino (cerebro) + HC-SR04 (ojos) + L298N + motores (piernas).',
+          '⏱️ 15 min · PASO 1 - MONTAR CHASIS: Cada grupo arma el chasis con 2 motores en los lados y rueda loca al frente.',
+          '⏱️ 10 min · PASO 2 - CONECTAR L298N: Conecta motores al driver (OUT1, OUT2 a motor izquierdo; OUT3, OUT4 a derecho). Conecta driver a Arduino (IN1-IN4 a pines 5, 6, 7, 8).',
+          '⏱️ 10 min · PASO 3 - CONECTAR HC-SR04: Conecta sensor al frente del robot. VCC→5V, Trig→pin 9, Echo→pin 10, GND→GND.',
+          '⏱️ 10 min · PASO 4 - PROGRAMAR: Copian el código base que lee distancia y decide: si >30cm avanza, si <30cm gira.',
+          '⏱️ 10 min · PASO 5 - PROBAR: Colocan el robot en el área con obstáculos. ¿Esquiva bien? Ajustan código si es necesario.',
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué robot esquiva más obstáculos sin trabarse? Reflexión: "¿Cómo mejorarías el robot?"'
         ],
         erroresComunes: [
-          '❌ Caja mal sellada: entra agua y daña la electrónica. Usar silicona generosamente.',
-          '❌ Flotabilidad incorrecta: el ROV se hunde o flota demasiado. Ajustar pesos.',
-          '❌ Motores mal orientados: el ROV gira en círculos. Alinear hélices.',
-          '❌ Cable umbilical muy corto: limita el movimiento. Usar 10+ metros.',
-          '❌ Webcam sin iluminación: no se ve nada bajo el agua. Agregar LEDs.'
+          '❌ Motores no giran: Verificar alimentación del L298N (12V para motores).',
+          '❌ Robot gira en círculos: Un motor está conectado al revés. Invertir cables.',
+          '❌ Sensor no detecta: Verificar conexiones Trig y Echo.',
+          '❌ Robot se traba: Ajustar distancia de detección en código (cambiar 30cm).',
+          '❌ Batería se agota rápido: Usar batería LiPo o 6 pilas AA.',
+          '❌ Código no compila: Revisar librerías y sintaxis.',
+          '❌ Ruedas patinan: Agregar cinta adhesiva para tracción.',
+          '❌ Sensor muy bajo: No detecta obstáculos. Subir a 5-10 cm del piso.'
         ],
-        evaluacion: 'Rúbrica: el ROV flota neutro (2 pts), se mueve con los motores (2 pts), la cámara transmite (1 pt). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): El robot se mueve y esquiva obstáculos (3 pts), el estudiante explica la lógica (2 pts). Total: 5 pts.'
       },
       vistaEstudiante: {
-        tema: 'ROV submarino: diseño un robot que explora el fondo del mar.',
-        diseno: 'assets/img/robotica/bas-08/p5-rov-submarino.png',
-        materiales: ['Caja plástica', 'Motores DC', 'Webcam', 'Cable umbilical', 'Joystick', 'Silicona', 'Pesos'],
+        tema: 'Robot esquivador: construyo un robot que evita obstáculos solo.',
+        diseno: 'assets/img/robotica/bas-08/p5-robot-esquivador.png',
+        materiales: ['Arduino', 'HC-SR04', '2 motores', 'L298N', 'Chasis', 'Ruedas', 'Batería'],
         pasos: [
-          'Diseña tu ROV en papel: dónde van los motores, cámara, pesos.',
-          'Sella la caja con silicona (impermeabiliza la electrónica).',
-          'Instala los motores y la webcam dentro.',
-          'Conecta el cable umbilical al joystick.',
-          'Prueba en el tanque: ajusta pesos hasta que flote neutro.'
+          'Arma el chasis con 2 motores y rueda loca.',
+          'Conecta los motores al driver L298N.',
+          'Conecta el L298N al Arduino (pines 5-8).',
+          'Conecta el sensor HC-SR04 al frente (pines 9-10).',
+          'Copia el código del robot esquivador.',
+          'Sube el código y prueba en el área con obstáculos.'
         ],
-        mision: 'Tu ROV debe sumergirse a 1 metro de profundidad, moverse en 4 direcciones y transmitir video claro.',
+        mision: 'Tu robot debe esquivar al menos 5 obstáculos sin trabarse. ¡Ajusta el código para que sea más inteligente!',
         requiereActivacion: true
       },
-      evaluacion: { bancoPreguntasId: 'rob-bas08-trimestre-3-tema5', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
+      evaluacion: { bancoPreguntasId: 'rob-bas08-trimestre-3-tema5', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 },
+
+      manualGuia: {
+        presupuesto: '$20',
+        tiempoEstimado: '45 minutos',
+        nivel: 'Avanzado',
+        preparacion: {
+          titulo: 'Preparación',
+          materiales: [
+            '1 Arduino Uno',
+            '1 sensor ultrasónico HC-SR04',
+            '2 motores DC con caja reductora',
+            '2 ruedas',
+            '1 rueda loca',
+            '1 driver de motores L298N',
+            '1 chasis de acrílico o cartón grueso (15x10 cm)',
+            '1 batería LiPo 7.4V o 6 pilas AA con portapilas',
+            '20 cables jumper',
+            '1 cable USB',
+            'Tornillos y tuercas M3',
+            'Cinta adhesiva fuerte',
+            'Silicón frío'
+          ],
+          herramientas: [
+            'Destornillador pequeño',
+            'Arduino IDE',
+            'Computadora',
+            'Área con obstáculos para probar'
+          ]
+        },
+        pasosArmado: [
+          { numero: 1, titulo: 'Arma el chasis del robot', descripcion: 'Pega los 2 motores DC en los lados del chasis (uno a la izquierda, otro a la derecha). Agrega la rueda loca al frente.', icono: '🛠️', tipoAccion: 'pegar', componentes: ['Motores', 'Chasis', 'Rueda loca'], detalle: 'Los motores deben estar alineados. Usa silicón para pegarlos firmemente.' },
+          { numero: 2, titulo: 'Instala las ruedas', descripcion: 'Conecta una rueda a cada motor. Asegúrate de que giren libremente.', icono: '🎡', tipoAccion: 'pegar', componentes: ['Ruedas', 'Motores'], detalle: 'Si las ruedas están muy apretadas, el robot no se moverá.' },
+          { numero: 3, titulo: 'Conecta el driver L298N', descripcion: 'Conecta los motores al L298N: motor izquierdo a OUT1-OUT2, motor derecho a OUT3-OUT4.', icono: '🔌', tipoAccion: 'conectar', componentes: ['Motores', 'L298N'], detalle: 'El L298N necesita alimentación externa (7.4V-12V) para los motores.' },
+          { numero: 4, titulo: 'Conecta el L298N al Arduino', descripcion: 'Conecta IN1-IN4 del L298N a los pines 5-8 del Arduino. Conecta GND del L298N a GND del Arduino.', icono: '⚡', tipoAccion: 'conectar', componentes: ['L298N', 'Arduino'], detalle: 'IN1, IN2 controlan motor izquierdo. IN3, IN4 controlan motor derecho.' },
+          { numero: 5, titulo: 'Monta el sensor ultrasónico', descripcion: 'Pega el HC-SR04 en la parte frontal del robot (a 5-10 cm del piso). Conecta: VCC→5V, Trig→pin 9, Echo→pin 10, GND→GND.', icono: '👁️', tipoAccion: 'pegar', componentes: ['HC-SR04', 'Chasis frontal'], detalle: 'El sensor debe mirar hacia adelante, no hacia el piso.' },
+          { numero: 6, titulo: 'Conecta la batería', descripcion: 'Conecta la batería LiPo al L298N (12V) y al Arduino (5V). Usa un switch para encender/apagar.', icono: '🔋', tipoAccion: 'conectar', componentes: ['Batería', 'L298N', 'Arduino'], detalle: 'Nunca conectes la batería al revés. Verifica polaridad.' },
+          { numero: 7, titulo: 'Escribe el código del robot', descripcion: 'Copia el código base: lee distancia con HC-SR04, si >30cm avanza, si <30cm detente y gira hacia el lado con más espacio.', icono: '💻', tipoAccion: 'generico', componentes: ['Arduino IDE', 'Código'], detalle: 'El código usa pulseIn() para medir el eco del ultrasónico.' },
+          { numero: 8, titulo: 'Prueba el robot', descripcion: 'Coloca el robot en el área con obstáculos. Enciende la batería. ¿Esquiva los obstáculos?', icono: '🤖', tipoAccion: 'probar', componentes: ['Robot', 'Obstáculos'], detalle: 'Si se traba, ajusta la distancia de detección en el código (cambia 30cm por 25cm o 35cm).' }
+        ],
+        guiaMontaje: {
+          titulo: 'Consejos para un robot funcional',
+          pasos: [
+            'Organiza los cables con cinta adhesiva para que no se enreden con las ruedas.',
+            'Asegúrate de que el centro de gravedad esté bajo (batería en la base).',
+            'Prueba cada componente por separado antes de integrar todo.',
+            'Usa ruedas con buena tracción (cinta adhesiva en el borde).',
+            'Ajusta la velocidad de los motores con PWM si uno gira más rápido que el otro.'
+          ]
+        },
+        sugerencias: 'Para mejorar el robot, agrega un segundo sensor ultrasónico (izquierda y derecha) para decidir mejor hacia dónde girar. También puedes agregar un buzzer que suene cuando detecte un obstáculo.'
+      }
     },
 
+    // ═══════════════════════════════════════════════════════
+    // TRIMESTRE 3 - PROYECTO 6: Sistema de riego automático
+    // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas08-t3-p6',
-      titulo: 'Domótica: casa inteligente con Arduino',
+      titulo: 'Sistema de riego automático con Arduino',
       trimestre: 3,
       unidad: 3,
       codigoCurricular: 'R.8.3.2',
       tiempoMin: 45,
-      objetivo: 'Automatizar funciones de una casa (luces, temperatura, seguridad) usando Arduino y sensores.',
+      presupuestoEstimado: '$18',
+      objetivo: 'Construir un sistema de riego automático que mida la humedad del suelo con un sensor y active una bomba de agua cuando la planta lo necesite.',
 
-      introduccion: `La domótica (del latín "domus" = casa) automatiza funciones del hogar: luces que se encienden solas, termostatos inteligentes, cerraduras con huella digital. Hoy construirás un sistema domótico simple con Arduino que controle luces y detecte intrusos.`,
+      introduccion: `Los agricultores modernos usan sistemas de riego automático para ahorrar agua y tiempo. Hoy construirás tu propio sistema que mide la humedad del suelo y riega la planta automáticamente cuando lo necesita.`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'El mercado de casas inteligentes crecerá de $80 mil millones (2023) a $174 mil millones (2025). Amazon Alexa, Google Home y Apple HomeKit son los líderes.'
+        contenido: 'El riego automático puede ahorrar hasta 50% de agua comparado con el riego manual. Los sensores de humedad del suelo cuestan menos de $2 y duran años.'
       },
-      paraQueSirve: `• Automatizar tareas del hogar.
-• Ahorrar energía con sensores.
-• Mejorar la seguridad con alarmas.
-• Controlar dispositivos desde el celular.`
+      paraQueSirve: `• Aprender a usar sensores analógicos.
+• Construir un sistema automatizado útil.
+• Entender cómo funciona el riego por goteo.`
       ,
       desarrollo: {
         subtemas: [
           {
-            titulo: '6.1 ¿Qué es la Domótica?',
-            contenido: `<p><strong>Domótica</strong> = automatización del hogar usando tecnología:</p>
+            titulo: '6.1 Sensor de Humedad de Suelo',
+            contenido: `<p>El sensor mide la humedad del suelo:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>Iluminación:</strong> Luces que se encienden con movimiento o voz.</li>
-                <li><strong>Climatización:</strong> Termostatos que ajustan la temperatura solos.</li>
-                <li><strong>Seguridad:</strong> Cámaras, sensores de movimiento, alarmas.</li>
-                <li><strong>Entretenimiento:</strong> Cine en casa, música ambiente.</li>
-                <li><strong>Electrodomésticos:</strong> Nevera que pide leche sola.</li>
+                <li><strong>Tipo:</strong> Analógico (salida 0-1023).</li>
+                <li><strong>Funcionamiento:</strong> Mide la conductividad eléctrica del suelo.</li>
+                <li><strong>Suelo seco:</strong> Valor alto (800-1023).</li>
+                <li><strong>Suelo húmedo:</strong> Valor bajo (0-300).</li>
+                <li><strong>Conexión:</strong> VCC→5V, GND→GND, A0→pin analógico A0.</li>
               </ul>`
           },
           {
-            titulo: '6.2 Protocolos de Comunicación',
-            contenido: `<p>Los dispositivos domóticos se comunican entre sí:</p>
+            titulo: '6.2 Bomba de Agua Mini',
+            contenido: `<p>Usaremos una bomba pequeña:</p>
               <ul style="padding-left: 1.5rem;">
-                <li><strong>WiFi:</strong> Rápido, pero gasta mucha energía.</li>
-                <li><strong>Bluetooth:</strong> Corto alcance, bajo consumo.</li>
-                <li><strong>Zigbee:</strong> Bajo consumo, malla (mesh), ideal para sensores.</li>
-                <li><strong>Z-Wave:</strong> Similar a Zigbee, más usado en EE.UU.</li>
-                <li><strong>MQTT:</strong> Protocolo ligero para IoT (Internet de las Cosas).</li>
+                <li><strong>Voltaje:</strong> 3-6V DC.</li>
+                <li><strong>Control:</strong> Con transistor o relé (Arduino no puede dar suficiente corriente).</li>
+                <li><strong>Flujo:</strong> 1-2 litros por minuto.</li>
+                <li><strong>Uso:</strong> Riego por goteo o aspersión.</li>
               </ul>`
           },
           {
-            titulo: '6.3 Proyecto: Casa Inteligente con Arduino',
-            contenido: `<p>Vamos a automatizar:</p>
-              <ul style="padding-left: 1.5rem;">
-                <li><strong>Luz automática:</strong> Sensor LDR enciende LED cuando hay oscuridad.</li>
-                <li><strong>Alarma de intrusos:</strong> Sensor PIR detecta movimiento y activa buzzer.</li>
-                <li><strong>Control de temperatura:</strong> DHT11 mide temp, ventilador se enciende si >25°C.</li>
-                <li><strong>Control por voz (opcional):</strong> Módulo Bluetooth recibe comandos.</li>
-              </ul>`
+            titulo: '6.3 Lógica del Riego Automático',
+            contenido: `<p>El sistema funciona así:</p>
+              <ol style="padding-left: 1.5rem;">
+                <li>Lee el sensor de humedad cada 5 segundos.</li>
+                <li>Si el valor es mayor a 700 (suelo seco): activa la bomba.</li>
+                <li>Riega durante 3 segundos.</li>
+                <li>Apaga la bomba y espera 1 minuto.</li>
+                <li>Repite el ciclo.</li>
+              </ol>`
           }
         ]
       },
       caracteristicas: [
-        { titulo: 'Automatización', explicacion: 'Dispositivos funcionan solos.' },
-        { titulo: 'Control remoto', explicacion: 'Desde celular o voz.' },
-        { titulo: 'Eficiencia energética', explicacion: 'Apaga luces y equipos no usados.' },
-        { titulo: 'Seguridad', explicacion: 'Alarmas y cámaras 24/7.' },
-        { titulo: 'Confort', explicacion: 'Temperatura y iluminación ideales.' }
+        { titulo: 'Automático', explicacion: 'Riega solo cuando es necesario.' },
+        { titulo: 'Eficiente', explicacion: 'Ahorra agua.' },
+        { titulo: 'Programable', explicacion: 'Puedes ajustar los umbrales.' },
+        { titulo: 'Útil', explicacion: 'Sirve para plantas reales.' },
+        { titulo: 'Educativo', explicacion: 'Integra sensores y actuadores.' }
       ],
       ventajasDesventajas: {
         ventajas: [
-          { titulo: 'Ahorro de energía', explicacion: 'Luces y equipos se apagan solos.' },
-          { titulo: 'Seguridad mejorada', explicacion: 'Alarmas y cámaras disuaden ladrones.' },
-          { titulo: 'Confort', explicacion: 'Temperatura y luz automáticas.' },
-          { titulo: 'Accesibilidad', explicacion: 'Personas con discapacidad controlan todo por voz.' }
+          { titulo: 'Ahorra agua', explicacion: 'Solo riega cuando es necesario.' },
+          { titulo: 'No requiere atención', explicacion: 'Funciona solo.' },
+          { titulo: 'Barato', explicacion: 'Menos de $20 en componentes.' },
+          { titulo: 'Escalable', explicacion: 'Puedes agregar más sensores.' }
         ],
         desventajas: [
-          { titulo: 'Costo inicial', explicacion: 'Dispositivos inteligentes son caros.' },
-          { titulo: 'Complejidad', explicacion: 'Requiere configuración y mantenimiento.' },
-          { titulo: 'Privacidad', explicacion: 'Datos personales en la nube.' },
-          { titulo: 'Dependencia de internet', explicacion: 'Sin WiFi, algunos dispositivos no funcionan.' }
+          { titulo: 'Requiere energía', explicacion: 'Necesita batería o enchufe.' },
+          { titulo: 'Mantenimiento', explicacion: 'Limpiar sensor de tierra.' },
+          { titulo: 'Calibración', explicacion: 'Ajustar umbrales para cada planta.' },
+          { titulo: 'Bomba limitada', explicacion: 'Solo riega pequeñas áreas.' }
         ]
       },
       cuadroComparativo: {
-        titulo: 'Sistemas Domóticos Populares',
-        columnas: ['Sistema', 'Protocolo', 'Precio', 'Facilidad'],
+        titulo: 'Tipos de Riego',
+        columnas: ['Tipo', 'Automatización', 'Eficiencia', 'Costo'],
         filas: [
-          ['Amazon Alexa', 'WiFi + Zigbee', '$50-200', 'Muy fácil'],
-          ['Google Home', 'WiFi + Thread', '$50-200', 'Muy fácil'],
-          ['Apple HomeKit', 'WiFi + Thread', '$100-300', 'Fácil'],
-          ['Home Assistant', 'WiFi + Zigbee + Z-Wave', '$0 (open source)', 'Complejo'],
-          ['Arduino (tu proyecto)', 'WiFi + Bluetooth', '$50-100', 'Educativo']
+          ['Manual (regadera)', 'Ninguna', 'Baja (50%)', '$5'],
+          ['Por goteo manual', 'Ninguna', 'Media (70%)', '$20'],
+          ['Automático (tuyo)', 'Completa', 'Alta (90%)', '$18'],
+          ['Industrial con IoT', 'Completa + remoto', 'Muy alta (95%)', '$500+']
         ]
       },
       videos: [
-        { titulo: 'Casa Inteligente con Arduino', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '12:30' },
-        { titulo: 'Domótica para Principiantes', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '04:24' },
-        { titulo: 'Alexa vs Google Home vs HomeKit', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:12' },
-        { titulo: 'Sensores PIR para Alarma', url: 'https://www.youtube.com/watch?v=sUtBxWy5-eY', duracion: '06:44' }
+        { titulo: 'Riego Automático con Arduino', url: 'https://www.youtube.com/watch?v=26rLHJ24E_M', duracion: '11:30' },
+        { titulo: 'Sensor de Humedad de Suelo', url: 'https://www.youtube.com/watch?v=brb8zlxt_ng', duracion: '07:45' },
+        { titulo: 'Bomba de Agua con Arduino', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '09:20' }
       ],
 
-      materiales: ['1 Arduino Nano', '1 sensor LDR (luz)', '1 sensor PIR (movimiento)', '1 sensor DHT11 (temperatura)', '1 LED', '1 buzzer', '1 ventilador DC pequeño', 'Cables jumper', 'Protoboard', 'Resistencias 220Ω y 10kΩ'],
-      diseno: 'assets/img/robotica/bas-08/p6-casa-inteligente.png',
+      materiales: ['1 Arduino Uno', '1 sensor de humedad de suelo', '1 bomba de agua mini 3-6V', '1 módulo relé 5V', '1 tubo de silicona (1 metro)', '1 recipiente para agua', '1 maceta con planta', 'Cables jumper (10 unidades)', '1 cable USB', 'Computadora con Arduino IDE', '1 batería 9V o fuente de poder', 'Tijeras', 'Cinta adhesiva'],
+      diseno: 'assets/img/robotica/bas-08/p6-riego-automatico.png',
       vistaDocente: {
         preparacion: [
-          'Armar un sistema domótico modelo funcional para demostrar.',
-          'Pre-cargar código de ejemplo en Arduino (luz automática + alarma).',
-          'Tener sensores de repuesto (PIR y LDR son delicados).',
-          'Preparar escenario: cuarto oscuro para probar LDR, movimiento para PIR.',
-          'Imprimir diagrama de conexiones para cada mesa.'
+          '⚠️ ANTES DE CLASE: Probar el sistema de riego modelo con una planta real.',
+          '📦 PREPARAR KITS: Armar 5 kits con Arduino, sensor humedad, bomba, relé, tubos.',
+          '💻 CÓDIGO BASE: Tener el código del riego automático listo.',
+          '📋 IMPRIMIR: Diagrama de conexión y código comentado.',
+          '🌱 PLANTAS: Preparar 5 macetas pequeñas con plantas (o usar vasos con tierra).',
+          '⚠️ SEGURIDAD: La bomba usa agua. Mantener alejada del Arduino y conexiones eléctricas.',
+          '🔧 REPUESTOS: Tener 2-3 sensores de humedad y bombas de repuesto.'
         ],
         pasos: [
-          '⏱️ 5 min · Muestra video de casa inteligente. Pregunta: ¿qué dispositivos ves?',
-          '⏱️ 10 min · Explica domótica: automatización + control remoto + eficiencia.',
-          '⏱️ 20 min · Los niños arman el sistema: LDR → LED (luz automática), PIR → buzzer (alarma).',
-          '⏱️ 10 min · Prueban: oscurecen el cuarto (LED se enciende), se mueven (buzzer suena).'
+          '⏱️ 5 min · MOTIVACIÓN: Muestra una planta marchita vs una bien regada. Pregunta: "¿Cómo saber cuándo regar?" Explica el sensor de humedad.',
+          '⏱️ 10 min · EXPLICACIÓN: Dibuja en pizarra el sistema: sensor mide humedad → Arduino decide → relé activa bomba → agua fluye.',
+          '⏱️ 10 min · PASO 1 - CONECTAR SENSOR: Cada estudiante conecta el sensor de humedad: VCC→5V, GND→GND, A0→pin A0 del Arduino.',
+          '⏱️ 10 min · PASO 2 - CONECTAR RELÉ Y BOMBA: Conecta el módulo relé: VCC→5V, GND→GND, IN→pin 7. Conecta la bomba al relé (NO al Arduino directamente).',
+          '⏱️ 10 min · PASO 3 - PROGRAMAR: Copian el código que lee el sensor, compara con umbral (700), activa relé si está seco.',
+          '⏱️ 10 min · PASO 4 - MONTAR SISTEMA: Colocan el sensor en la maceta. Conectan el tubo de la bomba al recipiente con agua.',
+          '⏱️ 5 min · PASO 5 - PROBAR: Ejecutan el código. ¿La bomba se activa cuando el suelo está seco? Ajustan umbral si es necesario.',
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué sistema riega más eficientemente? Reflexión: "¿Cómo mejorarías este sistema para un jardín grande?"'
         ],
         erroresComunes: [
-          '❌ LDR sin resistencia: lectura inestable. Usar divisor de voltaje con 10kΩ.',
-          '❌ PIR mal calibrado: detecta movimiento constante. Ajustar sensibilidad con potenciómetro.',
-          '❌ LED sin resistencia: se quema. Siempre usar 220Ω en serie.',
-          '❌ Buzzer conectado al revés: no suena. Verificar polaridad (+ y -).',
-          '❌ Código sin delays: el Arduino se satura. Usar delays de 100-500ms.'
+          '❌ Sensor no lee: Verificar conexión de A0 al pin analógico correcto.',
+          '❌ Bomba no funciona: No conectar directo al Arduino. Usar relé.',
+          '❌ Relé no activa: Verificar pin IN y código (HIGH/LOW).',
+          '❌ Agua no fluye: Tubo doblado o bomba obstruida.',
+          '❌ Riego constante: Umbral muy bajo. Subir a 700-800.',
+          '❌ Nunca riega: Umbral muy alto. Bajar a 500-600.',
+          '❌ Sensor se oxida: Limpiar con lija suave cada cierto tiempo.',
+          '❌ Agua llega al Arduino: Mantener conexiones eléctricas lejos del agua.'
         ],
-        evaluacion: 'Rúbrica: la luz se enciende en oscuridad (2 pts), la alarma detecta movimiento (2 pts), explicación de domótica (1 pt). Total: 5 pts.'
+        evaluacion: 'Rúbrica (5 puntos): El sistema riega automáticamente cuando el suelo está seco (3 pts), el estudiante explica el funcionamiento (2 pts). Total: 5 pts.'
       },
       vistaEstudiante: {
-        tema: 'Casa inteligente: automatizo luces y alarma con Arduino.',
-        diseno: 'assets/img/robotica/bas-08/p6-casa-inteligente.png',
-        materiales: ['Arduino Nano', 'Sensor LDR', 'Sensor PIR', 'LED', 'Buzzer', 'Cables', 'Protoboard'],
+        tema: 'Riego automático: construyo un sistema que riega plantas solo.',
+        diseno: 'assets/img/robotica/bas-08/p6-riego-automatico.png',
+        materiales: ['Arduino', 'Sensor humedad', 'Bomba', 'Relé', 'Tubo', 'Maceta'],
         pasos: [
-          'Conecta el LDR al pin A0 (luz ambiental).',
-          'Conecta el PIR al pin 2 (detección de movimiento).',
-          'Conecta LED al pin 9 y buzzer al pin 10.',
-          'Carga el código: si oscuro → LED on, si movimiento → buzzer on.',
-          'Prueba: oscurece el cuarto y muévete frente al sensor.'
+          'Conecta el sensor de humedad al Arduino (pin A0).',
+          'Conecta el módulo relé al Arduino (pin 7).',
+          'Conecta la bomba al relé (NO directo al Arduino).',
+          'Coloca el sensor en la maceta con tierra.',
+          'Conecta el tubo de la bomba al recipiente con agua.',
+          'Sube el código y observa: ¿riega cuando el suelo está seco?'
         ],
-        mision: 'Agrega control de temperatura: si >25°C, enciende el ventilador automáticamente.',
+        mision: 'Tu sistema debe regar la planta automáticamente cuando el suelo esté seco. ¡Ajusta el umbral para que no riegue de más!',
         requiereActivacion: true
       },
-      evaluacion: { bancoPreguntasId: 'rob-bas08-trimestre-3-tema6', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
+      evaluacion: { bancoPreguntasId: 'rob-bas08-trimestre-3-tema6', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 },
+
+      manualGuia: {
+        presupuesto: '$18',
+        tiempoEstimado: '35 minutos',
+        nivel: 'Avanzado',
+        preparacion: {
+          titulo: 'Preparación',
+          materiales: [
+            '1 Arduino Uno',
+            '1 sensor de humedad de suelo',
+            '1 bomba de agua mini 3-6V',
+            '1 módulo relé 5V',
+            '1 tubo de silicona (1 metro)',
+            '1 recipiente para agua',
+            '1 maceta con planta',
+            '10 cables jumper',
+            '1 cable USB',
+            '1 batería 9V o fuente de poder',
+            'Tijeras',
+            'Cinta adhesiva'
+          ],
+          herramientas: [
+            'Arduino IDE',
+            'Destornillador pequeño',
+            'Recipiente con agua',
+            'Toalla (para derrames)'
+          ]
+        },
+        pasosArmado: [
+          { numero: 1, titulo: 'Conecta el sensor de humedad', descripcion: 'Conecta el sensor: VCC al pin 5V del Arduino, GND a GND, pin A0 (señal) al pin analógico A0 del Arduino.', icono: '🌱', tipoAccion: 'conectar', componentes: ['Sensor humedad', 'Arduino', 'Pin A0'], detalle: 'El sensor tiene 3 pines. A0 es la señal analógica.' },
+          { numero: 2, titulo: 'Conecta el módulo relé', descripcion: 'Conecta el relé: VCC a 5V, GND a GND, pin IN al pin digital 7 del Arduino.', icono: '🔌', tipoAccion: 'conectar', componentes: ['Relé', 'Arduino', 'Pin 7'], detalle: 'El relé actúa como interruptor controlado por Arduino.' },
+          { numero: 3, titulo: 'Conecta la bomba al relé', descripcion: 'Conecta los cables de la bomba a los terminales del relé (COM y NO). NO conectes la bomba directo al Arduino.', icono: '⚡', tipoAccion: 'conectar', componentes: ['Bomba', 'Relé'], detalle: 'La bomba consume mucha corriente. El relé la controla de forma segura.' },
+          { numero: 4, titulo: 'Prepara el sistema de agua', descripcion: 'Llena el recipiente con agua. Conecta el tubo de silicona a la salida de la bomba. Coloca el otro extremo del tubo en la maceta.', icono: '💧', tipoAccion: 'generico', componentes: ['Recipiente', 'Tubo', 'Bomba', 'Maceta'], detalle: 'Asegúrate de que el tubo no esté doblado.' },
+          { numero: 5, titulo: 'Inserta el sensor en la tierra', descripcion: 'Clava el sensor de humedad en la maceta, a 2-3 cm de profundidad. No lo sumerjas completamente.', icono: '🌿', tipoAccion: 'insertar', componentes: ['Sensor', 'Tierra'], detalle: 'El sensor debe estar en contacto con la tierra, no flotando.' },
+          { numero: 6, titulo: 'Escribe el código de riego', descripcion: 'Copia el código: lee el sensor cada 5 segundos, si valor > 700 (seco) activa relé por 3 segundos, luego espera 1 minuto.', icono: '💻', tipoAccion: 'generico', componentes: ['Arduino IDE', 'Código'], detalle: 'Ajusta el umbral (700) según tu tipo de planta.' },
+          { numero: 7, titulo: 'Sube el código y prueba', descripcion: 'Conecta Arduino por USB. Sube el código. Abre Monitor Serial para ver las lecturas de humedad.', icono: '⬆️', tipoAccion: 'probar', componentes: ['USB', 'Arduino', 'Monitor Serial'], detalle: 'Verás valores de 0-1023. Menor = más húmedo.' },
+          { numero: 8, titulo: 'Ajusta el umbral', descripcion: 'Si riega mucho, sube el umbral a 800. Si no riega suficiente, bájalo a 600. Prueba con tierra seca y húmeda.', icono: '🎯', tipoAccion: 'probar', componentes: ['Código', 'Umbral'], detalle: 'Cada planta necesita diferente humedad. Investiga tu planta.' }
+        ],
+        guiaMontaje: {
+          titulo: 'Consejos para un riego eficiente',
+          pasos: [
+            'Mantén las conexiones eléctricas lejos del agua.',
+            'Usa tubos transparentes para ver si el agua fluye.',
+            'Limpia el sensor de tierra cada semana.',
+            'No riegues en exceso (pudrirá las raíces).',
+            'Usa un temporizador para regar solo de día (las plantas no absorben agua de noche).'
+          ]
+        },
+        sugerencias: 'Para mejorar el sistema, agrega un sensor de luz para regar solo de día, o un módulo WiFi para controlar el riego desde tu celular. También puedes usar una bomba más grande para jardines.'
+      }
     }
   ]
 };
