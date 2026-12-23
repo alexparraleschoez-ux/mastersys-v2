@@ -1,9 +1,7 @@
-﻿export const banco = {
-  preguntas: [
-    { pregunta: "¿Qué tipo de motor usan los autos eléctricos?", opciones: ["De combustión", "Eléctrico", "Híbrido", "De vapor"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué batería usan los EVs modernos?", opciones: ["Plomo-ácido", "Níquel-cadmio", "Iones de litio", "Alcalina"], respuestaCorrecta: 2 },
-    { pregunta: "¿Cuál es la eficiencia de un motor eléctrico?", opciones: ["30%", "50%", "70%", "90%"], respuestaCorrecta: 3 },
-    { pregunta: "¿Qué marca lidera autos eléctricos?", opciones: ["Ford", "Toyota", "Tesla", "Honda"], respuestaCorrecta: 2 },
-    { pregunta: "¿Cuánto tarda cargar un EV en carga rápida?", opciones: ["5 minutos", "30 minutos", "2 horas", "8 horas"], respuestaCorrecta: 1 }
-  ]
-};
+﻿export const banco = { preguntas: [
+  { pregunta: "¿Qué significa RFID?", opciones: ["Radio Frequency Identification", "Red de Fibra Digital", "Relé de Función", "Radio Frecuencia Interna"], respuestaCorrecta: 0 },
+  { pregunta: "¿Qué voltaje usa el módulo RC522?", opciones: ["5V", "3.3V", "12V", "9V"], respuestaCorrecta: 1 },
+  { pregunta: "¿Qué es el UID de una tarjeta?", opciones: ["Un código único", "Un voltaje", "Un color", "Un peso"], respuestaCorrecta: 0 },
+  { pregunta: "¿Qué protocolo usa el RC522?", opciones: ["I2C", "SPI", "UART", "WiFi"], respuestaCorrecta: 1 },
+  { pregunta: "¿Qué hace el servo cuando la tarjeta es autorizada?", opciones: ["Se apaga", "Gira (abre el pestillo)", "Suena", "Parpadea"], respuestaCorrecta: 1 }
+]};

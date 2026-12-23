@@ -1,9 +1,7 @@
-﻿export const banco = {
-  preguntas: [
-    { pregunta: "¿Qué es el hidrógeno verde?", opciones: ["Hidrógeno de color verde", "Hidrógeno producido con energía renovable", "Hidrógeno de plantas", "Ninguna"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué proceso separa el agua en H₂ y O₂?", opciones: ["Combustión", "Electrólisis", "Fotosíntesis", "Destilación"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué produce una celda de combustible?", opciones: ["Solo electricidad", "Electricidad + agua", "Solo agua", "CO2"], respuestaCorrecta: 1 },
-    { pregunta: "¿Cuál auto usa hidrógeno?", opciones: ["Tesla Model 3", "Toyota Mirai", "Ford Mustang", "Chevrolet Camaro"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué ventaja tiene el hidrógeno sobre baterías?", opciones: ["Es más barato", "Repostaje en 5 minutos", "Es más seguro", "No necesita infraestructura"], respuestaCorrecta: 1 }
-  ]
-};
+﻿export const banco = { preguntas: [
+  { pregunta: "¿Qué significa PID?", opciones: ["Proporcional-Integral-Derivativo", "Programa Inteligente Digital", "Control de Potencia", "Pines de Datos"], respuestaCorrecta: 0 },
+  { pregunta: "¿Qué hace la constante Kp?", opciones: ["Acumula errores", "Corrige según el error actual", "Anticipa el futuro", "Apaga el robot"], respuestaCorrecta: 1 },
+  { pregunta: "¿Qué pasa si Kp es muy alto?", opciones: ["El robot oscila", "El robot se detiene", "Va más lento", "No cambia"], respuestaCorrecta: 0 },
+  { pregunta: "¿Qué sensores usa el seguidor de línea?", opciones: ["Ultrasónicos", "Infrarrojos (IR)", "De temperatura", "De sonido"], respuestaCorrecta: 1 },
+  { pregunta: "¿Qué hace la constante Kd?", opciones: ["Aumenta velocidad", "Suaviza las correcciones", "Enciende LEDs", "Mide distancia"], respuestaCorrecta: 1 }
+]};

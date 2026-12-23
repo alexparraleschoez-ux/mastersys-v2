@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Seguidor de Línea PID</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #0f172a, #1e293b); min-height: 100vh; color: #e2e8f0; display: flex; flex-direction: column; }
+  header { background: #0f172a; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #10b981; }
+  header h1 { color: #6ee7b7; font-size: 1.4rem; }
+  .btn-cerrar { background: #ef4444; color: #fff; border: none; padding: .6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 700; }
+  main { flex: 1; padding: 2rem; max-width: 1300px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 1.5rem; }
+  .card h3 { color: #6ee7b7; margin-bottom: 1rem; }
+  canvas { width: 100%; height: 420px; background: #0f172a; border-radius: 12px; border: 2px solid #334155; display: block; }
+  .btn { padding: .9rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; color: #fff; width: 100%; margin-top: .6rem; }
+  .btn-iniciar { background: linear-gradient(135deg, #10b981, #059669); }
+  .btn-detener { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .btn-reset { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .slider-group { background: #0f172a; padding: .9rem; border-radius: 10px; margin-top: .8rem; }
+  .slider-group label { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: .4rem; color: #cbd5e1; }
+  .slider-group input { width: 100%; accent-color: #10b981; }
+  .info-box { background: #0f172a; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: .4rem 0; border-bottom: 1px solid #334155; }
+  .info-row:last-child { border: none; }
+  .info-row b { color: #6ee7b7; font-family: monospace; }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,.9); display: none; align-items: center; justify-content: center; z-index: 99999; }
+  .modal-overlay.activo { display: flex; }
+  .modal-box { background: #1e293b; border: 3px solid #10b981; border-radius: 16px; padding: 2rem; max-width: 420px; width: 90%; text-align: center; }
+  .modal-icono { font-size: 3.5rem; margin-bottom: .8rem; }
+  .modal-titulo { font-size: 1.2rem; font-weight: 800; margin-bottom: .6rem; }
+  .modal-mensaje { color: #cbd5e1; margin-bottom: 1.2rem; line-height: 1.5; }
+  .modal-btn { background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; padding: .8rem 1.5rem; border-radius: 10px; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🤖 Simulador de Seguidor de Línea PID</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>🏁 Pista y Robot</h3>
+      <canvas id="canvas"></canvas>
+      <button class="btn btn-iniciar" id="btnIniciar" onclick="iniciar()">▶ Iniciar</button>
+      <button class="btn btn-detener" onclick="detener()">⏹ Detener</button>
+      <button class="btn btn-reset" onclick="resetear()">🔄 Resetear</button>
+    </div>
+    <div class="card">
+      <h3>🎛️ Constantes PID</h3>
+      <div class="slider-group"><label>Kp <span id="vKp">15</span></label><input type="range" id="kp" min="0" max="50" value="15" oninput="ajustar()"></div>
+      <div class="slider-group"><label>Ki <span id="vKi">0</span></label><input type="range" id="ki" min="0" max="5" step="0.1" value="0" oninput="ajustar()"></div>
+      <div class="slider-group"><label>Kd <span id="vKd">5</span></label><input type="range" id="kd" min="0" max="30" value="5" oninput="ajustar()"></div>
+      <div class="slider-group"><label>Velocidad <span id="vVel">60</span></label><input type="range" id="vel" min="20" max="100" value="60" oninput="ajustar()"></div>
+      <div class="info-box">
+        <div class="info-row"><span>Error:</span><b id="iError">0</b></div>
+        <div class="info-row"><span>Corrección:</span><b id="iCorr">0</b></div>
+        <div class="info-row"><span>Estado:</span><b id="iEstado">Detenido</b></div>
+        <div class="info-row"><span>Vueltas:</span><b id="iVueltas">0</b></div>
+      </div>
+    </div>
+  </div>
+</main>
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-icono" id="mIcono">🤖</div>
+    <div class="modal-titulo" id="mTitulo"></div>
+    <div class="modal-mensaje" id="mMensaje"></div>
+    <button class="modal-btn" onclick="cerrarModal()">Entendido</button>
+  </div>
+</div>
+<script>
+  const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  function sonido(f, d) {
+    const o = audioContext.createOscillator(), g = audioContext.createGain();
+    o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.15, audioContext.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + d);
+    o.connect(g); g.connect(audioContext.destination);
+    o.start(); o.stop(audioContext.currentTime + d);
+  }
+  function mostrarModal(i, t, m) {
+    document.getElementById('mIcono').textContent = i;
+    document.getElementById('mTitulo').textContent = t;
+    document.getElementById('mMensaje').textContent = m;
+    document.getElementById('modalOverlay').classList.add('activo');
+  }
+  function cerrarModal() { document.getElementById('modalOverlay').classList.remove('activo'); }
+  document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target.id === 'modalOverlay') cerrarModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarModal(); });
+
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  let activo = false, anim, vueltas = 0;
+  let Kp = 15, Ki = 0, Kd = 5, vel = 60;
+  let error = 0, errAnt = 0, integral = 0;
+  let robot = { x: 0, y: 0, ang: 0 };
+  let t = 0;
+
+  function resize() { canvas.width = canvas.offsetWidth; canvas.height = 420; dibujar(); }
+  window.addEventListener('resize', resize);
+
+  // Pista: circuito ovalado
+  function puntoPista(t) {
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    const rx = canvas.width * 0.35, ry = canvas.height * 0.32;
+    return { x: cx + rx * Math.cos(t), y: cy + ry * Math.sin(t) };
+  }
+
+  function ajustar() {
+    Kp = +document.getElementById('kp').value;
+    Ki = +document.getElementById('ki').value;
+    Kd = +document.getElementById('kd').value;
+    vel = +document.getElementById('vel').value;
+    document.getElementById('vKp').textContent = Kp;
+    document.getElementById('vKi').textContent = Ki;
+    document.getElementById('vKd').textContent = Kd;
+    document.getElementById('vVel').textContent = vel;
+  }
+
+  function iniciar() {
+    if (activo) return;
+    activo = true;
+    document.getElementById('iEstado').textContent = 'Siguiendo';
+    sonido(600, 0.15);
+    mostrarModal('🤖', 'Robot iniciado', 'Ajusta Kp, Ki, Kd y observa cómo el robot sigue la línea. Si oscila, baja Kp.');
+    animar();
+  }
+  function detener() { activo = false; cancelAnimationFrame(anim); document.getElementById('iEstado').textContent = 'Detenido'; }
+  function resetear() { detener(); t = 0; vueltas = 0; integral = 0; errAnt = 0; document.getElementById('iVueltas').textContent = 0; dibujar(); }
+
+  function animar() {
+    if (!activo) return;
+    // posición ideal en la pista
+    const objetivo = puntoPista(t);
+    // error lateral simulado (desviación)
+    const desvio = Math.sin(t * 7) * 20 + (Math.random() - 0.5) * 6;
+    error = desvio;
+    integral += error * 0.01;
+    const deriv = error - errAnt;
+    const corr = Kp * error * 0.01 + Ki * integral + Kd * deriv * 0.1;
+    errAnt = error;
+    document.getElementById('iError').textContent = error.toFixed(1);
+    document.getElementById('iCorr').textContent = corr.toFixed(1);
+    // avanzar por la pista
+    t += 0.002 * (vel / 60);
+    if (t > Math.PI * 2) { t -= Math.PI * 2; vueltas++; document.getElementById('iVueltas').textContent = vueltas; sonido(800, 0.1); }
+    const p = puntoPista(t);
+    const p2 = puntoPista(t + 0.05);
+    robot.ang = Math.atan2(p2.y - p.y, p2.x - p.x);
+    // aplicar corrección (offset perpendicular)
+    robot.x = p.x + Math.cos(robot.ang + Math.PI / 2) * (desvio - corr * 5);
+    robot.y = p.y + Math.sin(robot.ang + Math.PI / 2) * (desvio - corr * 5);
+    dibujar();
+    anim = requestAnimationFrame(animar);
+  }
+
+  function dibujar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // pista
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 14; ctx.beginPath();
+    for (let a = 0; a <= Math.PI * 2 + 0.1; a += 0.05) {
+      const p = puntoPista(a);
+      if (a === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+    // robot
+    if (robot.x || robot.y) {
+      ctx.save(); ctx.translate(robot.x, robot.y); ctx.rotate(robot.ang);
+      ctx.fillStyle = '#3b82f6'; ctx.fillRect(-16, -12, 32, 24);
+      ctx.fillStyle = '#10b981'; ctx.fillRect(12, -6, 8, 12);
+      ctx.restore();
+    }
+  }
+  resize();
+  document.addEventListener('click', () => { if (audioContext.state === 'suspended') audioContext.resume(); }, { once: true });
+</script>
+</body>
+</html>

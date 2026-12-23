@@ -1,9 +1,7 @@
-﻿export const banco = {
-  preguntas: [
-    { pregunta: "¿Cuánto tarda la señal de Marte a la Tierra?", opciones: ["1 segundo", "11 minutos", "1 hora", "1 día"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué rover está actualmente en Marte (2024)?", opciones: ["Sojourner", "Spirit", "Perseverance", "Opportunity"], respuestaCorrecta: 2 },
-    { pregunta: "¿Qué fuente de energía usa Perseverance?", opciones: ["Paneles solares", "RTG (nuclear)", "Baterías", "Viento"], respuestaCorrecta: 1 },
-    { pregunta: "¿Cuántas ruedas tiene un rover marciano típico?", opciones: ["4", "6", "8", "10"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué busca Perseverance en Marte?", opciones: ["Oro", "Signos de vida antigua", "Agua líquida", "Diamantes"], respuestaCorrecta: 1 }
-  ]
-};
+﻿export const banco = { preguntas: [
+  { pregunta: "¿Qué detecta el sensor MQ-135?", opciones: ["Luz", "Gases y calidad de aire", "Sonido", "Distancia"], respuestaCorrecta: 1 },
+  { pregunta: "¿Qué necesita el MQ-135 la primera vez?", opciones: ["Agua", "Precalentamiento 24-48 h", "Congelarse", "Pintura"], respuestaCorrecta: 1 },
+  { pregunta: "¿Qué tipo de salida tiene el MQ-135?", opciones: ["Digital", "Analógica", "WiFi", "Bluetooth"], respuestaCorrecta: 1 },
+  { pregunta: "¿Qué LED indica aire limpio?", opciones: ["Rojo", "Verde", "Amarillo", "Azul"], respuestaCorrecta: 1 },
+  { pregunta: "¿Qué se hace antes de usar el sensor?", opciones: ["Calibrar en aire limpio", "Mojarse", "Apagarlo", "Pintarlo"], respuestaCorrecta: 0 }
+]};

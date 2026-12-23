@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Brazo Robótico con Servos</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #0f172a, #1e293b); min-height: 100vh; color: #e2e8f0; display: flex; flex-direction: column; }
+  header { background: #0f172a; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #8b5cf6; }
+  header h1 { color: #c4b5fd; font-size: 1.4rem; }
+  .btn-cerrar { background: #ef4444; color: #fff; border: none; padding: .6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 700; }
+  main { flex: 1; padding: 2rem; max-width: 1300px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 1.5rem; }
+  .card h3 { color: #c4b5fd; margin-bottom: 1rem; }
+  canvas { width: 100%; height: 420px; background: #0f172a; border-radius: 12px; border: 2px solid #334155; display: block; }
+  .slider-group { background: #0f172a; padding: .9rem; border-radius: 10px; margin-top: .8rem; }
+  .slider-group label { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: .4rem; color: #cbd5e1; }
+  .slider-group input { width: 100%; accent-color: #8b5cf6; }
+  .btn { padding: .9rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; color: #fff; width: 100%; margin-top: .6rem; }
+  .btn-demo { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+  .btn-reset { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .info-box { background: #0f172a; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: .4rem 0; border-bottom: 1px solid #334155; }
+  .info-row:last-child { border: none; }
+  .info-row b { color: #c4b5fd; font-family: monospace; }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,.9); display: none; align-items: center; justify-content: center; z-index: 99999; }
+  .modal-overlay.activo { display: flex; }
+  .modal-box { background: #1e293b; border: 3px solid #8b5cf6; border-radius: 16px; padding: 2rem; max-width: 420px; width: 90%; text-align: center; }
+  .modal-icono { font-size: 3.5rem; margin-bottom: .8rem; }
+  .modal-titulo { font-size: 1.2rem; font-weight: 800; margin-bottom: .6rem; }
+  .modal-mensaje { color: #cbd5e1; margin-bottom: 1.2rem; line-height: 1.5; }
+  .modal-btn { background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: #fff; border: none; padding: .8rem 1.5rem; border-radius: 10px; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🦾 Simulador de Brazo Robótico con Servos</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>🦾 Brazo de 3 Grados de Libertad</h3>
+      <canvas id="canvas"></canvas>
+      <button class="btn btn-demo" onclick="demo()">🎬 Secuencia automática</button>
+      <button class="btn btn-reset" onclick="resetear()">🔄 Resetear</button>
+    </div>
+    <div class="card">
+      <h3>🎛️ Control de Servos</h3>
+      <div class="slider-group"><label>Base (gira) <span id="vBase">90°</span></label><input type="range" id="base" min="0" max="180" value="90" oninput="mover()"></div>
+      <div class="slider-group"><label>Hombro (sube) <span id="vHombro">90°</span></label><input type="range" id="hombro" min="0" max="180" value="90" oninput="mover()"></div>
+      <div class="slider-group"><label>Pinza (abre) <span id="vPinza">45°</span></label><input type="range" id="pinza" min="0" max="90" value="45" oninput="mover()"></div>
+      <div class="info-box">
+        <div class="info-row"><span>Servo base:</span><b id="iBase">90°</b></div>
+        <div class="info-row"><span>Servo hombro:</span><b id="iHombro">90°</b></div>
+        <div class="info-row"><span>Servo pinza:</span><b id="iPinza">45°</b></div>
+      </div>
+    </div>
+  </div>
+</main>
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-icono" id="mIcono">🦾</div>
+    <div class="modal-titulo" id="mTitulo"></div>
+    <div class="modal-mensaje" id="mMensaje"></div>
+    <button class="modal-btn" onclick="cerrarModal()">Entendido</button>
+  </div>
+</div>
+<script>
+  const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  function sonidoServo() {
+    const o = audioContext.createOscillator(), g = audioContext.createGain();
+    o.type = 'sawtooth'; o.frequency.value = 120;
+    g.gain.setValueAtTime(0.06, audioContext.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+    o.connect(g); g.connect(audioContext.destination);
+    o.start(); o.stop(audioContext.currentTime + 0.1);
+  }
+  function mostrarModal(i, t, m) {
+    document.getElementById('mIcono').textContent = i;
+    document.getElementById('mTitulo').textContent = t;
+    document.getElementById('mMensaje').textContent = m;
+    document.getElementById('modalOverlay').classList.add('activo');
+  }
+  function cerrarModal() { document.getElementById('modalOverlay').classList.remove('activo'); }
+  document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target.id === 'modalOverlay') cerrarModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarModal(); });
+
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  let base = 90, hombro = 90, pinza = 45;
+  let demoActiva = false, demoAnim;
+
+  function resize() { canvas.width = canvas.offsetWidth; canvas.height = 420; dibujar(); }
+  window.addEventListener('resize', resize);
+
+  function mover() {
+    base = +document.getElementById('base').value;
+    hombro = +document.getElementById('hombro').value;
+    pinza = +document.getElementById('pinza').value;
+    document.getElementById('vBase').textContent = base + '°';
+    document.getElementById('vHombro').textContent = hombro + '°';
+    document.getElementById('vPinza').textContent = pinza + '°';
+    document.getElementById('iBase').textContent = base + '°';
+    document.getElementById('iHombro').textContent = hombro + '°';
+    document.getElementById('iPinza').textContent = pinza + '°';
+    sonidoServo();
+    dibujar();
+  }
+
+  function dibujar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const cx = canvas.width / 2, cy = canvas.height - 60;
+    // base (gira) - representa rotación horizontal como desplazamiento
+    const baseX = cx + (base - 90) * 1.2;
+    // hombro
+    const angH = (hombro - 90) * Math.PI / 180;
+    const L1 = 110;
+    const x1 = baseX + Math.sin(angH) * L1;
+    const y1 = cy - Math.cos(angH) * L1;
+    // antebrazo (relativo al hombro)
+    const angA = angH + (hombro - 90) * 0.5 * Math.PI / 180;
+    const L2 = 90;
+    const x2 = x1 + Math.sin(angA) * L2;
+    const y2 = y1 - Math.cos(angA) * L2;
+    // dibujar base
+    ctx.fillStyle = '#475569'; ctx.fillRect(baseX - 40, cy, 80, 20);
+    // brazo 1
+    ctx.strokeStyle = '#8b5cf6'; ctx.lineWidth = 14; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(baseX, cy); ctx.lineTo(x1, y1); ctx.stroke();
+    // brazo 2
+    ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    // articulaciones
+    ctx.fillStyle = '#fbbf24';
+    [[baseX, cy], [x1, y1], [x2, y2]].forEach(p => { ctx.beginPath(); ctx.arc(p[0], p[1], 8, 0, Math.PI * 2); ctx.fill(); });
+    // pinza
+    const apertura = pinza * 0.4;
+    ctx.strokeStyle = '#10b981'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - apertura, y2 - 25); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 + apertura, y2 - 25); ctx.stroke();
+  }
+
+  function demo() {
+    if (demoActiva) { demoActiva = false; cancelAnimationFrame(demoAnim); return; }
+    demoActiva = true;
+    mostrarModal('🎬', 'Secuencia automática', 'El brazo ejecutará una secuencia de agarre. Observa cómo se mueven los 3 servos.');
+    let t = 0;
+    function paso() {
+      if (!demoActiva) return;
+      t += 0.02;
+      base = 90 + Math.sin(t) * 60;
+      hombro = 90 + Math.sin(t * 1.3) * 50;
+      pinza = 45 + Math.sin(t * 2) * 40;
+      document.getElementById('base').value = base;
+      document.getElementById('hombro').value = hombro;
+      document.getElementById('pinza').value = pinza;
+      mover();
+      demoAnim = requestAnimationFrame(paso);
+    }
+    paso();
+  }
+  function resetear() {
+    demoActiva = false; cancelAnimationFrame(demoAnim);
+    document.getElementById('base').value = 90;
+    document.getElementById('hombro').value = 90;
+    document.getElementById('pinza').value = 45;
+    mover();
+  }
+  resize();
+  document.addEventListener('click', () => { if (audioContext.state === 'suspended') audioContext.resume(); }, { once: true });
+</script>
+</body>
+</html>

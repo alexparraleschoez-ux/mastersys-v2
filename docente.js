@@ -474,32 +474,31 @@ const SIMULADORES_DISPONIBLES = [
     url: 'simuladores/robotica/robot-esquivador.html'
     },
 
-    // 🤝 9NO EGB
-    {
-      id: 'rob-cobot',
-      modulo: 'robotica',
-      moduloNombre: 'Robótica',
-      niveles: ['bas-09', 'bas-10'],
-      trimestre: 1,
-      titulo: 'Simulador de Cobot (Robot Colaborativo)',
-      descripcion: 'Programa un cobot que trabaje junto a humanos de forma segura. ¡Evita colisiones!',
-      icono: '🤝',
-      color: 'linear-gradient(135deg, #10b981, #06b6d4)',
-      tipo: 'interactivo',
-      url: 'simuladores/robotica/cobot.html'
+// 🧬 9n0 EGB — Simuladores 
+    { id: 'rob-seguidor-pid', 
+    modulo: 'robotica', 
+    moduloNombre: 'Robótica', 
+    niveles: ['bas-09'], 
+    trimestre: 1, 
+    titulo: 'Seguidor de Línea PID', 
+    descripcion: 'Ajusta Kp, Ki, Kd y observa cómo el robot sigue la línea.', 
+    icono: '🤖', 
+    color: 'linear-gradient(135deg,#10b981,#059669)', 
+    tipo: 'interactivo', 
+    url: 'simuladores/robotica/seguidor-pid.html'
     },
-    {
-      id: 'rob-smart-city',
-      modulo: 'robotica',
-      moduloNombre: 'Robótica',
-      niveles: ['bas-09', 'bas-10'],
-      trimestre: 3,
-      titulo: 'Simulador de Smart City',
-      descripcion: 'Diseña una ciudad inteligente con sensores IoT. ¡Optimiza tráfico y contaminación!',
-      icono: '🏙️',
-      color: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
-      tipo: 'interactivo',
-      url: 'simuladores/robotica/smart-city.html'
+
+    { id: 'rob-brazo-servos', 
+    modulo: 'robotica', 
+    moduloNombre: 'Robótica', 
+    niveles: ['bas-09'], 
+    trimestre: 2, 
+    titulo: 'Brazo Robótico con Servos', 
+    descripcion: 'Controla 3 servos con sliders y mira el brazo moverse.', 
+    icono: '🦾', 
+    color: 'linear-gradient(135deg,#8b5cf6,#7c3aed)', 
+    tipo: 'interactivo', 
+    url: 'simuladores/robotica/brazo-servos.html' 
     },
 
     // 🧬 10MO EGB

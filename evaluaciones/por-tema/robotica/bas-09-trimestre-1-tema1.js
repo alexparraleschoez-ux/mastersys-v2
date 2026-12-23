@@ -1,9 +1,7 @@
-﻿export const banco = {
-  preguntas: [
-    { pregunta: "¿Qué significa Cobot?", opciones: ["Robot Colaborativo", "Robot Comercial", "Robot Computarizado", "Ninguna"], respuestaCorrecta: 0 },
-    { pregunta: "¿Qué diferencia un cobot de un robot industrial?", opciones: ["El cobot es más grande", "El cobot trabaja junto a humanos sin jaula", "El cobot es más barato", "No hay diferencia"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué sensor usa un cobot para detectar humanos?", opciones: ["DHT11", "Sensor de fuerza/torque", "LDR", "Ultrasónico"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué marca es famosa por cobots?", opciones: ["Apple", "Universal Robots", "Samsung", "Nike"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué es lead-through programming?", opciones: ["Programar con código", "Enseñar moviendo el brazo con la mano", "Programar con voz", "Programar con gestos"], respuestaCorrecta: 1 }
-  ]
-};
+﻿export const banco = { preguntas: [
+  { pregunta: "¿Qué tiene el ESP32 que no tiene el Arduino Uno?", opciones: ["Más pines", "WiFi y Bluetooth integrados", "Más memoria RAM", "Pantalla"], respuestaCorrecta: 1 },
+  { pregunta: "¿Qué plataforma gratuita recibe datos de sensores?", opciones: ["ThingSpeak", "Photoshop", "Word", "Excel"], respuestaCorrecta: 0 },
+  { pregunta: "¿Cada cuánto envía datos el ESP32 a ThingSpeak (gratis)?", opciones: ["1 segundo", "15 segundos", "1 minuto", "1 hora"], respuestaCorrecta: 1 },
+  { pregunta: "¿Qué mide el BMP280?", opciones: ["Temperatura", "Presión atmosférica", "Luz", "Humedad"], respuestaCorrecta: 1 },
+  { pregunta: "¿Qué significa IoT?", opciones: ["Internet de las Cosas", "Input de Tecnología", "Interfaz de Operación", "Internet de Tablets"], respuestaCorrecta: 0 }
+]};

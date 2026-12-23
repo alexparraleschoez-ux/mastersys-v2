@@ -1,9 +1,7 @@
-﻿export const banco = {
-  preguntas: [
-    { pregunta: "¿Qué significa VR?", opciones: ["Virtual Reality (Realidad Virtual)", "Very Rapid", "Video Recording", "Ninguna"], respuestaCorrecta: 0 },
-    { pregunta: "¿Qué diferencia VR de AR?", opciones: ["VR es más caro", "VR es 100% digital, AR superpone digital sobre real", "AR es más inmersivo", "No hay diferencia"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué framework usamos para VR en web?", opciones: ["React", "A-Frame", "Angular", "Vue"], respuestaCorrecta: 1 },
-    { pregunta: "¿Qué casco VR es de Facebook/Meta?", opciones: ["HTC Vive", "Oculus Quest", "PlayStation VR", "Samsung Gear"], respuestaCorrecta: 1 },
-    { pregunta: "¿Para qué se usa VR en medicina?", opciones: ["Solo entretenimiento", "Entrenamiento de cirujanos", "Diagnóstico", "Cirugía real"], respuestaCorrecta: 1 }
-  ]
-};
+﻿export const banco = { preguntas: [
+  { pregunta: "¿Qué controla un servomotor?", opciones: ["Velocidad", "Un ángulo exacto", "Temperatura", "Luz"], respuestaCorrecta: 1 },
+  { pregunta: "¿Cuántos grados de libertad tiene el brazo?", opciones: ["1", "2", "3", "6"], respuestaCorrecta: 2 },
+  { pregunta: "¿Qué rango de ángulo tiene un SG90?", opciones: ["0-90°", "0-180°", "0-360°", "0-270°"], respuestaCorrecta: 1 },
+  { pregunta: "¿Por qué se usa fuente externa para los servos?", opciones: ["Porque son caros", "Consumen mucha corriente", "Porque son lentos", "No se necesita"], respuestaCorrecta: 1 },
+  { pregunta: "¿Qué librería de Arduino controla servos?", opciones: ["Servo.h", "WiFi.h", "DHT.h", "SPI.h"], respuestaCorrecta: 0 }
+]};
