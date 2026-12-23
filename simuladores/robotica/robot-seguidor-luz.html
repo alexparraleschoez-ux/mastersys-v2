@@ -16,13 +16,21 @@
   .card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
   .card h3 { color: #1e293b; margin-bottom: 1rem; font-size: 1.2rem; }
   .robot-area { background: #1e293b; border: 3px solid #334155; border-radius: 12px; padding: 2rem; min-height: 500px; position: relative; overflow: hidden; }
-  .robot { width: 80px; height: 80px; background: linear-gradient(135deg, #8b5cf6, #7c3aed); border-radius: 50%; position: absolute; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; transition: all 0.3s; border: 4px solid #6d28d9; }
+  
+  /* Robot - CORREGIDO: más grande y visible */
+  .robot { width: 80px; height: 80px; background: linear-gradient(135deg, #8b5cf6, #7c3aed); border-radius: 50%; position: absolute; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; border: 4px solid #6d28d9; z-index: 10; transition: left 0.1s, top 0.1s; }
   .robot::before { content: '🤖'; }
-  .luz { width: 100px; height: 100px; background: radial-gradient(circle, #fbbf24 0%, #f59e0b 70%, transparent 100%); border-radius: 50%; position: absolute; cursor: move; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+  .robot .ldr { width: 12px; height: 12px; background: #fbbf24; border-radius: 50%; position: absolute; top: -6px; border: 2px solid #f59e0b; }
+  .robot .ldr.izq { left: 10px; }
+  .robot .ldr.der { right: 10px; }
+  
+  /* Luz - más grande */
+  .luz { width: 100px; height: 100px; background: radial-gradient(circle, #fbbf24 0%, #f59e0b 70%, transparent 100%); border-radius: 50%; position: absolute; cursor: move; display: flex; align-items: center; justify-content: center; font-size: 3rem; z-index: 5; }
   .luz::before { content: '💡'; }
-  .ldr { width: 30px; height: 30px; background: #fbbf24; border-radius: 50%; position: absolute; border: 3px solid #f59e0b; }
-  .ldr.izquierdo { top: -15px; left: -15px; }
-  .ldr.derecho { top: -15px; right: -15px; }
+  
+  /* Rayos de luz */
+  .rayo-luz { position: absolute; height: 2px; background: linear-gradient(90deg, rgba(251,191,36,0.6), transparent); transform-origin: left center; z-index: 3; pointer-events: none; }
+  
   .controles { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
   .btn { padding: 1rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 1.1rem; color: white; transition: all 0.2s; }
   .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
@@ -38,6 +46,20 @@
   .slider-group input[type=range] { width: 100%; accent-color: #8b5cf6; }
   .instrucciones { background: #f3e8ff; border-left: 4px solid #8b5cf6; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.9rem; line-height: 1.6; color: #6b21a8; }
   .instrucciones strong { color: #581c87; }
+  
+  /* MODAL */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 1000; }
+  .modal-overlay.activo { display: flex; animation: fadeIn 0.25s; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal-box { background: white; border-radius: 16px; padding: 2rem; max-width: 440px; width: 90%; box-shadow: 0 25px 50px rgba(0,0,0,0.5); animation: slideIn 0.3s; position: relative; border: 3px solid #8b5cf6; }
+  @keyframes slideIn { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-icono { font-size: 4rem; text-align: center; margin-bottom: 1rem; }
+  .modal-titulo { font-size: 1.3rem; font-weight: 800; text-align: center; margin-bottom: 0.8rem; color: #1e293b; }
+  .modal-mensaje { font-size: 0.95rem; text-align: center; color: #64748b; line-height: 1.5; margin-bottom: 1.5rem; }
+  .modal-cerrar-x { position: absolute; top: 12px; right: 14px; background: transparent; border: none; color: #94a3b8; font-size: 1.5rem; cursor: pointer; width: 32px; height: 32px; border-radius: 50%; }
+  .modal-cerrar-x:hover { background: #f1f5f9; }
+  .modal-btn { display: block; width: 100%; padding: 0.8rem; border: none; border-radius: 10px; font-weight: 700; font-size: 1rem; cursor: pointer; color: white; background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+  .modal-btn:hover { transform: translateY(-2px); }
 </style>
 </head>
 <body>
@@ -52,8 +74,8 @@
       <div class="robot-area" id="robotArea">
         <div class="luz" id="luz" style="left: 400px; top: 100px;"></div>
         <div class="robot" id="robot" style="left: 200px; top: 300px;">
-          <div class="ldr izquierdo"></div>
-          <div class="ldr derecho"></div>
+          <div class="ldr izq"></div>
+          <div class="ldr der"></div>
         </div>
       </div>
       <div class="controles">
@@ -94,8 +116,18 @@
   </div>
 </main>
 
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <button class="modal-cerrar-x" onclick="cerrarModal()">✕</button>
+    <div class="modal-icono" id="modalIcono">🤖</div>
+    <div class="modal-titulo" id="modalTitulo">Robot</div>
+    <div class="modal-mensaje" id="modalMensaje">Mensaje</div>
+    <button class="modal-btn" onclick="cerrarModal()">Entendido</button>
+  </div>
+</div>
+
 <script>
-  // Web Audio API para sonido del motor
   const audioContext = new (window.AudioContext || window.webkitAudioContext)();
   let osciladorMotor = null;
   let gananciaMotor = null;
@@ -105,14 +137,11 @@
     if (!motorActivo) {
       osciladorMotor = audioContext.createOscillator();
       gananciaMotor = audioContext.createGain();
-      
       osciladorMotor.type = 'sawtooth';
       osciladorMotor.frequency.value = 100 + (velocidad * 10);
       gananciaMotor.gain.setValueAtTime(0.1, audioContext.currentTime);
-      
       osciladorMotor.connect(gananciaMotor);
       gananciaMotor.connect(audioContext.destination);
-      
       osciladorMotor.start();
       motorActivo = true;
     } else {
@@ -128,16 +157,40 @@
     }
   }
 
+  function mostrarModal(icono, titulo, mensaje) {
+    document.getElementById('modalIcono').textContent = icono;
+    document.getElementById('modalTitulo').textContent = titulo;
+    document.getElementById('modalMensaje').textContent = mensaje;
+    document.getElementById('modalOverlay').classList.add('activo');
+  }
+  
+  function cerrarModal() {
+    document.getElementById('modalOverlay').classList.remove('activo');
+  }
+  
+  document.getElementById('modalOverlay').addEventListener('click', (e) => {
+    if (e.target.id === 'modalOverlay') cerrarModal();
+  });
+  
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') cerrarModal();
+  });
+
   let robotActivo = false;
   let robotPos = { x: 200, y: 300 };
   let luzPos = { x: 400, y: 100 };
   let velocidadRobot = 50;
   let intensidadLuz = 100;
   let animFrame;
+  let robotLlego = false;
 
   function iniciarRobot() {
-    if (robotActivo) return;
+    if (robotActivo) {
+      mostrarModal('🤖', 'Robot ya activo', 'El robot ya está siguiendo la luz. Presiona "Detener" primero si quieres reiniciar.');
+      return;
+    }
     robotActivo = true;
+    robotLlego = false;
     document.getElementById('infoEstado').textContent = 'Siguiendo luz';
     moverRobot();
   }
@@ -153,42 +206,57 @@
   function moverRobot() {
     if (!robotActivo) return;
 
+    const area = document.getElementById('robotArea');
+    const areaW = area.offsetWidth - 80;
+    const areaH = area.offsetHeight - 80;
+
     const dx = luzPos.x - robotPos.x;
     const dy = luzPos.y - robotPos.y;
     const distancia = Math.sqrt(dx * dx + dy * dy);
 
-    // Simular LDRs
-    const ldrIzq = intensidadLuz * (1 - Math.abs(dx - 20) / 500);
-    const ldrDer = intensidadLuz * (1 - Math.abs(dx + 20) / 500);
+    // Simular LDRs con diferencia basada en posición relativa
+    const anguloHaciaLuz = Math.atan2(dy, dx) * 180 / Math.PI;
+    const ldrIzq = intensidadLuz * (0.5 + 0.5 * Math.cos((anguloHaciaLuz - 90) * Math.PI / 180));
+    const ldrDer = intensidadLuz * (0.5 + 0.5 * Math.cos((anguloHaciaLuz + 90) * Math.PI / 180));
 
-    document.getElementById('infoLDRizq').textContent = Math.max(0, ldrIzq).toFixed(0);
-    document.getElementById('infoLDRder').textContent = Math.max(0, ldrDer).toFixed(0);
+    document.getElementById('infoLDRizq').textContent = ldrIzq.toFixed(0);
+    document.getElementById('infoLDRder').textContent = ldrDer.toFixed(0);
     document.getElementById('infoDistancia').textContent = (distancia / 10).toFixed(0) + ' cm';
 
     // Decidir dirección
     let direccion = '';
-    if (ldrIzq > ldrDer + 10) {
+    const paso = velocidadRobot / 20;
+    
+    if (distancia < 60) {
+      // ¡Llegó a la luz!
+      if (!robotLlego) {
+        robotLlego = true;
+        mostrarModal('🎉', '¡Robot llegó a la luz!', 'El robot alcanzó la fuente de luz. ¡Excelente! Presiona "Resetear" para intentar de nuevo.');
+      }
+      direccion = '¡Llegó!';
+    } else if (ldrIzq > ldrDer + 5) {
       direccion = 'Izquierda';
-      robotPos.x -= 2;
-    } else if (ldrDer > ldrIzq + 10) {
+      robotPos.x -= paso * 0.7;
+      robotPos.y -= paso * 0.7;
+    } else if (ldrDer > ldrIzq + 5) {
       direccion = 'Derecha';
-      robotPos.x += 2;
+      robotPos.x += paso * 0.7;
+      robotPos.y -= paso * 0.7;
     } else {
       direccion = 'Adelante';
+      robotPos.y -= paso;
     }
 
-    if (distancia > 100) {
-      robotPos.y -= (velocidadRobot / 50);
-    }
+    // ✅ CORRECCIÓN: Limitar robot dentro del área
+    robotPos.x = Math.max(0, Math.min(areaW, robotPos.x));
+    robotPos.y = Math.max(0, Math.min(areaH, robotPos.y));
 
     document.getElementById('infoDireccion').textContent = direccion;
 
-    // Actualizar posición
     const robot = document.getElementById('robot');
     robot.style.left = robotPos.x + 'px';
     robot.style.top = robotPos.y + 'px';
 
-    // Sonido del motor
     sonidoMotor(velocidadRobot);
 
     animFrame = requestAnimationFrame(moverRobot);
@@ -208,6 +276,7 @@
     detenerRobot();
     robotPos = { x: 200, y: 300 };
     luzPos = { x: 400, y: 100 };
+    robotLlego = false;
     document.getElementById('robot').style.left = robotPos.x + 'px';
     document.getElementById('robot').style.top = robotPos.y + 'px';
     document.getElementById('luz').style.left = luzPos.x + 'px';
@@ -215,6 +284,7 @@
     document.getElementById('infoLDRizq').textContent = '0';
     document.getElementById('infoLDRder').textContent = '0';
     document.getElementById('infoDistancia').textContent = '0 cm';
+    document.getElementById('infoDireccion').textContent = '-';
   }
 
   // Arrastrar luz
@@ -235,17 +305,17 @@
     const areaRect = area.getBoundingClientRect();
     luzPos.x = e.clientX - areaRect.left - offset.x;
     luzPos.y = e.clientY - areaRect.top - offset.y;
+    // Limitar luz dentro del área
+    luzPos.x = Math.max(0, Math.min(area.offsetWidth - 100, luzPos.x));
+    luzPos.y = Math.max(0, Math.min(area.offsetHeight - 100, luzPos.y));
     luz.style.left = luzPos.x + 'px';
     luz.style.top = luzPos.y + 'px';
   });
 
   document.addEventListener('mouseup', () => { arrastrando = false; });
 
-  // Activar AudioContext con primer clic
   document.addEventListener('click', () => {
-    if (audioContext.state === 'suspended') {
-      audioContext.resume();
-    }
+    if (audioContext.state === 'suspended') audioContext.resume();
   }, { once: true });
 </script>
 </body>

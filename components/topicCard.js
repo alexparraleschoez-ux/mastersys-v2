@@ -1,11 +1,7 @@
 /**
  * COMPONENTE TARJETA DE TEMA - VERSIÓN MODAL
  * El contenido se abre en un modal, no inline.
- * 🤖 v3 — Robótica con formato MIXTO completo:
- *   Teoría académica (Introducción, ¿Sabías que...?, Desarrollo,
- *   Características, Ventajas/Desventajas, Cuadro Comparativo, Videos)
- *   + Proyecto práctico (diseño, materiales, doble vista docente/estudiante,
- *   activación de proceso, misión, simulador externo) + Mini Quiz.
+ * 🤖 v4 — Robótica con formato MIXTO completo + MANUAL/GUÍA
  */
 import { getTopics } from '../data/registry.js';
 
@@ -20,20 +16,17 @@ export class TopicCard {
     this.isActive = this.checkIfActive();
   }
 
-  // 🔑 Extrae el número de tema del id (ej. 'robotica-bas-02-t3-5' → '5')
   extraerNumTema() {
     const match = String(this.data.id).match(/(\d+)$/);
     return match ? match[1] : '1';
   }
 
-  // 🔑 Extrae el trimestre: prefiere data.trimestre, si no lo saca del id
   extraerTrimestre() {
     if (this.data.trimestre) return this.data.trimestre;
     const m = String(this.data.id).match(/-t(\d+)-/);
     return m ? m[1] : 1;
   }
 
-  // 🔑 Genera TODAS las variantes posibles de la clave de activación
   variantesDeClave() {
     const { moduleId, level, trimestre, numTema, data } = this;
     return [
@@ -44,7 +37,6 @@ export class TopicCard {
     ].map(k => String(k).toLowerCase());
   }
 
-  // 🔑 Clave especial para activar el PROCESO al estudiante (solo Robótica)
   claveProceso() {
     return `${this.moduleId}-${this.level}-t${this.trimestre}-${this.numTema}-PROCESO`.toLowerCase();
   }
@@ -53,20 +45,15 @@ export class TopicCard {
     const temasActivos = JSON.parse(localStorage.getItem('temas_activos_docente') || '{}');
     const match = this.data.id.match(/(\d+)$/);
     const numTema = match ? match[1] : '1';
-    
-    // Generar TODAS las variantes posibles de la clave
     const variantes = [
       `${this.moduleId}-${this.level}-t${this.data.trimestre}-tema${numTema}`,
       `${this.moduleId}-${this.level}-t${this.data.trimestre}-${numTema}`,
       `${this.moduleId}-${this.level}-trimestre-${this.data.trimestre}-tema${numTema}`,
       this.data.id
     ].map(k => String(k).toLowerCase());
-    
-    // ✅ Activo si CUALQUIERA variante está marcada
     return variantes.some(k => temasActivos[k] === true);
   }
 
-  // ¿El docente ya activó el proceso (pasos) para los estudiantes?
   procesoActivadoParaEstudiante() {
     const temasActivos = JSON.parse(localStorage.getItem('temas_activos_docente') || '{}');
     return temasActivos[this.claveProceso()] === true;
@@ -130,9 +117,7 @@ export class TopicCard {
 // ============================================================
 function renderMaterialesRob(materiales) {
   if (!materiales || !materiales.length) return '';
-  const items = materiales.map(m => `
-    <li style="margin-bottom:0.4rem; color:#334155; font-size:0.9rem;">🧩 ${m}</li>
-  `).join('');
+  const items = materiales.map(m => `<li style="margin-bottom:0.4rem; color:#334155; font-size:0.9rem;">🧩 ${m}</li>`).join('');
   return `<div style="margin-bottom:1.25rem; padding:1rem; background:#fffbeb; border:1px solid #fde68a; border-radius:8px;">
     <h4 style="color:#92400e; margin:0 0 0.5rem 0; font-size:1rem;">🧰 Materiales</h4>
     <ul style="margin:0; padding-left:1.25rem;">${items}</ul>
@@ -147,7 +132,6 @@ function renderDisenoRob(diseno) {
   </div>`;
 }
 
-// Pasos DETALLADOS (solo docente)
 function renderPasosDocenteRob(vd) {
   if (!vd || !vd.pasos) return '';
   const pasos = vd.pasos.map((p, i) => `
@@ -156,9 +140,7 @@ function renderPasosDocenteRob(vd) {
       <div style="color:#334155; font-size:0.9rem; line-height:1.5;">${p}</div>
     </div>
   `).join('');
-  const errores = (vd.erroresComunes || []).map(e => `
-    <li style="margin-bottom:0.4rem; color:#991b1b; font-size:0.85rem;">${e}</li>
-  `).join('');
+  const errores = (vd.erroresComunes || []).map(e => `<li style="margin-bottom:0.4rem; color:#991b1b; font-size:0.85rem;">${e}</li>`).join('');
   return `
     <div style="margin-bottom:1.25rem; padding:1rem; background:#ecfeff; border:1px solid #a5f3fc; border-radius:8px;">
       <h4 style="color:#0e7490; margin:0 0 0.75rem 0; font-size:1rem;">👨‍🏫 Procedimiento paso a paso (DOCENTE)</h4>
@@ -175,7 +157,6 @@ function renderPasosDocenteRob(vd) {
   `;
 }
 
-// Pasos SIMPLIFICADOS (para el estudiante, solo si el docente los activó)
 function renderPasosEstudianteRob(ve) {
   if (!ve || !ve.pasos) return '';
   const pasos = ve.pasos.map((p, i) => `
@@ -191,7 +172,7 @@ function renderPasosEstudianteRob(ve) {
 }
 
 // ============================================================
-// 🎥 HELPERS COMPARTIDOS (videos con botón de respaldo)
+// 🎥 HELPERS COMPARTIDOS
 // ============================================================
 function renderVideos(videos) {
   if (!videos || !videos.length) return '';
@@ -212,7 +193,7 @@ function renderVideos(videos) {
 }
 
 // ============================================================
-// 📚 HELPERS ACADÉMICOS (desarrollo, características, etc.)
+// 📚 HELPERS ACADÉMICOS
 // ============================================================
 function renderDesarrollo(tema) {
   if (!tema.desarrollo || !tema.desarrollo.subtemas) return '';
@@ -283,10 +264,6 @@ window.abrirModalTema = function(temaId, moduloId, level, trimestre) {
   let secciones = '';
 
   if (esRobotica) {
-    // ============================================================
-    // 🤖 ROBÓTICA — FORMATO MIXTO (teoría + proyecto)
-    // Renderiza TODO lo que exista en el tema, en orden.
-    // ============================================================
     const ve = tema.vistaEstudiante || {};
     const vd = tema.vistaDocente || {};
     const tieneProyecto = !!(tema.vistaDocente || tema.vistaEstudiante);
@@ -321,33 +298,44 @@ window.abrirModalTema = function(temaId, moduloId, level, trimestre) {
       </div>`;
     }
 
-    // 5) Desarrollo del Tema (subtemas)
+    // 5) Desarrollo
     secciones += renderDesarrollo(tema);
 
-    // 6) Características Principales
+    // 6) Características
     secciones += renderCaracteristicas(tema);
 
-    // 7) Ventajas / Desventajas
+    // 7) Ventajas/Desventajas
     secciones += renderVentajasDesventajas(tema);
 
     // 8) Cuadro Comparativo
     secciones += renderCuadroComparativo(tema);
 
-    // 9) Videos Complementarios (con botón de respaldo)
+    // 9) Videos
     secciones += renderVideos(tema.videos);
 
-    // 10) Diseño del proyecto (si tiene imagen)
+    // 10) Diseño del proyecto
     secciones += renderDisenoRob(tema.diseno || ve.diseno);
+
+    // 10.5) 📖 BOTÓN MANUAL/GUÍA (aparece después de la imagen)
+    if (tema.manualGuia) {
+      secciones += `<div style="margin-bottom:1.25rem; text-align:center;">
+        <button style="background:linear-gradient(135deg,#8b5cf6,#7c3aed); color:white; border:none; padding:0.9rem 2rem; border-radius:12px; cursor:pointer; font-weight:800; font-size:1.05rem; box-shadow:0 4px 12px rgba(139,92,246,0.4); transition:transform 0.2s;"
+          onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''"
+          onclick="abrirManualGuia('${temaId}', '${moduloId}', '${level}', ${trimestre})">
+          📖 Ver MANUAL / GUÍA del proyecto
+        </button>
+        <p style="font-size:0.8rem; color:#64748b; margin-top:0.4rem;">Pasos detallados de armado para docente y estudiante</p>
+      </div>`;
+    }
 
     // 11) Materiales
     secciones += renderMaterialesRob(tema.materiales || ve.materiales);
 
-    // 12) VISTA DIFERENCIADA (solo si el tema tiene proyecto práctico)
+    // 12) Vista diferenciada
     if (tieneProyecto) {
       const tc = new TopicCard(tema, moduloId, level);
 
       if (esEstudiante) {
-        // 👀 ESTUDIANTE: pasos simplificados solo si el docente los activó
         if (tc.procesoActivadoParaEstudiante()) {
           secciones += renderPasosEstudianteRob(ve);
           if (ve.mision) {
@@ -361,7 +349,6 @@ window.abrirModalTema = function(temaId, moduloId, level, trimestre) {
             <p style="margin:0; color:#92400e; font-weight:600; font-size:0.95rem;">⏳ El docente aún no ha activado el proceso de este proyecto. Revisa más tarde.</p>
           </div>`;
         }
-        // Datos curiosos (estudiante)
         if (tema.datosCuriosos && tema.datosCuriosos.length) {
           secciones += `<div style="margin-bottom:1.25rem; padding:1rem; background:#fdf4ff; border:1px solid #f5d0fe; border-radius:8px;">
             <h4 style="color:#a21caf; margin:0 0 0.5rem 0; font-size:1rem;">🌟 Datos curiosos</h4>
@@ -371,7 +358,6 @@ window.abrirModalTema = function(temaId, moduloId, level, trimestre) {
           </div>`;
         }
       } else {
-        // 👨‍🏫 DOCENTE: preparación + pasos detallados + preguntas + glosario + botón activar
         if (vd.preparacion && vd.preparacion.length) {
           secciones += `<div style="margin-bottom:1.25rem; padding:1rem; background:#faf5ff; border:1px solid #e9d5ff; border-radius:8px;">
             <h4 style="color:#7e22ce; margin:0 0 0.5rem 0; font-size:1rem;">📋 Preparación previa (antes de clase)</h4>
@@ -409,7 +395,7 @@ window.abrirModalTema = function(temaId, moduloId, level, trimestre) {
       }
     }
 
-    // 13) Conclusión / cierre de clase
+    // 13) Conclusión
     if (tema.conclusion) {
       secciones += `<div style="margin-bottom:1.25rem; padding:1rem; background:#f0fdfa; border:1px solid #99f6e4; border-radius:8px;">
         <h4 style="color:#115e59; margin:0 0 0.5rem 0; font-size:1rem;">🧠 Cierre de la clase</h4>
@@ -417,7 +403,7 @@ window.abrirModalTema = function(temaId, moduloId, level, trimestre) {
       </div>`;
     }
 
-    // 14) Simulador externo (code.org, Tinkercad, etc.)
+    // 14) Simulador externo
     if (tema.simuladorExterno) {
       secciones += `<div style="margin-bottom:1.25rem; padding:1rem; background:#ecfeff; border:1px solid #a5f3fc; border-radius:8px; text-align:center;">
         <h4 style="color:#0e7490; margin:0 0 0.5rem 0; font-size:1rem;">🕹️ Simulador interactivo</h4>
@@ -426,9 +412,7 @@ window.abrirModalTema = function(temaId, moduloId, level, trimestre) {
     }
 
   } else {
-    // ============================================================
-    // 📚 FORMATO NORMAL (gen-001, esp-001, etc.)
-    // ============================================================
+    // 📚 FORMATO NORMAL
     if (tema.introduccion) {
       secciones += `<div style="margin-bottom:1.25rem; padding:1rem; background:#f8fafc; border-radius:8px; border-left:3px solid #1e40af;">
         <h4 style="color:#1e40af; margin:0 0 0.5rem 0; font-size:1rem;">📖 Introducción</h4>
@@ -454,7 +438,7 @@ window.abrirModalTema = function(temaId, moduloId, level, trimestre) {
     secciones += renderVideos(tema.videos);
   }
 
-  // Botón de evaluación (ambas rutas)
+  // Botón de evaluación
   const fnQuiz = (typeof window.abrirQuizEst === 'function') ? 'abrirQuizEst' : 'abrirQuiz';
   const preg = tema.evaluacion ? tema.evaluacion.preguntasAMostrar : 5;
   const tpo = tema.evaluacion ? tema.evaluacion.tiempoPorPregunta : 110;
@@ -486,7 +470,7 @@ window.abrirModalTema = function(temaId, moduloId, level, trimestre) {
 };
 
 // ============================================================
-// 🔓 Activar/ocultar el PROCESO del proyecto al estudiante (Robótica)
+// 🔓 Activar/ocultar el PROCESO
 // ============================================================
 window.toggleProcesoEstudiante = function(temaId, moduloId, level, trimestre, activar) {
   const numMatch = String(temaId).match(/(\d+)$/);
@@ -498,7 +482,6 @@ window.toggleProcesoEstudiante = function(temaId, moduloId, level, trimestre, ac
   if (window.Sync) Sync.guardarTema(claveProceso, activar);
   const bc = new BroadcastChannel('temas_activos');
   bc.postMessage({ tipo: 'ACTUALIZACION', key: claveProceso, value: activar, ts: Date.now() });
-  // Reabrir el modal para reflejar el cambio
   cerrarModalTema();
   abrirModalTema(temaId, moduloId, level, trimestre);
 };
@@ -509,7 +492,114 @@ window.cerrarModalTema = function() {
   document.body.style.overflow = '';
 };
 
-// Cerrar con Escape
+// Cerrar modal de tema con Escape
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') window.cerrarModalTema();
+});
+
+// ============================================================
+// 📖 MODAL DE MANUAL/GUÍA DEL PROYECTO
+// ============================================================
+window.abrirManualGuia = function(temaId, moduloId, level, trimestre) {
+  let tema = null;
+  try {
+    const temas = getTopics(moduloId, level, trimestre);
+    tema = temas.find(t => t.id === temaId);
+  } catch (e) { console.error('Error buscando tema:', e); }
+  if (!tema) { alert('⚠️ Proyecto no encontrado'); return; }
+  if (!tema.manualGuia) { alert('⚠️ Este proyecto aún no tiene manual/guía'); return; }
+
+  const m = tema.manualGuia;
+  const anterior = document.getElementById('modalManualGuia');
+  if (anterior) anterior.remove();
+
+  const li = (arr, cls) => (arr || []).map(x => `<li style="margin-bottom:0.45rem;${cls || ''}">${x}</li>`).join('');
+  const ol = (arr) => (arr || []).map((p, i) => `<li style="margin-bottom:0.6rem;"><strong style="color:#059669;">Paso ${i + 1}:</strong> ${p}</li>`).join('');
+
+  const html = `
+  <div id="modalManualGuia" style="position:fixed; inset:0; background:rgba(15,23,42,0.9); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; z-index:99999; padding:1rem; overflow-y:auto;">
+    <div style="background:white; border-radius:16px; max-width:900px; width:100%; max-height:92vh; overflow-y:auto; box-shadow:0 25px 80px rgba(0,0,0,0.5); position:relative; border:3px solid #8b5cf6;">
+      <div style="background:linear-gradient(135deg,#8b5cf6 0%,#7c3aed 100%); padding:1.5rem; border-radius:13px 13px 0 0; color:white; position:sticky; top:0; z-index:5;">
+        <button onclick="document.getElementById('modalManualGuia').remove()" style="position:absolute; top:1rem; right:1rem; background:rgba(255,255,255,0.2); border:none; color:white; width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:1.2rem; font-weight:700;">✕</button>
+        <div style="font-size:0.85rem; opacity:0.9; margin-bottom:0.4rem;">📖 MANUAL / GUÍA DE ARMADO</div>
+        <h2 style="font-size:1.6rem; margin:0 0 0.6rem 0; padding-right:40px;">${tema.titulo}</h2>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; font-size:0.82rem;">
+          <span style="background:rgba(255,255,255,0.2); padding:0.3rem 0.8rem; border-radius:20px;">🎯 ${tema.objetivo || ''}</span>
+          <span style="background:rgba(255,255,255,0.2); padding:0.3rem 0.8rem; border-radius:20px;">⏱️ ${tema.tiempo || 45} min</span>
+          <span style="background:rgba(255,255,255,0.2); padding:0.3rem 0.8rem; border-radius:20px;">💰 ${m.presupuesto || '$10'}</span>
+        </div>
+      </div>
+
+      <div style="padding:1.5rem;">
+        <div style="display:flex; gap:0.5rem; margin-bottom:1.5rem; border-bottom:2px solid #e2e8f0;">
+          <button id="tabDocente" onclick="mostrarSeccionManual('docente')" style="flex:1; padding:0.8rem; border:none; background:#8b5cf6; color:white; border-radius:8px 8px 0 0; cursor:pointer; font-weight:700; font-size:0.95rem;">👨‍🏫 Guía del Docente</button>
+          <button id="tabEstudiante" onclick="mostrarSeccionManual('estudiante')" style="flex:1; padding:0.8rem; border:none; background:#f1f5f9; color:#64748b; border-radius:8px 8px 0 0; cursor:pointer; font-weight:700; font-size:0.95rem;">👨‍🎓 Guía del Estudiante</button>
+        </div>
+
+        <div id="seccion-docente">
+          <div style="background:#fef3c7; border-left:4px solid #f59e0b; padding:1rem; border-radius:0 8px 8px 0; margin-bottom:1.5rem;">
+            <h3 style="color:#92400e; margin:0 0 0.5rem 0;">⚠️ Preparación Previa del Docente</h3>
+            <ul style="margin:0; padding-left:1.5rem; color:#78350f;">${li(m.preparacionDocente)}</ul>
+          </div>
+          <div style="background:#dbeafe; border-left:4px solid #3b82f6; padding:1rem; border-radius:0 8px 8px 0; margin-bottom:1.5rem;">
+            <h3 style="color:#1e40af; margin:0 0 0.5rem 0;">📦 Lista de Materiales (por kit)</h3>
+            <ul style="margin:0; padding-left:1.5rem; color:#1e3a8a;">${li(m.materiales)}</ul>
+          </div>
+          <div style="background:#d1fae5; border-left:4px solid #10b981; padding:1rem; border-radius:0 8px 8px 0; margin-bottom:1.5rem;">
+            <h3 style="color:#065f46; margin:0 0 0.5rem 0;">🔧 Pasos de Montaje (Docente)</h3>
+            <ol style="margin:0; padding-left:1.5rem; color:#064e3b;">${m.pasosDocente.map((p, i) => `<li style="margin-bottom:0.6rem;"><strong>Paso ${i + 1}:</strong> ${p}</li>`).join('')}</ol>
+          </div>
+          <div style="background:#fee2e2; border-left:4px solid #ef4444; padding:1rem; border-radius:0 8px 8px 0; margin-bottom:1.5rem;">
+            <h3 style="color:#991b1b; margin:0 0 0.5rem 0;">⚠️ Seguridad y Errores Comunes</h3>
+            <ul style="margin:0; padding-left:1.5rem; color:#7f1d1d;">${li(m.seguridad, 'color:#7f1d1d;')}</ul>
+          </div>
+          <div style="background:#f3e8ff; border-left:4px solid #8b5cf6; padding:1rem; border-radius:0 8px 8px 0;">
+            <h3 style="color:#6b21a8; margin:0 0 0.5rem 0;">📊 Evaluación</h3>
+            <p style="color:#581c87; margin:0;">${m.evaluacion}</p>
+          </div>
+        </div>
+
+        <div id="seccion-estudiante" style="display:none;">
+          <div style="background:#dbeafe; border-left:4px solid #3b82f6; padding:1rem; border-radius:0 8px 8px 0; margin-bottom:1.5rem;">
+            <h3 style="color:#1e40af; margin:0 0 0.5rem 0;">🎯 Tu Misión</h3>
+            <p style="color:#1e3a8a; margin:0; font-size:1.05rem; font-weight:600;">${m.misionEstudiante}</p>
+          </div>
+          <div style="background:#fef3c7; border-left:4px solid #f59e0b; padding:1rem; border-radius:0 8px 8px 0; margin-bottom:1.5rem;">
+            <h3 style="color:#92400e; margin:0 0 0.5rem 0;">📦 Materiales que Necesitas</h3>
+            <ul style="margin:0; padding-left:1.5rem; color:#78350f;">${li(m.materiales)}</ul>
+          </div>
+          <div style="background:#d1fae5; border-left:4px solid #10b981; padding:1rem; border-radius:0 8px 8px 0; margin-bottom:1.5rem;">
+            <h3 style="color:#065f46; margin:0 0 0.5rem 0;">🔧 Pasos para Armar tu Proyecto</h3>
+            <ol style="margin:0; padding-left:1.5rem; color:#064e3b;">${ol(m.pasosEstudiante)}</ol>
+          </div>
+          <div style="background:#fce7f3; border-left:4px solid #ec4899; padding:1rem; border-radius:0 8px 8px 0; margin-bottom:1.5rem;">
+            <h3 style="color:#9d174d; margin:0 0 0.5rem 0;">💡 Tips y Trucos</h3>
+            <ul style="margin:0; padding-left:1.5rem; color:#831843;">${li(m.tips)}</ul>
+          </div>
+          <div style="background:#f3e8ff; border-left:4px solid #8b5cf6; padding:1rem; border-radius:0 8px 8px 0;">
+            <h3 style="color:#6b21a8; margin:0 0 0.5rem 0;">🏆 ¡Reto Final!</h3>
+            <p style="color:#581c87; margin:0; font-size:1.05rem; font-weight:600;">${m.retoFinal}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+  document.body.insertAdjacentHTML('beforeend', html);
+};
+
+window.mostrarSeccionManual = function(seccion) {
+  document.getElementById('seccion-docente').style.display = seccion === 'docente' ? 'block' : 'none';
+  document.getElementById('seccion-estudiante').style.display = seccion === 'estudiante' ? 'block' : 'none';
+  const td = document.getElementById('tabDocente'), te = document.getElementById('tabEstudiante');
+  if (seccion === 'docente') { td.style.background = '#8b5cf6'; td.style.color = 'white'; te.style.background = '#f1f5f9'; te.style.color = '#64748b'; }
+  else { te.style.background = '#8b5cf6'; te.style.color = 'white'; td.style.background = '#f1f5f9'; td.style.color = '#64748b'; }
+};
+
+// Cerrar modal de manual con Escape
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    const mm = document.getElementById('modalManualGuia');
+    if (mm) mm.remove();
+  }
 });

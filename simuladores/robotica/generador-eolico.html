@@ -15,22 +15,25 @@
   @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
   .card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
   .card h3 { color: #1e293b; margin-bottom: 1rem; font-size: 1.2rem; }
-  .generador-area { background: #f8fafc; border: 3px solid #e2e8f0; border-radius: 12px; padding: 2rem; min-height: 400px; position: relative; display: flex; align-items: center; justify-content: center; }
+  .generador-area { background: #f8fafc; border: 3px solid #e2e8f0; border-radius: 12px; padding: 2rem; min-height: 400px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
   .aspas { width: 150px; height: 150px; position: relative; }
-  .aspa { width: 60px; height: 20px; background: linear-gradient(90deg, #10b981, #059669); position: absolute; border-radius: 10px; transform-origin: left center; }
-  .aspa:nth-child(1) { top: 65px; left: 75px; transform: rotate(0deg); }
-  .aspa:nth-child(2) { top: 65px; left: 75px; transform: rotate(120deg); }
-  .aspa:nth-child(3) { top: 65px; left: 75px; transform: rotate(240deg); }
-  .aspas.girando .aspa:nth-child(1) { animation: girarAspa1 1s linear infinite; }
-  .aspas.girando .aspa:nth-child(2) { animation: girarAspa2 1s linear infinite; }
-  .aspas.girando .aspa:nth-child(3) { animation: girarAspa3 1s linear infinite; }
-  @keyframes girarAspa1 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-  @keyframes girarAspa2 { from { transform: rotate(120deg); } to { transform: rotate(480deg); } }
-  @keyframes girarAspa3 { from { transform: rotate(240deg); } to { transform: rotate(600deg); } }
-  .motor { width: 80px; height: 80px; background: linear-gradient(135deg, #64748b, #475569); border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 5px solid #1e293b; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 0.8rem; }
-  .led { width: 40px; height: 40px; background: #475569; border-radius: 50%; position: absolute; top: 20px; right: 20px; border: 3px solid #1e293b; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; transition: all 0.3s; }
+  .aspa { width: 60px; height: 20px; background: linear-gradient(90deg, #10b981, #059669); position: absolute; border-radius: 10px; transform-origin: left center; top: 65px; left: 75px; }
+  .aspa:nth-child(1) { transform: rotate(0deg); }
+  .aspa:nth-child(2) { transform: rotate(120deg); }
+  .aspa:nth-child(3) { transform: rotate(240deg); }
+  .aspas.girando .aspa:nth-child(1) { animation: girar1 1s linear infinite; }
+  .aspas.girando .aspa:nth-child(2) { animation: girar2 1s linear infinite; }
+  .aspas.girando .aspa:nth-child(3) { animation: girar3 1s linear infinite; }
+  @keyframes girar1 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes girar2 { from { transform: rotate(120deg); } to { transform: rotate(480deg); } }
+  @keyframes girar3 { from { transform: rotate(240deg); } to { transform: rotate(600deg); } }
+  .motor { width: 80px; height: 80px; background: linear-gradient(135deg, #64748b, #475569); border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 5px solid #1e293b; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 0.8rem; z-index: 2; }
+  .led { width: 50px; height: 50px; background: #475569; border-radius: 50%; position: absolute; top: 20px; right: 20px; border: 3px solid #1e293b; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; transition: all 0.3s; z-index: 3; }
   .led.encendido { background: #fbbf24; box-shadow: 0 0 30px #fbbf24; }
-  .viento { position: absolute; top: 50%; left: 0; width: 100%; height: 4px; background: rgba(59, 130, 246, 0.3); transform: translateY(-50%); }
+  .viento-lineas { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; opacity: 0; transition: opacity 0.5s; }
+  .viento-lineas.activo { opacity: 1; }
+  .viento-linea { position: absolute; height: 2px; background: rgba(59, 130, 246, 0.4); animation: vientoAnim 1s linear infinite; }
+  @keyframes vientoAnim { from { transform: translateX(-100px); } to { transform: translateX(500px); } }
   .controles { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
   .btn { padding: 1rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 1.1rem; color: white; transition: all 0.2s; }
   .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
@@ -46,6 +49,20 @@
   .slider-group input[type=range] { width: 100%; accent-color: #10b981; }
   .instrucciones { background: #d1fae5; border-left: 4px solid #10b981; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.9rem; line-height: 1.6; color: #065f46; }
   .instrucciones strong { color: #064e3b; }
+  
+  /* MODAL */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 1000; }
+  .modal-overlay.activo { display: flex; animation: fadeIn 0.25s; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal-box { background: white; border-radius: 16px; padding: 2rem; max-width: 440px; width: 90%; box-shadow: 0 25px 50px rgba(0,0,0,0.5); animation: slideIn 0.3s; position: relative; border: 3px solid #3b82f6; }
+  @keyframes slideIn { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-icono { font-size: 4rem; text-align: center; margin-bottom: 1rem; }
+  .modal-titulo { font-size: 1.3rem; font-weight: 800; text-align: center; margin-bottom: 0.8rem; color: #1e293b; }
+  .modal-mensaje { font-size: 0.95rem; text-align: center; color: #64748b; line-height: 1.5; margin-bottom: 1.5rem; }
+  .modal-cerrar-x { position: absolute; top: 12px; right: 14px; background: transparent; border: none; color: #94a3b8; font-size: 1.5rem; cursor: pointer; width: 32px; height: 32px; border-radius: 50%; }
+  .modal-cerrar-x:hover { background: #f1f5f9; }
+  .modal-btn { display: block; width: 100%; padding: 0.8rem; border: none; border-radius: 10px; font-weight: 700; font-size: 1rem; cursor: pointer; color: white; background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .modal-btn:hover { transform: translateY(-2px); }
 </style>
 </head>
 <body>
@@ -58,7 +75,12 @@
     <div class="card">
       <h3>💨 Generador Eólico</h3>
       <div class="generador-area">
-        <div class="viento" id="viento" style="display:none;"></div>
+        <div class="viento-lineas" id="vientoLineas">
+          <div class="viento-linea" style="top: 20%; width: 80px; animation-delay: 0s;"></div>
+          <div class="viento-linea" style="top: 40%; width: 120px; animation-delay: 0.3s;"></div>
+          <div class="viento-linea" style="top: 60%; width: 100px; animation-delay: 0.6s;"></div>
+          <div class="viento-linea" style="top: 80%; width: 90px; animation-delay: 0.9s;"></div>
+        </div>
         <div class="aspas" id="aspas">
           <div class="aspa"></div>
           <div class="aspa"></div>
@@ -91,18 +113,28 @@
 
       <div class="instrucciones">
         <strong>📋 Cómo funciona:</strong><br>
-        1. Enciende el ventilador para simular el viento.<br>
-        2. Las aspas giran y mueven el motor (generador).<br>
-        3. El motor genera electricidad.<br>
-        4. ¡El LED se enciende!<br><br>
+        1. Ajusta la velocidad del viento con el slider.<br>
+        2. Presiona "Encender Ventilador".<br>
+        3. Las aspas giran y mueven el motor (generador).<br>
+        4. ¡El LED se enciende si hay suficiente voltaje!<br><br>
         <strong>🔬 Aprende:</strong> Más viento = más RPM = más voltaje. El motor DC funciona al revés como generador: movimiento → electricidad.
       </div>
     </div>
   </div>
 </main>
 
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <button class="modal-cerrar-x" onclick="cerrarModal()">✕</button>
+    <div class="modal-icono" id="modalIcono">⚠️</div>
+    <div class="modal-titulo" id="modalTitulo">Aviso</div>
+    <div class="modal-mensaje" id="modalMensaje">Mensaje</div>
+    <button class="modal-btn" onclick="cerrarModal()">Entendido</button>
+  </div>
+</div>
+
 <script>
-  // Web Audio API para sonido del viento y motor
   const audioContext = new (window.AudioContext || window.webkitAudioContext)();
   let osciladorViento = null;
   let gananciaViento = null;
@@ -113,17 +145,14 @@
       osciladorViento = audioContext.createOscillator();
       gananciaViento = audioContext.createGain();
       const filtro = audioContext.createBiquadFilter();
-      
       osciladorViento.type = 'sawtooth';
       osciladorViento.frequency.value = 100 + (velocidad * 5);
       filtro.type = 'lowpass';
       filtro.frequency.value = 500;
       gananciaViento.gain.setValueAtTime(0.1, audioContext.currentTime);
-      
       osciladorViento.connect(filtro);
       filtro.connect(gananciaViento);
       gananciaViento.connect(audioContext.destination);
-      
       osciladorViento.start();
       vientoActivo = true;
     } else {
@@ -139,18 +168,39 @@
     }
   }
 
+  function mostrarModal(icono, titulo, mensaje) {
+    document.getElementById('modalIcono').textContent = icono;
+    document.getElementById('modalTitulo').textContent = titulo;
+    document.getElementById('modalMensaje').textContent = mensaje;
+    document.getElementById('modalOverlay').classList.add('activo');
+  }
+  
+  function cerrarModal() {
+    document.getElementById('modalOverlay').classList.remove('activo');
+  }
+  
+  document.getElementById('modalOverlay').addEventListener('click', (e) => {
+    if (e.target.id === 'modalOverlay') cerrarModal();
+  });
+  
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') cerrarModal();
+  });
+
   let velocidadViento = 0;
   let rpm = 0;
   let voltaje = 0;
 
   function encenderVentilador() {
     velocidadViento = parseInt(document.getElementById('sliderViento').value);
+    
+    // ✅ MODAL en vez de alert()
     if (velocidadViento === 0) {
-      alert('Ajusta la velocidad del viento primero');
+      mostrarModal('💨', 'Ajusta el viento primero', 'La velocidad del viento está en 0 km/h. Mueve el slider de "Velocidad del viento" al menos a 20 km/h antes de encender el ventilador.');
       return;
     }
     
-    document.getElementById('viento').style.display = 'block';
+    document.getElementById('vientoLineas').classList.add('activo');
     document.getElementById('aspas').classList.add('girando');
     document.getElementById('infoEstado').textContent = 'Generando';
     
@@ -164,6 +214,9 @@
     if (voltaje > 1.5) {
       document.getElementById('led').classList.add('encendido');
       document.getElementById('infoLED').textContent = 'Encendido 💡';
+    } else {
+      document.getElementById('led').classList.remove('encendido');
+      document.getElementById('infoLED').textContent = 'Tenue (poco voltaje)';
     }
     
     sonidoViento(velocidadViento);
@@ -173,7 +226,7 @@
     velocidadViento = 0;
     rpm = 0;
     voltaje = 0;
-    document.getElementById('viento').style.display = 'none';
+    document.getElementById('vientoLineas').classList.remove('activo');
     document.getElementById('aspas').classList.remove('girando');
     document.getElementById('led').classList.remove('encendido');
     document.getElementById('infoEstado').textContent = 'Detenido';
@@ -189,21 +242,14 @@
   function ajustarViento() {
     velocidadViento = parseInt(document.getElementById('sliderViento').value);
     document.getElementById('valViento').textContent = velocidadViento + ' km/h';
-    
-    if (vientoActivo) {
-      encenderVentilador();
-    }
   }
 
   function resetear() {
     detenerVentilador();
   }
 
-  // Activar AudioContext con primer clic
   document.addEventListener('click', () => {
-    if (audioContext.state === 'suspended') {
-      audioContext.resume();
-    }
+    if (audioContext.state === 'suspended') audioContext.resume();
   }, { once: true });
 </script>
 </body>

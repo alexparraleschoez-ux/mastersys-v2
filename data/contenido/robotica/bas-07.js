@@ -1,9 +1,8 @@
 ﻿// ============================================================
 // 🤖 ROBÓTICA — 7mo EGB (bas-07) — Formato MIXTO REALIZABLE
-// Proyectos únicos (no repetidos con grados anteriores)
-// Materiales reciclados - Presupuesto máximo $20
-// Edad: 12-13 años — Electrónica intermedia y robótica básica
-// Introduce: Circuitos integrados, energía renovable, sensores
+// Teoría + Proyecto + MANUAL/GUÍA de armado
+// Materiales reciclados - Presupuesto < $20
+// Edad: 12-13 años
 // ============================================================
 
 export const robotica_bas_07 = {
@@ -17,23 +16,22 @@ export const robotica_bas_07 = {
     // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas07-t1-p1',
-      titulo: 'Alarma de luz con LDR (sensor de oscuridad)',
+      titulo: 'Alarma de luz con LDR',
       trimestre: 1,
       unidad: 1,
       codigoCurricular: 'R.7.1.1',
       tiempoMin: 45,
-      presupuestoEstimado: '$7 (LDR + transistor + buzzer)',
-      objetivo: 'Construir una alarma que se active cuando hay oscuridad usando un sensor LDR (fotorresistencia), comprendiendo cómo los sensores detectan cambios en el ambiente.',
+      presupuestoEstimado: '$7',
+      objetivo: 'Construir una alarma que se active con la oscuridad usando un sensor LDR, un transistor y un buzzer.',
 
-      introduccion: `Las alarmas de seguridad usan sensores para detectar cambios en el ambiente. Un LDR (Light Dependent Resistor) es un sensor que cambia su resistencia según la luz: mucha luz = poca resistencia, poca luz = mucha resistencia. Hoy construirás una alarma que suena cuando alguien apaga la luz.`,
+      introduccion: `Las alarmas de seguridad usan sensores para detectar cambios en el ambiente. Un LDR (fotorresistencia) es un sensor que cambia su resistencia según la luz: mucha luz = poca resistencia, poca luz = mucha resistencia. Hoy construirás una alarma que suena cuando alguien apaga la luz.`,
       sabiasQue: {
         titulo: '¿Sabías que...?',
-        contenido: 'Los LDR se usan en las farolas de las calles: cuando oscurece, el LDR detecta la falta de luz y enciende la lámpara automáticamente. ¡Tu alarma funciona igual!'
+        contenido: 'Las farolas de las calles usan LDR: cuando oscurece, el LDR detecta la falta de luz y enciende la lámpara automáticamente. ¡Tu alarma funciona con el mismo principio!'
       },
       paraQueSirve: `• Aprender cómo funcionan los sensores de luz.
 • Construir un circuito con transistor como interruptor automático.
-• Entender aplicaciones de sensores en la vida real.`
-      ,
+• Entender aplicaciones de sensores en la vida real.`,
       desarrollo: {
         subtemas: [
           {
@@ -54,7 +52,7 @@ export const robotica_bas_07 = {
                 <li><strong>Colector (C):</strong> Conectado al buzzer.</li>
                 <li><strong>Emisor (E):</strong> Conectado a tierra.</li>
               </ul>
-              <p><strong>Funcionamiento:</strong> Cuando hay luz, el LDR tiene baja resistencia, la base recibe corriente y el transistor "abre" el circuito del buzzer. Cuando oscurece, el LDR tiene alta resistencia, la base no recibe corriente y el transistor "cierra" el circuito → ¡suena el buzzer!</p>`
+              <p><strong>Funcionamiento:</strong> Cuando hay luz, el LDR tiene baja resistencia, la base recibe corriente y el transistor "abre" el circuito del buzzer. Cuando oscurece, la base no recibe corriente y el transistor "cierra" el circuito → ¡suena el buzzer!</p>`
           },
           {
             titulo: '1.3 Circuito de la Alarma',
@@ -104,47 +102,33 @@ export const robotica_bas_07 = {
         { titulo: 'Sensores de Luz en la Vida Real', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '04:45' }
       ],
 
-      materiales: [
-        '1 LDR (fotorresistencia)',
-        '1 transistor NPN (2N2222 o BC547)',
-        '1 buzzer activo 3-5V',
-        '1 resistencia de 10kΩ (marrón-negro-naranja)',
-        '1 resistencia de 1kΩ (marrón-negro-rojo)',
-        '1 pila de 9V con conector snap',
-        '1 protoboard pequeña',
-        'Cables jumper',
-        '1 caja de cartón pequeña (para la carcasa)',
-        'Cinta adhesiva',
-        'Tijeras',
-        'Linterna (para probar)'
-      ],
+      materiales: ['1 LDR (fotorresistencia)', '1 transistor NPN (2N2222 o BC547)', '1 buzzer activo 3-5V', '1 resistencia de 10kΩ (marrón-negro-naranja)', '1 resistencia de 1kΩ (marrón-negro-rojo)', '1 pila de 9V con conector snap', '1 protoboard pequeña', 'Cables jumper', '1 caja de cartón pequeña (carcasa)', 'Cinta adhesiva', 'Tijeras', 'Linterna (para probar)'],
       diseno: 'assets/img/robotica/bas-07/p1-alarma-ldr.png',
       vistaDocente: {
         preparacion: [
           '⚠️ ANTES DE CLASE: Probar la alarma modelo para verificar que funcione con luz y oscuridad.',
           '📦 PREPARAR KITS: Armar 5 kits con LDR, transistor, buzzer, resistencias, pila 9V.',
           '🔦 LINTERNA: Tener 2-3 linternas para simular luz/oscuridad.',
-          '📋 IMPRIMIR: Diagrama de circuito y tabla de valores de LDR con luz/oscuridad.',
-          '⚠️ SEGURIDAD: El transistor puede calentarse si hay cortocircuito. Enseñar a desconectar rápido.',
-          '🔍 MULTÍMETRO: Tener 2-3 multímetros para que los estudiantes midan resistencia del LDR.'
+          '📋 IMPRIMIR: Diagrama de circuito y tabla de valores de LDR.',
+          '⚠️ SEGURIDAD: El transistor puede calentarse si hay cortocircuito.',
+          '🔍 MULTÍMETRO: Tener 2-3 multímetros para medir resistencia del LDR.'
         ],
         pasos: [
           '⏱️ 5 min · MOTIVACIÓN: Apaga la luz del aula. Pregunta: "¿Cómo saben las farolas cuándo encenderse?" Muestra un LDR y explica que detecta luz.',
-          '⏱️ 10 min · EXPLICACIÓN: Dibuja en pizarra el circuito: pila → LDR + resistencia (divisor) → base del transistor → buzzer. Explica que el transistor es un "interruptor controlado por luz".',
-          '⏱️ 10 min · PASO 1 - MEDIR LDR: Cada estudiante usa el multímetro para medir la resistencia del LDR con luz y sin luz (cubrir con la mano). Anotan los valores.',
-          '⏱️ 10 min · PASO 2 - MONTAR CIRCUITO: En protoboard, conectan: pila 9V → LDR en serie con resistencia 10kΩ → base del transistor. Colector → buzzer → resistencia 1kΩ → emisor → tierra.',
-          '⏱️ 5 min · PASO 3 - PROBAR: Encienden la luz del aula: ¿suena el buzzer? (No debe sonar). Apagan la luz o cubren el LDR: ¿suena? ¡Sí! Ajustan la resistencia si es necesario.',
-          '⏱️ 5 min · PASO 4 - CALIBRAR: Cambian la resistencia de 10kΩ por una de 4.7kΩ o 22kΩ. ¿Cómo cambia la sensibilidad? Encienden la linterna cerca del LDR: ¿se apaga el buzzer?',
-          '⏱️ 5 min · CIERRE: Competencia: ¿qué alarma es más sensible? Reflexión: "¿Dónde más se usan sensores de luz? (celulares, cámaras, autos)"'
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra el circuito: pila → LDR + resistencia (divisor) → base del transistor → buzzer.',
+          '⏱️ 10 min · MEDIR LDR: Cada estudiante usa el multímetro para medir la resistencia del LDR con luz y sin luz (cubrir con la mano).',
+          '⏱️ 10 min · MONTAR CIRCUITO: En protoboard: pila 9V → LDR en serie con resistencia 10kΩ → base del transistor. Colector → buzzer → resistencia 1kΩ → emisor → tierra.',
+          '⏱️ 5 min · PROBAR: Encienden la luz (no debe sonar). Apagan la luz o cubren el LDR: ¡debe sonar!',
+          '⏱️ 5 min · CALIBRAR: Cambian la resistencia de 10kΩ por 4.7kΩ o 22kΩ. ¿Cómo cambia la sensibilidad?',
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué alarma es más sensible? Reflexión: "¿Dónde más se usan sensores de luz?"'
         ],
         erroresComunes: [
-          '❌ LDR al revés: No tiene polaridad, pero debe estar en el divisor de voltaje correcto. Solución: verificar conexión.',
-          '❌ Transistor mal conectado: Las patas B, C, E tienen orden específico. Solución: usar diagrama del fabricante.',
-          '❌ Buzzer al revés: No suena. Solución: invertir polaridad del buzzer.',
-          '❌ Resistencia incorrecta: La alarma suena siempre o nunca. Solución: ajustar resistencia del divisor (probar 4.7kΩ, 10kΩ, 22kΩ).',
-          '❌ Luz ambiental muy fuerte: La alarma no se activa. Solución: probar en lugar más oscuro o cubrir el LDR completamente.',
-          '❌ Protoboard con conexiones flojas: Circuito intermitente. Solución: presionar bien los componentes.',
-          '❌ Pila agotada: Buzzer débil. Solución: usar pila nueva de 9V.'
+          '❌ LDR al revés: No tiene polaridad, pero debe estar en el divisor de voltaje correcto.',
+          '❌ Transistor mal conectado: Las patas B, C, E tienen orden específico.',
+          '❌ Buzzer al revés: No suena. Invertir polaridad del buzzer.',
+          '❌ Resistencia incorrecta: La alarma suena siempre o nunca.',
+          '❌ Luz ambiental muy fuerte: La alarma no se activa. Probar en lugar más oscuro.',
+          '❌ Pila agotada: Buzzer débil. Usar pila nueva de 9V.'
         ],
         evaluacion: 'Rúbrica (5 puntos): La alarma suena cuando hay oscuridad (3 pts), el estudiante explica cómo funciona el LDR (2 pts). Total: 5 pts.'
       },
@@ -153,17 +137,80 @@ export const robotica_bas_07 = {
         diseno: 'assets/img/robotica/bas-07/p1-alarma-ldr.png',
         materiales: ['LDR', 'Transistor NPN', 'Buzzer', '2 resistencias', 'Pila 9V', 'Protoboard'],
         pasos: [
-          'Mide la resistencia del LDR con luz y sin luz (usa multímetro).',
-          'Monta el circuito: pila → LDR + resistencia → base del transistor.',
-          'Conecta el buzzer al colector del transistor.',
-          'Prueba: enciende la luz (silencio), apaga la luz (¡suena!).',
-          'Ajusta la resistencia para cambiar la sensibilidad.',
-          'Cubre el LDR con la mano: ¿qué pasa?'
+          'Identifica las 3 patas del transistor: Base, Colector, Emisor.',
+          'Conecta el LDR y la resistencia de 10kΩ formando un divisor de voltaje.',
+          'Conecta la base del transistor al punto medio del divisor.',
+          'Conecta el buzzer al colector del transistor con resistencia de 1kΩ.',
+          'Conecta la pila de 9V.',
+          'Apaga la luz: ¡la alarma debe sonar!'
         ],
         mision: 'Tu alarma debe sonar cuando cubres el LDR con la mano. ¡Ajusta la resistencia para que sea muy sensible!',
         requiereActivacion: true
       },
-      evaluacion: { bancoPreguntasId: 'rob-bas07-trimestre-1-tema1', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
+      evaluacion: { bancoPreguntasId: 'rob-bas07-trimestre-1-tema1', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 },
+
+      // ✅ MANUAL/GUÍA COMPLETO
+      manualGuia: {
+        presupuesto: '$7',
+        preparacionDocente: [
+          '⚠️ Probar la alarma modelo antes de clase con luz y oscuridad.',
+          '📦 Armar 5 kits con LDR, transistor, buzzer, resistencias, pila 9V.',
+          '🔦 Tener 2-3 linternas para simular luz/oscuridad.',
+          '📋 Imprimir diagrama de circuito y tabla de valores de LDR.',
+          '🔍 Tener 2-3 multímetros para medir resistencia del LDR.',
+          '⚠️ Recordar: el transistor puede calentarse si hay cortocircuito.'
+        ],
+        materiales: [
+          '1 LDR (fotorresistencia)',
+          '1 transistor NPN (2N2222 o BC547)',
+          '1 buzzer activo 3-5V',
+          '1 resistencia de 10kΩ (marrón-negro-naranja)',
+          '1 resistencia de 1kΩ (marrón-negro-rojo)',
+          '1 pila de 9V con conector snap',
+          '1 protoboard pequeña',
+          '5 cables jumper',
+          '1 caja de cartón pequeña (carcasa)',
+          'Cinta adhesiva y tijeras',
+          'Linterna (para probar)'
+        ],
+        pasosDocente: [
+          '⏱️ 5 min · MOTIVACIÓN: Apaga la luz del aula. Pregunta: "¿Cómo saben las farolas cuándo encenderse?" Muestra el LDR.',
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra el circuito: pila → LDR + resistencia (divisor) → base del transistor → buzzer.',
+          '⏱️ 10 min · PASO 1 - MEDIR LDR: Cada estudiante mide la resistencia del LDR con luz y sin luz (cubrir con la mano). Anotan valores.',
+          '⏱️ 10 min · PASO 2 - MONTAR CIRCUITO: En protoboard: pila 9V → LDR en serie con resistencia 10kΩ → base del transistor. Colector → buzzer → resistencia 1kΩ → emisor → tierra.',
+          '⏱️ 5 min · PASO 3 - PROBAR: Encienden la luz (no debe sonar). Apagan la luz o cubren el LDR: ¡debe sonar! Ajustan si es necesario.',
+          '⏱️ 5 min · PASO 4 - CALIBRAR: Cambian la resistencia de 10kΩ por 4.7kΩ o 22kΩ. ¿Cómo cambia la sensibilidad?',
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué alarma es más sensible? Reflexión: "¿Dónde más se usan sensores de luz?"'
+        ],
+        seguridad: [
+          '❌ LDR al revés: No tiene polaridad, pero debe estar en el divisor de voltaje correcto.',
+          '❌ Transistor mal conectado: Las patas B, C, E tienen orden específico. Verificar con diagrama.',
+          '❌ Buzzer al revés: No suena. Invertir polaridad del buzzer.',
+          '❌ Resistencia incorrecta: La alarma suena siempre o nunca. Ajustar resistencia del divisor.',
+          '❌ Luz ambiental muy fuerte: La alarma no se activa. Probar en lugar más oscuro.',
+          '❌ Protoboard con conexiones flojas: Circuito intermitente. Presionar bien los componentes.',
+          '❌ Pila agotada: Buzzer débil. Usar pila nueva de 9V.'
+        ],
+        evaluacion: 'Rúbrica (5 puntos): La alarma suena cuando hay oscuridad (3 pts), el estudiante explica cómo funciona el LDR (2 pts). Total: 5 pts.',
+        misionEstudiante: 'Construir una alarma que suene automáticamente cuando alguien apague la luz del cuarto. ¡Debe funcionar como las alarmas de seguridad reales!',
+        pasosEstudiante: [
+          '🔍 Identifica las 3 patas del transistor: Base (B), Colector (C), Emisor (E). Usa el diagrama que te dio el profe.',
+          '🔌 Conecta el LDR y la resistencia de 10kΩ en la protoboard formando un divisor de voltaje.',
+          '📍 Conecta la base del transistor al punto medio del divisor (entre LDR y resistencia).',
+          '🔊 Conecta el buzzer al colector del transistor con la resistencia de 1kΩ en serie.',
+          '🔋 Conecta la pila de 9V: positivo al divisor, negativo al emisor del transistor.',
+          '💡 Prueba: Enciende la luz (silencio), apaga la luz (¡suena la alarma!).',
+          '🎯 Ajusta: Cambia la resistencia de 10kΩ por otras valores para hacer la alarma más o menos sensible.'
+        ],
+        tips: [
+          '💡 El LDR no tiene polaridad: puedes conectarlo en cualquier dirección.',
+          '💡 Si el buzzer no suena, verifica que esté bien conectado (tiene + y -).',
+          '💡 Usa una linterna para probar: acerca la luz al LDR y aléjala para ver cómo responde.',
+          '💡 El transistor se puede calentar un poco: es normal, pero si huele a quemado, desconecta inmediatamente.',
+          '💡 Si quieres que la alarma suene CON luz en vez de con oscuridad, intercambia el LDR y la resistencia de 10kΩ.'
+        ],
+        retoFinal: '🏆 ¡Reto Final! Modifica tu alarma para que tenga 2 modos: Modo Día (suena con luz) y Modo Noche (suena con oscuridad). Usa un interruptor para cambiar entre modos. ¡El primer grupo que lo logre gana puntos extra!'
+      }
     },
 
     // ═══════════════════════════════════════════════════════
@@ -171,12 +218,12 @@ export const robotica_bas_07 = {
     // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas07-t1-p2',
-      titulo: 'Motor Stirling casero (energía térmica)',
+      titulo: 'Motor Stirling casero',
       trimestre: 1,
       unidad: 1,
       codigoCurricular: 'R.7.1.2',
       tiempoMin: 45,
-      presupuestoEstimado: '$10 (lata + globo + vela)',
+      presupuestoEstimado: '$10',
       objetivo: 'Construir un motor Stirling simple usando una lata, un globo y una vela, comprendiendo cómo la energía térmica se convierte en movimiento mecánico.',
 
       introduccion: `El motor Stirling fue inventado en 1816 y funciona con cualquier fuente de calor: sol, fuego, agua caliente. A diferencia de los motores de gasolina, no necesita combustión interna. Hoy construirás uno con materiales reciclados que girará solo con el calor de una vela.`,
@@ -186,8 +233,7 @@ export const robotica_bas_07 = {
       },
       paraQueSirve: `• Entender la conversión de energía térmica en mecánica.
 • Construir un motor que funciona con cualquier fuente de calor.
-• Aprender sobre energías renovables y eficiencia.`
-      ,
+• Aprender sobre energías renovables y eficiencia.`,
       desarrollo: {
         subtemas: [
           {
@@ -263,20 +309,7 @@ export const robotica_bas_07 = {
         { titulo: 'Energía Térmica y Movimiento', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '05:20' }
       ],
 
-      materiales: [
-        '1 lata de refresco vacía (de aluminio, grande)',
-        '1 globo grande (de los que se inflan con la boca)',
-        '1 CD viejo o tapa de plástico grande (para volante)',
-        '1 palito de brocheta largo (para biela)',
-        '1 vela pequeña (tea light)',
-        '1 base de madera o cartón grueso (20x20 cm)',
-        'Cinta adhesiva fuerte',
-        'Silicón frío o caliente',
-        'Tijeras',
-        'Cúter (uso del docente)',
-        'Alfiler o aguja (para hacer agujero en el globo)',
-        'Encendedor (solo docente)'
-      ],
+      materiales: ['1 lata de refresco vacía (de aluminio, grande)', '1 globo grande', '1 CD viejo o tapa de plástico grande (para volante)', '1 palito de brocheta largo (para biela)', '1 vela pequeña (tea light)', '1 base de madera o cartón grueso (20x20 cm)', 'Cinta adhesiva fuerte', 'Silicón frío o caliente', 'Tijeras', 'Cúter (uso del docente)', 'Alfiler o aguja (para hacer agujero en el globo)', 'Encendedor (solo docente)'],
       diseno: 'assets/img/robotica/bas-07/p2-motor-stirling.png',
       vistaDocente: {
         preparacion: [
@@ -285,28 +318,28 @@ export const robotica_bas_07 = {
           '✂️ PRE-CORTE: Cortar la parte superior de las latas (uso del docente con cúter).',
           '🕯️ VELAS: Tener velas de repuesto (se consumen rápido).',
           '📋 IMPRIMIR: Diagrama de motor Stirling con partes etiquetadas.',
-          '⚠️ SEGURIDAD: Las velas son fuego abierto. Supervisar constantemente. Tener extintor o agua cerca. Los estudiantes NO encienden velas.',
-          '🔧 HERRAMIENTAS: Cúter y tijeras solo para el docente. Los estudiantes usan silicón frío.'
+          '⚠️ SEGURIDAD: Las velas son fuego abierto. Supervisar constantemente. Tener extintor o agua cerca.',
+          '🔧 HERRAMIENTAS: Cúter y tijeras solo para el docente.'
         ],
         pasos: [
-          '⏱️ 5 min · MOTIVACIÓN: Muestra el motor Stirling funcionando con una vela. El volante gira solo con el calor. Pregunta: "¿Cómo es posible? ¡No tiene pilas ni motor eléctrico!"',
+          '⏱️ 5 min · MOTIVACIÓN: Muestra el motor Stirling funcionando con una vela. Pregunta: "¿Cómo es posible? ¡No tiene pilas ni motor eléctrico!"',
           '⏱️ 10 min · EXPLICACIÓN: Dibuja en pizarra el ciclo: aire se calienta → se expande → empuja el globo → mueve la biela → gira el volante → aire se enfría → se contrae → vuelve a empezar.',
-          '⏱️ 10 min · PASO 1 - PREPARAR LATA: El docente corta la parte superior de la lata (los estudiantes observan). Lija los bordes filosos con lija.',
+          '⏱️ 10 min · PASO 1 - PREPARAR LATA: El docente corta la parte superior de la lata. Lija los bordes filosos.',
           '⏱️ 10 min · PASO 2 - INSTALAR GLOBO: Cada estudiante estira el globo sobre la abertura de la lata. Debe quedar tenso como un tambor. Haz un pequeño agujero en el centro con alfiler.',
-          '⏱️ 10 min · PASO 3 - CONECTAR BIELA: Inserta el palito de brocheta en el agujero del globo. Conecta el otro extremo al CD (volante) con silicón. El palito debe estar descentrado para crear movimiento rotativo.',
+          '⏱️ 10 min · PASO 3 - CONECTAR BIELA: Inserta el palito de brocheta en el agujero del globo. Conecta el otro extremo al CD (volante) con silicón. El palito debe estar descentrado.',
           '⏱️ 5 min · PASO 4 - MONTAR BASE: Pega la lata en la base de madera/cartón. Coloca el CD de forma que pueda girar libremente.',
           '⏱️ 5 min · PASO 5 - PROBAR: El docente enciende la vela y la coloca debajo de la lata. Espera 30-60 segundos. ¡El volante empieza a girar!',
-          '⏱️ 5 min · CIERRE: Competencia: ¿qué motor gira más rápido? Experimenta: ¿qué pasa si usas 2 velas? ¿Y si enfrías la lata con agua? Reflexión: "¿Dónde se usan motores Stirling en la vida real?"'
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué motor gira más rápido? Reflexión: "¿Dónde se usan motores Stirling en la vida real?"'
         ],
         erroresComunes: [
-          '❌ Globo muy flojo: No hay suficiente presión. Solución: estirar bien el globo sobre la lata.',
-          '❌ Globo muy tenso: No se mueve. Solución: usar globo más grande o estirar menos.',
-          '❌ Biela mal conectada: No transmite movimiento. Solución: centrar bien el palito en el globo.',
-          '❌ Volante muy pesado: No gira. Solución: usar CD en vez de tapa de metal.',
-          '❌ Vela muy lejos: No calienta suficiente. Solución: colocar a 2-3 cm de la lata.',
-          '❌ Fugas de aire: El globo no sella bien. Solución: usar cinta adhesiva alrededor del globo.',
-          '❌ Biela muy larga: Se dobla. Solución: usar palito corto (10-15 cm).',
-          '❌ Volante desbalanceado: Vibra mucho. Solución: centrar bien la biela en el CD.'
+          '❌ Globo muy flojo: No hay suficiente presión. Estirar bien el globo sobre la lata.',
+          '❌ Globo muy tenso: No se mueve. Usar globo más grande o estirar menos.',
+          '❌ Biela mal conectada: No transmite movimiento. Centrar bien el palito en el globo.',
+          '❌ Volante muy pesado: No gira. Usar CD en vez de tapa de metal.',
+          '❌ Vela muy lejos: No calienta suficiente. Colocar a 2-3 cm de la lata.',
+          '❌ Fugas de aire: El globo no sella bien. Usar cinta adhesiva alrededor del globo.',
+          '❌ Biela muy larga: Se dobla. Usar palito corto (10-15 cm).',
+          '❌ Volante desbalanceado: Vibra mucho. Centrar bien la biela en el CD.'
         ],
         evaluacion: 'Rúbrica (5 puntos): El motor gira con la vela (3 pts), el estudiante explica el ciclo termodinámico (2 pts). Total: 5 pts. Bono: +1 pt si logra que gire rápido.'
       },
@@ -325,7 +358,79 @@ export const robotica_bas_07 = {
         mision: 'Tu motor debe girar el CD al menos 10 vueltas seguidas. ¿Qué pasa si usas 2 velas? ¿Gira más rápido?',
         requiereActivacion: true
       },
-      evaluacion: { bancoPreguntasId: 'rob-bas07-trimestre-1-tema2', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
+      evaluacion: { bancoPreguntasId: 'rob-bas07-trimestre-1-tema2', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 },
+
+      manualGuia: {
+        presupuesto: '$10',
+        preparacionDocente: [
+          '⚠️ Construir un motor Stirling modelo funcional y probarlo con vela.',
+          '📦 Armar 5 kits con lata, globo, CD, palito, vela, base.',
+          '✂️ Cortar la parte superior de las latas (uso del docente con cúter).',
+          '🕯️ Tener velas de repuesto (se consumen rápido).',
+          '📋 Imprimir diagrama de motor Stirling con partes etiquetadas.',
+          '⚠️ Las velas son fuego abierto. Supervisar constantemente. Tener extintor o agua cerca.',
+          '🔧 Cúter y tijeras solo para el docente.'
+        ],
+        materiales: [
+          '1 lata de refresco vacía (de aluminio, grande)',
+          '1 globo grande (de los que se inflan con la boca)',
+          '1 CD viejo o tapa de plástico grande (para volante)',
+          '1 palito de brocheta largo (para biela)',
+          '1 vela pequeña (tea light)',
+          '1 base de madera o cartón grueso (20x20 cm)',
+          'Cinta adhesiva fuerte',
+          'Silicón frío o caliente',
+          'Tijeras',
+          'Cúter (uso del docente)',
+          'Alfiler o aguja (para hacer agujero en el globo)',
+          'Encendedor (solo docente)'
+        ],
+        pasosDocente: [
+          '⏱️ 5 min · MOTIVACIÓN: Muestra el motor Stirling funcionando con una vela. Pregunta: "¿Cómo es posible? ¡No tiene pilas ni motor eléctrico!"',
+          '⏱️ 10 min · EXPLICACIÓN: Dibuja en pizarra el ciclo: aire se calienta → se expande → empuja el globo → mueve la biela → gira el volante → aire se enfría → se contrae → vuelve a empezar.',
+          '⏱️ 10 min · PASO 1 - PREPARAR LATA: El docente corta la parte superior de la lata. Lija los bordes filosos con lija.',
+          '⏱️ 10 min · PASO 2 - INSTALAR GLOBO: Cada estudiante estira el globo sobre la abertura de la lata. Debe quedar tenso como un tambor. Haz un pequeño agujero en el centro con alfiler.',
+          '⏱️ 10 min · PASO 3 - CONECTAR BIELA: Inserta el palito de brocheta en el agujero del globo. Conecta el otro extremo al CD (volante) con silicón. El palito debe estar descentrado para crear movimiento rotativo.',
+          '⏱️ 5 min · PASO 4 - MONTAR BASE: Pega la lata en la base de madera/cartón. Coloca el CD de forma que pueda girar libremente.',
+          '⏱️ 5 min · PASO 5 - PROBAR: El docente enciende la vela y la coloca debajo de la lata. Espera 30-60 segundos. ¡El volante empieza a girar!',
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué motor gira más rápido? Experimenta: ¿qué pasa si usas 2 velas? ¿Y si enfrías la lata con agua?'
+        ],
+        seguridad: [
+          '❌ Globo muy flojo: No hay suficiente presión. Estirar bien el globo sobre la lata.',
+          '❌ Globo muy tenso: No se mueve. Usar globo más grande o estirar menos.',
+          '❌ Biela mal conectada: No transmite movimiento. Centrar bien el palito en el globo.',
+          '❌ Volante muy pesado: No gira. Usar CD en vez de tapa de metal.',
+          '❌ Vela muy lejos: No calienta suficiente. Colocar a 2-3 cm de la lata.',
+          '❌ Fugas de aire: El globo no sella bien. Usar cinta adhesiva alrededor del globo.',
+          '❌ Biela muy larga: Se dobla. Usar palito corto (10-15 cm).',
+          '❌ Volante desbalanceado: Vibra mucho. Centrar bien la biela en el CD.',
+          '⚠️ FUEGO: Las velas son fuego abierto. NO dejar estudiantes solos con velas encendidas.',
+          '⚠️ CALOR: La lata se calienta mucho. NO tocar con las manos desnudas.'
+        ],
+        evaluacion: 'Rúbrica (5 puntos): El motor gira con la vela (3 pts), el estudiante explica el ciclo termodinámico (2 pts). Total: 5 pts. Bono: +1 pt si logra que gire rápido.',
+        misionEstudiante: 'Construir un motor que funcione solo con el calor de una vela, sin electricidad ni pilas. ¡El volante debe girar al menos 10 vueltas seguidas!',
+        pasosEstudiante: [
+          '✂️ El profe corta la parte superior de la lata (tú observas).',
+          '🎈 Estira el globo sobre la abertura de la lata como si fuera un tambor. Debe quedar bien tenso.',
+          '📍 Haz un pequeño agujero en el centro del globo con el alfiler (el profe te ayuda).',
+          '🥢 Inserta el palito de brocheta en el agujero del globo. Este será la biela.',
+          '💿 Pega el otro extremo del palito al CD (volante) con silicón. El palito debe estar descentrado (no en el centro exacto).',
+          '🪵 Pega la lata en la base de madera. Asegúrate de que el CD pueda girar libremente.',
+          '🕯️ El profe enciende la vela y la coloca debajo de la lata.',
+          '⏳ Espera 30-60 segundos... ¡El volante empieza a girar solo!',
+          '🎯 Experimenta: ¿Qué pasa si acercas más la vela? ¿Y si soplas el globo?'
+        ],
+        tips: [
+          '💡 El globo debe estar TENSO como un tambor. Si está flojo, el motor no funcionará.',
+          '💡 La biela (palito) debe estar DESCENTRADA en el CD. Esto crea el movimiento rotativo.',
+          '💡 La vela debe estar a 2-3 cm de la lata. Muy lejos = no calienta. Muy cerca = quema el globo.',
+          '💡 Si el motor no arranca, sopla suavemente el volante para darle el primer impulso.',
+          '💡 El CD debe girar LIBREMENTE. Si roza con algo, el motor se detendrá.',
+          '💡 Puedes usar 2 velas para más potencia, pero cuidado con el globo (se puede quemar).',
+          '💡 Si el globo se rompe, reemplázalo. Ten globos de repuesto.'
+        ],
+        retoFinal: '🏆 ¡Reto Final! Modifica tu motor para que pueda levantar un objeto pequeño (como una moneda o un clip) usando una cuerda enrollada en el volante. ¿Cuánto peso puede levantar tu motor Stirling?'
+      }
     },
 
     // ═══════════════════════════════════════════════════════
@@ -333,12 +438,12 @@ export const robotica_bas_07 = {
     // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas07-t2-p3',
-      titulo: 'Teléfono de vasos con hilo (transmisión de sonido)',
+      titulo: 'Teléfono de vasos con hilo',
       trimestre: 2,
       unidad: 2,
       codigoCurricular: 'R.7.2.1',
       tiempoMin: 45,
-      presupuestoEstimado: '$2 (vasos + hilo)',
+      presupuestoEstimado: '$2',
       objetivo: 'Construir un teléfono de vasos con hilo que transmita sonido a distancia, comprendiendo cómo las vibraciones viajan por medios sólidos.',
 
       introduccion: `Antes de los teléfonos eléctricos, las personas usaban "teléfonos de hilo" para comunicarse a distancia. El sonido viaja como vibraciones a través del hilo tensado. Hoy construirás el tuyo y descubrirás cómo funciona la transmisión de sonido.`,
@@ -348,8 +453,7 @@ export const robotica_bas_07 = {
       },
       paraQueSirve: `• Entender cómo viaja el sonido en diferentes medios.
 • Construir un dispositivo de comunicación simple.
-• Aprender sobre vibraciones y ondas.`
-      ,
+• Aprender sobre vibraciones y ondas.`,
       desarrollo: {
         subtemas: [
           {
@@ -422,16 +526,7 @@ export const robotica_bas_07 = {
         { titulo: 'Experimento de Vibraciones', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '06:20' }
       ],
 
-      materiales: [
-        '2 vasos de plástico delgado (o de papel)',
-        '10 metros de hilo de nylon o algodón grueso',
-        '2 clips de papel pequeños',
-        '1 alfiler o aguja (uso del docente)',
-        'Tijeras',
-        'Cinta adhesiva',
-        'Regla (para medir distancia)',
-        'Opcional: vasos de diferentes tamaños para comparar'
-      ],
+      materiales: ['2 vasos de plástico delgado (o de papel)', '10 metros de hilo de nylon o algodón grueso', '2 clips de papel pequeños', '1 alfiler o aguja (uso del docente)', 'Tijeras', 'Cinta adhesiva', 'Regla (para medir distancia)', 'Opcional: vasos de diferentes tamaños para comparar'],
       diseno: 'assets/img/robotica/bas-07/p3-telefono-vasos.png',
       vistaDocente: {
         preparacion: [
@@ -440,27 +535,27 @@ export const robotica_bas_07 = {
           '🪡 AGUJAS: Tener agujas con punta roma (seguridad) o hacer los agujeros antes de clase.',
           '📋 IMPRIMIR: Diagrama de teléfono de vasos y tabla de distancias máximas.',
           '📏 ESPACIO: Necesitas un pasillo o patio largo (mínimo 20 metros) para probar.',
-          '⚠️ SEGURIDAD: Las agujas son puntiagudas. Solo el docente las usa. Tener curitas disponibles.',
+          '⚠️ SEGURIDAD: Las agujas son puntiagudas. Solo el docente las usa.',
           '🎤 PRUEBA: Preparar frases cortas para transmitir ("Hola", "¿Me escuchas?", "SOS").'
         ],
         pasos: [
           '⏱️ 5 min · MOTIVACIÓN: Dos estudiantes hablan por un teléfono de vasos a 10 metros. Pregunta: "¿Cómo llega el sonido de un vaso al otro? ¡No hay cables eléctricos!"',
-          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra: voz → vibración en vaso → vibración en hilo → vibración en otro vaso → oído. Explica que el sonido viaja como ondas mecánicas.',
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra: voz → vibración en vaso → vibración en hilo → vibración en otro vaso → oído.',
           '⏱️ 10 min · PASO 1 - PREPARAR VASOS: El docente hace un agujero pequeño en el fondo de cada vaso con alfiler. Los estudiantes pasan el hilo por el agujero.',
           '⏱️ 5 min · PASO 2 - HACER NUDOS: Cada estudiante ata un clip en el extremo del hilo (dentro del vaso). El clip evita que el hilo se salga.',
           '⏱️ 10 min · PASO 3 - PROBAR CORTO: Dos estudiantes se separan 2 metros. Uno habla, el otro escucha. ¿Se escucha bien? Ajustan la tensión del hilo.',
           '⏱️ 10 min · PASO 4 - PROBAR LARGO: Se separan 10, 20, 30 metros. ¿Hasta qué distancia funciona? Anotan resultados.',
-          '⏱️ 5 min · CIERRE: Competencia: ¿qué par transmite un mensaje más largo sin errores? Reflexión: "¿Por qué el hilo debe estar tenso?" "¿Qué pasa si tocas el hilo mientras hablan?"'
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué par transmite un mensaje más largo sin errores?'
         ],
         erroresComunes: [
-          '❌ Hilo flojo: No transmite vibraciones. Solución: tensar bien el hilo.',
-          '❌ Agujero muy grande: El clip se sale. Solución: hacer agujero pequeño (2-3 mm).',
-          '❌ Vasos de cartón grueso: No vibran bien. Solución: usar vasos de plástico delgado.',
-          '❌ Hilo muy delgado: Se rompe fácil. Solución: usar hilo grueso o cordón.',
-          '❌ Tocar el hilo: Amortigua las vibraciones. Solución: no tocar el hilo mientras hablan.',
-          '❌ Mucho ruido ambiental: No se escucha. Solución: buscar lugar silencioso.',
-          '❌ Nudos mal hechos: El clip se suelta. Solución: hacer doble nudo.',
-          '❌ Vasos muy pequeños: No amplifican bien. Solución: usar vasos grandes.'
+          '❌ Hilo flojo: No transmite vibraciones. Tensar bien el hilo.',
+          '❌ Agujero muy grande: El clip se sale. Hacer agujero pequeño (2-3 mm).',
+          '❌ Vasos de cartón grueso: No vibran bien. Usar vasos de plástico delgado.',
+          '❌ Hilo muy delgado: Se rompe fácil. Usar hilo grueso o cordón.',
+          '❌ Tocar el hilo: Amortigua las vibraciones. NO tocar el hilo mientras hablan.',
+          '❌ Mucho ruido ambiental: No se escucha. Buscar lugar silencioso.',
+          '❌ Nudos mal hechos: El clip se suelta. Hacer doble nudo.',
+          '❌ Vasos muy pequeños: No amplifican bien. Usar vasos grandes.'
         ],
         evaluacion: 'Rúbrica (5 puntos): El teléfono funciona a 5 metros (2 pts), transmite un mensaje claro (2 pts), el estudiante explica cómo viaja el sonido (1 pt). Total: 5 pts.'
       },
@@ -479,7 +574,71 @@ export const robotica_bas_07 = {
         mision: 'Tu teléfono debe funcionar a 10 metros. Transmite un mensaje secreto: "La robótica es divertida". ¿Tu compañero lo entiende?',
         requiereActivacion: true
       },
-      evaluacion: { bancoPreguntasId: 'rob-bas07-trimestre-2-tema3', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
+      evaluacion: { bancoPreguntasId: 'rob-bas07-trimestre-2-tema3', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 },
+
+      manualGuia: {
+        presupuesto: '$2',
+        preparacionDocente: [
+          '⚠️ Probar el teléfono modelo para verificar que funcione a 10 metros.',
+          '📦 Armar 5 kits con 2 vasos, 10 metros de hilo, 2 clips.',
+          '🪡 Tener agujas con punta roma (seguridad) o hacer los agujeros antes de clase.',
+          '📋 Imprimir diagrama de teléfono de vasos y tabla de distancias máximas.',
+          '📏 Necesitas un pasillo o patio largo (mínimo 20 metros) para probar.',
+          '⚠️ Las agujas son puntiagudas. Solo el docente las usa.',
+          '🎤 Preparar frases cortas para transmitir ("Hola", "¿Me escuchas?", "SOS").'
+        ],
+        materiales: [
+          '2 vasos de plástico delgado (o de papel)',
+          '10 metros de hilo de nylon o algodón grueso',
+          '2 clips de papel pequeños',
+          '1 alfiler o aguja (uso del docente)',
+          'Tijeras',
+          'Cinta adhesiva',
+          'Regla (para medir distancia)',
+          'Opcional: vasos de diferentes tamaños para comparar'
+        ],
+        pasosDocente: [
+          '⏱️ 5 min · MOTIVACIÓN: Dos estudiantes hablan por un teléfono de vasos a 10 metros. Pregunta: "¿Cómo llega el sonido de un vaso al otro? ¡No hay cables eléctricos!"',
+          '⏱️ 5 min · EXPLICACIÓN: Dibuja en pizarra: voz → vibración en vaso → vibración en hilo → vibración en otro vaso → oído. Explica que el sonido viaja como ondas mecánicas.',
+          '⏱️ 10 min · PASO 1 - PREPARAR VASOS: El docente hace un agujero pequeño en el fondo de cada vaso con alfiler. Los estudiantes pasan el hilo por el agujero.',
+          '⏱️ 5 min · PASO 2 - HACER NUDOS: Cada estudiante ata un clip en el extremo del hilo (dentro del vaso). El clip evita que el hilo se salga.',
+          '⏱️ 10 min · PASO 3 - PROBAR CORTO: Dos estudiantes se separan 2 metros. Uno habla, el otro escucha. ¿Se escucha bien? Ajustan la tensión del hilo.',
+          '⏱️ 10 min · PASO 4 - PROBAR LARGO: Se separan 10, 20, 30 metros. ¿Hasta qué distancia funciona? Anotan resultados.',
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué par transmite un mensaje más largo sin errores? Reflexión: "¿Por qué el hilo debe estar tenso?" "¿Qué pasa si tocas el hilo mientras hablan?"'
+        ],
+        seguridad: [
+          '❌ Hilo flojo: No transmite vibraciones. Tensar bien el hilo.',
+          '❌ Agujero muy grande: El clip se sale. Hacer agujero pequeño (2-3 mm).',
+          '❌ Vasos de cartón grueso: No vibran bien. Usar vasos de plástico delgado.',
+          '❌ Hilo muy delgado: Se rompe fácil. Usar hilo grueso o cordón.',
+          '❌ Tocar el hilo: Amortigua las vibraciones. NO tocar el hilo mientras hablan.',
+          '❌ Mucho ruido ambiental: No se escucha. Buscar lugar silencioso.',
+          '❌ Nudos mal hechos: El clip se suelta. Hacer doble nudo.',
+          '❌ Vasos muy pequeños: No amplifican bien. Usar vasos grandes.'
+        ],
+        evaluacion: 'Rúbrica (5 puntos): El teléfono funciona a 5 metros (2 pts), transmite un mensaje claro (2 pts), el estudiante explica cómo viaja el sonido (1 pt). Total: 5 pts.',
+        misionEstudiante: 'Construir un teléfono que funcione a 10 metros de distancia. Debes poder transmitir un mensaje secreto de al menos 5 palabras.',
+        pasosEstudiante: [
+          '🕳️ El profe hace un agujero pequeño en el fondo de cada vaso (tú observas).',
+          '🧵 Pasa el hilo por el agujero de un vaso (de afuera hacia adentro).',
+          '📎 Ata un clip en el extremo del hilo (dentro del vaso). El clip debe ser más grande que el agujero.',
+          '🔄 Repite con el segundo vaso: pasa el otro extremo del hilo y ata otro clip.',
+          '📏 Estira el hilo entre tú y tu compañero. Debe estar TENSO como una cuerda de guitarra.',
+          '🗣️ Uno habla en su vaso (sin tocar el hilo), el otro escucha en su vaso.',
+          '🎯 Prueba a diferentes distancias: 2m, 5m, 10m, 15m. ¿Hasta dónde funciona?',
+          '📝 Anota tus resultados: ¿A qué distancia se escuchó mejor? ¿Por qué?'
+        ],
+        tips: [
+          '💡 El hilo DEBE estar tenso. Si está flojo, las vibraciones no viajan.',
+          '💡 NO toques el hilo con los dedos mientras hablan. Tu mano absorbe las vibraciones.',
+          '💡 Habla claro y cerca del vaso. No grites, solo habla normal.',
+          '💡 El vaso actúa como micrófono y altavoz: captura y amplifica el sonido.',
+          '💡 Si no se escucha bien, verifica que los clips estén bien atados.',
+          '💡 Prueba con diferentes tipos de hilo: nylon, algodón, seda. ¿Cuál funciona mejor?',
+          '💡 Los vasos de plástico delgado funcionan mejor que los de cartón grueso.'
+        ],
+        retoFinal: '🏆 ¡Reto Final! Construye un teléfono de 3 vasos (tú y 2 compañeros en línea). ¿Pueden transmitir un mensaje de uno a otro pasando por el vaso del medio? ¿Funciona igual de bien?'
+      }
     },
 
     // ═══════════════════════════════════════════════════════
@@ -487,12 +646,12 @@ export const robotica_bas_07 = {
     // ═══════════════════════════════════════════════════════
     {
       id: 'rob-bas07-t2-p4',
-      titulo: 'Generador eólico mini (energía del viento)',
+      titulo: 'Generador eólico mini',
       trimestre: 2,
       unidad: 2,
       codigoCurricular: 'R.7.2.2',
       tiempoMin: 45,
-      presupuestoEstimado: '$8 (motor DC + aspas)',
+      presupuestoEstimado: '$8',
       objetivo: 'Construir un generador eólico simple usando un motor DC como generador y aspas de botella plástica, comprendiendo cómo el viento se convierte en electricidad.',
 
       introduccion: `Los molinos de viento modernos generan electricidad para miles de hogares. Usan aspas gigantes que giran con el viento y mueven un generador. Hoy construirás tu propio generador eólico en miniatura que encenderá un LED con el viento de un ventilador.`,
@@ -502,8 +661,7 @@ export const robotica_bas_07 = {
       },
       paraQueSirve: `• Entender cómo funciona la energía eólica.
 • Construir un generador que convierte viento en electricidad.
-• Aprender sobre energías renovables.`
-      ,
+• Aprender sobre energías renovables.`,
       desarrollo: {
         subtemas: [
           {
@@ -576,20 +734,7 @@ export const robotica_bas_07 = {
         { titulo: 'Energía Eólica Explicada', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '05:15' }
       ],
 
-      materiales: [
-        '1 motor DC pequeño (de juguete viejo, 3-6V)',
-        '1 LED rojo o verde',
-        '1 botella plástica pequeña (de 500 ml)',
-        '1 palito de brocheta largo (para eje)',
-        '1 base de madera o cartón grueso (20x15 cm)',
-        'Cinta adhesiva fuerte',
-        'Silicón frío o caliente',
-        'Tijeras',
-        'Cúter (uso del docente)',
-        'Ventilador (para probar)',
-        'Cables delgados',
-        'Multímetro (del docente, para medir voltaje)'
-      ],
+      materiales: ['1 motor DC pequeño (de juguete viejo, 3-6V)', '1 LED rojo o verde', '1 botella plástica pequeña (de 500 ml)', '1 palito de brocheta largo (para eje)', '1 base de madera o cartón grueso (20x15 cm)', 'Cinta adhesiva fuerte', 'Silicón frío o caliente', 'Tijeras', 'Cúter (uso del docente)', 'Ventilador (para probar)', 'Cables delgados', 'Multímetro (del docente, para medir voltaje)'],
       diseno: 'assets/img/robotica/bas-07/p4-generador-eolico.png',
       vistaDocente: {
         preparacion: [
@@ -609,17 +754,17 @@ export const robotica_bas_07 = {
           '⏱️ 5 min · PASO 3 - CONECTAR LED: Conecta los cables del motor al LED (respetando polaridad: pata larga al +).',
           '⏱️ 5 min · PASO 4 - MONTAR BASE: Pega el motor en la base de madera/cartón. Asegura que las aspas giren libremente.',
           '⏱️ 5 min · PASO 5 - PROBAR: Usa el ventilador para soplar las aspas. ¿El LED se enciende? Mide el voltaje con multímetro.',
-          '⏱️ 5 min · CIERRE: Competencia: ¿qué generador produce más voltaje? Experimenta: ¿qué pasa con más aspas? ¿Aspas más grandes? Reflexión: "¿Por qué los aerogeneradores reales son tan altos?"'
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué generador produce más voltaje? Reflexión: "¿Por qué los aerogeneradores reales son tan altos?"'
         ],
         erroresComunes: [
-          '❌ Motor no genera: Puede estar dañado. Solución: probar con otro motor.',
-          '❌ LED al revés: No enciende. Solución: invertir los cables del LED.',
-          '❌ Aspas muy pesadas: No giran con poco viento. Solución: usar botella delgada.',
-          '❌ Aspas desbalanceadas: Vibra mucho. Solución: cortar aspas del mismo tamaño.',
-          '❌ Eje flojo: Las aspas no giran bien. Solución: asegurar palito con silicón.',
-          '❌ Ventilador muy lejos: No hay suficiente viento. Solución: acercar a 20-30 cm.',
-          '❌ Cables sueltos: No hay contacto. Solución: asegurar con cinta o soldar (docente).',
-          '❌ Aspas muy pequeñas: No captan suficiente viento. Solución: usar aspas de 10-15 cm.'
+          '❌ Motor no genera: Puede estar dañado. Probar con otro motor.',
+          '❌ LED al revés: No enciende. Invertir los cables del LED.',
+          '❌ Aspas muy pesadas: No giran con poco viento. Usar botella delgada.',
+          '❌ Aspas desbalanceadas: Vibra mucho. Cortar aspas del mismo tamaño.',
+          '❌ Eje flojo: Las aspas no giran bien. Asegurar palito con silicón.',
+          '❌ Ventilador muy lejos: No hay suficiente viento. Acercar a 20-30 cm.',
+          '❌ Cables sueltos: No hay contacto. Asegurar con cinta o soldar (docente).',
+          '❌ Aspas muy pequeñas: No captan suficiente viento. Usar aspas de 10-15 cm.'
         ],
         evaluacion: 'Rúbrica (5 puntos): El generador enciende el LED con ventilador (3 pts), el estudiante explica cómo funciona (2 pts). Total: 5 pts. Bono: +1 pt si mide el voltaje generado.'
       },
@@ -638,7 +783,77 @@ export const robotica_bas_07 = {
         mision: 'Tu generador debe encender el LED con el ventilador. ¿Cuántos voltios genera? ¡Intenta mejorar el diseño para generar más!',
         requiereActivacion: true
       },
-      evaluacion: { bancoPreguntasId: 'rob-bas07-trimestre-2-tema4', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
+      evaluacion: { bancoPreguntasId: 'rob-bas07-trimestre-2-tema4', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 },
+
+      manualGuia: {
+        presupuesto: '$8',
+        preparacionDocente: [
+          '⚠️ Probar el generador modelo con ventilador para verificar que encienda el LED.',
+          '📦 Armar 5 kits con motor DC, LED, botella, palito, base.',
+          '✂️ Cortar las botellas en 3-4 aspas (uso del docente con cúter).',
+          '🔧 Conseguir motores DC de juguetes viejos (pedir a padres). Verificar que generen voltaje al girar.',
+          '📋 Imprimir diagrama de generador eólico y tabla de voltaje vs velocidad del viento.',
+          '💨 Tener 2-3 ventiladores para probar los generadores.',
+          '⚠️ El cúter es solo para el docente. Las aspas de botella pueden tener bordes filosos.'
+        ],
+        materiales: [
+          '1 motor DC pequeño (de juguete viejo, 3-6V)',
+          '1 LED rojo o verde',
+          '1 botella plástica pequeña (de 500 ml)',
+          '1 palito de brocheta largo (para eje)',
+          '1 base de madera o cartón grueso (20x15 cm)',
+          'Cinta adhesiva fuerte',
+          'Silicón frío o caliente',
+          'Tijeras',
+          'Cúter (uso del docente)',
+          'Ventilador (para probar)',
+          'Cables delgados',
+          'Multímetro (del docente, para medir voltaje)'
+        ],
+        pasosDocente: [
+          '⏱️ 5 min · MOTIVACIÓN: Muestra video de parque eólico con aerogeneradores gigantes. Pregunta: "¿Cómo convierten el viento en electricidad para tu casa?"',
+          '⏱️ 10 min · EXPLICACIÓN: Dibuja en pizarra: viento → aspas giran → motor (generador) → electricidad → LED. Explica que el motor DC funciona al revés como generador.',
+          '⏱️ 10 min · PASO 1 - PREPARAR ASPAS: El docente corta la botella en 3-4 aspas curvas. Los estudiantes lijan los bordes filosos.',
+          '⏱️ 10 min · PASO 2 - MONTAR EJE: Inserta el palito de brocheta en el eje del motor DC. Pega las aspas al palito con silicón (formando una hélice).',
+          '⏱️ 5 min · PASO 3 - CONECTAR LED: Conecta los cables del motor al LED (respetando polaridad: pata larga al +).',
+          '⏱️ 5 min · PASO 4 - MONTAR BASE: Pega el motor en la base de madera/cartón. Asegura que las aspas giren libremente.',
+          '⏱️ 5 min · PASO 5 - PROBAR: Usa el ventilador para soplar las aspas. ¿El LED se enciende? Mide el voltaje con multímetro.',
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué generador produce más voltaje? Experimenta: ¿qué pasa con más aspas? ¿Aspas más grandes?'
+        ],
+        seguridad: [
+          '❌ Motor no genera: Puede estar dañado. Probar con otro motor.',
+          '❌ LED al revés: No enciende. Invertir los cables del LED.',
+          '❌ Aspas muy pesadas: No giran con poco viento. Usar botella delgada.',
+          '❌ Aspas desbalanceadas: Vibra mucho. Cortar aspas del mismo tamaño.',
+          '❌ Eje flojo: Las aspas no giran bien. Asegurar palito con silicón.',
+          '❌ Ventilador muy lejos: No hay suficiente viento. Acercar a 20-30 cm.',
+          '❌ Cables sueltos: No hay contacto. Asegurar con cinta o soldar (docente).',
+          '❌ Aspas muy pequeñas: No captan suficiente viento. Usar aspas de 10-15 cm.'
+        ],
+        evaluacion: 'Rúbrica (5 puntos): El generador enciende el LED con ventilador (3 pts), el estudiante explica cómo funciona (2 pts). Total: 5 pts. Bono: +1 pt si mide el voltaje generado.',
+        misionEstudiante: 'Construir un generador que encienda un LED usando solo el viento de un ventilador. ¡Debe generar al menos 1.5 voltios!',
+        pasosEstudiante: [
+          '✂️ El profe corta la botella plástica en 3-4 aspas curvas (tú observas).',
+          '📐 Lija los bordes filosos de las aspas con lija (con cuidado).',
+          '🥢 Inserta el palito de brocheta en el eje del motor DC (el agujero pequeño).',
+          '🌀 Pega las aspas al palito con silicón, formando una hélice (como un ventilador).',
+          '💡 Conecta el LED al motor: pata larga del LED al cable rojo del motor, pata corta al cable negro.',
+          '🪵 Pega el motor en la base de cartón/madera. Asegúrate de que las aspas puedan girar libremente.',
+          '💨 Pide al profe que use el ventilador para soplar tus aspas.',
+          '✨ ¡Observa: el LED se enciende! Mide el voltaje con el multímetro.',
+          '🎯 Experimenta: ¿Qué pasa si cambias el ángulo de las aspas? ¿Genera más o menos?'
+        ],
+        tips: [
+          '💡 El motor DC funciona al REVÉS como generador: en vez de usar electricidad para girar, usa el giro para generar electricidad.',
+          '💡 Las aspas deben ser LIGERAS. Si son muy pesadas, el viento no las moverá.',
+          '💡 El LED tiene polaridad: si no enciende, invierte los cables.',
+          '💡 Más aspas = más superficie para captar viento, pero también más peso.',
+          '💡 El ángulo de las aspas es importante: deben estar inclinadas para "empujar" el viento.',
+          '💡 Si el LED no enciende, prueba con el multímetro: quizás genera voltaje pero muy poco.',
+          '💡 Los aerogeneradores reales son altos porque el viento es más fuerte arriba.'
+        ],
+        retoFinal: '🏆 ¡Reto Final! Diseña aspas más eficientes: prueba con 3, 4, 5 y 6 aspas. ¿Cuál genera más voltaje? Mide con el multímetro y grafica los resultados.'
+      }
     },
 
     // ═══════════════════════════════════════════════════════
@@ -651,7 +866,7 @@ export const robotica_bas_07 = {
       unidad: 3,
       codigoCurricular: 'R.7.3.1',
       tiempoMin: 45,
-      presupuestoEstimado: '$12 (CI 555 + LEDs + resistencias)',
+      presupuestoEstimado: '$12',
       objetivo: 'Construir un semáforo automático que cambie de color usando un circuito integrado 555, comprendiendo cómo los temporizadores controlan secuencias.',
 
       introduccion: `Los semáforos reales usan temporizadores para cambiar de color automáticamente. El circuito integrado 555 es un "chip" que puede crear pulsos de tiempo precisos. Hoy construirás un semáforo que cambia de rojo a amarillo a verde solo, sin que nadie lo controle.`,
@@ -661,8 +876,7 @@ export const robotica_bas_07 = {
       },
       paraQueSirve: `• Aprender sobre circuitos integrados y temporizadores.
 • Construir un semáforo automático funcional.
-• Entender cómo funcionan los semáforos reales.`
-      ,
+• Entender cómo funcionan los semáforos reales.`,
       desarrollo: {
         subtemas: [
           {
@@ -742,21 +956,7 @@ export const robotica_bas_07 = {
         { titulo: 'Circuitos Integrados para Principiantes', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '05:45' }
       ],
 
-      materiales: [
-        '1 circuito integrado 555 (temporizador)',
-        '3 LEDs (1 rojo, 1 amarillo, 1 verde)',
-        '3 resistencias de 220Ω (para LEDs)',
-        '2 resistencias de 10kΩ (para temporización)',
-        '1 capacitor de 100μF (para temporización)',
-        '1 capacitor de 10μF (para temporización)',
-        '1 pila de 9V con conector snap',
-        '1 protoboard mediana',
-        'Cables jumper',
-        '1 caja de cartón (para carcasa de semáforo)',
-        'Marcador negro (para pintar la caja)',
-        'Tijeras',
-        'Cinta adhesiva'
-      ],
+      materiales: ['1 circuito integrado 555 (temporizador)', '3 LEDs (1 rojo, 1 amarillo, 1 verde)', '3 resistencias de 220Ω (para LEDs)', '2 resistencias de 10kΩ (para temporización)', '1 capacitor de 100μF (para temporización)', '1 capacitor de 10μF (para temporización)', '1 pila de 9V con conector snap', '1 protoboard mediana', 'Cables jumper', '1 caja de cartón (para carcasa de semáforo)', 'Marcador negro (para pintar la caja)', 'Tijeras', 'Cinta adhesiva'],
       diseno: 'assets/img/robotica/bas-07/p5-semaforo-555.png',
       vistaDocente: {
         preparacion: [
@@ -776,17 +976,17 @@ export const robotica_bas_07 = {
           '⏱️ 10 min · PASO 3 - CONECTAR LEDs: Conecta LED rojo a pata 3 (output) con resistencia 220Ω. Conecta LED amarillo y verde con transistores para secuencia.',
           '⏱️ 5 min · PASO 4 - PROBAR: Conecta la pila. ¿Los LEDs cambian de color automáticamente? Mide los tiempos con cronómetro.',
           '⏱️ 5 min · PASO 5 - CARCASA: Coloca el circuito en la caja de cartón pintada de negro. Los LEDs deben verse por los agujeros.',
-          '⏱️ 5 min · CIERRE: Competencia: ¿qué semáforo tiene la secuencia más precisa? Reflexión: "¿Cómo podrías hacer que el semáforo sea más inteligente (detecte carros)?"'
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué semáforo tiene la secuencia más precisa?'
         ],
         erroresComunes: [
-          '❌ CI 555 al revés: No funciona. Solución: verificar muesca (indicador de pata 1).',
-          '❌ Capacitores al revés: Pueden explotar. Solución: verificar polaridad (banda negativa).',
-          '❌ LEDs sin resistencia: Se queman. Solución: SIEMPRE usar 220Ω en serie.',
-          '❌ Conexiones flojas en protoboard: Circuito intermitente. Solución: presionar bien.',
-          '❌ Tiempos incorrectos: Resistencias o capacitores wrong values. Solución: verificar valores.',
-          '❌ Pila agotada: No hay suficiente voltaje. Solución: usar pila nueva de 9V.',
-          '❌ Secuencia incorrecta: Transistores mal conectados. Solución: revisar diagrama.',
-          '❌ CI 555 dañado por estática: No funciona. Solución: manipular con cuidado, tocar metal antes.'
+          '❌ CI 555 al revés: No funciona. Verificar muesca (indicador de pata 1).',
+          '❌ Capacitores al revés: Pueden explotar. Verificar polaridad (banda negativa).',
+          '❌ LEDs sin resistencia: Se queman. SIEMPRE usar 220Ω en serie.',
+          '❌ Conexiones flojas en protoboard: Circuito intermitente. Presionar bien.',
+          '❌ Tiempos incorrectos: Resistencias o capacitores wrong values. Verificar valores.',
+          '❌ Pila agotada: No hay suficiente voltaje. Usar pila nueva de 9V.',
+          '❌ Secuencia incorrecta: Transistores mal conectados. Revisar diagrama.',
+          '❌ CI 555 dañado por estática: No funciona. Manipular con cuidado, tocar metal antes.'
         ],
         evaluacion: 'Rúbrica (5 puntos): El semáforo cambia de color automáticamente (3 pts), la secuencia es correcta (rojo-amarillo-verde) (2 pts). Total: 5 pts.'
       },
@@ -799,13 +999,83 @@ export const robotica_bas_07 = {
           'Conecta la pila (pata 8 a +, pata 1 a -).',
           'Agrega resistencias y capacitores para temporización.',
           'Conecta los 3 LEDs con sus resistencias.',
-          'Conecta la pila: ¿los LEDs cambian solos?',
-          'Coloca todo en la caja de cartón.'
+          'Carga el código y abre Monitor Serial.',
+          'Prueba: ¿los LEDs cambian solos?'
         ],
         mision: 'Tu semáforo debe cambiar de rojo a verde automáticamente. ¿Cuánto dura cada color? ¡Ajusta los capacitores para cambiar los tiempos!',
         requiereActivacion: true
       },
-      evaluacion: { bancoPreguntasId: 'rob-bas07-trimestre-3-tema5', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
+      evaluacion: { bancoPreguntasId: 'rob-bas07-trimestre-3-tema5', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 },
+
+      manualGuia: {
+        presupuesto: '$12',
+        preparacionDocente: [
+          '⚠️ Probar el semáforo modelo para verificar la secuencia de colores.',
+          '📦 Armar 5 kits con CI 555, 3 LEDs, resistencias, capacitores, pila 9V.',
+          '🔧 Tener chips de repuesto (son sensibles a estática).',
+          '📋 Imprimir diagrama de pines del CI 555 y esquema de conexión.',
+          '📦 Preparar cajas de cartón pintadas de negro con 3 agujeros para LEDs.',
+          '⚠️ Los capacitores pueden tener carga. Enseñar a descargar antes de tocar.',
+          '🔍 Tener 2-3 multímetros para verificar voltajes.'
+        ],
+        materiales: [
+          '1 circuito integrado 555 (temporizador)',
+          '3 LEDs (1 rojo, 1 amarillo, 1 verde)',
+          '3 resistencias de 220Ω (para LEDs)',
+          '2 resistencias de 10kΩ (para temporización)',
+          '1 capacitor de 100μF (para temporización)',
+          '1 capacitor de 10μF (para temporización)',
+          '1 pila de 9V con conector snap',
+          '1 protoboard mediana',
+          'Cables jumper',
+          '1 caja de cartón (para carcasa de semáforo)',
+          'Marcador negro (para pintar la caja)',
+          'Tijeras',
+          'Cinta adhesiva'
+        ],
+        pasosDocente: [
+          '⏱️ 5 min · MOTIVACIÓN: Muestra un semáforo real funcionando. Pregunta: "¿Cómo sabe cuándo cambiar de color? ¿Hay un policía adentro?" Explica que usa un temporizador.',
+          '⏱️ 10 min · EXPLICACIÓN: Dibuja en pizarra el CI 555 con sus 8 patas. Explica que crea pulsos de tiempo. Muestra el diagrama de conexión del semáforo.',
+          '⏱️ 15 min · PASO 1 - MONTAR CI 555: Cada estudiante inserta el CI 555 en la protoboard (cruzando el centro). Conecta pata 8 a (+) y pata 1 a (-) de la pila.',
+          '⏱️ 10 min · PASO 2 - CONECTAR TEMPORIZACIÓN: Conecta resistencias y capacitores según diagrama: R1 (10kΩ) entre patas 7 y 8, R2 (10kΩ) entre patas 6 y 7, C1 (100μF) entre pata 6 y tierra.',
+          '⏱️ 10 min · PASO 3 - CONECTAR LEDs: Conecta LED rojo a pata 3 (output) con resistencia 220Ω. Conecta LED amarillo y verde con transistores para secuencia.',
+          '⏱️ 5 min · PASO 4 - PROBAR: Conecta la pila. ¿Los LEDs cambian de color automáticamente? Mide los tiempos con cronómetro.',
+          '⏱️ 5 min · PASO 5 - CARCASA: Coloca el circuito en la caja de cartón pintada de negro. Los LEDs deben verse por los agujeros.',
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué semáforo tiene la secuencia más precisa? Reflexión: "¿Cómo podrías hacer que el semáforo sea más inteligente (detecte carros)?"'
+        ],
+        seguridad: [
+          '❌ CI 555 al revés: No funciona. Verificar muesca (indicador de pata 1).',
+          '❌ Capacitores al revés: Pueden explotar. Verificar polaridad (banda negativa).',
+          '❌ LEDs sin resistencia: Se queman. SIEMPRE usar 220Ω en serie.',
+          '❌ Conexiones flojas en protoboard: Circuito intermitente. Presionar bien.',
+          '❌ Tiempos incorrectos: Resistencias o capacitores wrong values. Verificar valores.',
+          '❌ Pila agotada: No hay suficiente voltaje. Usar pila nueva de 9V.',
+          '❌ Secuencia incorrecta: Transistores mal conectados. Revisar diagrama.',
+          '❌ CI 555 dañado por estática: No funciona. Manipular con cuidado, tocar metal antes.'
+        ],
+        evaluacion: 'Rúbrica (5 puntos): El semáforo cambia de color automáticamente (3 pts), la secuencia es correcta (rojo-amarillo-verde) (2 pts). Total: 5 pts.',
+        misionEstudiante: 'Construir un semáforo que cambie de rojo a verde automáticamente, con tiempos precisos controlados por el CI 555.',
+        pasosEstudiante: [
+          '🔌 Inserta el CI 555 en la protoboard (cruzando el centro). La muesca indica la pata 1.',
+          '🔋 Conecta la pila: pata 8 al positivo (+), pata 1 al negativo (-).',
+          '⏱️ Agrega resistencias y capacitores para temporización: R1 (10kΩ) entre patas 7-8, R2 (10kΩ) entre 6-7, C1 (100μF) entre 6 y tierra.',
+          '💡 Conecta el LED rojo a la pata 3 (output) con resistencia 220Ω.',
+          '🟡 Conecta LED amarillo y verde con transistores para la secuencia.',
+          '🔌 Conecta la pila: ¿los LEDs cambian de color solos?',
+          '📦 Coloca todo en la caja de cartón negra. Los LEDs deben verse por los agujeros.',
+          '⏱️ Mide los tiempos: ¿cuánto dura cada color? Ajusta capacitores si es necesario.'
+        ],
+        tips: [
+          '💡 El CI 555 tiene 8 patas. La pata 1 es la que está junto a la muesca (indicador).',
+          '💡 Los capacitores tienen polaridad: la banda negativa va al lado negativo.',
+          '💡 Si el semáforo no cambia, verifica las conexiones del CI 555.',
+          '💡 Para cambiar los tiempos, cambia los valores de R1, R2 o C1.',
+          '💡 Fórmula: Tiempo = 0.693 × (R1 + 2×R2) × C1',
+          '💡 El LED rojo debe durar más (10s), el verde menos (8s), el amarillo muy poco (2s).',
+          '💡 Usa una caja negra para que parezca un semáforo real.'
+        ],
+        retoFinal: '🏆 ¡Reto Final! Modifica los tiempos para que el semáforo sea más realista: rojo 15s, verde 10s, amarillo 3s. ¿Qué resistencias/capacitores necesitas cambiar?'
+      }
     },
 
     // ═══════════════════════════════════════════════════════
@@ -818,7 +1088,7 @@ export const robotica_bas_07 = {
       unidad: 3,
       codigoCurricular: 'R.7.3.2',
       tiempoMin: 45,
-      presupuestoEstimado: '$15 (2 motores + 2 LDR + transistor)',
+      presupuestoEstimado: '$15',
       objetivo: 'Construir un robot simple que siga una fuente de luz usando 2 fotorresistencias (LDR) y 2 motores, comprendiendo cómo los robots usan sensores para tomar decisiones.',
 
       introduccion: `Los robots industriales usan sensores para seguir líneas, evitar obstáculos o buscar luz. Hoy construirás un robot "fototrópico" que se mueve hacia la luz, como una planta que busca el sol. Usará 2 LDR para "ver" de dónde viene la luz y 2 motores para moverse.`,
@@ -828,8 +1098,7 @@ export const robotica_bas_07 = {
       },
       paraQueSirve: `• Aprender cómo los robots usan sensores para navegar.
 • Construir un robot autónomo simple.
-• Entender la relación entre sensores y actuadores.`
-      ,
+• Entender la relación entre sensores y actuadores.`,
       desarrollo: {
         subtemas: [
           {
@@ -903,23 +1172,7 @@ export const robotica_bas_07 = {
         { titulo: 'Cómo los Robots "Ven"', url: 'https://www.youtube.com/watch?v=_FLQBlCwaLU', duracion: '07:45' }
       ],
 
-      materiales: [
-        '2 motores DC pequeños (3-6V, de juguete)',
-        '2 LDR (fotorresistencias)',
-        '2 transistores NPN (2N2222 o BC547)',
-        '2 resistencias de 10kΩ (para LDR)',
-        '2 resistencias de 220Ω (para motores)',
-        '1 pila de 9V con conector snap',
-        '1 base de cartón grueso (15x10 cm)',
-        '2 ruedas (tapas de botella grandes)',
-        '1 rueda loca (tapa pequeña o canica)',
-        'Palitos de brocheta (para ejes)',
-        'Cables jumper',
-        'Cinta adhesiva fuerte',
-        'Silicón frío',
-        'Tijeras',
-        'Linterna (para probar)'
-      ],
+      materiales: ['2 motores DC pequeños (3-6V, de juguete)', '2 LDR (fotorresistencias)', '2 transistores NPN (2N2222 o BC547)', '2 resistencias de 10kΩ (para LDR)', '2 resistencias de 220Ω (para motores)', '1 pila de 9V con conector snap', '1 base de cartón grueso (15x10 cm)', '2 ruedas (tapas de botella grandes)', '1 rueda loca (tapa pequeña o canica)', 'Palitos de brocheta (para ejes)', 'Cables jumper', 'Cinta adhesiva fuerte', 'Silicón frío', 'Tijeras', 'Linterna (para probar)'],
       diseno: 'assets/img/robotica/bas-07/p6-robot-seguidor-luz.png',
       vistaDocente: {
         preparacion: [
@@ -941,14 +1194,14 @@ export const robotica_bas_07 = {
           '⏱️ 5 min · CIERRE: Competencia: ¿qué robot llega primero a la linterna? Reflexión: "¿Cómo podrías hacer que el robot evite obstáculos en vez de seguir luz?"'
         ],
         erroresComunes: [
-          '❌ LDR mal conectados: El robot no responde a la luz. Solución: verificar conexión a base del transistor.',
-          '❌ Transistores al revés: Las patas B, C, E tienen orden específico. Solución: usar diagrama.',
-          '❌ Motores no giran: Falta energía o conexión. Solución: verificar pila y cables.',
-          '❌ Robot gira en círculos: Un LDR recibe más luz que el otro. Solución: balancear LDRs.',
-          '❌ Ruedas patinan: Superficie muy lisa. Solución: agregar cinta adhesiva en ruedas.',
-          '❌ LDRs muy juntos: No detectan dirección. Solución: separar 5-10 cm.',
-          '❌ Luz ambiental muy fuerte: El robot no distingue la linterna. Solución: probar en lugar oscuro.',
-          '❌ Pila agotada: Motores débiles. Solución: usar pila nueva.'
+          '❌ LDR mal conectados: El robot no responde a la luz. Verificar conexión a base del transistor.',
+          '❌ Transistores al revés: Las patas B, C, E tienen orden específico. Usar diagrama.',
+          '❌ Motores no giran: Falta energía o conexión. Verificar pila y cables.',
+          '❌ Robot gira en círculos: Un LDR recibe más luz que el otro. Balancear LDRs.',
+          '❌ Ruedas patinan: Superficie muy lisa. Agregar cinta adhesiva en ruedas.',
+          '❌ LDRs muy juntos: No detectan dirección. Separar 5-10 cm.',
+          '❌ Luz ambiental muy fuerte: El robot no distingue la linterna. Probar en lugar oscuro.',
+          '❌ Pila agotada: Motores débiles. Usar pila nueva.'
         ],
         evaluacion: 'Rúbrica (5 puntos): El robot se mueve hacia la luz (3 pts), el estudiante explica cómo funcionan los LDR (2 pts). Total: 5 pts.'
       },
@@ -964,10 +1217,81 @@ export const robotica_bas_07 = {
           'Conecta todo a la pila de 9V.',
           'Apaga la luz y usa una linterna: ¡el robot la sigue!'
         ],
-        mision: 'Tu robot debe moverse hacia la linterna en un cuarto oscuro. ¿Qué tan rápido puede llegar? ¡Compite con tus compañeros!',
+        mision: 'Tu robot debe moverse hacia la linterna en un cuarto oscuro. ¡Compite con tus compañeros!',
         requiereActivacion: true
       },
-      evaluacion: { bancoPreguntasId: 'rob-bas07-trimestre-3-tema6', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 }
+      evaluacion: { bancoPreguntasId: 'rob-bas07-trimestre-3-tema6', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 10 },
+
+      manualGuia: {
+        presupuesto: '$15',
+        preparacionDocente: [
+          '⚠️ Probar el robot modelo para verificar que siga la luz.',
+          '📦 Armar 5 kits con 2 motores, 2 LDR, 2 transistores, resistencias, ruedas.',
+          '🔧 Preparar ruedas de tapas de botella con agujeros para ejes.',
+          '📋 Imprimir diagrama de circuito completo y esquema de montaje del robot.',
+          '🔦 Tener 2-3 linternas potentes para probar los robots.',
+          '⚠️ Los motores pueden calentarse. Enseñar a desconectar si huelen raro.',
+          '🏁 Preparar un área oscura con una linterna como "sol" para que los robots compitan.'
+        ],
+        materiales: [
+          '2 motores DC pequeños (3-6V, de juguete)',
+          '2 LDR (fotorresistencias)',
+          '2 transistores NPN (2N2222 o BC547)',
+          '2 resistencias de 10kΩ (para LDR)',
+          '2 resistencias de 220Ω (para motores)',
+          '1 pila de 9V con conector snap',
+          '1 base de cartón grueso (15x10 cm)',
+          '2 ruedas (tapas de botella grandes)',
+          '1 rueda loca (tapa pequeña o canica)',
+          'Palitos de brocheta (para ejes)',
+          'Cables jumper',
+          'Cinta adhesiva fuerte',
+          'Silicón frío',
+          'Tijeras',
+          'Linterna (para probar)'
+        ],
+        pasosDocente: [
+          '⏱️ 5 min · MOTIVACIÓN: Muestra una planta creciendo hacia la ventana. Pregunta: "¿Cómo sabe la planta dónde está el sol? ¿Tiene ojos?" Explica el fototropismo.',
+          '⏱️ 10 min · EXPLICACIÓN: Dibuja en pizarra el circuito: 2 LDR → 2 transistores → 2 motores. Explica que el robot compara la luz de ambos lados y gira hacia el más brillante.',
+          '⏱️ 10 min · PASO 1 - MONTAR CHASIS: Cada estudiante arma la base de cartón con 2 motores en los lados y rueda loca al frente.',
+          '⏱️ 10 min · PASO 2 - CONECTAR SENSORES: Conecta los 2 LDR en la parte frontal (separados 5 cm). Cada LDR va con su resistencia de 10kΩ a la base de un transistor.',
+          '⏱️ 10 min · PASO 3 - CONECTAR MOTORES: Conecta cada motor al colector de su transistor con resistencia de 220Ω. Conecta todo a la pila de 9V.',
+          '⏱️ 5 min · PASO 4 - PROBAR: Apaga la luz del aula. Usa la linterna: ¿el robot se mueve hacia la luz? Ajusta la posición de los LDR si es necesario.',
+          '⏱️ 5 min · CIERRE: Competencia: ¿qué robot llega primero a la linterna? Reflexión: "¿Cómo podrías hacer que el robot evite obstáculos en vez de seguir luz?"'
+        ],
+        seguridad: [
+          '❌ LDR mal conectados: El robot no responde a la luz. Verificar conexión a base del transistor.',
+          '❌ Transistores al revés: Las patas B, C, E tienen orden específico. Usar diagrama.',
+          '❌ Motores no giran: Falta energía o conexión. Verificar pila y cables.',
+          '❌ Robot gira en círculos: Un LDR recibe más luz que el otro. Balancear LDRs.',
+          '❌ Ruedas patinan: Superficie muy lisa. Agregar cinta adhesiva en ruedas.',
+          '❌ LDRs muy juntos: No detectan dirección. Separar 5-10 cm.',
+          '❌ Luz ambiental muy fuerte: El robot no distingue la linterna. Probar en lugar oscuro.',
+          '❌ Pila agotada: Motores débiles. Usar pila nueva.'
+        ],
+        evaluacion: 'Rúbrica (5 puntos): El robot se mueve hacia la luz (3 pts), el estudiante explica cómo funcionan los LDR (2 pts). Total: 5 pts.',
+        misionEstudiante: 'Construir un robot que se mueva automáticamente hacia una fuente de luz (linterna), como una planta que busca el sol.',
+        pasosEstudiante: [
+          '🛠️ Arma el chasis: pega los 2 motores en los lados de la base de cartón.',
+          '🎡 Instala las ruedas: una en cada motor, y la rueda loca al frente.',
+          '👁️ Conecta los 2 LDR en la parte frontal (separados 5 cm).',
+          '🔌 Conecta cada LDR a un transistor con su resistencia de 10kΩ.',
+          '⚡ Conecta cada transistor a un motor con resistencia de 220Ω.',
+          '🔋 Conecta todo a la pila de 9V.',
+          '🔦 Apaga la luz y usa una linterna: ¿el robot se mueve hacia la luz?',
+          '🎯 Ajusta: si no funciona bien, cambia la posición de los LDR.'
+        ],
+        tips: [
+          '💡 Los LDR deben estar SEPARADOS (5-10 cm) para detectar la dirección de la luz.',
+          '💡 Si el robot gira en círculos, un LDR está recibiendo más luz que el otro.',
+          '💡 Los motores deben girar en la MISMA dirección para que el robot avance recto.',
+          '💡 Prueba en un lugar oscuro para que el robot detecte mejor la linterna.',
+          '💡 Si el robot no se mueve, verifica que la pila tenga carga.',
+          '💡 Puedes usar cinta adhesiva en las ruedas para mejor tracción.',
+          '💡 El robot es "fototrópico": se mueve hacia la luz, como las plantas.'
+        ],
+        retoFinal: '🏆 ¡Reto Final! Modifica tu robot para que HUYA de la luz en vez de seguirla. ¿Qué debes cambiar en el circuito? (Pista: invierte la conexión de los LDR).'
+      }
     }
   ]
 };
