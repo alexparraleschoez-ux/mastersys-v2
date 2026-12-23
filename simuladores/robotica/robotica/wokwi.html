@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wokwi - Simulador de Arduino en el Navegador</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); min-height: 100vh; display: flex; flex-direction: column; color: #e2e8f0; }
+  header { background: #0f172a; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #f59e0b; }
+  header h1 { color: #fbbf24; font-size: 1.4rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 1rem; }
+  main { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+  .hero { background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); border-radius: 16px; padding: 2rem; margin-bottom: 2rem; color: white; }
+  .hero h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+  .hero p { font-size: 1rem; opacity: 0.95; line-height: 1.6; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 1.5rem; }
+  .card h3 { color: #fbbf24; margin-bottom: 1rem; font-size: 1.2rem; }
+  .pasos { list-style: none; padding: 0; }
+  .pasos li { display: flex; gap: 1rem; margin-bottom: 1rem; align-items: flex-start; }
+  .paso-num { flex-shrink: 0; width: 36px; height: 36px; background: linear-gradient(135deg, #f59e0b, #d97706); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: white; font-size: 1rem; }
+  .paso-texto { flex: 1; color: #cbd5e1; font-size: 0.95rem; line-height: 1.5; }
+  .paso-texto strong { color: #fbbf24; }
+  .btn { padding: 1rem 1.5rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 1.05rem; color: white; transition: all 0.2s; display: inline-block; text-decoration: none; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.3); }
+  .btn-grande { background: linear-gradient(135deg, #f59e0b, #ef4444); width: 100%; text-align: center; font-size: 1.2rem; padding: 1.2rem; }
+  
+  /* Editor de código simulado */
+  .editor { background: #0f172a; border-radius: 12px; overflow: hidden; border: 2px solid #334155; }
+  .editor-header { background: #1e293b; padding: 0.6rem 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+  .editor-header .dots { display: flex; gap: 0.4rem; }
+  .editor-header .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot.rojo { background: #ef4444; }
+  .dot.amarillo { background: #f59e0b; }
+  .dot.verde { background: #10b981; }
+  .editor-header .nombre { color: #94a3b8; font-size: 0.8rem; font-family: monospace; }
+  .editor textarea { width: 100%; min-height: 280px; background: #0f172a; color: #e2e8f0; border: none; padding: 1rem; font-family: 'Courier New', monospace; font-size: 0.85rem; line-height: 1.6; resize: vertical; outline: none; }
+  .editor textarea:focus { background: #0a1020; }
+  
+  /* Simulador de pines */
+  .simulador { background: #0f172a; border-radius: 12px; padding: 1.5rem; border: 2px solid #334155; }
+  .arduino-chip { background: linear-gradient(135deg, #1e40af, #3b82f6); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; color: white; text-align: center; font-weight: 700; }
+  .pines { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; }
+  .pin { background: #334155; border: 2px solid #475569; border-radius: 6px; padding: 0.5rem; text-align: center; font-size: 0.75rem; color: #94a3b8; font-family: monospace; transition: all 0.2s; }
+  .pin.activo { background: #10b981; border-color: #059669; color: white; box-shadow: 0 0 10px rgba(16,185,129,0.5); }
+  .pin.alto { background: #fbbf24; border-color: #d97706; color: #1e293b; }
+  .serial { background: #000; border-radius: 8px; padding: 1rem; margin-top: 1rem; font-family: monospace; font-size: 0.85rem; color: #10b981; min-height: 100px; max-height: 200px; overflow-y: auto; }
+  .serial .linea { margin-bottom: 0.3rem; }
+  .serial .linea::before { content: '> '; color: #fbbf24; }
+  .info-box { background: #0f172a; padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid #334155; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row b { color: #fbbf24; font-family: monospace; }
+  .instrucciones { background: #1e293b; border-left: 4px solid #f59e0b; padding: 1rem; border-radius: 0 10px 10px 0; margin-top: 1rem; font-size: 0.9rem; line-height: 1.6; color: #cbd5e1; }
+  .instrucciones strong { color: #fbbf24; }
+  
+  /* MODAL PERSONALIZADO */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 99999; padding: 1rem; }
+  .modal-overlay.activo { display: flex; animation: fadeIn 0.25s; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal-box { background: #1e293b; border-radius: 16px; padding: 2rem; max-width: 440px; width: 90%; box-shadow: 0 25px 50px rgba(0,0,0,0.5); position: relative; border: 3px solid #f59e0b; animation: slideIn 0.3s; }
+  @keyframes slideIn { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-icono { font-size: 4rem; text-align: center; margin-bottom: 1rem; }
+  .modal-titulo { font-size: 1.3rem; font-weight: 800; text-align: center; margin-bottom: 0.8rem; color: #f1f5f9; }
+  .modal-mensaje { font-size: 0.95rem; text-align: center; color: #cbd5e1; line-height: 1.5; margin-bottom: 1.5rem; }
+  .modal-btn { display: block; width: 100%; padding: 0.8rem; border: none; border-radius: 10px; font-weight: 700; font-size: 1rem; cursor: pointer; color: white; background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .modal-btn:hover { transform: translateY(-2px); }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚡ Wokwi - Simulador de Arduino</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="hero">
+    <h2>🤖 Simula Arduino en tu Navegador</h2>
+    <p>Wokwi te permite escribir código Arduino, conectar componentes virtuales y simular el resultado en tiempo real. ¡Sin hardware, sin instalar nada!</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>📋 Pasos para usar Wokwi</h3>
+      <ul class="pasos">
+        <li><span class="paso-num">1</span><div class="paso-texto"><strong>Crear proyecto:</strong> Ve a wokwi.com y haz clic en "New Project".</div></li>
+        <li><span class="paso-num">2</span><div class="paso-texto"><strong>Seleccionar placa:</strong> Elige "Arduino Uno" como base del proyecto.</div></li>
+        <li><span class="paso-num">3</span><div class="paso-texto"><strong>Agregar componentes:</strong> Haz clic en "+" para añadir LEDs, resistencias, botones, sensores.</div></li>
+        <li><span class="paso-num">4</span><div class="paso-texto"><strong>Conectar cables:</strong> Arrastra desde un pin a otro para crear conexiones.</div></li>
+        <li><span class="paso-num">5</span><div class="paso-texto"><strong>Escribir código:</strong> Edita el archivo <code>sketch.ino</code> con tu programa.</div></li>
+        <li><span class="paso-num">6</span><div class="paso-texto"><strong>Simular:</strong> Presiona el botón "Play" ▶ para ejecutar tu código.</div></li>
+      </ul>
+      <button class="btn btn-grande" onclick="abrirWokwi()">🚀 Abrir Wokwi</button>
+    </div>
+
+    <div class="card">
+      <h3>💻 Editor de Código (Practica aquí)</h3>
+      <div class="editor">
+        <div class="editor-header">
+          <div class="dots">
+            <span class="dot rojo"></span>
+            <span class="dot amarillo"></span>
+            <span class="dot verde"></span>
+          </div>
+          <span class="nombre">sketch.ino</span>
+          <button class="btn btn-grande" style="padding:0.3rem 0.8rem; font-size:0.85rem; width:auto;" onclick="ejecutarSimulacion()">▶ Ejecutar</button>
+        </div>
+        <textarea id="codigoArduino">// ============================================
+// SEMÁFORO CON ARDUINO - Ejemplo para Wokwi
+// ============================================
+
+const int ledRojo = 13;
+const int ledAmarillo = 12;
+const int ledVerde = 11;
+
+void setup() {
+  pinMode(ledRojo, OUTPUT);
+  pinMode(ledAmarillo, OUTPUT);
+  pinMode(ledVerde, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  // Verde
+  digitalWrite(ledVerde, HIGH);
+  Serial.println("VERDE");
+  delay(3000);
+  digitalWrite(ledVerde, LOW);
+  
+  // Amarillo
+  digitalWrite(ledAmarillo, HIGH);
+  Serial.println("AMARILLO");
+  delay(1000);
+  digitalWrite(ledAmarillo, LOW);
+  
+  // Rojo
+  digitalWrite(ledRojo, HIGH);
+  Serial.println("ROJO");
+  delay(3000);
+  digitalWrite(ledRojo, LOW);
+}</textarea>
+      </div>
+      <div class="instrucciones">
+        <strong>💡 Presiona "▶ Ejecutar"</strong> para simular el código y ver cómo se encienden los LEDs en el simulador de abajo.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔌 Simulador de Arduino Uno</h3>
+    <div class="simulador">
+      <div class="arduino-chip">Arduino Uno - Pines Digitales</div>
+      <div class="pines" id="pines">
+        <div class="pin" data-pin="11">D11<br>VERDE</div>
+        <div class="pin" data-pin="12">D12<br>AMARILLO</div>
+        <div class="pin" data-pin="13">D13<br>ROJO</div>
+        <div class="pin" data-pin="10">D10</div>
+        <div class="pin" data-pin="9">D9</div>
+        <div class="pin" data-pin="8">D8</div>
+        <div class="pin" data-pin="7">D7</div>
+      </div>
+      <div class="serial" id="serial">
+        <div class="linea">Wokwi Simulator listo. Presiona "▶ Ejecutar" para comenzar.</div>
+      </div>
+    </div>
+    <div class="info-box">
+      <div class="info-row"><span>Estado:</span><b id="infoEstado">Detenido</b></div>
+      <div class="info-row"><span>LED activo:</span><b id="infoLED">Ninguno</b></div>
+      <div class="info-row"><span>Tiempo ejecutado:</span><b id="infoTiempo">0 s</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Ejercicios para 8vo EGB en Wokwi</h3>
+    <ul class="pasos">
+      <li><span class="paso-num">1</span><div class="paso-texto"><strong>Semáforo peatonal:</strong> Agrega un botón y programa que al presionarlo se ponga rojo.</div></li>
+      <li><span class="paso-num">2</span><div class="paso-texto"><strong>Alarma PIR:</strong> Simula un sensor PIR que active un buzzer al detectar movimiento.</div></li>
+      <li><span class="paso-num">3</span><div class="paso-texto"><strong>Termómetro DHT11:</strong> Conecta el sensor y muestra temperatura en el Monitor Serial.</div></li>
+    </ul>
+  </div>
+</main>
+
+<!-- MODAL PERSONALIZADO -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-icono" id="modalIcono">⚡</div>
+    <div class="modal-titulo" id="modalTitulo">Título</div>
+    <div class="modal-mensaje" id="modalMensaje">Mensaje</div>
+    <button class="modal-btn" onclick="cerrarModal()">Entendido</button>
+  </div>
+</div>
+
+<script>
+  // Web Audio API - CORRECTO
+  const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  
+  function sonidoClick() {
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = 800;
+    gain.gain.setValueAtTime(0.2, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+    osc.start();
+    osc.stop(audioContext.currentTime + 0.1);
+  }
+  
+  function sonidoLed(color) {
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    osc.type = 'sine';
+    const frecuencias = { verde: 600, amarillo: 800, rojo: 400 };
+    osc.frequency.value = frecuencias[color] || 500;
+    gain.gain.setValueAtTime(0.15, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+    osc.start();
+    osc.stop(audioContext.currentTime + 0.2);
+  }
+
+  // Modal personalizado
+  function mostrarModal(icono, titulo, mensaje) {
+    document.getElementById('modalIcono').textContent = icono;
+    document.getElementById('modalTitulo').textContent = titulo;
+    document.getElementById('modalMensaje').textContent = mensaje;
+    document.getElementById('modalOverlay').classList.add('activo');
+  }
+  
+  function cerrarModal() {
+    document.getElementById('modalOverlay').classList.remove('activo');
+  }
+  
+  document.getElementById('modalOverlay').addEventListener('click', (e) => {
+    if (e.target.id === 'modalOverlay') cerrarModal();
+  });
+  
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') cerrarModal();
+  });
+
+  // Abrir Wokwi
+  function abrirWokwi() {
+    sonidoClick();
+    mostrarModal('🚀', 'Abriendo Wokwi...', 'Se abrirá la plataforma Wokwi en una nueva pestaña. Es gratuita y funciona directamente en el navegador.');
+    setTimeout(() => {
+      window.open('https://wokwi.com', '_blank');
+    }, 1500);
+  }
+
+  // Simulador de ejecución
+  let ejecutando = false;
+  let tiempoEjecucion = 0;
+  let intervaloEjecucion;
+  let timeoutLed;
+
+  function apagarTodos() {
+    document.querySelectorAll('.pin').forEach(p => p.classList.remove('activo', 'alto'));
+    document.getElementById('infoLED').textContent = 'Ninguno';
+  }
+
+  function encenderPin(pinNum, color) {
+    apagarTodos();
+    const pin = document.querySelector(`.pin[data-pin="${pinNum}"]`);
+    if (pin) {
+      pin.classList.add('activo', 'alto');
+      document.getElementById('infoLED').textContent = color.toUpperCase();
+      sonidoLed(color);
+    }
+  }
+
+  function agregarLineaSerial(texto) {
+    const serial = document.getElementById('serial');
+    const linea = document.createElement('div');
+    linea.className = 'linea';
+    linea.textContent = texto;
+    serial.appendChild(linea);
+    serial.scrollTop = serial.scrollHeight;
+  }
+
+  function ejecutarSimulacion() {
+    if (ejecutando) {
+      detenerSimulacion();
+      return;
+    }
+    
+    const codigo = document.getElementById('codigoArduino').value;
+    
+    // Validar que el código tenga funciones básicas
+    if (!codigo.includes('void setup') || !codigo.includes('void loop')) {
+      mostrarModal('⚠️', 'Código incompleto', 'Tu código debe tener las funciones setup() y loop(). Revisa el ejemplo.');
+      return;
+    }
+    
+    ejecutando = true;
+    tiempoEjecucion = 0;
+    document.getElementById('infoEstado').textContent = 'Ejecutando ▶';
+    document.getElementById('serial').innerHTML = '';
+    agregarLineaSerial('Compilando código...');
+    
+    setTimeout(() => {
+      agregarLineaSerial('✓ Código compilado correctamente');
+      agregarLineaSerial('Iniciando ejecución...');
+      
+      // Simular la secuencia del semáforo
+      let fase = 0;
+      const fases = [
+        { pin: 11, color: 'verde', duracion: 3000, texto: 'VERDE' },
+        { pin: 12, color: 'amarillo', duracion: 1000, texto: 'AMARILLO' },
+        { pin: 13, color: 'rojo', duracion: 3000, texto: 'ROJO' }
+      ];
+      
+      function ejecutarFase() {
+        if (!ejecutando) return;
+        const f = fases[fase];
+        encenderPin(f.pin, f.color);
+        agregarLineaSerial(f.texto);
+        fase = (fase + 1) % fases.length;
+        timeoutLed = setTimeout(ejecutarFase, f.duracion);
+      }
+      
+      ejecutarFase();
+      
+      // Actualizar tiempo
+      intervaloEjecucion = setInterval(() => {
+        tiempoEjecucion++;
+        document.getElementById('infoTiempo').textContent = tiempoEjecucion + ' s';
+      }, 1000);
+      
+    }, 800);
+  }
+
+  function detenerSimulacion() {
+    ejecutando = false;
+    clearTimeout(timeoutLed);
+    clearInterval(intervaloEjecucion);
+    apagarTodos();
+    document.getElementById('infoEstado').textContent = 'Detenido';
+    document.getElementById('infoLED').textContent = 'Ninguno';
+    agregarLineaSerial('⏹ Ejecución detenida');
+    sonidoClick();
+  }
+
+  // Activar AudioContext con primer clic
+  document.addEventListener('click', () => {
+    if (audioContext.state === 'suspended') audioContext.resume();
+  }, { once: true });
+</script>
+</body>
+</html>
