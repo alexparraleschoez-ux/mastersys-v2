@@ -3,6 +3,7 @@
 // Introducción a Arduino y microcontroladores
 // Materiales económicos - Presupuesto < $20
 // Edad: 13-14 años
+// CON CÓDIGOS ARDUINO INTEGRADOS EN CADA MANUAL/GUÍA
 // ============================================================
 
 export const robotica_bas_08 = {
@@ -191,9 +192,9 @@ void loop() {<br>
           { numero: 3, titulo: 'Conecta el LED amarillo', descripcion: 'Repite el proceso con el LED amarillo, conectándolo al pin 12.', icono: '🟡', tipoAccion: 'conectar', componentes: ['LED amarillo', 'Resistencia 220Ω', 'Pin 12'], detalle: 'Usa cables de diferentes colores para no confundirte.' },
           { numero: 4, titulo: 'Conecta el LED verde', descripcion: 'Repite el proceso con el LED verde, conectándolo al pin 11.', icono: '🟢', tipoAccion: 'conectar', componentes: ['LED verde', 'Resistencia 220Ω', 'Pin 11'], detalle: 'Ahora tienes 3 LEDs conectados a los pines 11, 12, 13.' },
           { numero: 5, titulo: 'Conecta el botón pulsador', descripcion: 'Inserta el botón en la protoboard. Conecta una pata al pin 2 del Arduino y la otra a GND con una resistencia de 10kΩ (pull-down).', icono: '🔘', tipoAccion: 'conectar', componentes: ['Botón', 'Resistencia 10kΩ', 'Pin 2'], detalle: 'La resistencia pull-down evita lecturas falsas cuando el botón no está presionado.' },
-          { numero: 6, titulo: 'Escribe el código básico', descripcion: 'Abre Arduino IDE. Escribe el código: setup() con pinMode() para los 4 pines, loop() con secuencia verde→amarillo→rojo usando digitalWrite() y delay().', icono: '📝', tipoAccion: 'generico', componentes: ['Arduino IDE', 'Código'], detalle: 'Usa delay(5000) para 5 segundos, delay(2000) para 2 segundos.' },
-          { numero: 7, titulo: 'Sube el código al Arduino', descripcion: 'Conecta el Arduino por USB. Presiona el botón Upload (→) en Arduino IDE. Espera a que diga "Done uploading".', icono: '⬆️', tipoAccion: 'probar', componentes: ['Arduino', 'USB', 'IDE'], detalle: 'Si hay error, revisa el puerto en Tools > Port y el board en Tools > Board.' },
-          { numero: 8, titulo: 'Prueba el semáforo', descripcion: 'Observa: ¿los LEDs cambian de color automáticamente? Presiona el botón: ¿el semáforo se pone en rojo inmediatamente?', icono: '🚦', tipoAccion: 'probar', componentes: ['Semáforo', 'Botón'], detalle: 'Si no funciona, revisa las conexiones y el código.' }
+          { numero: 6, titulo: 'Carga el código del semáforo', descripcion: 'Abre Arduino IDE. Copia el código del semáforo peatonal (ver sección de código abajo). Presiona el botón "Subir" (→).', icono: '📝', tipoAccion: 'generico', componentes: ['Arduino IDE', 'Código'], detalle: 'Espera a que diga "Subido correctamente". Si hay error, revisa el puerto en Tools > Port.' },
+          { numero: 7, titulo: 'Prueba el semáforo', descripcion: 'Observa: ¿los LEDs cambian de color automáticamente? Presiona el botón: ¿el semáforo se pone en rojo inmediatamente?', icono: '🚦', tipoAccion: 'probar', componentes: ['Semáforo', 'Botón'], detalle: 'Secuencia: Verde (5s) → Amarillo (2s) → Rojo (5s) → Verde...' },
+          { numero: 8, titulo: 'Personaliza los tiempos', descripcion: 'Modifica los valores de delay() en el código para cambiar la duración de cada color. ¡Hazlo más realista!', icono: '⚙️', tipoAccion: 'generico', componentes: ['Código', 'delay()'], detalle: 'delay(5000) = 5 segundos. delay(2000) = 2 segundos.' }
         ],
         guiaMontaje: {
           titulo: 'Consejos para que funcione bien',
@@ -205,7 +206,86 @@ void loop() {<br>
             'Guarda el código con un nombre descriptivo (semaforo_peatonal.ino).'
           ]
         },
-        sugerencias: 'Para hacer el semáforo más realista, agrega un buzzer que suene cuando el peatón puede cruzar. También puedes agregar un display de 7 segmentos para mostrar cuenta regresiva.'
+        sugerencias: 'Para hacer el semáforo más realista, agrega un buzzer que suene cuando el peatón puede cruzar. También puedes agregar un display de 7 segmentos para mostrar cuenta regresiva.',
+        
+        // ✅ CÓDIGO ARDUINO COMPLETO
+        codigoArduino: {
+          titulo: 'Código del Semáforo Peatonal',
+          descripcion: 'Copia y pega este código en Arduino IDE. Controla 3 LEDs y un botón peatonal.',
+          lenguaje: 'cpp',
+          codigo: `// ============================================
+// SEMÁFORO PEATONAL CON ARDUINO
+// ============================================
+// Pines:
+//   LED Rojo     -> Pin 13
+//   LED Amarillo -> Pin 12
+//   LED Verde    -> Pin 11
+//   Botón        -> Pin 2
+
+// Definir pines
+const int ledRojo = 13;
+const int ledAmarillo = 12;
+const int ledVerde = 11;
+const int botonPeaton = 2;
+
+// Tiempos (en milisegundos)
+const int tiempoVerde = 5000;    // 5 segundos
+const int tiempoAmarillo = 2000; // 2 segundos
+const int tiempoRojo = 5000;     // 5 segundos
+
+void setup() {
+  // Configurar pines de LEDs como SALIDA
+  pinMode(ledRojo, OUTPUT);
+  pinMode(ledAmarillo, OUTPUT);
+  pinMode(ledVerde, OUTPUT);
+  
+  // Configurar pin del botón como ENTRADA
+  pinMode(botonPeaton, INPUT);
+  
+  // Iniciar comunicación serial (para ver en Monitor)
+  Serial.begin(9600);
+  Serial.println("Semáforo iniciado...");
+}
+
+void loop() {
+  // Leer el estado del botón
+  int estadoBoton = digitalRead(botonPeaton);
+  
+  // Si se presiona el botón, ir directo a rojo
+  if (estadoBoton == HIGH) {
+    Serial.println("¡Botón presionado! Peatón cruza.");
+    apagarTodos();
+    digitalWrite(ledRojo, HIGH);
+    delay(tiempoRojo);
+  }
+  
+  // Secuencia normal del semáforo
+  // VERDE: los autos pueden pasar
+  apagarTodos();
+  digitalWrite(ledVerde, HIGH);
+  Serial.println("Verde - Autos avanzan");
+  delay(tiempoVerde);
+  
+  // AMARILLO: precaución
+  apagarTodos();
+  digitalWrite(ledAmarillo, HIGH);
+  Serial.println("Amarillo - Precaución");
+  delay(tiempoAmarillo);
+  
+  // ROJO: los autos se detienen, peatones cruzan
+  apagarTodos();
+  digitalWrite(ledRojo, HIGH);
+  Serial.println("Rojo - Peatones cruzan");
+  delay(tiempoRojo);
+}
+
+// Función auxiliar para apagar todos los LEDs
+void apagarTodos() {
+  digitalWrite(ledRojo, LOW);
+  digitalWrite(ledAmarillo, LOW);
+  digitalWrite(ledVerde, LOW);
+}`
+        }
       }
     },
 
@@ -229,8 +309,7 @@ void loop() {<br>
       },
       paraQueSirve: `• Aprender a usar sensores ultrasónicos.
 • Construir un dispositivo de medición preciso.
-• Entender cómo funcionan los robots que evitan obstáculos.`
-      ,
+• Entender cómo funcionan los robots que evitan obstáculos.`,
       desarrollo: {
         subtemas: [
           {
@@ -374,13 +453,13 @@ void loop() {<br>
         },
         pasosArmado: [
           { numero: 1, titulo: 'Identifica los pines del HC-SR04', descripcion: 'El sensor tiene 4 pines: VCC, Trig, Echo, GND. Ubícalos mirando el sensor de frente.', icono: '🔍', tipoAccion: 'generico', componentes: ['HC-SR04'], detalle: 'VCC y GND están en los extremos. Trig y Echo están en el medio.' },
-          { numero: 2, titulo: 'Conecta la alimentación', descripcion: 'Conecta VCC del sensor al pin 5V del Arduino. Conecta GND del sensor al pin GND del Arduino.', icono: '🔌', tipoAccion: 'conectar', componentes: ['VCC', '5V', 'GND'], detalle: 'Usa cable rojo para VCC y negro para GND.' },
+          { numero: 2, titulo: 'Conecta la alimentación', descripcion: 'Conecta VCC del sensor al pin 5V del Arduino. Conecta GND del sensor al pin GND.', icono: '🔌', tipoAccion: 'conectar', componentes: ['VCC', '5V', 'GND'], detalle: 'Usa cable rojo para VCC y negro para GND.' },
           { numero: 3, titulo: 'Conecta el pin Trig', descripcion: 'Conecta el pin Trig del sensor al pin 9 del Arduino.', icono: '📡', tipoAccion: 'conectar', componentes: ['Trig', 'Pin 9'], detalle: 'Trig es el que envía la onda ultrasónica.' },
           { numero: 4, titulo: 'Conecta el pin Echo', descripcion: 'Conecta el pin Echo del sensor al pin 10 del Arduino.', icono: '👂', tipoAccion: 'conectar', componentes: ['Echo', 'Pin 10'], detalle: 'Echo es el que recibe el eco. Usa cable diferente al de Trig.' },
-          { numero: 5, titulo: 'Escribe el código', descripcion: 'Abre Arduino IDE. Escribe el código: configura pines 9 y 10, envía pulso de 10μs, mide tiempo de Echo, calcula distancia.', icono: '💻', tipoAccion: 'generico', componentes: ['Arduino IDE', 'Código'], detalle: 'Fórmula: distancia = duración / 58.0 (para cm).' },
-          { numero: 6, titulo: 'Sube el código', descripcion: 'Conecta Arduino por USB. Selecciona puerto en Tools > Port. Presiona Upload.', icono: '⬆️', tipoAccion: 'probar', componentes: ['USB', 'Arduino'], detalle: 'Espera "Done uploading". Si hay error, revisa puerto y board.' },
-          { numero: 7, titulo: 'Abre Monitor Serial', descripcion: 'Presiona el ícono de lupa (Monitor Serial) en Arduino IDE. Configura 9600 baud.', icono: '📊', tipoAccion: 'probar', componentes: ['Monitor Serial'], detalle: 'Deberías ver lecturas de distancia cada segundo.' },
-          { numero: 8, titulo: 'Prueba el medidor', descripcion: 'Apunta el sensor a diferentes objetos. Compara con una regla. ¿Las mediciones son precisas?', icono: '📏', tipoAccion: 'probar', componentes: ['Sensor', 'Objetos', 'Regla'], detalle: 'El sensor es preciso a ±3 mm. Errores mayores indican mala conexión.' }
+          { numero: 5, titulo: 'Carga el código del medidor', descripcion: 'Abre Arduino IDE. Copia el código del medidor ultrasónico (ver sección de código abajo). Presiona Upload.', icono: '💻', tipoAccion: 'generico', componentes: ['Arduino IDE', 'Código'], detalle: 'Fórmula: distancia = duración / 58.0 (para cm).' },
+          { numero: 6, titulo: 'Abre el Monitor Serial', descripcion: 'Presiona el ícono de lupa (Monitor Serial) en Arduino IDE. Configura 9600 baud.', icono: '📊', tipoAccion: 'probar', componentes: ['Monitor Serial'], detalle: 'Deberías ver lecturas de distancia cada segundo.' },
+          { numero: 7, titulo: 'Prueba el medidor', descripcion: 'Apunta el sensor a diferentes objetos. Compara con una regla. ¿Las mediciones son precisas?', icono: '📏', tipoAccion: 'probar', componentes: ['Sensor', 'Objetos', 'Regla'], detalle: 'El sensor es preciso a ±3 mm. Errores mayores indican mala conexión.' },
+          { numero: 8, titulo: 'Calibra si es necesario', descripcion: 'Si las mediciones no son precisas, verifica las conexiones y la fórmula en el código.', icono: '🎯', tipoAccion: 'probar', componentes: ['Código', 'Conexiones'], detalle: 'Asegúrate de que la fórmula sea: distancia = duracion / 58.0' }
         ],
         guiaMontaje: {
           titulo: 'Consejos para mediciones precisas',
@@ -392,7 +471,67 @@ void loop() {<br>
             'Si las lecturas saltan, promedia 3-5 mediciones.'
           ]
         },
-        sugerencias: 'Para mejorar la precisión, usa la librería NewPing en vez de código manual. También puedes agregar un display LCD para ver la distancia sin computadora.'
+        sugerencias: 'Para mejorar la precisión, usa la librería NewPing en vez de código manual. También puedes agregar un display LCD para ver la distancia sin computadora.',
+        
+        // ✅ CÓDIGO ARDUINO
+        codigoArduino: {
+          titulo: 'Código del Medidor Ultrasónico',
+          descripcion: 'Mide la distancia a un objeto y la muestra en el Monitor Serial.',
+          lenguaje: 'cpp',
+          codigo: `// ============================================
+// MEDIDOR DE DISTANCIA ULTRASÓNICO
+// ============================================
+// Pines del HC-SR04:
+//   VCC  -> 5V
+//   Trig -> Pin 9
+//   Echo -> Pin 10
+//   GND  -> GND
+
+// Definir pines
+const int pinTrig = 9;
+const int pinEcho = 10;
+
+// Variables para medir
+long duracion;
+float distancia;
+
+void setup() {
+  // Configurar pines
+  pinMode(pinTrig, OUTPUT);  // Trig envía señal
+  pinMode(pinEcho, INPUT);   // Echo recibe señal
+  
+  // Iniciar comunicación serial
+  Serial.begin(9600);
+  Serial.println("Medidor ultrasónico iniciado...");
+  Serial.println("Apunta el sensor a un objeto.");
+}
+
+void loop() {
+  // 1. Limpiar el pin Trig
+  digitalWrite(pinTrig, LOW);
+  delayMicroseconds(2);
+  
+  // 2. Enviar pulso ultrasónico de 10 microsegundos
+  digitalWrite(pinTrig, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(pinTrig, LOW);
+  
+  // 3. Medir el tiempo que tarda el eco en regresar
+  duracion = pulseIn(pinEcho, HIGH);
+  
+  // 4. Calcular la distancia en centímetros
+  // Fórmula: distancia = tiempo / 58
+  distancia = duracion / 58.0;
+  
+  // 5. Mostrar en el Monitor Serial
+  Serial.print("Distancia: ");
+  Serial.print(distancia);
+  Serial.println(" cm");
+  
+  // Esperar 1 segundo antes de la siguiente medición
+  delay(1000);
+}`
+        }
       }
     },
 
@@ -416,8 +555,7 @@ void loop() {<br>
       },
       paraQueSirve: `• Aprender a usar sensores de movimiento.
 • Construir un sistema de seguridad funcional.
-• Entender cómo funciona la detección infrarroja.`
-      ,
+• Entender cómo funciona la detección infrarroja.`,
       desarrollo: {
         subtemas: [
           {
@@ -567,8 +705,8 @@ void loop() {<br>
           { numero: 3, titulo: 'Conecta la señal del PIR', descripcion: 'Conecta el pin OUT del sensor al pin 2 del Arduino.', icono: '📡', tipoAccion: 'conectar', componentes: ['OUT', 'Pin 2'], detalle: 'Este pin enviará HIGH cuando detecte movimiento.' },
           { numero: 4, titulo: 'Conecta el LED de alarma', descripcion: 'Conecta el LED rojo al pin 13 del Arduino con resistencia de 220Ω en serie.', icono: '💡', tipoAccion: 'conectar', componentes: ['LED', 'Resistencia 220Ω', 'Pin 13'], detalle: 'Pata larga del LED al pin 13, pata corta a GND con resistencia.' },
           { numero: 5, titulo: 'Conecta el buzzer', descripcion: 'Conecta el buzzer activo al pin 8 del Arduino. El cable rojo al pin 8, negro a GND.', icono: '🔊', tipoAccion: 'conectar', componentes: ['Buzzer', 'Pin 8'], detalle: 'El buzzer activo tiene polaridad. Rojo = positivo.' },
-          { numero: 6, titulo: 'Escribe el código de la alarma', descripcion: 'Abre Arduino IDE. Escribe: lee pin 2, si es HIGH activa pin 13 (LED) y pin 8 (buzzer), si es LOW apaga todo.', icono: '💻', tipoAccion: 'generico', componentes: ['Arduino IDE', 'Código'], detalle: 'Usa digitalRead(2) para leer el sensor.' },
-          { numero: 7, titulo: 'Sube el código y espera', descripcion: 'Conecta Arduino por USB. Sube el código. Espera 30-60 segundos (el PIR necesita calentarse).', icono: '⏳', tipoAccion: 'probar', componentes: ['USB', 'Arduino'], detalle: 'Durante el calentamiento, el LED parpadeará. Es normal.' },
+          { numero: 6, titulo: 'Carga el código de la alarma', descripcion: 'Abre Arduino IDE. Copia el código de la alarma (ver sección de código abajo). Sube al Arduino.', icono: '💻', tipoAccion: 'generico', componentes: ['Arduino IDE', 'Código'], detalle: 'Usa digitalRead(2) para leer el sensor.' },
+          { numero: 7, titulo: 'Espera el calentamiento', descripcion: 'Conecta Arduino por USB. Espera 30-60 segundos (el PIR necesita calentarse).', icono: '⏳', tipoAccion: 'probar', componentes: ['USB', 'Arduino'], detalle: 'Durante el calentamiento, el LED parpadeará. Es normal.' },
           { numero: 8, titulo: 'Prueba la alarma', descripcion: 'Pasa la mano frente al sensor. ¿Se enciende el LED y suena el buzzer? Ajusta sensibilidad con el potenciómetro.', icono: '🚨', tipoAccion: 'probar', componentes: ['Sensor', 'Mano'], detalle: 'Gira el potenciómetro de sensibilidad para ajustar el alcance.' }
         ],
         guiaMontaje: {
@@ -581,7 +719,73 @@ void loop() {<br>
             'Agrega un switch para activar/desactivar la alarma.'
           ]
         },
-        sugerencias: 'Para hacer la alarma más profesional, agrega un módulo GSM para que envíe un SMS cuando detecte movimiento. También puedes usar un sensor PIR doble para cubrir más área.'
+        sugerencias: 'Para hacer la alarma más profesional, agrega un módulo GSM para que envíe un SMS cuando detecte movimiento. También puedes usar un sensor PIR doble para cubrir más área.',
+        
+        // ✅ CÓDIGO ARDUINO
+        codigoArduino: {
+          titulo: 'Código de la Alarma PIR',
+          descripcion: 'Detecta movimiento y activa LED + buzzer.',
+          lenguaje: 'cpp',
+          codigo: `// ============================================
+// ALARMA DE PRESENCIA CON SENSOR PIR
+// ============================================
+// Conexiones:
+//   PIR VCC  -> 5V
+//   PIR OUT  -> Pin 2
+//   PIR GND  -> GND
+//   LED      -> Pin 13 (con resistencia 220Ω)
+//   Buzzer   -> Pin 8
+
+const int pinPIR = 2;      // Pin del sensor PIR
+const int pinLED = 13;     // Pin del LED
+const int pinBuzzer = 8;   // Pin del buzzer
+
+int estadoPIR = LOW;       // Estado del sensor
+
+void setup() {
+  // Configurar pines
+  pinMode(pinPIR, INPUT);
+  pinMode(pinLED, OUTPUT);
+  pinMode(pinBuzzer, OUTPUT);
+  
+  // Iniciar comunicación serial
+  Serial.begin(9600);
+  Serial.println("Alarma PIR iniciada...");
+  Serial.println("Esperando 30 segundos de calentamiento...");
+  
+  // Esperar a que el PIR se caliente (30 segundos)
+  delay(30000);
+  Serial.println("¡Alarma lista!");
+}
+
+void loop() {
+  // Leer el estado del sensor PIR
+  estadoPIR = digitalRead(pinPIR);
+  
+  // Si detecta movimiento (HIGH)
+  if (estadoPIR == HIGH) {
+    Serial.println("¡MOVIMIENTO DETECTADO!");
+    
+    // Encender LED
+    digitalWrite(pinLED, HIGH);
+    
+    // Hacer sonar el buzzer (tono de 1000 Hz)
+    tone(pinBuzzer, 1000);
+    
+    delay(100);  // Pequeña pausa
+    
+    // Apagar buzzer
+    noTone(pinBuzzer);
+    
+  } else {
+    // No hay movimiento
+    digitalWrite(pinLED, LOW);
+    noTone(pinBuzzer);
+  }
+  
+  delay(100);  // Esperar antes de la siguiente lectura
+}`
+        }
       }
     },
 
@@ -605,8 +809,7 @@ void loop() {<br>
       },
       paraQueSirve: `• Aprender a usar sensores digitales.
 • Construir una estación meteorológica simple.
-• Entender cómo se miden temperatura y humedad.`
-      ,
+• Entender cómo se miden temperatura y humedad.`,
       desarrollo: {
         subtemas: [
           {
@@ -752,7 +955,7 @@ void loop() {<br>
           { numero: 3, titulo: 'Conecta el pin de datos', descripcion: 'Conecta el pin DATA del DHT11 al pin 4 del Arduino.', icono: '📡', tipoAccion: 'conectar', componentes: ['DATA', 'Pin 4'], detalle: 'Este pin enviará los datos de temperatura y humedad.' },
           { numero: 4, titulo: 'Agrega resistencia pull-up', descripcion: 'Conecta una resistencia de 10kΩ entre el pin VCC y el pin DATA del sensor.', icono: '⚡', tipoAccion: 'conectar', componentes: ['Resistencia 10kΩ', 'VCC', 'DATA'], detalle: 'La resistencia asegura que la señal sea estable.' },
           { numero: 5, titulo: 'Instala la librería DHT', descripcion: 'En Arduino IDE: Sketch > Include Library > Manage Libraries > busca "DHT sensor library" > Install.', icono: '📚', tipoAccion: 'generico', componentes: ['Arduino IDE', 'Librería'], detalle: 'También instala "Adafruit Unified Sensor" si lo pide.' },
-          { numero: 6, titulo: 'Escribe el código del termómetro', descripcion: 'Copia el código base: incluye librería DHT, configura pin 4, lee temperatura y humedad cada 2 segundos, muestra en Serial.', icono: '💻', tipoAccion: 'generico', componentes: ['Código', 'DHT11'], detalle: 'Usa dht.readTemperature() y dht.readHumidity().' },
+          { numero: 6, titulo: 'Carga el código del termómetro', descripcion: 'Copia el código base (ver sección de código abajo). Incluye librería DHT, configura pin 4, lee temperatura y humedad cada 2 segundos.', icono: '💻', tipoAccion: 'generico', componentes: ['Código', 'DHT11'], detalle: 'Usa dht.readTemperature() y dht.readHumidity().' },
           { numero: 7, titulo: 'Sube el código', descripcion: 'Conecta Arduino por USB. Selecciona puerto. Presiona Upload. Espera "Done uploading".', icono: '⬆️', tipoAccion: 'probar', componentes: ['USB', 'Arduino'], detalle: 'Si hay error, revisa que la librería esté instalada.' },
           { numero: 8, titulo: 'Observa las mediciones', descripcion: 'Abre Monitor Serial (9600 baud). Verás temperatura y humedad actualizándose cada 2 segundos.', icono: '📊', tipoAccion: 'probar', componentes: ['Monitor Serial'], detalle: 'Compara con un termómetro real. ¿Cuánto es el error?' }
         ],
@@ -766,7 +969,82 @@ void loop() {<br>
             'Para mayor precisión, usa el sensor DHT22 (más caro pero mejor).'
           ]
         },
-        sugerencias: 'Para hacer una estación meteorológica completa, agrega un sensor de presión (BMP280) y un display LCD para ver los datos sin computadora.'
+        sugerencias: 'Para hacer una estación meteorológica completa, agrega un sensor de presión (BMP280) y un display LCD para ver los datos sin computadora.',
+        
+        // ✅ CÓDIGO ARDUINO
+        codigoArduino: {
+          titulo: 'Código del Termómetro DHT11',
+          descripcion: 'Lee temperatura y humedad cada 2 segundos.',
+          lenguaje: 'cpp',
+          codigo: `// ============================================
+// TERMÓMETRO DIGITAL CON DHT11
+// ============================================
+// IMPORTANTE: Primero instala la librería:
+//   Sketch > Include Library > Manage Libraries
+//   Busca "DHT sensor library" e instálala
+//   También instala "Adafruit Unified Sensor"
+
+// Incluir librerías
+#include "DHT.h"
+
+// Definir pin y tipo de sensor
+#define PIN_DHT 4
+#define TIPO_DHT DHT11
+
+// Crear objeto DHT
+DHT dht(PIN_DHT, TIPO_DHT);
+
+void setup() {
+  // Iniciar comunicación serial
+  Serial.begin(9600);
+  Serial.println("Termómetro DHT11 iniciado...");
+  
+  // Iniciar sensor DHT
+  dht.begin();
+}
+
+void loop() {
+  // Esperar 2 segundos entre mediciones
+  delay(2000);
+  
+  // Leer humedad
+  float humedad = dht.readHumidity();
+  
+  // Leer temperatura en Celsius
+  float temperatura = dht.readTemperature();
+  
+  // Leer temperatura en Fahrenheit
+  float temperaturaF = dht.readTemperature(true);
+  
+  // Verificar si las lecturas son válidas
+  if (isnan(humedad) || isnan(temperatura) || isnan(temperaturaF)) {
+    Serial.println("Error al leer del sensor DHT!");
+    return;
+  }
+  
+  // Calcular índice de calor (sensación térmica)
+  float indiceCalor = dht.computeHeatIndex(temperaturaF, humedad, false);
+  
+  // Mostrar en Monitor Serial
+  Serial.println("==============================");
+  Serial.print("Humedad: ");
+  Serial.print(humedad);
+  Serial.println(" %");
+  
+  Serial.print("Temperatura: ");
+  Serial.print(temperatura);
+  Serial.println(" °C");
+  
+  Serial.print("Temperatura: ");
+  Serial.print(temperaturaF);
+  Serial.println(" °F");
+  
+  Serial.print("Sensación térmica: ");
+  Serial.print(indiceCalor);
+  Serial.println(" °C");
+  Serial.println("==============================");
+}`
+        }
       }
     },
 
@@ -790,8 +1068,7 @@ void loop() {<br>
       },
       paraQueSirve: `• Aprender a integrar múltiples componentes (sensores, motores, Arduino).
 • Construir un robot autónomo funcional.
-• Entender la lógica de navegación de robots.`
-      ,
+• Entender la lógica de navegación de robots.`,
       desarrollo: {
         subtemas: [
           {
@@ -946,7 +1223,7 @@ void loop() {<br>
           { numero: 4, titulo: 'Conecta el L298N al Arduino', descripcion: 'Conecta IN1-IN4 del L298N a los pines 5-8 del Arduino. Conecta GND del L298N a GND del Arduino.', icono: '⚡', tipoAccion: 'conectar', componentes: ['L298N', 'Arduino'], detalle: 'IN1, IN2 controlan motor izquierdo. IN3, IN4 controlan motor derecho.' },
           { numero: 5, titulo: 'Monta el sensor ultrasónico', descripcion: 'Pega el HC-SR04 en la parte frontal del robot (a 5-10 cm del piso). Conecta: VCC→5V, Trig→pin 9, Echo→pin 10, GND→GND.', icono: '👁️', tipoAccion: 'pegar', componentes: ['HC-SR04', 'Chasis frontal'], detalle: 'El sensor debe mirar hacia adelante, no hacia el piso.' },
           { numero: 6, titulo: 'Conecta la batería', descripcion: 'Conecta la batería LiPo al L298N (12V) y al Arduino (5V). Usa un switch para encender/apagar.', icono: '🔋', tipoAccion: 'conectar', componentes: ['Batería', 'L298N', 'Arduino'], detalle: 'Nunca conectes la batería al revés. Verifica polaridad.' },
-          { numero: 7, titulo: 'Escribe el código del robot', descripcion: 'Copia el código base: lee distancia con HC-SR04, si >30cm avanza, si <30cm detente y gira hacia el lado con más espacio.', icono: '💻', tipoAccion: 'generico', componentes: ['Arduino IDE', 'Código'], detalle: 'El código usa pulseIn() para medir el eco del ultrasónico.' },
+          { numero: 7, titulo: 'Carga el código del robot', descripcion: 'Copia el código base (ver sección de código abajo): lee distancia con HC-SR04, si >30cm avanza, si <30cm detente y gira.', icono: '💻', tipoAccion: 'generico', componentes: ['Arduino IDE', 'Código'], detalle: 'El código usa pulseIn() para medir el eco del ultrasónico.' },
           { numero: 8, titulo: 'Prueba el robot', descripcion: 'Coloca el robot en el área con obstáculos. Enciende la batería. ¿Esquiva los obstáculos?', icono: '🤖', tipoAccion: 'probar', componentes: ['Robot', 'Obstáculos'], detalle: 'Si se traba, ajusta la distancia de detección en el código (cambia 30cm por 25cm o 35cm).' }
         ],
         guiaMontaje: {
@@ -959,7 +1236,128 @@ void loop() {<br>
             'Ajusta la velocidad de los motores con PWM si uno gira más rápido que el otro.'
           ]
         },
-        sugerencias: 'Para mejorar el robot, agrega un segundo sensor ultrasónico (izquierda y derecha) para decidir mejor hacia dónde girar. También puedes agregar un buzzer que suene cuando detecte un obstáculo.'
+        sugerencias: 'Para mejorar el robot, agrega un segundo sensor ultrasónico (izquierda y derecha) para decidir mejor hacia dónde girar. También puedes agregar un buzzer que suene cuando detecte un obstáculo.',
+        
+        // ✅ CÓDIGO ARDUINO
+        codigoArduino: {
+          titulo: 'Código del Robot Esquivador',
+          descripcion: 'Controla 2 motores y un sensor ultrasónico para esquivar obstáculos.',
+          lenguaje: 'cpp',
+          codigo: `// ============================================
+// ROBOT ESQUIVADOR DE OBSTÁCULOS
+// ============================================
+// Conexiones:
+//   HC-SR04: Trig->9, Echo->10, VCC->5V, GND->GND
+//   L298N: IN1->5, IN2->6, IN3->7, IN4->8
+//   Motores: conectados a OUT1-OUT4 del L298N
+
+// Pines del sensor ultrasónico
+const int pinTrig = 9;
+const int pinEcho = 10;
+
+// Pines del driver L298N
+const int motorIzq1 = 5;
+const int motorIzq2 = 6;
+const int motorDer1 = 7;
+const int motorDer2 = 8;
+
+// Distancia de detección (cm)
+const int distanciaMinima = 30;
+
+void setup() {
+  // Configurar pines del sensor
+  pinMode(pinTrig, OUTPUT);
+  pinMode(pinEcho, INPUT);
+  
+  // Configurar pines de motores
+  pinMode(motorIzq1, OUTPUT);
+  pinMode(motorIzq2, OUTPUT);
+  pinMode(motorDer1, OUTPUT);
+  pinMode(motorDer2, OUTPUT);
+  
+  // Iniciar comunicación serial
+  Serial.begin(9600);
+  Serial.println("Robot esquivador iniciado...");
+}
+
+void loop() {
+  // Medir distancia
+  long distancia = medirDistancia();
+  
+  Serial.print("Distancia: ");
+  Serial.print(distancia);
+  Serial.println(" cm");
+  
+  // Tomar decisión
+  if (distancia > distanciaMinima) {
+    // No hay obstáculo: avanzar
+    Serial.println("Avanzando...");
+    avanzar();
+  } else {
+    // Hay obstáculo: detener y girar
+    Serial.println("¡Obstáculo detectado! Girando...");
+    detener();
+    delay(500);
+    
+    // Girar a la derecha (puedes mejorar midiendo ambos lados)
+    girarDerecha();
+    delay(1000);
+    detener();
+  }
+  
+  delay(100);  // Pequeña pausa
+}
+
+// Función para medir distancia con HC-SR04
+long medirDistancia() {
+  digitalWrite(pinTrig, LOW);
+  delayMicroseconds(2);
+  digitalWrite(pinTrig, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(pinTrig, LOW);
+  
+  long duracion = pulseIn(pinEcho, HIGH);
+  return duracion / 58.0;  // Convertir a cm
+}
+
+// Funciones de movimiento
+void avanzar() {
+  // Motor izquierdo hacia adelante
+  digitalWrite(motorIzq1, HIGH);
+  digitalWrite(motorIzq2, LOW);
+  
+  // Motor derecho hacia adelante
+  digitalWrite(motorDer1, HIGH);
+  digitalWrite(motorDer2, LOW);
+}
+
+void detener() {
+  digitalWrite(motorIzq1, LOW);
+  digitalWrite(motorIzq2, LOW);
+  digitalWrite(motorDer1, LOW);
+  digitalWrite(motorDer2, LOW);
+}
+
+void girarDerecha() {
+  // Motor izquierdo hacia adelante
+  digitalWrite(motorIzq1, HIGH);
+  digitalWrite(motorIzq2, LOW);
+  
+  // Motor derecho hacia atrás
+  digitalWrite(motorDer1, LOW);
+  digitalWrite(motorDer2, HIGH);
+}
+
+void girarIzquierda() {
+  // Motor izquierdo hacia atrás
+  digitalWrite(motorIzq1, LOW);
+  digitalWrite(motorIzq2, HIGH);
+  
+  // Motor derecho hacia adelante
+  digitalWrite(motorDer1, HIGH);
+  digitalWrite(motorDer2, LOW);
+}`
+        }
       }
     },
 
@@ -983,8 +1381,7 @@ void loop() {<br>
       },
       paraQueSirve: `• Aprender a usar sensores analógicos.
 • Construir un sistema automatizado útil.
-• Entender cómo funciona el riego por goteo.`
-      ,
+• Entender cómo funciona el riego por goteo.`,
       desarrollo: {
         subtemas: [
           {
@@ -1142,7 +1539,7 @@ void loop() {<br>
           { numero: 3, titulo: 'Conecta la bomba al relé', descripcion: 'Conecta los cables de la bomba a los terminales del relé (COM y NO). NO conectes la bomba directo al Arduino.', icono: '⚡', tipoAccion: 'conectar', componentes: ['Bomba', 'Relé'], detalle: 'La bomba consume mucha corriente. El relé la controla de forma segura.' },
           { numero: 4, titulo: 'Prepara el sistema de agua', descripcion: 'Llena el recipiente con agua. Conecta el tubo de silicona a la salida de la bomba. Coloca el otro extremo del tubo en la maceta.', icono: '💧', tipoAccion: 'generico', componentes: ['Recipiente', 'Tubo', 'Bomba', 'Maceta'], detalle: 'Asegúrate de que el tubo no esté doblado.' },
           { numero: 5, titulo: 'Inserta el sensor en la tierra', descripcion: 'Clava el sensor de humedad en la maceta, a 2-3 cm de profundidad. No lo sumerjas completamente.', icono: '🌿', tipoAccion: 'insertar', componentes: ['Sensor', 'Tierra'], detalle: 'El sensor debe estar en contacto con la tierra, no flotando.' },
-          { numero: 6, titulo: 'Escribe el código de riego', descripcion: 'Copia el código: lee el sensor cada 5 segundos, si valor > 700 (seco) activa relé por 3 segundos, luego espera 1 minuto.', icono: '💻', tipoAccion: 'generico', componentes: ['Arduino IDE', 'Código'], detalle: 'Ajusta el umbral (700) según tu tipo de planta.' },
+          { numero: 6, titulo: 'Carga el código de riego', descripcion: 'Copia el código (ver sección de código abajo): lee el sensor cada 5 segundos, si valor > 700 (seco) activa relé por 3 segundos.', icono: '💻', tipoAccion: 'generico', componentes: ['Arduino IDE', 'Código'], detalle: 'Ajusta el umbral (700) según tu tipo de planta.' },
           { numero: 7, titulo: 'Sube el código y prueba', descripcion: 'Conecta Arduino por USB. Sube el código. Abre Monitor Serial para ver las lecturas de humedad.', icono: '⬆️', tipoAccion: 'probar', componentes: ['USB', 'Arduino', 'Monitor Serial'], detalle: 'Verás valores de 0-1023. Menor = más húmedo.' },
           { numero: 8, titulo: 'Ajusta el umbral', descripcion: 'Si riega mucho, sube el umbral a 800. Si no riega suficiente, bájalo a 600. Prueba con tierra seca y húmeda.', icono: '🎯', tipoAccion: 'probar', componentes: ['Código', 'Umbral'], detalle: 'Cada planta necesita diferente humedad. Investiga tu planta.' }
         ],
@@ -1156,7 +1553,71 @@ void loop() {<br>
             'Usa un temporizador para regar solo de día (las plantas no absorben agua de noche).'
           ]
         },
-        sugerencias: 'Para mejorar el sistema, agrega un sensor de luz para regar solo de día, o un módulo WiFi para controlar el riego desde tu celular. También puedes usar una bomba más grande para jardines.'
+        sugerencias: 'Para mejorar el sistema, agrega un sensor de luz para regar solo de día, o un módulo WiFi para controlar el riego desde tu celular. También puedes usar una bomba más grande para jardines.',
+        
+        // ✅ CÓDIGO ARDUINO
+        codigoArduino: {
+          titulo: 'Código del Sistema de Riego Automático',
+          descripcion: 'Lee la humedad del suelo y activa la bomba cuando está seco.',
+          lenguaje: 'cpp',
+          codigo: `// ============================================
+// SISTEMA DE RIEGO AUTOMÁTICO
+// ============================================
+// Conexiones:
+//   Sensor humedad: VCC->5V, GND->GND, A0->A0
+//   Relé: VCC->5V, GND->GND, IN->Pin 7
+//   Bomba: conectada al relé (NO al Arduino)
+
+const int pinSensor = A0;    // Pin analógico del sensor
+const int pinRele = 7;       // Pin digital del relé
+
+// Umbral de humedad (ajustable)
+// Suelo seco: > 700
+// Suelo húmedo: < 300
+const int umbralSeco = 700;
+
+// Tiempos (en milisegundos)
+const int tiempoRiego = 3000;    // 3 segundos de riego
+const int tiempoEspera = 60000;  // 1 minuto entre riegos
+
+void setup() {
+  // Configurar pines
+  pinMode(pinSensor, INPUT);
+  pinMode(pinRele, OUTPUT);
+  
+  // Asegurar que el relé esté apagado al inicio
+  digitalWrite(pinRele, LOW);
+  
+  // Iniciar comunicación serial
+  Serial.begin(9600);
+  Serial.println("Sistema de riego automático iniciado...");
+}
+
+void loop() {
+  // Leer valor del sensor (0-1023)
+  int valorSensor = analogRead(pinSensor);
+  
+  // Mostrar en Monitor Serial
+  Serial.print("Humedad del suelo: ");
+  Serial.println(valorSensor);
+  
+  // Decidir si regar
+  if (valorSensor > umbralSeco) {
+    // Suelo seco: activar riego
+    Serial.println("Suelo seco - Activando riego...");
+    digitalWrite(pinRele, HIGH);  // Encender bomba
+    delay(tiempoRiego);           // Regar por 3 segundos
+    digitalWrite(pinRele, LOW);   // Apagar bomba
+    Serial.println("Riego completado.");
+  } else {
+    // Suelo húmedo: no regar
+    Serial.println("Suelo húmedo - No necesita riego.");
+  }
+  
+  // Esperar antes de la siguiente lectura
+  delay(tiempoEspera);
+}`
+        }
       }
     }
   ]

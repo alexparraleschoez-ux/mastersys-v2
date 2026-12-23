@@ -85,6 +85,80 @@ function generarTablaResumen(moduloId, level) {
   `;
 }
 
+// ============================================================
+// 💻 RENDERIZADOR DE CÓDIGO ARDUINO
+// ============================================================
+function renderCodigoArduino(codigoInfo) {
+  if (!codigoInfo || !codigoInfo.codigo) return '';
+  
+  // Escapar caracteres especiales para HTML
+  const codigoEscapado = codigoInfo.codigo
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  
+  return `
+    <div style="margin-bottom:2rem;">
+      <h3 style="color:#1e293b; font-size:1.3rem; margin:0 0 0.5rem 0; padding-bottom:0.5rem; border-bottom:3px solid #f59e0b;">💻 Código Arduino</h3>
+      <p style="color:#64748b; font-size:0.9rem; margin-bottom:1rem;">${codigoInfo.descripcion || ''}</p>
+      
+      <div style="position:relative; background:#1e293b; border-radius:12px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+        <!-- Barra superior estilo editor -->
+        <div style="background:#0f172a; padding:0.6rem 1rem; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155;">
+          <div style="display:flex; gap:0.4rem;">
+            <span style="width:12px; height:12px; border-radius:50%; background:#ef4444;"></span>
+            <span style="width:12px; height:12px; border-radius:50%; background:#f59e0b;"></span>
+            <span style="width:12px; height:12px; border-radius:50%; background:#10b981;"></span>
+          </div>
+          <span style="color:#94a3b8; font-size:0.8rem; font-family:monospace;">${codigoInfo.titulo || 'codigo.ino'}</span>
+          <button onclick="copiarCodigo(this)" style="background:#3b82f6; color:white; border:none; padding:0.3rem 0.8rem; border-radius:6px; cursor:pointer; font-size:0.8rem; font-weight:600;">📋 Copiar</button>
+        </div>
+        
+        <!-- Bloque de código -->
+        <pre style="margin:0; padding:1.2rem; overflow-x:auto; font-family:'Courier New', monospace; font-size:0.85rem; line-height:1.6; color:#e2e8f0;"><code class="codigo-arduino">${codigoEscapado}</code></pre>
+      </div>
+      
+      <div style="background:#fef3c7; border-left:4px solid #f59e0b; padding:0.8rem 1rem; border-radius:0 8px 8px 0; margin-top:1rem; font-size:0.85rem; color:#92400e;">
+        <strong>📋 Cómo usar este código:</strong><br>
+        1. Abre Arduino IDE en tu computadora.<br>
+        2. Crea un nuevo sketch (Archivo > Nuevo).<br>
+        3. Selecciona todo el código de arriba y cópialo (Ctrl+C).<br>
+        4. Pégalo en Arduino IDE (Ctrl+V), reemplazando todo.<br>
+        5. Conecta tu Arduino por USB.<br>
+        6. Selecciona el puerto correcto en Herramientas > Puerto.<br>
+        7. Presiona el botón "Subir" (→) para cargar el código.<br>
+        8. ¡Listo! El Arduino ejecutará el código automáticamente.
+      </div>
+    </div>
+  `;
+}
+
+// Función global para copiar código
+window.copiarCodigo = function(boton) {
+  const bloqueCodigo = boton.closest('div[style*="background:#1e293b"]').querySelector('code');
+  const textoCodigo = bloqueCodigo.textContent;
+  
+  navigator.clipboard.writeText(textoCodigo).then(() => {
+    const textoOriginal = boton.textContent;
+    boton.textContent = '✅ ¡Copiado!';
+    boton.style.background = '#10b981';
+    setTimeout(() => {
+      boton.textContent = textoOriginal;
+      boton.style.background = '#3b82f6';
+    }, 2000);
+  }).catch(err => {
+    // Fallback para navegadores antiguos
+    const textarea = document.createElement('textarea');
+    textarea.value = textoCodigo;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    boton.textContent = '✅ ¡Copiado!';
+    setTimeout(() => { boton.textContent = '📋 Copiar'; }, 2000);
+  });
+};
+
 export class TopicCard {
   constructor(topicData, moduleId, level) {
     this.data = topicData;
@@ -735,6 +809,10 @@ window.abrirManualGuia = function(temaId, moduloId, level, trimestre) {
             <ol style="margin:0; padding-left:1.5rem; color:#064e3b;">${montajeHTML}</ol>
           </div>
         </div>` : ''}
+
+
+        <!-- ✅ Sección: Código Arduino -->
+        ${m.codigoArduino ? renderCodigoArduino(m.codigoArduino) : ''}
 
         <!-- Sección: Sugerencias -->
         ${m.sugerencias ? `<div style="background:#f3e8ff; padding:1rem; border-radius:8px; border-left:4px solid #8b5cf6;">
