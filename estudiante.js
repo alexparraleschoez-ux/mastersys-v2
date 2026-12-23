@@ -572,6 +572,36 @@ const SIMULADORES_DISPONIBLES = [
   tipo: 'interactivo',
   url: 'simuladores/robotica/robot-sumo.html'
 },
+
+// ============================================================
+// 🎮 SIMULADORES ESPECÍFICOS PARA 1ERO BACHILLERATO (bgu-01)
+// ============================================================
+{
+  id: 'rob-riego-iot',
+  modulo: 'robotica',
+  moduloNombre: 'Robótica',
+  niveles: ['bgu-01', '1ero'],
+  trimestre: 1,
+  titulo: 'Simulador de Riego IoT',
+  descripcion: 'Controla el riego de una planta desde el celular. ¡Aprende IoT agrícola!',
+  icono: '💧',
+  color: 'linear-gradient(135deg, #10b981, #059669)',
+  tipo: 'interactivo',
+  url: 'simuladores/robotica/riego-iot.html'
+},
+{
+  id: 'rob-brazo-bt',
+  modulo: 'robotica',
+  moduloNombre: 'Robótica',
+  niveles: ['bgu-01', '1ero'],
+  trimestre: 2,
+  titulo: 'Simulador de Brazo Bluetooth',
+  descripcion: 'Controla un brazo de 4 servos desde una app. ¡Cinemática en acción!',
+  icono: '🦾',
+  color: 'linear-gradient(135deg, #f59e0b, #d97706)',
+  tipo: 'interactivo',
+  url: 'simuladores/robotica/brazo-bluetooth.html'
+}
 ];
 
 window.SIMULADORES_DISPONIBLES = SIMULADORES_DISPONIBLES;

@@ -1,6 +1,6 @@
 // ============================================================
 // REGISTRY.JS — Registro central de contenido
-// Incluye módulos legacy (BTI) + Robótica (bas-02 a bas-10)
+// Incluye módulos legacy (BTI) + Robótica (bas-02 a bas-10, bgu-01)
 // ============================================================
 
 // ---------- IMPORTS LEGACY (BTI) ----------
@@ -69,6 +69,7 @@ import { robotica_bas_07 } from './contenido/robotica/bas-07.js';
 import { robotica_bas_08 } from './contenido/robotica/bas-08.js';
 import { robotica_bas_09 } from './contenido/robotica/bas-09.js';
 import { robotica_bas_10 } from './contenido/robotica/bas-10.js';
+import { robotica_bgu_01 } from './contenido/robotica/bgu-01.js';
 
 // ============================================================
 // 🔄 NORMALIZADOR DE PROYECTOS ROBÓTICA (formato MIXTO)
@@ -236,7 +237,7 @@ export const CONTENT_REGISTRY = {
   },
 
   // ============================================================
-  // 🤖 ROBÓTICA — bas-02 a bas-10 (formato proyectos MIXTO)
+  // 🤖 ROBÓTICA — bas-02 a bas-10 + bgu-01 (formato proyectos MIXTO)
   // ============================================================
   "robotica": {
     "bas-02": agruparRoboticaPorTrimestre(robotica_bas_02, 'bas-02'),
@@ -248,9 +249,15 @@ export const CONTENT_REGISTRY = {
     "bas-08": agruparRoboticaPorTrimestre(robotica_bas_08, 'bas-08'),
     "bas-09": agruparRoboticaPorTrimestre(robotica_bas_09, 'bas-09'),
     "bas-10": agruparRoboticaPorTrimestre(robotica_bas_10, 'bas-10'),
-    // Placeholders para bachillerato
-    "1ero": {},
+    
+    // ✅ Bachillerato Técnico en Informática — 1ero BTI (bgu-01)
+    "bgu-01": agruparRoboticaPorTrimestre(robotica_bgu_01, 'bgu-01'),
+    "1ero": agruparRoboticaPorTrimestre(robotica_bgu_01, 'bgu-01'),
+    
+    // Placeholders para 2do y 3ro BTI (se agregarán cuando se reestructuren)
+    "bgu-02": {},
     "2do": {},
+    "bgu-03": {},
     "3ro": {}
   }
 };
