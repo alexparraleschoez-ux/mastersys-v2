@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Simulador de Estacionamiento Inteligente</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #0f172a, #1e293b); min-height: 100vh; color: #e2e8f0; display: flex; flex-direction: column; }
+  header { background: #0f172a; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #10b981; }
+  header h1 { color: #6ee7b7; font-size: 1.3rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  main { flex: 1; padding: 1.5rem; max-width: 1100px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 1.2rem; }
+  .card h3 { color: #10b981; margin-bottom: 0.8rem; font-size: 1.1rem; }
+  .parking { background: #0f172a; border: 2px solid #334155; border-radius: 12px; padding: 1.5rem; min-height: 300px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+  .sensor { width: 60px; height: 40px; background: #475569; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; border: 2px solid #64748b; }
+  .leds { display: flex; gap: 1rem; }
+  .led { width: 50px; height: 50px; border-radius: 50%; border: 3px solid #475569; transition: all 0.3s; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+  .led.verde { background: #052e16; }
+  .led.verde.encendido { background: #10b981; box-shadow: 0 0 20px #10b981; }
+  .led.amarillo { background: #422006; }
+  .led.amarillo.encendido { background: #fbbf24; box-shadow: 0 0 20px #fbbf24; }
+  .led.rojo { background: #450a0a; }
+  .led.rojo.encendido { background: #ef4444; box-shadow: 0 0 20px #ef4444; }
+  .vehiculo { font-size: 3rem; position: absolute; transition: all 0.8s ease; }
+  .slider-group { background: #0f172a; padding: 0.8rem; border-radius: 10px; margin-top: 0.8rem; }
+  .slider-group label { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 0.3rem; color: #cbd5e1; font-size: 0.9rem; }
+  .slider-group input { width: 100%; accent-color: #10b981; }
+  .btn { padding: 0.8rem; border: none; border-radius: 10px; cursor: pointer; font-weight: 700; color: white; width: 100%; margin-top: 0.5rem; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-auto { background: linear-gradient(135deg, #10b981, #059669); }
+  .btn-reset { background: linear-gradient(135deg, #64748b, #475569); }
+  .info-box { background: #0f172a; padding: 0.8rem; border-radius: 8px; margin-top: 0.8rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.3rem 0; border-bottom: 1px solid #334155; font-size: 0.9rem; }
+  .info-row:last-child { border: none; }
+  .info-row b { color: #10b981; font-family: monospace; }
+  .instrucciones { background: #1e293b; border-left: 4px solid #10b981; padding: 0.8rem; border-radius: 0 8px 8px 0; margin-top: 0.8rem; font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; }
+  .instrucciones strong { color: #10b981; }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.9); display: none; align-items: center; justify-content: center; z-index: 99999; }
+  .modal-overlay.activo { display: flex; }
+  .modal-box { background: #1e293b; border: 3px solid #10b981; border-radius: 14px; padding: 1.5rem; max-width: 400px; width: 90%; text-align: center; }
+  .modal-icono { font-size: 3rem; margin-bottom: 0.8rem; }
+  .modal-titulo { font-size: 1.2rem; font-weight: 800; margin-bottom: 0.6rem; }
+  .modal-mensaje { color: #cbd5e1; margin-bottom: 1rem; line-height: 1.5; }
+  .modal-btn { background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; padding: 0.7rem 1.5rem; border-radius: 8px; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🅿️ Simulador de Estacionamiento Inteligente</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>🚗 Parqueadero</h3>
+      <div class="parking">
+        <div class="sensor" id="sensor">📡</div>
+        <div class="leds">
+          <div class="led verde encendido" id="ledVerde">🟢</div>
+          <div class="led amarillo" id="ledAmarillo">🟡</div>
+          <div class="led rojo" id="ledRojo">🔴</div>
+        </div>
+        <div class="vehiculo" id="vehiculo" style="display:none;">🚗</div>
+      </div>
+      <div class="slider-group">
+        <label>Distancia del vehículo: <span id="valDist">150</span> cm</label>
+        <input type="range" id="sliderDist" min="0" max="200" value="150" oninput="actualizar()">
+      </div>
+      <button class="btn btn-auto" onclick="simularAuto()">🚗 Simular Vehículo</button>
+      <button class="btn btn-reset" onclick="resetear()">🔄 Resetear</button>
+    </div>
+    <div class="card">
+      <h3>📊 Estado del Sistema</h3>
+      <div class="info-box">
+        <div class="info-row"><span>Distancia:</span><b id="infoDist">150 cm</b></div>
+        <div class="info-row"><span>Estado:</span><b id="infoEstado">LIBRE</b></div>
+        <div class="info-row"><span>LED activo:</span><b id="infoLED">Verde</b></div>
+        <div class="info-row"><span>Buzzer:</span><b id="infoBuzzer">OFF</b></div>
+        <div class="info-row"><span>Vehículos atendidos:</span><b id="infoVehiculos">0</b></div>
+      </div>
+      <div class="instrucciones">
+        <strong>📋 Cómo funciona:</strong><br>
+        1. Mueve el slider para simular la distancia del vehículo.<br>
+        2. >100 cm: ESPACIO LIBRE (LED verde).<br>
+        3. 30-100 cm: PRECAUCIÓN (LED amarillo).<br>
+        4. <30 cm: OCUPADO (LED rojo + buzzer).<br><br>
+        <strong>🔬 Aprende:</strong> El sensor ultrasónico mide el tiempo del eco para calcular la distancia.
+      </div>
+    </div>
+  </div>
+</main>
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-icono" id="mIcono">🅿️</div>
+    <div class="modal-titulo" id="mTitulo"></div>
+    <div class="modal-mensaje" id="mMensaje"></div>
+    <button class="modal-btn" onclick="cerrarModal()">Entendido</button>
+  </div>
+</div>
+<script>
+  const ac = new (window.AudioContext || window.webkitAudioContext)();
+  function beep(f, d) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.15, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01, ac.currentTime + d);
+    o.connect(g); g.connect(ac.destination);
+    o.start(); o.stop(ac.currentTime + d);
+  }
+  function mostrarModal(i, t, m) {
+    document.getElementById('mIcono').textContent = i;
+    document.getElementById('mTitulo').textContent = t;
+    document.getElementById('mMensaje').textContent = m;
+    document.getElementById('modalOverlay').classList.add('activo');
+  }
+  function cerrarModal() { document.getElementById('modalOverlay').classList.remove('activo'); }
+  document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target.id === 'modalOverlay') cerrarModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarModal(); });
+
+  let distancia = 150, vehiculos = 0;
+  function actualizar() {
+    distancia = +document.getElementById('sliderDist').value;
+    document.getElementById('valDist').textContent = distancia;
+    document.getElementById('infoDist').textContent = distancia + ' cm';
+    
+    const ledV = document.getElementById('ledVerde');
+    const ledA = document.getElementById('ledAmarillo');
+    const ledR = document.getElementById('ledRojo');
+    const vehiculo = document.getElementById('vehiculo');
+    
+    ledV.classList.remove('encendido');
+    ledA.classList.remove('encendido');
+    ledR.classList.remove('encendido');
+    
+    if (distancia > 100) {
+      ledV.classList.add('encendido');
+      document.getElementById('infoEstado').textContent = 'LIBRE';
+      document.getElementById('infoLED').textContent = 'Verde';
+      document.getElementById('infoBuzzer').textContent = 'OFF';
+      vehiculo.style.display = 'none';
+    } else if (distancia > 30) {
+      ledA.classList.add('encendido');
+      document.getElementById('infoEstado').textContent = 'PRECAUCIÓN';
+      document.getElementById('infoLED').textContent = 'Amarillo';
+      document.getElementById('infoBuzzer').textContent = 'OFF';
+      vehiculo.style.display = 'block';
+      vehiculo.style.left = (50 + (distancia - 30) * 0.5) + '%';
+    } else {
+      ledR.classList.add('encendido');
+      document.getElementById('infoEstado').textContent = 'OCUPADO';
+      document.getElementById('infoLED').textContent = 'Rojo';
+      document.getElementById('infoBuzzer').textContent = 'ON 🔊';
+      vehiculo.style.display = 'block';
+      vehiculo.style.left = '50%';
+      beep(500, 0.1);
+    }
+  }
+  
+  function simularAuto() {
+    vehiculos++;
+    document.getElementById('infoVehiculos').textContent = vehiculos;
+    document.getElementById('sliderDist').value = 20;
+    actualizar();
+    beep(700, 0.15);
+    setTimeout(() => {
+      document.getElementById('sliderDist').value = 150;
+      actualizar();
+      mostrarModal('🚗', 'Vehículo atendido', 'El vehículo entró y salió del parqueadero. Total atendidos: ' + vehiculos);
+    }, 3000);
+  }
+  
+  function resetear() {
+    vehiculos = 0;
+    document.getElementById('sliderDist').value = 150;
+    document.getElementById('infoVehiculos').textContent = '0';
+    actualizar();
+    beep(400, 0.1);
+  }
+  
+  document.addEventListener('click', () => { if (ac.state === 'suspended') ac.resume(); }, { once: true });
+  actualizar();
+</script>
+</body>
+</html>

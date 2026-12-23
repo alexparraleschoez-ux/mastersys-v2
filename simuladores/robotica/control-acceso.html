@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Simulador de Control de Acceso</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #0f172a, #1e293b); min-height: 100vh; color: #e2e8f0; display: flex; flex-direction: column; }
+  header { background: #0f172a; padding: 1rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #f59e0b; }
+  header h1 { color: #fbbf24; font-size: 1.3rem; }
+  .btn-cerrar { background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 700; }
+  main { flex: 1; padding: 1.5rem; max-width: 1100px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 1.2rem; }
+  .card h3 { color: #fbbf24; margin-bottom: 0.8rem; font-size: 1.1rem; }
+  .keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; background: #0f172a; padding: 1rem; border-radius: 12px; border: 2px solid #334155; }
+  .key { background: #334155; border: 2px solid #475569; border-radius: 8px; padding: 1rem; text-align: center; font-size: 1.3rem; font-weight: 700; cursor: pointer; transition: all 0.2s; color: white; }
+  .key:hover { background: #475569; transform: scale(1.05); }
+  .key:active { background: #f59e0b; }
+  .display { background: #000; border: 2px solid #10b981; border-radius: 8px; padding: 1rem; font-family: monospace; font-size: 2rem; text-align: center; color: #10b981; min-height: 60px; letter-spacing: 0.5rem; }
+  .servo { width: 100px; height: 100px; background: #475569; border-radius: 50%; margin: 1rem auto; display: flex; align-items: center; justify-content: center; font-size: 3rem; transition: transform 0.5s; border: 4px solid #64748b; }
+  .servo.abierto { transform: rotate(90deg); background: #10b981; }
+  .leds { display: flex; justify-content: center; gap: 1rem; margin: 1rem 0; }
+  .led { width: 40px; height: 40px; border-radius: 50%; border: 3px solid #475569; transition: all 0.3s; }
+  .led.verde { background: #052e16; }
+  .led.verde.encendido { background: #10b981; box-shadow: 0 0 20px #10b981; }
+  .led.rojo { background: #450a0a; }
+  .led.rojo.encendido { background: #ef4444; box-shadow: 0 0 20px #ef4444; }
+  .btn { padding: 0.8rem; border: none; border-radius: 10px; cursor: pointer; font-weight: 700; color: white; width: 100%; margin-top: 0.5rem; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-clear { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .btn-reset { background: linear-gradient(135deg, #64748b, #475569); }
+  .info-box { background: #0f172a; padding: 0.8rem; border-radius: 8px; margin-top: 0.8rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.3rem 0; border-bottom: 1px solid #334155; font-size: 0.9rem; }
+  .info-row:last-child { border: none; }
+  .info-row b { color: #fbbf24; font-family: monospace; }
+  .instrucciones { background: #1e293b; border-left: 4px solid #f59e0b; padding: 0.8rem; border-radius: 0 8px 8px 0; margin-top: 0.8rem; font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; }
+  .instrucciones strong { color: #fbbf24; }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.9); display: none; align-items: center; justify-content: center; z-index: 99999; }
+  .modal-overlay.activo { display: flex; }
+  .modal-box { background: #1e293b; border: 3px solid #f59e0b; border-radius: 14px; padding: 1.5rem; max-width: 400px; width: 90%; text-align: center; }
+  .modal-icono { font-size: 3rem; margin-bottom: 0.8rem; }
+  .modal-titulo { font-size: 1.2rem; font-weight: 800; margin-bottom: 0.6rem; }
+  .modal-mensaje { color: #cbd5e1; margin-bottom: 1rem; line-height: 1.5; }
+  .modal-btn { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; padding: 0.7rem 1.5rem; border-radius: 8px; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🔐 Simulador de Control de Acceso</h1>
+  <button class="btn-cerrar" onclick="window.close()">✕ Cerrar</button>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h3>⌨️ Teclado y Puerta</h3>
+      <div class="display" id="display">_ _ _ _</div>
+      <div class="keypad">
+        <div class="key" onclick="presionar('1')">1</div>
+        <div class="key" onclick="presionar('2')">2</div>
+        <div class="key" onclick="presionar('3')">3</div>
+        <div class="key" onclick="presionar('A')">A</div>
+        <div class="key" onclick="presionar('4')">4</div>
+        <div class="key" onclick="presionar('5')">5</div>
+        <div class="key" onclick="presionar('6')">6</div>
+        <div class="key" onclick="presionar('B')">B</div>
+        <div class="key" onclick="presionar('7')">7</div>
+        <div class="key" onclick="presionar('8')">8</div>
+        <div class="key" onclick="presionar('9')">9</div>
+        <div class="key" onclick="presionar('C')">C</div>
+        <div class="key" onclick="presionar('*')">*</div>
+        <div class="key" onclick="presionar('0')">0</div>
+        <div class="key" onclick="presionar('#')">#</div>
+        <div class="key" onclick="presionar('D')">D</div>
+      </div>
+      <div class="leds">
+        <div class="led verde" id="ledVerde"></div>
+        <div class="led rojo" id="ledRojo"></div>
+      </div>
+      <div class="servo" id="servo">🔒</div>
+      <button class="btn btn-clear" onclick="limpiar()">🗑️ Limpiar</button>
+      <button class="btn btn-reset" onclick="resetear()">🔄 Resetear</button>
+    </div>
+    <div class="card">
+      <h3>📊 Estado del Sistema</h3>
+      <div class="info-box">
+        <div class="info-row"><span>Código ingresado:</span><b id="infoCodigo">-</b></div>
+        <div class="info-row"><span>Estado:</span><b id="infoEstado">Esperando</b></div>
+        <div class="info-row"><span>Puerta:</span><b id="infoPuerta">Cerrada</b></div>
+        <div class="info-row"><span>Intentos:</span><b id="infoIntentos">0</b></div>
+        <div class="info-row"><span>Accesos permitidos:</span><b id="infoAccesos">0</b></div>
+      </div>
+      <div class="instrucciones">
+        <strong>📋 Cómo usar:</strong><br>
+        1. Ingresa el código secreto: <strong>1234</strong><br>
+        2. Presiona las teclas en orden: 1, 2, 3, 4.<br>
+        3. Si el código es correcto: LED verde + puerta abre.<br>
+        4. Si es incorrecto: LED rojo + buzzer de error.<br><br>
+        <strong>🔬 Aprende:</strong> El teclado matricial usa 8 pines para 16 teclas. El Arduino escanea filas y columnas para detectar qué tecla se presionó.
+      </div>
+    </div>
+  </div>
+</main>
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-icono" id="mIcono">🔐</div>
+    <div class="modal-titulo" id="mTitulo"></div>
+    <div class="modal-mensaje" id="mMensaje"></div>
+    <button class="modal-btn" onclick="cerrarModal()">Entendido</button>
+  </div>
+</div>
+<script>
+  const ac = new (window.AudioContext || window.webkitAudioContext)();
+  function beep(f, d) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.15, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01, ac.currentTime + d);
+    o.connect(g); g.connect(ac.destination);
+    o.start(); o.stop(ac.currentTime + d);
+  }
+  function mostrarModal(i, t, m) {
+    document.getElementById('mIcono').textContent = i;
+    document.getElementById('mTitulo').textContent = t;
+    document.getElementById('mMensaje').textContent = m;
+    document.getElementById('modalOverlay').classList.add('activo');
+  }
+  function cerrarModal() { document.getElementById('modalOverlay').classList.remove('activo'); }
+  document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target.id === 'modalOverlay') cerrarModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarModal(); });
+
+  const CODIGO_CORRECTO = '1234';
+  let codigoIngresado = '', intentos = 0, accesos = 0, puertaAbierta = false;
+  
+  function presionar(tecla) {
+    if (codigoIngresado.length >= 4) return;
+    codigoIngresado += tecla;
+    actualizarDisplay();
+    beep(600, 0.05);
+    
+    if (codigoIngresado.length === 4) {
+      setTimeout(verificarCodigo, 300);
+    }
+  }
+  
+  function actualizarDisplay() {
+    let display = '';
+    for (let i = 0; i < 4; i++) {
+      display += i < codigoIngresado.length ? '● ' : '_ ';
+    }
+    document.getElementById('display').textContent = display.trim();
+    document.getElementById('infoCodigo').textContent = codigoIngresado || '-';
+  }
+  
+  function verificarCodigo() {
+    intentos++;
+    document.getElementById('infoIntentos').textContent = intentos;
+    
+    if (codigoIngresado === CODIGO_CORRECTO) {
+      // Acceso permitido
+      accesos++;
+      document.getElementById('infoAccesos').textContent = accesos;
+      document.getElementById('infoEstado').textContent = 'ACCESO PERMITIDO';
+      document.getElementById('infoPuerta').textContent = 'Abierta';
+      document.getElementById('ledVerde').classList.add('encendido');
+      document.getElementById('servo').classList.add('abierto');
+      document.getElementById('servo').textContent = '🔓';
+      beep(900, 0.2);
+      
+      setTimeout(() => {
+        document.getElementById('ledVerde').classList.remove('encendido');
+        document.getElementById('servo').classList.remove('abierto');
+        document.getElementById('servo').textContent = '🔒';
+        document.getElementById('infoEstado').textContent = 'Esperando';
+        document.getElementById('infoPuerta').textContent = 'Cerrada';
+        codigoIngresado = '';
+        actualizarDisplay();
+        mostrarModal('✅', 'Acceso Permitido', 'La puerta se abrió correctamente. Código válido: ' + CODIGO_CORRECTO);
+      }, 3000);
+    } else {
+      // Acceso denegado
+      document.getElementById('infoEstado').textContent = 'ACCESO DENEGADO';
+      document.getElementById('ledRojo').classList.add('encendido');
+      beep(300, 0.3);
+      
+      setTimeout(() => {
+        document.getElementById('ledRojo').classList.remove('encendido');
+        document.getElementById('infoEstado').textContent = 'Esperando';
+        codigoIngresado = '';
+        actualizarDisplay();
+        mostrarModal('❌', 'Acceso Denegado', 'Código incorrecto. Intento #' + intentos + '. El código correcto es: ' + CODIGO_CORRECTO);
+      }, 1500);
+    }
+  }
+  
+  function limpiar() {
+    codigoIngresado = '';
+    actualizarDisplay();
+    beep(500, 0.1);
+  }
+  
+  function resetear() {
+    codigoIngresado = '';
+    intentos = 0;
+    accesos = 0;
+    puertaAbierta = false;
+    document.getElementById('infoIntentos').textContent = '0';
+    document.getElementById('infoAccesos').textContent = '0';
+    document.getElementById('infoEstado').textContent = 'Esperando';
+    document.getElementById('infoPuerta').textContent = 'Cerrada';
+    document.getElementById('ledVerde').classList.remove('encendido');
+    document.getElementById('ledRojo').classList.remove('encendido');
+    document.getElementById('servo').classList.remove('abierto');
+    document.getElementById('servo').textContent = '🔒';
+    actualizarDisplay();
+    beep(400, 0.1);
+  }
+  
+  document.addEventListener('click', () => { if (ac.state === 'suspended') ac.resume(); }, { once: true });
+  actualizarDisplay();
+</script>
+</body>
+</html>

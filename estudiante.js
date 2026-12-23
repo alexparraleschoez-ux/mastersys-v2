@@ -632,6 +632,36 @@ const SIMULADORES_DISPONIBLES = [
   tipo: 'interactivo',
   url: 'simuladores/robotica/contador-personas.html'
 },
+
+// ============================================================
+// 🎮 SIMULADORES ESPECÍFICOS PARA 3RO BTI (bgu-03)
+// ============================================================
+{
+  id: 'rob-estacionamiento',
+  modulo: 'robotica',
+  moduloNombre: 'Robótica',
+  niveles: ['bgu-03', '3ro'],
+  trimestre: 1,
+  titulo: 'Estacionamiento Inteligente',
+  descripcion: 'Detecta vehículos con sensor ultrasónico y muestra estado con LEDs.',
+  icono: '🅿️',
+  color: 'linear-gradient(135deg, #10b981, #059669)',
+  tipo: 'interactivo',
+  url: 'simuladores/robotica/estacionamiento-inteligente.html'
+},
+{
+  id: 'rob-control-acceso',
+  modulo: 'robotica',
+  moduloNombre: 'Robótica',
+  niveles: ['bgu-03', '3ro'],
+  trimestre: 1,
+  titulo: 'Control de Acceso con Teclado',
+  descripcion: 'Ingresa código secreto para abrir la puerta con servo.',
+  icono: '🔐',
+  color: 'linear-gradient(135deg, #f59e0b, #d97706)',
+  tipo: 'interactivo',
+  url: 'simuladores/robotica/control-acceso.html'
+}
 ];
 
 window.SIMULADORES_DISPONIBLES = SIMULADORES_DISPONIBLES;

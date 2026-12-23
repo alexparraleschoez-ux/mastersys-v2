@@ -71,6 +71,7 @@ import { robotica_bas_09 } from './contenido/robotica/bas-09.js';
 import { robotica_bas_10 } from './contenido/robotica/bas-10.js';
 import { robotica_bgu_01 } from './contenido/robotica/bgu-01.js';
 import { robotica_bgu_02 } from './contenido/robotica/bgu-02.js';
+import { robotica_bgu_03 } from './contenido/robotica/bgu-03.js';
 
 // ============================================================
 // 🔄 NORMALIZADOR DE PROYECTOS ROBÓTICA (formato MIXTO)
@@ -252,13 +253,12 @@ export const CONTENT_REGISTRY = {
     "bas-10": agruparRoboticaPorTrimestre(robotica_bas_10, 'bas-10'),
     "bgu-01": agruparRoboticaPorTrimestre(robotica_bgu_01, 'bgu-01'),
     "1ero": agruparRoboticaPorTrimestre(robotica_bgu_01, 'bgu-01'),
-    
-    // ✅ NUEVO: 2do BTI
     "bgu-02": agruparRoboticaPorTrimestre(robotica_bgu_02, 'bgu-02'),
     "2do": agruparRoboticaPorTrimestre(robotica_bgu_02, 'bgu-02'),
     
-    "bgu-03": {},
-    "3ro": {}
+    // ✅ NUEVO: 3ro BTI
+    "bgu-03": agruparRoboticaPorTrimestre(robotica_bgu_03, 'bgu-03'),
+    "3ro": agruparRoboticaPorTrimestre(robotica_bgu_03, 'bgu-03')
   }
 };
 
