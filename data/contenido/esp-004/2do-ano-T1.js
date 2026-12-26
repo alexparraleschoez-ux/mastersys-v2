@@ -50,10 +50,10 @@ export const temasEsp004_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "¿Qué es un Help Desk y cómo funciona?", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v1_1", duracion: "14:30" },
-      { titulo: "Diferencias entre Help Desk y Service Desk", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v1_2", duracion: "12:45" },
-      { titulo: "Niveles de soporte técnico (L1, L2, L3) explicados", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v1_3", duracion: "10:20" },
-      { titulo: "Canales de atención al usuario en TI", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v1_4", duracion: "11:15" }
+      { titulo: "¿Qué es un Help Desk y cómo funciona?", url: "https://www.youtube.com/watch?v=7dDjNzL2CTg&t=9s", duracion: "03:21" },
+      { titulo: "Diferencias entre Help Desk y Service Desk", url: "https://www.youtube.com/watch?v=-BEc8xbeTDY", duracion: "01:58" },
+      { titulo: "Niveles de soporte técnico (L1, L2, L3) explicados", url: "https://www.youtube.com/watch?v=a2xRB_Ywz5g", duracion: "07:32" },
+      { titulo: "Canales de atención al usuario en TI", url: "https://www.youtube.com/watch?v=Ln2SOg0cyFc", duracion: "03:06" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-1-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -103,10 +103,10 @@ export const temasEsp004_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Habilidades blandas para técnicos de TI", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v2_1", duracion: "16:30" },
-      { titulo: "Cómo manejar usuarios enojados o frustrados", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v2_2", duracion: "14:45" },
-      { titulo: "Cómo explicar tecnología a no técnicos (sin jerga)", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v2_3", duracion: "12:20" },
-      { titulo: "La importancia de la escucha activa en soporte", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v2_4", duracion: "11:15" }
+      { titulo: "Habilidades blandas para técnicos de TI", url: "https://www.youtube.com/watch?v=BPwvzGGajEQ&t=17s", duracion: "07:31" },
+      { titulo: "Cómo manejar usuarios enojados o frustrados", url: "https://www.youtube.com/watch?v=PnzPE5arsto", duracion: "07:13" },
+      { titulo: "Cómo explicar tecnología a no técnicos (sin jerga)", url: "https://www.youtube.com/watch?v=W5EeUGvta5w", duracion: "15:59" },
+      { titulo: "La importancia de la escucha activa en soporte", url: "https://www.youtube.com/watch?v=la1F2U7YZTY", duracion: "03:33" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-1-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -157,10 +157,10 @@ export const temasEsp004_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Ciclo de vida de un ticket de soporte", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v3_1", duracion: "14:30" },
-      { titulo: "Cómo priorizar incidencias (Impacto vs Urgencia)", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v3_2", duracion: "12:45" },
-      { titulo: "Introducción a GLPI para gestión de tickets", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v3_3", duracion: "18:20" },
-      { titulo: "Buenas prácticas al registrar un ticket", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v3_4", duracion: "11:15" }
+      { titulo: "Ciclo de vida de un ticket de soporte", url: "https://www.youtube.com/watch?v=ww1AE4SS93k&t=6s", duracion: "05:35" },
+      { titulo: "Cómo priorizar incidencias (Impacto vs Urgencia)", url: "https://www.youtube.com/watch?v=cATSHpivRos", duracion: "07:03" },
+      { titulo: "Introducción a GLPI para gestión de tickets", url: "https://www.youtube.com/watch?v=BvGVT5QBPVc", duracion: "57:54" },
+      { titulo: "Buenas prácticas al registrar un ticket", url: "https://www.youtube.com/watch?v=bxxzr18tfRw", duracion: "02:35" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-1-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -210,10 +210,10 @@ export const temasEsp004_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "El modelo de 6 pasos de CompTIA para troubleshooting", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v4_1", duracion: "16:30" },
-      { titulo: "Técnica de los 5 Porqués aplicada a TI", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v4_2", duracion: "12:45" },
-      { titulo: "Aislamiento de variables en diagnóstico de hardware", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v4_3", duracion: "14:20" },
-      { titulo: "Cuándo y cómo escalar un ticket de soporte", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v4_4", duracion: "11:15" }
+      { titulo: "El modelo de 6 pasos de CompTIA para troubleshooting", url: "https://www.youtube.com/watch?v=6TboF9x3jds", duracion: "14:40" },
+      { titulo: "Técnica de los 5 Porqués aplicada a TI", url: "https://www.youtube.com/watch?v=5WXkRDaMINw", duracion: "02:00" },
+      { titulo: "Aislamiento de variables en diagnóstico de hardware", url: "https://www.youtube.com/watch?v=Tx14eWk6zsQ&t=12s", duracion: "41:00" },
+      { titulo: "Cuándo y cómo escalar un ticket de soporte", url: "https://www.youtube.com/watch?v=age9ky0upr4&t=11s", duracion: "09:54" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-1-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -263,10 +263,10 @@ export const temasEsp004_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Uso seguro de TeamViewer y AnyDesk", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v5_1", duracion: "16:30" },
-      { titulo: "Configuración y seguridad de Escritorio Remoto (RDP)", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v5_2", duracion: "14:45" },
-      { titulo: "Introducción a SSH para soporte técnico", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v5_3", duracion: "18:20" },
-      { titulo: "Ética y privacidad en el soporte remoto", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v5_4", duracion: "12:15" }
+      { titulo: "Uso seguro de TeamViewer y AnyDesk", url: "https://www.youtube.com/watch?v=TO1U-JQkzxA", duracion: "19:11" },
+      { titulo: "Configuración y seguridad de Escritorio Remoto (RDP)", url: "https://www.youtube.com/watch?v=faQ1uY8K9eg", duracion: "05:56" },
+      { titulo: "Introducción a SSH para soporte técnico", url: "https://www.youtube.com/watch?v=jj3c6XiHgQE&t=4s", duracion: "11:28" },
+      { titulo: "Ética y privacidad en el soporte remoto", url: "https://www.youtube.com/watch?v=zvzwh8r0ABY", duracion: "14:50" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-1-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -316,10 +316,10 @@ export const temasEsp004_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Optimización de Windows 10/11 para máximo rendimiento", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v6_1", duracion: "18:30" },
-      { titulo: "Cómo actualizar drivers de forma segura", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v6_2", duracion: "14:45" },
-      { titulo: "Uso del Administrador de Tareas y Monitor de Recursos", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v6_3", duracion: "16:20" },
-      { titulo: "Limpieza de disco y gestión de inicio en Windows", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v6_4", duracion: "12:15" }
+      { titulo: "Optimización de Windows 10/11 para máximo rendimiento", url: "https://www.youtube.com/watch?v=Yw0W1JlHs9M&t=8s", duracion: "08:22" },
+      { titulo: "Cómo actualizar drivers de forma segura", url: "https://www.youtube.com/watch?v=sZzPB8voKw0", duracion: "03:07" },
+      { titulo: "Uso del Administrador de Tareas y Monitor de Recursos", url: "https://www.youtube.com/watch?v=u8yCAhmT6Ls", duracion: "02:23" },
+      { titulo: "Limpieza de disco y gestión de inicio en Windows", url: "https://www.youtube.com/watch?v=dlL6NeuQW-0", duracion: "10:07" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-1-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -368,10 +368,10 @@ export const temasEsp004_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Políticas de contraseñas y MFA explicadas", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v7_1", duracion: "14:30" },
-      { titulo: "Cómo identificar correos de phishing", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v7_2", duracion: "12:45" },
-      { titulo: "La regla 3-2-1 de las copias de seguridad", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v7_3", duracion: "10:20" },
-      { titulo: "Configuración básica de seguridad en Windows 10/11", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v7_4", duracion: "16:15" }
+      { titulo: "Políticas de contraseñas y MFA explicadas", url: "https://www.youtube.com/watch?v=kmGEQt3bpKE", duracion: "13:42" },
+      { titulo: "Cómo identificar correos de phishing", url: "https://www.youtube.com/watch?v=mj6eB6c7nJI&t=8s", duracion: "05:44" },
+      { titulo: "La regla 3-2-1 de las copias de seguridad", url: "https://www.youtube.com/watch?v=T3tbjc35vZI&t=30s", duracion: "16:41" },
+      { titulo: "Configuración básica de seguridad en Windows 10/11", url: "https://www.youtube.com/watch?v=sq1Mru8-2kw", duracion: "06:26" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-1-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -421,10 +421,10 @@ export const temasEsp004_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Cómo documentar un ticket de soporte de forma profesional", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v8_1", duracion: "14:30" },
-      { titulo: "Creación de artículos para la Base de Conocimiento (KB)", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v8_2", duracion: "16:45" },
-      { titulo: "Estructura de un informe técnico de soporte", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v8_3", duracion: "12:20" },
-      { titulo: "Herramientas para documentar procesos técnicos", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v8_4", duracion: "11:15" }
+      { titulo: "Cómo documentar un ticket de soporte de forma profesional", url: "https://www.youtube.com/watch?v=GEduEyT8GbU", duracion: "03:00" },
+      { titulo: "Creación de artículos para la Base de Conocimiento (KB)", url: "https://www.youtube.com/watch?v=WNaov4uV0Jc&t=6s", duracion: "04:41" },
+      { titulo: "Estructura de un informe técnico de soporte", url: "https://www.youtube.com/watch?v=9UmDB75msPo&t=54s", duracion: "08:40" },
+      { titulo: "Herramientas para documentar procesos técnicos", url: "https://www.youtube.com/watch?v=UxFO1KslGnk", duracion: "09:36" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-1-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -473,10 +473,10 @@ export const temasEsp004_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Ética profesional en el soporte técnico", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v9_1", duracion: "14:30" },
-      { titulo: "Ley de Protección de Datos Personales: Lo que todo técnico debe saber", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v9_2", duracion: "16:45" },
-      { titulo: "Buenas prácticas de confidencialidad en TI", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v9_3", duracion: "12:20" },
-      { titulo: "Consecuencias legales de la violación de datos", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v9_4", duracion: "15:15" }
+      { titulo: "Ética profesional en el soporte técnico", url: "https://www.youtube.com/watch?v=zBJntdfG5DQ&t=18s", duracion: "12:00" },
+      { titulo: "Ley de Protección de Datos Personales: Lo que todo técnico debe saber", url: "https://www.youtube.com/watch?v=37itf8z3EDE", duracion: "31:37" },
+      { titulo: "Buenas prácticas de confidencialidad en TI", url: "https://www.youtube.com/watch?v=2SD7DOsa96U", duracion: "02:19" },
+      { titulo: "Consecuencias legales de la violación de datos", url: "https://www.youtube.com/watch?v=Hy4ZsmAwFC0", duracion: "07:41" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-1-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -526,10 +526,10 @@ export const temasEsp004_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Cómo abordar una simulación de Help Desk", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v10_1", duracion: "16:30" },
-      { titulo: "Role-playing: Manejo de usuario frustrado", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v10_2", duracion: "14:45" },
-      { titulo: "Estructura de un artículo de Base de Conocimiento", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v10_3", duracion: "12:20" },
-      { titulo: "Reflexión y mejora continua en el soporte técnico", url: "https://www.youtube.com/watch?v=esp004_2do_t1_v10_4", duracion: "11:15" }
+      { titulo: "Cómo abordar una simulación de Help Desk", url: "https://www.youtube.com/watch?v=9H0G9X9TXIk", duracion: "12:35" },
+      { titulo: "Role-playing: Manejo de usuario frustrado", url: "https://www.youtube.com/watch?v=eHHsb4QNc-A", duracion: "04:53" },
+      { titulo: "Estructura de un artículo de Base de Conocimiento", url: "https://www.youtube.com/watch?v=Ud3W1nSs9zI", duracion: "39:05" },
+      { titulo: "Reflexión y mejora continua en el soporte técnico", url: "https://www.youtube.com/watch?v=Lqp8vYvUUMQ", duracion: "07:15" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-1-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
