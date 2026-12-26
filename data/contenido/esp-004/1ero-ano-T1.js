@@ -50,10 +50,10 @@ export const temasEsp004_1ro_T1 = [
       ]
     },
     videos: [
-      { titulo: '¿Qué es un Help Desk y cómo funciona?', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v1_1', duracion: '12:30' },
-      { titulo: 'Diferencia entre Help Desk y Service Desk', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v1_2', duracion: '10:45' },
-      { titulo: 'Niveles de soporte técnico explicados', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v1_3', duracion: '14:20' },
-      { titulo: 'El ciclo de vida de un ticket de soporte', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v1_4', duracion: '11:15' }
+      { titulo: '¿Qué es un Help Desk y cómo funciona?', url: 'https://www.youtube.com/watch?v=-Q-yO5azcbc', duracion: '03:31' },
+      { titulo: 'Diferencia entre Help Desk y Service Desk', url: 'https://www.youtube.com/watch?v=-BEc8xbeTDY', duracion: '01:58' },
+      { titulo: 'Niveles de soporte técnico explicados', url: 'https://www.youtube.com/watch?v=7kEM9ZaD7jQ&t=49s', duracion: '09:31' },
+      { titulo: 'El ciclo de vida de un ticket de soporte', url: 'https://www.youtube.com/watch?v=ww1AE4SS93k', duracion: '05:35' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-1-tema1', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -103,10 +103,10 @@ export const temasEsp004_1ro_T1 = [
       ]
     },
     videos: [
-      { titulo: 'Cómo clasificar incidencias de TI', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v2_1', duracion: '14:30' },
-      { titulo: 'Matriz de Impacto y Urgencia explicada', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v2_2', duracion: '12:45' },
-      { titulo: '¿Qué es un SLA en soporte técnico?', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v2_3', duracion: '11:20' },
-      { titulo: 'Gestión de prioridades en mesas de ayuda', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v2_4', duracion: '10:15' }
+      { titulo: 'Cómo clasificar incidencias de TI', url: 'https://www.youtube.com/watch?v=ii2__f_ABAI', duracion: '05:15' },
+      { titulo: 'Matriz de Impacto y Urgencia explicada', url: 'https://www.youtube.com/watch?v=AakExKuKkBo', duracion: '10:28' },
+      { titulo: '¿Qué es un SLA en soporte técnico?', url: 'https://www.youtube.com/watch?v=IUHzFUPjHi8', duracion: '05:12' },
+      { titulo: 'Gestión de prioridades en mesas de ayuda', url: 'https://www.youtube.com/watch?v=KRr4PaAPtu0', duracion: '04:03' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-1-tema2', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -157,10 +157,10 @@ export const temasEsp004_1ro_T1 = [
       ]
     },
     videos: [
-      { titulo: 'Cómo gestionar tickets de soporte eficientemente', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v3_1', duracion: '15:30' },
-      { titulo: 'Introducción a GLPI y osTicket (Open Source)', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v3_2', duracion: '18:45' },
-      { titulo: 'El ciclo de vida de un incidente en ITIL', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v3_3', duracion: '12:20' },
-      { titulo: 'Cómo crear una Base de Conocimiento efectiva', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v3_4', duracion: '14:15' }
+      { titulo: 'Cómo gestionar tickets de soporte eficientemente', url: 'https://www.youtube.com/watch?v=age9ky0upr4', duracion: '09:54' },
+      { titulo: 'Introducción a GLPI y osTicket (Open Source)', url: 'https://www.youtube.com/watch?v=pLbV9QblXws', duracion: '10:09' },
+      { titulo: 'El ciclo de vida de un incidente en ITIL', url: 'https://www.youtube.com/watch?v=h3G-S3yBPJk', duracion: '05:18' },
+      { titulo: 'Cómo crear una Base de Conocimiento efectiva', url: 'https://www.youtube.com/watch?v=fhPS3805aUw&t=150s', duracion: '11:59' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-1-tema3', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -209,10 +209,10 @@ export const temasEsp004_1ro_T1 = [
       ]
     },
     videos: [
-      { titulo: 'Habilidades blandas para técnicos de TI', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v4_1', duracion: '16:30' },
-      { titulo: 'Cómo manejar clientes enojados en soporte técnico', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v4_2', duracion: '14:45' },
-      { titulo: 'Explicar tecnología a no técnicos (sin jerga)', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v4_3', duracion: '12:20' },
-      { titulo: 'La importancia de la comunicación proactiva', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v4_4', duracion: '10:15' }
+      { titulo: 'Habilidades blandas para técnicos de TI', url: 'https://www.youtube.com/watch?v=BPwvzGGajEQ', duracion: '07:31' },
+      { titulo: 'Cómo manejar clientes enojados en soporte técnico', url: 'https://www.youtube.com/watch?v=dIkBCmz6AEk', duracion: '03:23' },
+      { titulo: 'Explicar tecnología a no técnicos (sin jerga)', url: 'https://www.youtube.com/watch?v=WLsTzYBFb8I', duracion: '03:33' },
+      { titulo: 'La importancia de la comunicación proactiva', url: 'https://www.youtube.com/watch?v=_B151jGhqrI', duracion: '06:33' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-1-tema4', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -263,10 +263,10 @@ export const temasEsp004_1ro_T1 = [
       ]
     },
     videos: [
-      { titulo: 'Comandos de red esenciales para soporte técnico', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v5_1', duracion: '18:30' },
-      { titulo: 'Cómo usar el Administrador de Tareas para diagnosticar lentitud', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v5_2', duracion: '14:45' },
-      { titulo: 'Interpretación del Visor de Eventos de Windows', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v5_3', duracion: '16:20' },
-      { titulo: 'Uso de sfc /scannow y chkdsk para reparar Windows', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v5_4', duracion: '12:15' }
+      { titulo: 'Comandos de red esenciales para soporte técnico', url: 'https://www.youtube.com/watch?v=l9sGiKHDpf4', duracion: '13:18' },
+      { titulo: 'Cómo usar el Administrador de Tareas para diagnosticar lentitud', url: 'https://www.youtube.com/watch?v=eqMIX5ht0QE&t=69s', duracion: '11:13' },
+      { titulo: 'Interpretación del Visor de Eventos de Windows', url: 'https://www.youtube.com/watch?v=qKEforVYibQ&t=37s', duracion: '06:52' },
+      { titulo: 'Uso de sfc /scannow y chkdsk para reparar Windows', url: 'https://www.youtube.com/watch?v=C9aSp1ja0wo', duracion: '20:13' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-1-tema5', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -316,10 +316,10 @@ export const temasEsp004_1ro_T1 = [
       ]
     },
     videos: [
-      { titulo: 'Protocolos de atención presencial en TI', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v6_1', duracion: '14:30' },
-      { titulo: 'Seguridad de la información para técnicos de soporte', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v6_2', duracion: '16:45' },
-      { titulo: 'Ley de Protección de Datos aplicada a TI', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v6_3', duracion: '12:20' },
-      { titulo: 'Ética profesional en el soporte técnico', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v6_4', duracion: '11:15' }
+      { titulo: 'Protocolos de atención presencial en TI', url: 'https://www.youtube.com/watch?v=9o5sUuHmB-k', duracion: '53:56' },
+      { titulo: 'Seguridad de la información para técnicos de soporte', url: 'https://www.youtube.com/watch?v=VzDA2KRnoqI&list=PLLxJpUD6y57Mjk54pUV_pIMzTSQBYNkk8', duracion: '--:--' },
+      { titulo: 'Ley de Protección de Datos aplicada a TI', url: 'https://www.youtube.com/watch?v=WFLOUnQtdVc', duracion: '06:12' },
+      { titulo: 'Ética profesional en el soporte técnico', url: 'https://www.youtube.com/watch?v=zBJntdfG5DQ', duracion: '12:00' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-1-tema6', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -370,10 +370,10 @@ export const temasEsp004_1ro_T1 = [
       ]
     },
     videos: [
-      { titulo: 'Cómo usar TeamViewer y AnyDesk de forma segura', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v7_1', duracion: '15:30' },
-      { titulo: 'Configuración de Escritorio Remoto en Windows', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v7_2', duracion: '12:45' },
-      { titulo: 'Introducción a SSH para soporte remoto en Linux', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v7_3', duracion: '18:20' },
-      { titulo: 'Buenas prácticas de seguridad en acceso remoto', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v7_4', duracion: '14:15' }
+      { titulo: 'Cómo usar TeamViewer y AnyDesk de forma segura', url: 'https://www.youtube.com/watch?v=p9mGRFlIB94&t=99s', duracion: '11:00' },
+      { titulo: 'Configuración de Escritorio Remoto en Windows', url: 'https://www.youtube.com/watch?v=oTBKI1YkH2M', duracion: '05:06' },
+      { titulo: 'Introducción a SSH para soporte remoto en Linux', url: 'https://www.youtube.com/watch?v=kXDs9mQM7ts', duracion: '05:51' },
+      { titulo: 'Buenas prácticas de seguridad en acceso remoto', url: 'https://www.youtube.com/watch?v=I8wJfFY-R44', duracion: '57:51' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-1-tema7', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -423,10 +423,10 @@ export const temasEsp004_1ro_T1 = [
       ]
     },
     videos: [
-      { titulo: 'Diagnóstico básico de hardware para soporte L1', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v8_1', duracion: '16:30' },
-      { titulo: 'Cómo identificar códigos de pitidos (Beep Codes) en BIOS', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v8_2', duracion: '12:45' },
-      { titulo: 'Resolución de problemas comunes de periféricos', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v8_3', duracion: '14:20' },
-      { titulo: 'Cuándo escalar una incidencia de hardware', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v8_4', duracion: '10:15' }
+      { titulo: 'Diagnóstico básico de hardware para soporte L1', url: 'https://www.youtube.com/watch?v=OWS_FfQmk4U&list=PLSW0WgJAtZMOco4GvoSCwZ2JPwUgD_fxm', duracion: '--:--' },
+      { titulo: 'Cómo identificar códigos de pitidos (Beep Codes) en BIOS', url: 'https://www.youtube.com/watch?v=1G1P4PK48gQ', duracion: '07:20' },
+      { titulo: 'Resolución de problemas comunes de periféricos', url: 'https://www.youtube.com/watch?v=bz2J6xILf4Y&t=35s', duracion: '09:01' },
+      { titulo: 'Cuándo escalar una incidencia de hardware', url: 'https://www.youtube.com/watch?v=cvkjYVuTd0A', duracion: '05:03' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-1-tema8', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -476,10 +476,10 @@ export const temasEsp004_1ro_T1 = [
       ]
     },
     videos: [
-      { titulo: 'Troubleshooting de software en Windows 10/11', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v9_1', duracion: '18:30' },
-      { titulo: 'Cómo optimizar una PC lenta paso a paso', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v9_2', duracion: '16:45' },
-      { titulo: 'Gestión correcta de drivers en Windows', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v9_3', duracion: '14:20' },
-      { titulo: 'Limpieza de malware y adware para técnicos', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v9_4', duracion: '15:15' }
+      { titulo: 'Troubleshooting de software en Windows 10/11', url: 'https://www.youtube.com/watch?v=T564hsRwaeU', duracion: '02:05' },
+      { titulo: 'Cómo optimizar una PC lenta paso a paso', url: 'https://www.youtube.com/watch?v=hqX7w4-ZTkI&t=34s', duracion: '05:36' },
+      { titulo: 'Gestión correcta de drivers en Windows', url: 'https://www.youtube.com/watch?v=a2Krz-eK5_w&t=150s', duracion: '07:44' },
+      { titulo: 'Limpieza de malware y adware para técnicos', url: 'https://www.youtube.com/watch?v=tQKVzKR0xyw', duracion: '06:34' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-1-tema9', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -529,10 +529,10 @@ export const temasEsp004_1ro_T1 = [
       ]
     },
     videos: [
-      { titulo: 'Cómo cerrar tickets de soporte de forma profesional', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v10_1', duracion: '12:30' },
-      { titulo: 'La importancia de documentar la causa raíz', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v10_2', duracion: '14:45' },
-      { titulo: 'Cómo medir la satisfacción del usuario (CSAT)', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v10_3', duracion: '11:20' },
-      { titulo: 'Creación de artículos para la Base de Conocimiento', url: 'https://www.youtube.com/watch?v=esp004_1ro_t1_v10_4', duracion: '13:15' }
+      { titulo: 'Cómo cerrar tickets de soporte de forma profesional', url: 'https://www.youtube.com/watch?v=mU4cTEokygQ', duracion: '07:41' },
+      { titulo: 'La importancia de documentar la causa raíz', url: 'https://www.youtube.com/watch?v=hBOLzqEsJvU', duracion: '04:59' },
+      { titulo: 'Cómo medir la satisfacción del usuario (CSAT)', url: 'https://www.youtube.com/watch?v=s_2FavJOX5E', duracion: '03:26' },
+      { titulo: 'Creación de artículos para la Base de Conocimiento', url: 'https://www.youtube.com/watch?v=B6n0u8VlZdE&t=837s', duracion: '22:13' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-1-tema10', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
