@@ -52,10 +52,10 @@ export const temasEsp004_1ro_T3 = [
       ]
     },
     videos: [
-      { titulo: 'Metodología de Troubleshooting de CompTIA A+', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v1_1', duracion: '16:30' },
-      { titulo: 'Técnica de los 5 Porqués aplicada a TI', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v1_2', duracion: '12:45' },
-      { titulo: 'Cómo usar el Diagrama de Ishikawa en soporte técnico', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v1_3', duracion: '14:20' },
-      { titulo: 'Aislamiento de variables en diagnóstico de hardware', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v1_4', duracion: '15:15' }
+      { titulo: 'Metodología de Troubleshooting de CompTIA A+', url: 'https://www.youtube.com/watch?v=xFvXZavbiiM', duracion: '14:37' },
+      { titulo: 'Técnica de los 5 Porqués aplicada a TI', url: 'https://www.youtube.com/watch?v=CtGBaAaqx8E', duracion: '07:29' },
+      { titulo: 'Cómo usar el Diagrama de Ishikawa en soporte técnico', url: 'https://www.youtube.com/watch?v=VM8Tz3xHwsM', duracion: '03:59' },
+      { titulo: 'Aislamiento de variables en diagnóstico de hardware', url: 'https://www.youtube.com/watch?v=Tx14eWk6zsQ', duracion: '41:00' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-3-tema1', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -106,10 +106,10 @@ export const temasEsp004_1ro_T3 = [
       ]
     },
     videos: [
-      { titulo: 'Cómo usar un multímetro para diagnosticar una PC', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v2_1', duracion: '18:30' },
-      { titulo: 'Prueba de fuente de poder con multímetro y tester', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v2_2', duracion: '14:45' },
-      { titulo: 'Diagnóstico y limpieza de módulos de RAM', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v2_3', duracion: '12:20' },
-      { titulo: 'Interpretación de atributos S.M.A.R.T. en discos duros', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v2_4', duracion: '15:15' }
+      { titulo: 'Cómo usar un multímetro para diagnosticar una PC', url: 'https://www.youtube.com/watch?v=JjHD9P9VeaM', duracion: '08:39' },
+      { titulo: 'Prueba de fuente de poder con multímetro y tester', url: 'https://www.youtube.com/watch?v=at_DQH1lZ2Y', duracion: '05:14' },
+      { titulo: 'Diagnóstico y limpieza de módulos de RAM', url: 'https://www.youtube.com/watch?v=c4WfOhWVDww&t=8s', duracion: '04:04' },
+      { titulo: 'Interpretación de atributos S.M.A.R.T. en discos duros', url: 'https://www.youtube.com/watch?v=W3mT-7gGivA', duracion: '04:02' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-3-tema2', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -160,10 +160,10 @@ export const temasEsp004_1ro_T3 = [
       ]
     },
     videos: [
-      { titulo: 'Creación de una imagen maestra de Windows con Sysprep', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v3_1', duracion: '20:30' },
-      { titulo: 'Clonación de discos con Clonezilla paso a paso', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v3_2', duracion: '18:45' },
-      { titulo: 'Despliegue de imágenes en entornos de red', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v3_3', duracion: '16:20' },
-      { titulo: 'Consideraciones de activación y licencias en clonación', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v3_4', duracion: '12:15' }
+      { titulo: 'Creación de una imagen maestra de Windows con Sysprep', url: 'https://www.youtube.com/watch?v=cCCqf7IJShg', duracion: '07:32' },
+      { titulo: 'Clonación de discos con Clonezilla paso a paso', url: 'https://www.youtube.com/watch?v=viqZMQ7Ms28', duracion: '27:13' },
+      { titulo: 'Despliegue de imágenes en entornos de red', url: 'https://www.youtube.com/watch?v=fa6c78sbTrw', duracion: '15:42' },
+      { titulo: 'Consideraciones de activación y licencias en clonación', url: 'https://www.youtube.com/watch?v=mEUDTfzWEhA', duracion: '06:11' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-3-tema3', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -213,10 +213,10 @@ export const temasEsp004_1ro_T3 = [
       ]
     },
     videos: [
-      { titulo: 'Configuración de impresora de red con IP estática', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v4_1', duracion: '16:30' },
-      { titulo: 'Resolución de problemas de cola de impresión y Spooler', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v4_2', duracion: '14:45' },
-      { titulo: 'Configuración de escaneo a carpeta (SMB) en impresoras', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v4_3', duracion: '18:20' },
-      { titulo: 'Mantenimiento preventivo de rodillos y unidad de fusión', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v4_4', duracion: '15:15' }
+      { titulo: 'Configuración de impresora de red con IP estática', url: 'https://www.youtube.com/watch?v=qBtfi0gwfos', duracion: '05:09' },
+      { titulo: 'Resolución de problemas de cola de impresión y Spooler', url: 'https://www.youtube.com/watch?v=WiAlapygjbo&t=3s', duracion: '02:50' },
+      { titulo: 'Configuración de escaneo a carpeta (SMB) en impresoras', url: 'https://www.youtube.com/watch?v=kBy76wGWg3Y', duracion: '09:00' },
+      { titulo: 'Mantenimiento preventivo de rodillos y unidad de fusión', url: 'https://www.youtube.com/watch?v=1lifbVgav7o', duracion: '14:53' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-3-tema4', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -267,10 +267,10 @@ export const temasEsp004_1ro_T3 = [
       ]
     },
     videos: [
-      { titulo: 'Importancia de la puesta a tierra en equipos de cómputo', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v5_1', duracion: '16:30' },
-      { titulo: 'Cómo dimensionar y elegir un UPS', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v5_2', duracion: '14:45' },
-      { titulo: 'Uso del multímetro para verificar tomas eléctricas', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v5_3', duracion: '18:20' },
-      { titulo: 'Diferencias entre regulador, supresor y UPS', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v5_4', duracion: '12:15' }
+      { titulo: 'Importancia de la puesta a tierra en equipos de cómputo', url: 'https://www.youtube.com/watch?v=0l2-iGhWk5M', duracion: '02:30' },
+      { titulo: 'Cómo dimensionar y elegir un UPS', url: 'https://www.youtube.com/watch?v=t4HfT0P6xTQ', duracion: '08:50' },
+      { titulo: 'Uso del multímetro para verificar tomas eléctricas', url: 'https://www.youtube.com/watch?v=DxJWD4fiP9c', duracion: '08:28' },
+      { titulo: 'Diferencias entre regulador, supresor y UPS', url: 'https://www.youtube.com/watch?v=4KlIS4YDN80', duracion: '09:24' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-3-tema5', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -321,10 +321,10 @@ export const temasEsp004_1ro_T3 = [
       ]
     },
     videos: [
-      { titulo: 'Uso avanzado de comandos de red en Windows', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v6_1', duracion: '18:30' },
-      { titulo: 'Cómo diagnosticar y resolver conflictos de IP', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v6_2', duracion: '14:45' },
-      { titulo: 'Introducción a Wireshark para soporte técnico', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v6_3', duracion: '20:20' },
-      { titulo: 'Metodología de troubleshooting de CompTIA A+', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v6_4', duracion: '16:15' }
+      { titulo: 'Uso avanzado de comandos de red en Windows', url: 'https://www.youtube.com/watch?v=itDrFPM3Kdw', duracion: '15:04' },
+      { titulo: 'Cómo diagnosticar y resolver conflictos de IP', url: 'https://www.youtube.com/watch?v=37jt21Cv7Gg', duracion: '04:22' },
+      { titulo: 'Introducción a Wireshark para soporte técnico', url: 'https://www.youtube.com/watch?v=I7zlZ1bQuQQ', duracion: '12:44' },
+      { titulo: 'Metodología de troubleshooting de CompTIA A+', url: 'https://www.youtube.com/watch?v=xFvXZavbiiM&t=10s', duracion: '14:37' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-3-tema6', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -375,10 +375,10 @@ export const temasEsp004_1ro_T3 = [
       ]
     },
     videos: [
-      { titulo: 'Mantenimiento preventivo integral de una PC paso a paso', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v7_1', duracion: '22:30' },
-      { titulo: 'Cómo cambiar la pasta térmica correctamente', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v7_2', duracion: '16:45' },
-      { titulo: 'Técnicas de limpieza segura de componentes internos', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v7_3', duracion: '14:20' },
-      { titulo: 'Cable management para mejorar el flujo de aire', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v7_4', duracion: '15:15' }
+      { titulo: 'Mantenimiento preventivo integral de una PC paso a paso', url: 'https://www.youtube.com/watch?v=BCnQGgctQ_Y&t=18s', duracion: '05:59' },
+      { titulo: 'Cómo cambiar la pasta térmica correctamente', url: 'https://www.youtube.com/watch?v=zeveKd8XY1o&t=43s', duracion: '10:34' },
+      { titulo: 'Técnicas de limpieza segura de componentes internos', url: 'https://www.youtube.com/watch?v=Q-Dgdz4RL_8', duracion: '52:43' },
+      { titulo: 'Cable management para mejorar el flujo de aire', url: 'https://www.youtube.com/watch?v=uACzvbW7xvg', duracion: '08:53' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-3-tema7', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -429,10 +429,10 @@ export const temasEsp004_1ro_T3 = [
       ]
     },
     videos: [
-      { titulo: 'Gestión adecuada de Residuos Electrónicos (RAEE)', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v8_1', duracion: '16:30' },
-      { titulo: 'Cómo realizar un borrado seguro de datos (Wiping)', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v8_2', duracion: '14:45' },
-      { titulo: 'Principios de Green IT en la empresa', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v8_3', duracion: '12:20' },
-      { titulo: 'Proceso de reacondicionamiento de equipos para donación', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v8_4', duracion: '18:15' }
+      { titulo: 'Gestión adecuada de Residuos Electrónicos (RAEE)', url: 'https://www.youtube.com/watch?v=41QgDSpKA5I', duracion: '08:11' },
+      { titulo: 'Cómo realizar un borrado seguro de datos (Wiping)', url: 'https://www.youtube.com/watch?v=8gAlovtoKl0', duracion: '09:14' },
+      { titulo: 'Principios de Green IT en la empresa', url: 'https://www.youtube.com/watch?v=XvhmMhdkn-I&t=8s', duracion: '06:45' },
+      { titulo: 'Proceso de reacondicionamiento de equipos para donación', url: 'https://www.youtube.com/watch?v=C07x0-9QGMw', duracion: '05:13' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-3-tema8', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -483,10 +483,10 @@ export const temasEsp004_1ro_T3 = [
       ]
     },
     videos: [
-      { titulo: 'Cómo escribir documentación técnica efectiva', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v9_1', duracion: '16:30' },
-      { titulo: 'Creación de una Base de Conocimiento (KB) desde cero', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v9_2', duracion: '18:45' },
-      { titulo: 'Herramientas para diagramas de red (Draw.io)', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v9_3', duracion: '14:20' },
-      { titulo: 'Estructura de una guía de procedimiento paso a paso', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v9_4', duracion: '12:15' }
+      { titulo: 'Cómo escribir documentación técnica efectiva', url: 'https://www.youtube.com/watch?v=qumK6mMG6os', duracion: '04:19' },
+      { titulo: 'Creación de una Base de Conocimiento (KB) desde cero', url: 'https://www.youtube.com/watch?v=WNaov4uV0Jc', duracion: '04:11' },
+      { titulo: 'Herramientas para diagramas de red (Draw.io)', url: 'https://www.youtube.com/watch?v=kRO004vjLxc&list=PLCTD_CpMeEKSl_yeJ9PTytQWD2Yffkf2A', duracion: '--:--' },
+      { titulo: 'Estructura de una guía de procedimiento paso a paso', url: 'https://www.youtube.com/watch?v=VEXv_K7TCDo', duracion: '12:27' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-3-tema9', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -537,10 +537,10 @@ export const temasEsp004_1ro_T3 = [
       ]
     },
     videos: [
-      { titulo: 'Cómo abordar un proyecto integrador de soporte técnico', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v10_1', duracion: '18:30' },
-      { titulo: 'Elaboración de un informe técnico profesional', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v10_2', duracion: '16:45' },
-      { titulo: 'Creación de artículos para la Base de Conocimiento', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v10_3', duracion: '14:20' },
-      { titulo: 'Presentación efectiva de proyectos técnicos', url: 'https://www.youtube.com/watch?v=esp004_1ro_t3_v10_4', duracion: '12:15' }
+      { titulo: 'Cómo abordar un proyecto integrador de soporte técnico', url: 'https://www.youtube.com/watch?v=dTYlQfRhVHo', duracion: '04:03' },
+      { titulo: 'Elaboración de un informe técnico profesional', url: 'https://www.youtube.com/watch?v=9UmDB75msPo&t=51s', duracion: '08:40' },
+      { titulo: 'Creación de artículos para la Base de Conocimiento', url: 'https://www.youtube.com/watch?v=B6n0u8VlZdE&t=847s', duracion: '22:13' },
+      { titulo: 'Presentación efectiva de proyectos técnicos', url: 'https://www.youtube.com/watch?v=LNQ5anE5QZM&t=16s', duracion: '03:55' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-3-tema10', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
