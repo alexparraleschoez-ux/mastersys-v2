@@ -52,10 +52,10 @@ export const temasEsp004_1ro_T2 = [
       ]
     },
     videos: [
-      { titulo: 'Introducción a ITSM e ITIL 4', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v1_1', duracion: '18:30' },
-      { titulo: 'Configuración de SLA en sistemas de tickets', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v1_2', duracion: '16:45' },
-      { titulo: 'KPIs esenciales para medir el soporte técnico', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v1_3', duracion: '14:20' },
-      { titulo: 'Implementación de GLPI desde cero', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v1_4', duracion: '22:15' }
+      { titulo: 'Introducción a ITSM e ITIL 4', url: 'https://www.youtube.com/watch?v=20WlkQ5qwcU', duracion: '09:54' },
+      { titulo: 'Configuración de SLA en sistemas de tickets', url: 'https://www.youtube.com/watch?v=Z9gVprqo5iY', duracion: '02:26' },
+      { titulo: 'KPIs esenciales para medir el soporte técnico', url: 'https://www.youtube.com/watch?v=RAg6nsiuKCI', duracion: '05:13' },
+      { titulo: 'Implementación de GLPI desde cero', url: 'https://www.youtube.com/watch?v=xNccE3CeWBg', duracion: '32:37' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-2-tema1', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -108,10 +108,10 @@ export const temasEsp004_1ro_T2 = [
       ]
     },
     videos: [
-      { titulo: 'Configuración segura de TeamViewer para empresas', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v2_1', duracion: '16:30' },
-      { titulo: 'Habilitar y asegurar RDP en Windows 10/11', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v2_2', duracion: '14:45' },
-      { titulo: 'SSH: acceso remoto seguro a servidores Linux', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v2_3', duracion: '18:20' },
-      { titulo: 'Introducción a plataformas RMM', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v2_4', duracion: '15:15' }
+      { titulo: 'Configuración segura de TeamViewer para empresas', url: 'https://www.youtube.com/watch?v=al_AYmLLMh8', duracion: '17:20' },
+      { titulo: 'Habilitar y asegurar RDP en Windows 10/11', url: 'https://www.youtube.com/watch?v=LgNQpsnICHw', duracion: '04:29' },
+      { titulo: 'SSH: acceso remoto seguro a servidores Linux', url: 'https://www.youtube.com/watch?v=jj3c6XiHgQE', duracion: '11:18' },
+      { titulo: 'Introducción a plataformas RMM', url: 'https://www.youtube.com/watch?v=LB1Jf3UlwD8', duracion: '02:00' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-2-tema2', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -164,10 +164,10 @@ export const temasEsp004_1ro_T2 = [
       ]
     },
     videos: [
-      { titulo: 'Instalación limpia de Windows 11 paso a paso', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v3_1', duracion: '20:30' },
-      { titulo: 'Gestión de drivers en Windows 10/11', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v3_2', duracion: '16:45' },
-      { titulo: 'Herramientas de diagnóstico y reparación de Windows', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v3_3', duracion: '18:20' },
-      { titulo: 'Optimización de Windows para máximo rendimiento', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v3_4', duracion: '15:15' }
+      { titulo: 'Instalación limpia de Windows 11 paso a paso', url: 'https://www.youtube.com/watch?v=9vA2cI7I-6Q&t=380s', duracion: '19:39' },
+      { titulo: 'Gestión de drivers en Windows 10/11', url: 'https://www.youtube.com/watch?v=QLZJn2iKqVw', duracion: '06:21' },
+      { titulo: 'Herramientas de diagnóstico y reparación de Windows', url: 'https://www.youtube.com/watch?v=FY5jL1ib_4s', duracion: '07:24' },
+      { titulo: 'Optimización de Windows para máximo rendimiento', url: 'https://www.youtube.com/watch?v=-fmWIDJLKOY', duracion: '10:41' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-2-tema3', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -224,10 +224,10 @@ export const temasEsp004_1ro_T2 = [
       ]
     },
     videos: [
-      { titulo: 'Introducción a Linux para principiantes', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v4_1', duracion: '22:30' },
-      { titulo: 'Comandos esenciales de la terminal Linux', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v4_2', duracion: '20:45' },
-      { titulo: 'Gestión de paquetes en Ubuntu y CentOS', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v4_3', duracion: '16:20' },
-      { titulo: 'Troubleshooting básico en Linux', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v4_4', duracion: '18:15' }
+      { titulo: 'Introducción a Linux para principiantes', url: 'https://www.youtube.com/watch?v=L906Kti3gzE&t=49s', duracion: '35:01' },
+      { titulo: 'Comandos esenciales de la terminal Linux', url: 'https://www.youtube.com/watch?v=8y5bMyW9XUA&t=12s', duracion: '10:24' },
+      { titulo: 'Gestión de paquetes en Ubuntu y CentOS', url: 'https://www.youtube.com/watch?v=dgTnMCr_M_w', duracion: '08:32' },
+      { titulo: 'Troubleshooting básico en Linux', url: 'https://www.youtube.com/watch?v=g75F9IoyTZ8', duracion: '23:33' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-2-tema4', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -279,10 +279,10 @@ export const temasEsp004_1ro_T2 = [
       ]
     },
     videos: [
-      { titulo: 'Gestión de usuarios en Active Directory', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v5_1', duracion: '18:30' },
-      { titulo: 'Políticas de contraseñas y seguridad', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v5_2', duracion: '14:45' },
-      { titulo: 'Grupos y permisos en Windows Server', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v5_3', duracion: '16:20' },
-      { titulo: 'Ciclo de vida de una cuenta de usuario', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v5_4', duracion: '12:15' }
+      { titulo: 'Gestión de usuarios en Active Directory', url: 'https://www.youtube.com/watch?v=3Yfk5Wk3WU8', duracion: '03:53' },
+      { titulo: 'Políticas de contraseñas y seguridad', url: 'https://www.youtube.com/watch?v=TT5B-d_ggO8&t=35s', duracion: '12:03' },
+      { titulo: 'Grupos y permisos en Windows Server', url: 'https://www.youtube.com/watch?v=VMnKyLFdZkQ&t=14s', duracion: '15:59' },
+      { titulo: 'Ciclo de vida de una cuenta de usuario', url: 'https://www.youtube.com/watch?v=W_JWk24peR8', duracion: '13:17' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-2-tema5', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -335,10 +335,10 @@ export const temasEsp004_1ro_T2 = [
       ]
     },
     videos: [
-      { titulo: 'Instalación y activación de Microsoft 365', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v6_1', duracion: '16:30' },
-      { titulo: 'Reparación de perfiles de Outlook', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v6_2', duracion: '14:45' },
-      { titulo: 'Soporte básico a Microsoft Teams', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v6_3', duracion: '12:20' },
-      { titulo: 'Gestión de licencias de software empresarial', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v6_4', duracion: '15:15' }
+      { titulo: 'Instalación y activación de Microsoft 365', url: 'https://www.youtube.com/watch?v=3rmFDRN_nf0', duracion: '08:40' },
+      { titulo: 'Reparación de perfiles de Outlook', url: 'https://www.youtube.com/watch?v=mJt_yWrslh8', duracion: '04:46' },
+      { titulo: 'Soporte básico a Microsoft Teams', url: 'https://www.youtube.com/watch?v=bINExCU-Bzc&t=20s', duracion: '07:02' },
+      { titulo: 'Gestión de licencias de software empresarial', url: 'https://www.youtube.com/watch?v=EdR2_RhgffQ', duracion: '03:09' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-2-tema6', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -390,10 +390,10 @@ export const temasEsp004_1ro_T2 = [
       ]
     },
     videos: [
-      { titulo: 'Mantenimiento preventivo de Windows 10/11', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v7_1', duracion: '18:30' },
-      { titulo: 'Optimización de rendimiento en PCs', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v7_2', duracion: '16:45' },
-      { titulo: 'Gestión de actualizaciones en empresas', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v7_3', duracion: '14:20' },
-      { titulo: 'Estrategias de respaldo para usuarios', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v7_4', duracion: '12:15' }
+      { titulo: 'Mantenimiento preventivo de Windows 10/11', url: 'https://www.youtube.com/watch?v=lZoQvEzlBFM&t=69s', duracion: '12:53' },
+      { titulo: 'Optimización de rendimiento en PCs', url: 'https://www.youtube.com/watch?v=Yw0W1JlHs9M', duracion: '08:22' },
+      { titulo: 'Gestión de actualizaciones en empresas', url: 'https://www.youtube.com/watch?v=nacPFjUah5M', duracion: '01:39' },
+      { titulo: 'Estrategias de respaldo para usuarios', url: 'https://www.youtube.com/watch?v=PM_M4Iz6I4o&t=39s', duracion: '03:13' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-2-tema7', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -446,10 +446,10 @@ export const temasEsp004_1ro_T2 = [
       ]
     },
     videos: [
-      { titulo: 'Diagnóstico de red con ping y tracert', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v8_1', duracion: '16:30' },
-      { titulo: 'Resolución de problemas de IP y DNS', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v8_2', duracion: '14:45' },
-      { titulo: 'Configuración de red en Windows 10/11', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v8_3', duracion: '12:20' },
-      { titulo: 'Troubleshooting de WiFi para técnicos', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v8_4', duracion: '15:15' }
+      { titulo: 'Diagnóstico de red con ping y tracert', url: 'https://www.youtube.com/watch?v=S4SDyKfb2Dw', duracion: '20:07' },
+      { titulo: 'Resolución de problemas de IP y DNS', url: 'https://www.youtube.com/watch?v=te2_meGizQw', duracion: '04:10' },
+      { titulo: 'Como PONER en RED PC Y COMPARTIR ARCHIVOS (Crear Red Local) WINDOWS 10 Y 11', url: 'https://www.youtube.com/watch?v=xRij65BjNEE', duracion: '06:15' },
+      { titulo: 'Troubleshooting de WiFi para técnicos', url: 'https://www.youtube.com/watch?v=H9h8910m2tI&t=144s', duracion: '09:29' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-2-tema8', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -500,10 +500,10 @@ export const temasEsp004_1ro_T2 = [
       ]
     },
     videos: [
-      { titulo: 'Instalación de impresoras de red en Windows', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v9_1', duracion: '14:30' },
-      { titulo: 'Resolución de problemas comunes de impresoras', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v9_2', duracion: '16:45' },
-      { titulo: 'Reiniciar el Spooler de impresión', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v9_3', duracion: '10:20' },
-      { titulo: 'Soporte a escáneres y multifuncionales', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v9_4', duracion: '12:15' }
+      { titulo: 'Instalación de impresoras de red en Windows', url: 'https://www.youtube.com/watch?v=rwQs0H9ccko', duracion: '02:43' },
+      { titulo: 'Resolución de problemas comunes de impresoras', url: 'https://www.youtube.com/watch?v=1jSBTX7KqNc', duracion: '03:13' },
+      { titulo: 'Reiniciar el Spooler de impresión', url: 'https://www.youtube.com/watch?v=WiAlapygjbo', duracion: '02:54' },
+      { titulo: 'Soporte a escáneres y multifuncionales', url: 'https://www.youtube.com/watch?v=9EyMLyvKVxg', duracion: '04:07' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-2-tema9', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -554,10 +554,10 @@ export const temasEsp004_1ro_T2 = [
       ]
     },
     videos: [
-      { titulo: 'Cómo abordar un proyecto de soporte técnico', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v10_1', duracion: '18:30' },
-      { titulo: 'Documentación profesional de incidencias', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v10_2', duracion: '14:45' },
-      { titulo: 'Métricas de soporte: NPS, CSAT, FCR', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v10_3', duracion: '12:20' },
-      { titulo: 'Presentación efectiva de proyectos técnicos', url: 'https://www.youtube.com/watch?v=esp004_1ro_t2_v10_4', duracion: '15:15' }
+      { titulo: 'Cómo abordar un proyecto de soporte técnico', url: 'https://www.youtube.com/watch?v=hdgo55FOvRI', duracion: '24:04' },
+      { titulo: 'Documentación profesional de incidencias', url: 'https://www.youtube.com/watch?v=ZfXemnyC8Sk', duracion: '03:34' },
+      { titulo: 'Métricas de soporte: NPS, CSAT, FCR', url: 'https://www.youtube.com/watch?v=TgajiKHH1kg', duracion: '01:40' },
+      { titulo: 'Presentación efectiva de proyectos técnicos', url: 'https://www.youtube.com/watch?v=LNQ5anE5QZM&t=7s', duracion: '03:55' }
     ],
     evaluacion: { bancoPreguntasId: 'esp-004-1ro-trimestre-2-tema10', preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
