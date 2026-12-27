@@ -52,10 +52,10 @@ export const temasEsp004_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "¿Qué es un SLA y cómo se aplica en Soporte TI?", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v1_1", duracion: "14:30" },
-      { titulo: "Matriz de Priorización: Impacto vs Urgencia", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v1_2", duracion: "12:45" },
-      { titulo: "Diferencia entre SLA y OLA en ITIL", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v1_3", duracion: "10:20" },
-      { titulo: "Cómo gestionar las expectativas del usuario en TI", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v1_4", duracion: "11:15" }
+      { titulo: "¿Qué es un SLA y cómo se aplica en Soporte TI?", url: "https://www.youtube.com/watch?v=DuT7xzQ9_R4&t=411s", duracion: "09:01" },
+      { titulo: "Matriz de Priorización", url: "https://www.youtube.com/watch?v=Hx9yKhs7CLU", duracion: "17:12" },
+      { titulo: "Diferencia entre SLA y OLA en ITIL", url: "https://www.youtube.com/watch?v=CD3RqGqJ33k", duracion: "04:06" },
+      { titulo: "Cómo gestionar las expectativas del usuario en TI", url: "https://www.youtube.com/watch?v=xZDhW9hn9_E&t=90s", duracion: "02:44" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-3-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -106,10 +106,10 @@ export const temasEsp004_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Introducción a MDM (Mobile Device Management)", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v2_1", duracion: "16:30" },
-      { titulo: "Cómo configurar correo corporativo en Android e iOS", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v2_2", duracion: "12:45" },
-      { titulo: "Troubleshooting básico de WiFi en dispositivos móviles", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v2_3", duracion: "10:20" },
-      { titulo: "Políticas de seguridad y BYOD en la empresa", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v2_4", duracion: "11:15" }
+      { titulo: "Introducción a MDM (Mobile Device Management)", url: "https://www.youtube.com/watch?v=uvHho-YiQtk", duracion: "03:02" },
+      { titulo: "Cómo configurar correo corporativo en Android e iOS", url: "https://www.youtube.com/watch?v=4GyDy-iHV80", duracion: "06:05" },
+      { titulo: "Troubleshooting básico de WiFi en dispositivos móviles", url: "https://www.youtube.com/watch?v=CCcsIuS9NUU", duracion: "02:50" },
+      { titulo: "Políticas de seguridad y BYOD en la empresa", url: "https://www.youtube.com/watch?v=zxFWfH_q39Q", duracion: "11:36" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-3-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -159,10 +159,10 @@ export const temasEsp004_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Cómo reparar Microsoft Office (Rápido y en Línea)", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v3_1", duracion: "10:30" },
-      { titulo: "Solución de problemas de sincronización de OneDrive", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v3_2", duracion: "12:45" },
-      { titulo: "Cómo limpiar la cola de impresión en Windows", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v3_3", duracion: "8:20" },
-      { titulo: "Gestión de licencias en Microsoft 365 para soporte", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v3_4", duracion: "11:15" }
+      { titulo: "Cómo reparar Microsoft Office (Rápido y en Línea)", url: "https://www.youtube.com/watch?v=5nReJyL1UC8", duracion: "04:50" },
+      { titulo: "Solución de problemas de sincronización de OneDrive", url: "https://www.youtube.com/watch?v=zOfbswue1xQ", duracion: "02:59" },
+      { titulo: "Cómo limpiar la cola de impresión en Windows", url: "https://www.youtube.com/watch?v=WiAlapygjbo&t=9s", duracion: "02:50" },
+      { titulo: "Gestión de licencias en Microsoft 365 ", url: "https://www.youtube.com/watch?v=bfWRHxNmMME", duracion: "07:12" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-3-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -213,10 +213,10 @@ export const temasEsp004_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Diagnóstico de manchas en impresoras láser", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v4_1", duracion: "14:30" },
-      { titulo: "Cómo instalar una impresora de red por IP en Windows", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v4_2", duracion: "10:45" },
-      { titulo: "Mantenimiento preventivo de impresoras de inyección", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v4_3", duracion: "12:20" },
-      { titulo: "Solución de problemas de escaneo a carpeta de red", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v4_4", duracion: "11:15" }
+      { titulo: "Diagnóstico de manchas en impresoras láser", url: "https://www.youtube.com/watch?v=dpUP3x2BmH4", duracion: "06:47" },
+      { titulo: "Cómo instalar una impresora de red por IP en Windows", url: "https://www.youtube.com/watch?v=6YVr4m9KoX4", duracion: "04:00" },
+      { titulo: "Mantenimiento preventivo de impresoras de inyección", url: "https://www.youtube.com/watch?v=1lifbVgav7o&t=29s", duracion: "14:53" },
+      { titulo: "Solución de problemas de escaneo a carpeta de red", url: "https://www.youtube.com/watch?v=O_Wn2A8fnQQ", duracion: "03:46" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-3-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -267,10 +267,10 @@ export const temasEsp004_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Metodología de diagnóstico de red paso a paso", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v5_1", duracion: "16:30" },
-      { titulo: "Solución de problemas de WiFi en Windows 10/11", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v5_2", duracion: "12:45" },
-      { titulo: "Cómo diagnosticar y resolver fallos de VPN", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v5_3", duracion: "14:20" },
-      { titulo: "Uso de comandos de red para soporte técnico", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v5_4", duracion: "11:15" }
+      { titulo: "Metodología de diagnóstico de red paso a paso", url: "https://www.youtube.com/watch?v=8W5kzoaoZ6U&t=158s", duracion: "08:15" },
+      { titulo: "Solución de problemas de WiFi en Windows 10/11", url: "https://www.youtube.com/watch?v=LJkG0dUrmy8", duracion: "05:34" },
+      { titulo: "Cómo diagnosticar y resolver fallos de VPN", url: "https://www.youtube.com/watch?v=AAKK-bA0Dy0&t=105s", duracion: "07:37" },
+      { titulo: "Uso de comandos de red para soporte técnico", url: "https://www.youtube.com/watch?v=itDrFPM3Kdw&t=3s", duracion: "15:04" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-3-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -321,10 +321,10 @@ export const temasEsp004_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Cuándo y cómo escalar un ticket de soporte", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v6_1", duracion: "12:30" },
-      { titulo: "Cómo documentar un escalamiento de manera efectiva", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v6_2", duracion: "10:45" },
-      { titulo: "Cómo abrir y gestionar un caso con un proveedor de TI", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v6_3", duracion: "14:20" },
-      { titulo: "Comunicación con el usuario durante un escalamiento", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v6_4", duracion: "11:15" }
+      { titulo: "Cuándo y cómo escalar un ticket de soporte", url: "https://www.youtube.com/watch?v=age9ky0upr4&t=408s", duracion: "09:54" },
+      { titulo: "Cómo documentar un escalamiento de manera efectiva", url: "https://www.youtube.com/watch?v=JRqpd79N12k&t=75s", duracion: "08:53" },
+      { titulo: "Cómo abrir y gestionar un caso con un proveedor de TI", url: "https://www.youtube.com/watch?v=QtEuPW8gU9A", duracion: "02:47" },
+      { titulo: "Comunicación con el usuario durante un escalamiento", url: "https://www.youtube.com/watch?v=O5mmiI8kPbU", duracion: "06:12" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-3-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -374,10 +374,10 @@ export const temasEsp004_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Cómo crear una Base de Conocimientos efectiva", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v7_1", duracion: "14:30" },
-      { titulo: "Estructura ideal de un artículo de solución", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v7_2", duracion: "10:45" },
-      { titulo: "Fomentando el autoservicio en el usuario final", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v7_3", duracion: "12:20" },
-      { titulo: "Herramientas populares para gestionar la KB", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v7_4", duracion: "11:15" }
+      { titulo: "Cómo crear una Base de Conocimientos efectiva", url: "https://www.youtube.com/watch?v=Ud3W1nSs9zI&t=48s", duracion: "39:05" },
+      { titulo: "Estructura ideal de un artículo de solución", url: "https://www.youtube.com/watch?v=3UbhvxGknTo", duracion: "10:58" },
+      { titulo: "Fomentando el autoservicio en el usuario final", url: "https://www.youtube.com/watch?v=51IMLf7WRn0&t=11s", duracion: "14:02" },
+      { titulo: "Herramientas populares para gestionar la KB", url: "https://www.youtube.com/watch?v=9XdtB2aF5KU", duracion: "11:34" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-3-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -428,10 +428,10 @@ export const temasEsp004_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Métricas clave en un Help Desk (FCR, MTTR)", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v8_1", duracion: "14:30" },
-      { titulo: "Cómo medir la satisfacción del usuario (CSAT y NPS)", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v8_2", duracion: "12:45" },
-      { titulo: "Cómo crear un informe de desempeño de TI para gerencia", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v8_3", duracion: "16:20" },
-      { titulo: "El ciclo de mejora continua en el soporte técnico", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v8_4", duracion: "11:15" }
+      { titulo: "Métricas clave en un Help Desk (FCR, MTTR)", url: "https://www.youtube.com/watch?v=35fETwkv24w&t=9s", duracion: "03:28" },
+      { titulo: "Cómo medir la satisfacción del usuario (CSAT y NPS)", url: "https://www.youtube.com/watch?v=7RW-8IDViYM", duracion: "01:17" },
+      { titulo: "Cómo crear un informe de desempeño de TI para gerencia", url: "https://www.youtube.com/watch?v=hHMV9wMXZrg&t=5s", duracion: "03:00" },
+      { titulo: "El ciclo de mejora continua en el soporte técnico", url: "https://www.youtube.com/watch?v=E1pfwFCZo-U", duracion: "06:12" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-3-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -481,10 +481,10 @@ export const temasEsp004_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Ley de Protección de Datos para técnicos de TI", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v9_1", duracion: "14:30" },
-      { titulo: "Buenas prácticas de privacidad en soporte remoto", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v9_2", duracion: "10:45" },
-      { titulo: "Cómo realizar un borrado seguro de datos (Wiping)", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v9_3", duracion: "12:20" },
-      { titulo: "Ética y confidencialidad en el puesto de trabajo", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v9_4", duracion: "11:15" }
+      { titulo: "Ley de Protección de Datos para técnicos de TI", url: "https://www.youtube.com/watch?v=WFLOUnQtdVc&t=34s", duracion: "06:12" },
+      { titulo: "Buenas prácticas de privacidad en soporte remoto", url: "https://www.youtube.com/watch?v=VSNQr846VdY", duracion: "08:16" },
+      { titulo: "Cómo realizar un borrado seguro de datos (Wiping)", url: "https://www.youtube.com/watch?v=uTRVI5Ismvk&t=4s", duracion: "04:17" },
+      { titulo: "Ética y confidencialidad en el puesto de trabajo", url: "https://www.youtube.com/watch?v=rdJbVnkXR18", duracion: "03:27" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-3-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -534,10 +534,10 @@ export const temasEsp004_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Cómo abordar una simulación de Help Desk", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v10_1", duracion: "16:30" },
-      { titulo: "Role-playing: Manejo de usuario frustrado en soporte", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v10_2", duracion: "14:45" },
-      { titulo: "Estructura de un artículo de Base de Conocimiento", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v10_3", duracion: "12:20" },
-      { titulo: "Reflexión y mejora continua en el soporte técnico", url: "https://www.youtube.com/watch?v=esp004_2do_t3_v10_4", duracion: "11:15" }
+      { titulo: "Cómo abordar una simulación de Help Desk", url: "https://www.youtube.com/watch?v=TWR3c75ZEh0", duracion: "02:29" },
+      { titulo: "Role-playing: Manejo de usuario frustrado en soporte", url: "https://www.youtube.com/watch?v=0qlWbVVU_H4", duracion: "03:54" },
+      { titulo: "Estructura de un artículo de Base de Conocimiento", url: "https://www.youtube.com/watch?v=B6n0u8VlZdE&t=850s", duracion: "22:13" },
+      { titulo: "Reflexión y mejora continua en el soporte técnico", url: "https://www.youtube.com/watch?v=Lqp8vYvUUMQ&t=1s", duracion: "07:15" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-3-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
