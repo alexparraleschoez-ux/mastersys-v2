@@ -53,10 +53,10 @@ export const temasEsp004_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Gestión de usuarios en Active Directory", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v1_1", duracion: "16:30" },
-      { titulo: "Políticas de contraseñas y seguridad", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v1_2", duracion: "12:45" },
-      { titulo: "Grupos y permisos en Windows Server", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v1_3", duracion: "14:20" },
-      { titulo: "Ciclo de vida de una cuenta de usuario", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v1_4", duracion: "11:15" }
+      { titulo: "Gestión de usuarios en Active Directory", url: "https://www.youtube.com/watch?v=3Yfk5Wk3WU8", duracion: "03:53" },
+      { titulo: "Políticas de contraseñas y seguridad", url: "https://www.youtube.com/watch?v=TT5B-d_ggO8&t=39s", duracion: "12:03" },
+      { titulo: "Grupos y permisos en Windows Server", url: "https://www.youtube.com/watch?v=VMnKyLFdZkQ&t=19s", duracion: "15:59" },
+      { titulo: "Ciclo de vida de una cuenta de usuario", url: "https://www.youtube.com/watch?v=W_JWk24peR8&t=29s", duracion: "13:17" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-2-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -109,10 +109,10 @@ export const temasEsp004_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Introducción a Windows Server para técnicos de soporte", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v2_1", duracion: "18:30" },
-      { titulo: "Comandos básicos de Linux para soporte técnico", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v2_2", duracion: "20:45" },
-      { titulo: "Diferencias entre Windows Server y Linux Server", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v2_3", duracion: "14:20" },
-      { titulo: "Cuándo escalar un problema de servidor", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v2_4", duracion: "12:15" }
+      { titulo: "Introducción a Windows Server para técnicos de soporte", url: "https://www.youtube.com/watch?v=_w59W4yx78I&t=70s", duracion: "25:32" },
+      { titulo: "Comandos básicos de Linux para soporte técnico", url: "https://www.youtube.com/watch?v=_KCc-tvpPRM", duracion: "09:09" },
+      { titulo: "Diferencias entre Windows Server y Linux Server", url: "https://www.youtube.com/watch?v=XJ0OmGHiy3M&t=98s", duracion: "12:02" },
+      { titulo: "Cuándo escalar un problema de servidor", url: "https://www.youtube.com/watch?v=MrwQUIk3P8s", duracion: "09:35" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-2-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -163,10 +163,10 @@ export const temasEsp004_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "La regla 3-2-1 de respaldos explicada", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v3_1", duracion: "12:30" },
-      { titulo: "Configurar respaldos automáticos en Windows", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v3_2", duracion: "16:45" },
-      { titulo: "Respaldos con rsync en Linux", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v3_3", duracion: "18:20" },
-      { titulo: "Cómo probar y restaurar un respaldo", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v3_4", duracion: "14:15" }
+      { titulo: "La regla 3-2-1 de respaldos explicada", url: "https://www.youtube.com/watch?v=T3tbjc35vZI&t=30s", duracion: "16:41" },
+      { titulo: "Configurar respaldos automáticos en Windows", url: "https://www.youtube.com/watch?v=IRaIpxecyoE", duracion: "16:36" },
+      { titulo: "Respaldos con rsync en Linux", url: "https://www.youtube.com/watch?v=R33PGuLU5vo", duracion: "08:14" },
+      { titulo: "Cómo probar y restaurar un respaldo", url: "https://www.youtube.com/watch?v=1F1tZBfSWxA", duracion: "02:31" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-2-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -219,10 +219,10 @@ export const temasEsp004_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Configurar Windows Defender Firewall", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v4_1", duracion: "14:30" },
-      { titulo: "Gestión de actualizaciones con WSUS", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v4_2", duracion: "18:45" },
-      { titulo: "Cómo identificar un correo de phishing", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v4_3", duracion: "12:20" },
-      { titulo: "Respuesta ante un incidente de ransomware", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v4_4", duracion: "16:15" }
+      { titulo: "Configurar Windows Defender Firewall", url: "https://www.youtube.com/watch?v=sq1Mru8-2kw&t=7s", duracion: "06:26" },
+      { titulo: "Gestión de actualizaciones con WSUS", url: "https://www.youtube.com/watch?v=A-INdlggqRQ", duracion: "06:36" },
+      { titulo: "Cómo identificar un correo de phishing", url: "https://www.youtube.com/watch?v=oF0JKaJJFso", duracion: "01:51" },
+      { titulo: "Respuesta ante un incidente de ransomware", url: "https://www.youtube.com/watch?v=wtMGh_RLZUM", duracion: "07:52" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-2-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -275,10 +275,10 @@ export const temasEsp004_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Instalación y activación de Microsoft 365", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v5_1", duracion: "14:30" },
-      { titulo: "Reparación de perfiles de Outlook", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v5_2", duracion: "16:45" },
-      { titulo: "Soporte básico a Microsoft Teams", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v5_3", duracion: "12:20" },
-      { titulo: "Gestión de licencias de software empresarial", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v5_4", duracion: "15:15" }
+      { titulo: "Instalación y activación de Microsoft 365", url: "https://www.youtube.com/watch?v=3rmFDRN_nf0&t=1s", duracion: "08:40" },
+      { titulo: "Reparación de perfiles de Outlook", url: "https://www.youtube.com/watch?v=4E2XTupKeaU&t=8s", duracion: "02:15" },
+      { titulo: "Soporte básico a Microsoft Teams", url: "https://www.youtube.com/watch?v=bINExCU-Bzc&t=20s", duracion: "07:02" },
+      { titulo: "Gestión de licencias de software empresarial", url: "https://www.youtube.com/watch?v=EdR2_RhgffQ&t=5s", duracion: "03:09" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-2-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -331,10 +331,10 @@ export const temasEsp004_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Configurar impresora de red en Windows", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v6_1", duracion: "14:30" },
-      { titulo: "Reiniciar el Spooler de impresión", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v6_2", duracion: "10:45" },
-      { titulo: "Instalación de controladores de impresora", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v6_3", duracion: "12:20" },
-      { titulo: "Troubleshooting avanzado de impresión", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v6_4", duracion: "16:15" }
+      { titulo: "Configurar impresora de red en Windows", url: "https://www.youtube.com/watch?v=sDFElz3YLCA", duracion: "08:16" },
+      { titulo: "Reiniciar el Spooler de impresión", url: "https://www.youtube.com/watch?v=WiAlapygjbo&t=6s", duracion: "02:50" },
+      { titulo: "Instalación de controladores de impresora", url: "https://www.youtube.com/watch?v=O9RwbEON9xw", duracion: "04:24" },
+      { titulo: "Troubleshooting avanzado de impresión", url: "https://www.youtube.com/watch?v=8RIh2DK6O-E", duracion: "06:10" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-2-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -387,10 +387,10 @@ export const temasEsp004_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Instalar y configurar VirtualBox desde cero", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v7_1", duracion: "20:30" },
-      { titulo: "Crear tu primera máquina virtual", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v7_2", duracion: "16:45" },
-      { titulo: "Snapshots: tu red de seguridad en VMs", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v7_3", duracion: "12:20" },
-      { titulo: "Diferencias entre VMs y contenedores Docker", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v7_4", duracion: "14:15" }
+      { titulo: "Instalar y configurar VirtualBox desde cero", url: "https://www.youtube.com/watch?v=uiFZUfmFAus&t=64s", duracion: "28:39" },
+      { titulo: "Crear tu primera máquina virtual", url: "https://www.youtube.com/watch?v=thHiBAgCbO4&t=53s", duracion: "05:21" },
+      { titulo: "Snapshots: tu red de seguridad en VMs", url: "https://www.youtube.com/watch?v=KcVOvvWKBWo&t=17s", duracion: "02:27" },
+      { titulo: "Diferencias entre VMs y contenedores Docker", url: "https://www.youtube.com/watch?v=n32vN84KXJ8&t=115s", duracion: "04:27" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-2-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -443,10 +443,10 @@ export const temasEsp004_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Introducción a la gestión de activos TI", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v8_1", duracion: "14:30" },
-      { titulo: "Instalar y configurar GLPI desde cero", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v8_2", duracion: "22:45" },
-      { titulo: "Gestión de licencias de software", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v8_3", duracion: "16:20" },
-      { titulo: "Auditoría física de activos TI", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v8_4", duracion: "12:15" }
+      { titulo: "Introducción a la gestión de activos TI", url: "https://www.youtube.com/watch?v=X0mb4ENjFxY&t=18s", duracion: "09:01" },
+      { titulo: "Instalar y configurar GLPI desde cero", url: "https://www.youtube.com/watch?v=xNccE3CeWBg&t=7s", duracion: "32:37" },
+      { titulo: "Gestión de licencias de software", url: "https://www.youtube.com/watch?v=9kGNzbwJToU", duracion: "18:25" },
+      { titulo: "Auditoría física de activos TI", url: "https://www.youtube.com/watch?v=tFW7UbUvnX8", duracion: "06:38" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-2-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -499,10 +499,10 @@ export const temasEsp004_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Introducción a PowerShell para soporte técnico", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v9_1", duracion: "18:30" },
-      { titulo: "Automatizar creación de usuarios en AD", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v9_2", duracion: "16:45" },
-      { titulo: "Scripts Bash para administración de Linux", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v9_3", duracion: "14:20" },
-      { titulo: "Power Automate para flujos de soporte", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v9_4", duracion: "15:15" }
+      { titulo: "Introducción a PowerShell para soporte técnico", url: "https://www.youtube.com/watch?v=dJSYTJMU4GQ&t=360s", duracion: "21:08" },
+      { titulo: "Automatizar creación de usuarios en AD", url: "https://www.youtube.com/watch?v=Hm1g2Vhvr1g&t=129s", duracion: "17:10" },
+      { titulo: "Scripts Bash para administración de Linux", url: "https://www.youtube.com/watch?v=tNeRFm2jY7c&t=148s", duracion: "34:06" },
+      { titulo: "Power Automate para flujos de soporte", url: "https://www.youtube.com/watch?v=s0uDnQmlIbs", duracion: "33:48" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-2-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -553,10 +553,10 @@ export const temasEsp004_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Cómo abordar un proyecto de soporte técnico", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v10_1", duracion: "16:30" },
-      { titulo: "Documentación profesional de incidencias", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v10_2", duracion: "14:45" },
-      { titulo: "Métricas de soporte: NPS, CSAT, FCR", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v10_3", duracion: "12:20" },
-      { titulo: "Presentación efectiva de proyectos técnicos", url: "https://www.youtube.com/watch?v=esp004_2do_t2_v10_4", duracion: "11:15" }
+      { titulo: "Cómo abordar un proyecto de soporte técnico", url: "https://www.youtube.com/watch?v=VzDA2KRnoqI&list=PLLxJpUD6y57Mjk54pUV_pIMzTSQBYNkk8", duracion: "--:--" },
+      { titulo: "Documentación profesional de incidencias", url: "https://www.youtube.com/watch?v=ZfXemnyC8Sk&t=8s", duracion: "03:34" },
+      { titulo: "Métricas de soporte: NPS, CSAT, FCR", url: "https://www.youtube.com/watch?v=35fETwkv24w", duracion: "03:28" },
+      { titulo: "Presentación efectiva de proyectos técnicos", url: "https://www.youtube.com/watch?v=LNQ5anE5QZM&t=19s", duracion: "03:55" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-2do-trimestre-2-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
