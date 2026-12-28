@@ -51,10 +51,10 @@ export const temasEsp004_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Cómo clasificar y priorizar tickets de soporte", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v1_1", duracion: "14:30" },
-      { titulo: "Técnicas de entrevista para diagnóstico de fallas", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v1_2", duracion: "12:45" },
-      { titulo: "Matriz de impacto y urgencia en ITIL", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v1_3", duracion: "10:20" },
-      { titulo: "Manejo de incidencias críticas en soporte TI", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v1_4", duracion: "11:15" }
+      { titulo: "Cómo clasificar y priorizar tickets de soporte", url: "https://www.youtube.com/watch?v=bxxzr18tfRw", duracion: "02:35" },
+      { titulo: "Técnicas de entrevista para diagnóstico de fallas", url: "https://www.youtube.com/watch?v=gpvqyf8AAOY", duracion: "03:04" },
+      { titulo: "Matriz de impacto y urgencia en ITIL", url: "https://www.youtube.com/watch?v=1pDptx-oTLk", duracion: "03:33" },
+      { titulo: "Manejo de incidencias críticas en soporte TI", url: "https://www.youtube.com/watch?v=oUnD46eKQbQ", duracion: "04:04" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-1-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -103,10 +103,10 @@ export const temasEsp004_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Cómo redactar un ticket de soporte profesional", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v2_1", duracion: "12:30" },
-      { titulo: "Ciclo de vida de un incidente en ITIL", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v2_2", duracion: "14:45" },
-      { titulo: "Mejores prácticas en sistemas de tickets (GLPI, Jira)", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v2_3", duracion: "16:20" },
-      { titulo: "La importancia de la trazabilidad en el soporte TI", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v2_4", duracion: "10:15" }
+      { titulo: "Cómo redactar un ticket de soporte profesional", url: "https://www.youtube.com/watch?v=3fMs0UzXzRg", duracion: "06:37" },
+      { titulo: "Ciclo de vida de un incidente en ITIL", url: "https://www.youtube.com/watch?v=Rtw1YqdK1uQ", duracion: "06:08" },
+      { titulo: "Mejores prácticas en sistemas de tickets (GLPI, Jira)", url: "https://www.youtube.com/watch?v=uScYYhJOR2E", duracion: "43:05" },
+      { titulo: "La importancia de la trazabilidad en el soporte TI", url: "https://www.youtube.com/watch?v=C3b0H_o5LV8", duracion: "02:39" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-1-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -156,10 +156,10 @@ export const temasEsp004_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "El modelo de 6 pasos de CompTIA para troubleshooting", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v3_1", duracion: "16:30" },
-      { titulo: "Técnica de aislamiento de variables en diagnóstico", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v3_2", duracion: "14:45" },
-      { titulo: "Divide y vencerás en soporte técnico", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v3_3", duracion: "12:20" },
-      { titulo: "Cuándo y cómo escalar un ticket de soporte", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v3_4", duracion: "11:15" }
+      { titulo: "CompTIA para troubleshooting", url: "https://www.youtube.com/watch?v=Nd2Ba8p38JY", duracion: "19:21" },
+      { titulo: "Técnica de aislamiento de variables en diagnóstico", url: "https://www.youtube.com/watch?v=zoEokxlG_EU", duracion: "11:26" },
+      { titulo: "Divide y vencerás en soporte técnico", url: "https://www.youtube.com/watch?v=UxtAqHOb8aw&t=39s", duracion: "10:53" },
+      { titulo: "Cuándo y cómo escalar un ticket de soporte", url: "https://www.youtube.com/watch?v=3fMs0UzXzRg", duracion: "06:37" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-1-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -209,10 +209,10 @@ export const temasEsp004_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Uso seguro de TeamViewer y AnyDesk", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v4_1", duracion: "16:30" },
-      { titulo: "Configuración y seguridad de Escritorio Remoto (RDP)", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v4_2", duracion: "14:45" },
-      { titulo: "Introducción a SSH para soporte técnico", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v4_3", duracion: "18:20" },
-      { titulo: "Ética y privacidad en el soporte remoto", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v4_4", duracion: "12:15" }
+      { titulo: "Uso seguro de TeamViewer y AnyDesk", url: "https://www.youtube.com/watch?v=bSGIs-Wg2YQ", duracion: "05:57" },
+      { titulo: "Configuración y seguridad de Escritorio Remoto (RDP)", url: "https://www.youtube.com/watch?v=AmfzDOLWjRk", duracion: "13:03" },
+      { titulo: "Introducción a SSH para soporte técnico", url: "https://www.youtube.com/watch?v=XAehaT49qmQ", duracion: "08:44" },
+      { titulo: "Ética y privacidad en el soporte remoto", url: "https://www.youtube.com/watch?v=0tC0ldzmK7Q", duracion: "05:26" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-1-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -262,10 +262,10 @@ export const temasEsp004_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Protocolos de atención presencial en soporte TI", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v5_1", duracion: "14:30" },
-      { titulo: "Uso correcto de EPP en mantenimiento de computadoras", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v5_2", duracion: "12:45" },
-      { titulo: "Buenas prácticas de seguridad física en el puesto de trabajo", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v5_3", duracion: "16:20" },
-      { titulo: "Comunicación efectiva con el usuario durante una visita técnica", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v5_4", duracion: "11:15" }
+      { titulo: "Protocolos de atención presencial en soporte TI", url: "https://www.youtube.com/watch?v=6Y1_3p9Av0M&t=3s", duracion: "04:21" },
+      { titulo: "Uso correcto de EPP en mantenimiento de computadoras", url: "https://www.youtube.com/watch?v=Ha8j_X_lnnM", duracion: "09:37" },
+      { titulo: "Buenas prácticas de seguridad física en el puesto de trabajo", url: "https://www.youtube.com/watch?v=b3PaOJtMivY", duracion: "07:34" },
+      { titulo: "Comunicación efectiva con el usuario durante una visita técnica", url: "https://www.youtube.com/watch?v=lcGcvlbuH4M", duracion: "14:38" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-1-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -315,10 +315,10 @@ export const temasEsp004_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Metodología de diagnóstico de red paso a paso", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v6_1", duracion: "16:30" },
-      { titulo: "Solución de problemas de WiFi en Windows 10/11", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v6_2", duracion: "12:45" },
-      { titulo: "Cómo diagnosticar y resolver fallos de VPN", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v6_3", duracion: "14:20" },
-      { titulo: "Uso de comandos de red para soporte técnico", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v6_4", duracion: "11:15" }
+      { titulo: "Metodología de diagnóstico de red paso a paso", url: "https://www.youtube.com/watch?v=ZCu8hEWlUKY", duracion: "31:07" },
+      { titulo: "Solución de problemas de WiFi en Windows 10/11", url: "https://www.youtube.com/watch?v=STIDk0cCcvM", duracion: "05:05" },
+      { titulo: "Cómo diagnosticar y resolver fallos de VPN", url: "https://www.youtube.com/watch?v=AAKK-bA0Dy0", duracion: "07:37" },
+      { titulo: "Uso de comandos de red para soporte técnico", url: "https://www.youtube.com/watch?v=l9sGiKHDpf4", duracion: "13:18" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-1-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -368,10 +368,10 @@ export const temasEsp004_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Cómo validar una solución técnica con el usuario", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v7_1", duracion: "12:30" },
-      { titulo: "Pruebas funcionales post-mantenimiento", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v7_2", duracion: "14:45" },
-      { titulo: "Cómo documentar el cierre de un ticket de soporte", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v7_3", duracion: "10:20" },
-      { titulo: "Evitando la reapertura de tickets por mala validación", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v7_4", duracion: "11:15" }
+      { titulo: "Cómo validar una solución técnica con el usuario", url: "https://www.youtube.com/watch?v=kPt9jqAuzhY", duracion: "--:--" },
+      { titulo: "Pruebas funcionales post-mantenimiento", url: "https://www.youtube.com/watch?v=LCS3-NIUomU", duracion: "02:12" },
+      { titulo: "Cómo documentar el cierre de un ticket de soporte", url: "https://www.youtube.com/watch?v=g7OD2kZYYJo", duracion: "08:40" },
+      { titulo: "ACTUALIZACIÓN en la Convalidación de errores [PROVEEDORES] - SERCOP", url: "https://www.youtube.com/watch?v=1ybbXea3Qhs", duracion: "08:35" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-1-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -421,10 +421,10 @@ export const temasEsp004_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Habilidades blandas para técnicos de TI", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v8_1", duracion: "16:30" },
-      { titulo: "Cómo manejar usuarios enojados o frustrados", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v8_2", duracion: "14:45" },
-      { titulo: "Cómo explicar tecnología a no técnicos (sin jerga)", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v8_3", duracion: "12:20" },
-      { titulo: "La importancia de la escucha activa en soporte", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v8_4", duracion: "11:15" }
+      { titulo: "Habilidades blandas para técnicos de TI", url: "https://www.youtube.com/watch?v=FNWw3NW_jeM", duracion: "03:17" },
+      { titulo: "Cómo manejar usuarios enojados o frustrados", url: "https://www.youtube.com/watch?v=xMOxxAUkG3A", duracion: "15:31" },
+      { titulo: "Cómo explicar tecnología a no técnicos (sin jerga)", url: "https://www.youtube.com/watch?v=_Ph33UlEm3o", duracion: "21:07" },
+      { titulo: "La importancia de la escucha activa en soporte", url: "https://www.youtube.com/watch?v=S1Kc26tFJok", duracion: "06:46" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-1-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -473,10 +473,10 @@ export const temasEsp004_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Ética profesional en el soporte técnico", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v9_1", duracion: "14:30" },
-      { titulo: "Ley de Protección de Datos Personales: Lo que todo técnico debe saber", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v9_2", duracion: "16:45" },
-      { titulo: "Buenas prácticas de confidencialidad en TI", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v9_3", duracion: "12:20" },
-      { titulo: "Consecuencias legales de la violación de datos", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v9_4", duracion: "15:15" }
+      { titulo: "Ética profesional en el soporte técnico", url: "https://www.youtube.com/watch?v=tf7wOUb4sVg", duracion: "16:25" },
+      { titulo: "Ley de Protección de Datos Personales: Lo que todo técnico debe saber", url: "https://www.youtube.com/watch?v=7w8y-NRWhN0", duracion: "02:28" },
+      { titulo: "Buenas prácticas de confidencialidad en TI", url: "https://www.youtube.com/watch?v=YcZU7VFnLcA", duracion: "05:36" },
+      { titulo: "Consecuencias legales de la violación de datos", url: "https://www.youtube.com/watch?v=2A77gm3BJIE", duracion: "02:40" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-1-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -527,10 +527,10 @@ export const temasEsp004_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Cuándo y cómo escalar un ticket de soporte", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v10_1", duracion: "14:30" },
-      { titulo: "Cómo documentar un escalamiento de manera efectiva", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v10_2", duracion: "12:45" },
-      { titulo: "Cómo abrir y gestionar un caso con un proveedor de TI", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v10_3", duracion: "16:20" },
-      { titulo: "Comunicación con el usuario durante un escalamiento", url: "https://www.youtube.com/watch?v=esp004_3ro_t1_v10_4", duracion: "11:15" }
+      { titulo: "Cuándo y cómo escalar un ticket de soporte", url: "https://www.youtube.com/watch?v=3fMs0UzXzRg", duracion: "06:37" },
+      { titulo: "Cómo documentar un escalamiento de manera efectiva", url: "https://www.youtube.com/watch?v=3eOAgCXKrbw", duracion: "03:48" },
+      { titulo: "Servicios especializados (TICS)", url: "https://www.youtube.com/watch?v=np4FXvJuLac", duracion: "12:05" },
+      { titulo: "Comunicación con el usuario durante un escalamiento", url: "https://www.youtube.com/watch?v=Z04kreRopcY", duracion: "02:54" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-1-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
