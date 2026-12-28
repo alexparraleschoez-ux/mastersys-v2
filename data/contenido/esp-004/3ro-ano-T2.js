@@ -51,10 +51,10 @@ export const temasEsp004_3ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Introducción a ITIL v4 y el Sistema de Valor del Servicio", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v1_1", duracion: "16:30" },
-      { titulo: "Diferencia entre Incidente y Problema en la práctica", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v1_2", duracion: "14:45" },
-      { titulo: "El modelo de Mejora Continua de ITIL paso a paso", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v1_3", duracion: "12:20" },
-      { titulo: "Cómo aplicar los principios rectores de ITIL en el Service Desk", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v1_4", duracion: "15:15" }
+      { titulo: "Introducción a ITIL v4 y el Sistema de Valor del Servicio", url: "https://www.youtube.com/watch?v=QJtDzAvGkEg", duracion: "04:42" },
+      { titulo: "Diferencia entre Incidente y Problema en la práctica", url: "https://www.youtube.com/watch?v=oUnD46eKQbQ", duracion: "04:04" },
+      { titulo: "El modelo de Mejora Continua de ITIL paso a paso", url: "https://www.youtube.com/watch?v=K6yujMY1qgA", duracion: "06:37" },
+      { titulo: "Cómo aplicar los principios rectores de ITIL en el Service Desk", url: "https://www.youtube.com/watch?v=3Ha1kr04mOI", duracion: "08:51" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-2-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -105,10 +105,10 @@ export const temasEsp004_3ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Introducción al soporte en Microsoft 365 para técnicos", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v2_1", duracion: "18:30" },
-      { titulo: "Cómo diagnosticar problemas de sincronización de OneDrive", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v2_2", duracion: "14:45" },
-      { titulo: "Gestión de licencias y accesos en la nube", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v2_3", duracion: "16:20" },
-      { titulo: "Diferencias entre soporte On-Premise y Cloud", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v2_4", duracion: "12:15" }
+      { titulo: "Introducción al soporte en Microsoft 365 para técnicos", url: "https://www.youtube.com/watch?v=rnck69YjOes", duracion: "07:53" },
+      { titulo: "Cómo diagnosticar problemas de sincronización de OneDrive", url: "https://www.youtube.com/watch?v=GYugQET07rc", duracion: "02:05" },
+      { titulo: "Gestión de licencias y accesos en la nube", url: "https://www.youtube.com/watch?v=H8oTzPZc4kE", duracion: "49:46" },
+      { titulo: "Diferencias entre soporte On-Premise y Cloud", url: "https://www.youtube.com/watch?v=_SEXPJudReE", duracion: "04:49" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-2-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -157,10 +157,10 @@ export const temasEsp004_3ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Introducción a PowerShell para técnicos de soporte", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v3_1", duracion: "20:30" },
-      { titulo: "Cómo crear tu primer script de diagnóstico en Windows", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v3_2", duracion: "16:45" },
-      { titulo: "Automatización básica con Bash en Linux", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v3_3", duracion: "18:20" },
-      { titulo: "Ejecución remota de comandos con PowerShell", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v3_4", duracion: "14:15" }
+      { titulo: "Introducción a PowerShell para técnicos de soporte", url: "https://www.youtube.com/watch?v=bB6wHHZDBBg", duracion: "13:03" },
+      { titulo: "Cómo crear tu primer script de diagnóstico en Windows", url: "https://www.youtube.com/watch?v=f45sjh_NuC0", duracion: "05:38" },
+      { titulo: "Automatización básica con Bash en Linux", url: "https://www.youtube.com/watch?v=Gvrpuq8fTCw", duracion: "35:11" },
+      { titulo: "Ejecución remota de comandos con PowerShell", url: "https://www.youtube.com/watch?v=wyB4YySluLM", duracion: "20:13" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-2-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -210,10 +210,10 @@ export const temasEsp004_3ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Primeros auxilios ante un ataque de Ransomware", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v4_1", duracion: "16:30" },
-      { titulo: "Cómo identificar indicadores de compromiso (IoC) en Windows", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v4_2", duracion: "18:45" },
-      { titulo: "Cadena de custodia básica para técnicos de soporte", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v4_3", duracion: "14:20" },
-      { titulo: "Protocolos de escalamiento de incidentes de seguridad", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v4_4", duracion: "12:15" }
+      { titulo: "Primeros auxilios ante un ataque de Ransomware", url: "https://www.youtube.com/watch?v=ng2F6TRoOV0", duracion: "02:32" },
+      { titulo: "Cómo identificar indicadores de compromiso (IoC) en Windows", url: "https://www.youtube.com/watch?v=QTZbblzqjUo", duracion: "03:32" },
+      { titulo: "Cadena de custodia básica para técnicos de soporte", url: "https://www.youtube.com/watch?v=kVoY3w_dpkI", duracion: "05:08" },
+      { titulo: "Protocolos de escalamiento de incidentes de seguridad", url: "https://www.youtube.com/watch?v=8846Tv2Qsjc", duracion: "20:30" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-2-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -263,10 +263,10 @@ export const temasEsp004_3ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Diagnóstico de rendimiento en máquinas virtuales", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v5_1", duracion: "18:30" },
-      { titulo: "Gestión correcta de Snapshots: cuándo usarlos y cuándo borrarlos", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v5_2", duracion: "14:45" },
-      { titulo: "Cómo acceder a una VM cuando la red está caída (Consola)", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v5_3", duracion: "12:20" },
-      { titulo: "Importancia de VMware Tools / Guest Additions", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v5_4", duracion: "10:15" }
+      { titulo: "Diagnóstico de rendimiento en máquinas virtuales", url: "https://www.youtube.com/watch?v=awsl0BCNHwI", duracion: "10:52" },
+      { titulo: "Gestión correcta de Snapshots: cuándo usarlos y cuándo borrarlos", url: "https://www.youtube.com/watch?v=EE9Ox8Sx70I", duracion: "13:52" },
+      { titulo: "Cómo acceder a una VM cuando la red está caída (Consola)", url: "https://www.youtube.com/watch?v=CwlZ_FUH2Us", duracion: "14:31" },
+      { titulo: "Importancia de VMware Tools / Guest Additions", url: "https://www.youtube.com/watch?v=8bmKFSu616Y", duracion: "04:48" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-2-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -316,10 +316,10 @@ export const temasEsp004_3ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Introducción a la Gestión de Activos de TI (ITAM)", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v6_1", duracion: "16:30" },
-      { titulo: "Cómo realizar una reconciliación de licencias de software", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v6_2", duracion: "14:45" },
-      { titulo: "Herramientas de descubrimiento de red para inventario", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v6_3", duracion: "18:20" },
-      { titulo: "Protocolos de disposición final y reciclaje de e-waste", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v6_4", duracion: "12:15" }
+      { titulo: "Introducción a la Gestión de Activos de TI (ITAM)", url: "https://www.youtube.com/watch?v=l1SzqiSQCKk", duracion: "10:57" },
+      { titulo: "Cómo realizar una reconciliación de licencias de software", url: "https://www.youtube.com/watch?v=ojfcNVedUIY", duracion: "02:36" },
+      { titulo: "Herramientas de descubrimiento de red para inventario", url: "https://www.youtube.com/watch?v=PnrnSqpF3cE", duracion: "03:28" },
+      { titulo: "Protocolos de disposición final y reciclaje de e-waste", url: "https://www.youtube.com/watch?v=n4FjBJ2ca5s", duracion: "02:14" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-2-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -369,10 +369,10 @@ export const temasEsp004_3ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Protocolos de atención a usuarios VIP en TI", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v7_1", duracion: "14:30" },
-      { titulo: "Comunicación ejecutiva para técnicos de soporte", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v7_2", duracion: "12:45" },
-      { titulo: "Cómo manejar situaciones de alta presión y usuarios molestos", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v7_3", duracion: "16:20" },
-      { titulo: "Implementación de un programa de equipos de préstamo (loaners)", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v7_4", duracion: "11:15" }
+      { titulo: "Protocolos de atención a usuarios en TI", url: "https://www.youtube.com/watch?v=M0WqQBa3sRI", duracion: "02:21" },
+      { titulo: "Comunicación ejecutiva para técnicos de soporte", url: "https://www.youtube.com/watch?v=Si5SDEhf20w", duracion: "10:02" },
+      { titulo: "Cómo manejar situaciones de alta presión y usuarios molestos", url: "https://www.youtube.com/watch?v=V20RrQJkxxI", duracion: "10:03" },
+      
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-2-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -422,10 +422,10 @@ export const temasEsp004_3ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Diagnóstico de problemas en equipos de videoconferencia", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v8_1", duracion: "16:30" },
-      { titulo: "Soporte básico y resolución de errores en impresoras 3D", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v8_2", duracion: "18:45" },
-      { titulo: "Cómo asegurar y segmentar dispositivos IoT en la red", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v8_3", duracion: "14:20" },
-      { titulo: "Troubleshooting de escáneres de red (SMB/SMTP)", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v8_4", duracion: "12:15" }
+      { titulo: "Diagnóstico de problemas en equipos de videoconferencia", url: "https://www.youtube.com/watch?v=IV-8I6ViidI", duracion: "12:19" },
+      { titulo: "Soporte básico y resolución de errores en impresoras 3D", url: "https://www.youtube.com/watch?v=7pSULkr0NB8", duracion: "14:01" },
+      { titulo: "Cómo asegurar y segmentar dispositivos IoT en la red", url: "https://www.youtube.com/watch?v=2Qbv_Osqb4s", duracion: "02:23" },
+      { titulo: "Troubleshooting de escáneres de red (SMB)", url: "https://www.youtube.com/watch?v=l8JGHuvmyos", duracion: "06:43" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-2-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -474,10 +474,9 @@ export const temasEsp004_3ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Cómo prepararse para una auditoría de TI desde el Service Desk", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v9_1", duracion: "16:30" },
-      { titulo: "Importancia de la trazabilidad en los tickets de soporte", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v9_2", duracion: "14:45" },
-      { titulo: "Conceptos básicos de ISO 27001 para técnicos de soporte", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v9_3", duracion: "18:20" },
-      { titulo: "Implementación de controles de calidad en el Service Desk", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v9_4", duracion: "12:15" }
+      { titulo: "Cómo prepararse para una auditoría de TI desde el Service Desk", url: "https://www.youtube.com/watch?v=JgmOGBIpMJE", duracion: "19:56" },
+      { titulo: "Conceptos básicos de ISO 27001 para técnicos de soporte", url: "https://www.youtube.com/watch?v=HG1kpsW1WaM", duracion: "29:31" },
+      { titulo: "Implementación de controles de calidad en el Service Desk", url: "https://www.youtube.com/watch?v=PETpTYiR6iM", duracion: "28:14" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-2-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -527,10 +526,10 @@ export const temasEsp004_3ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Cómo montar un Service Desk desde cero con herramientas gratuitas", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v10_1", duracion: "20:30" },
-      { titulo: "Diseño de catálogos de servicio y SLAs efectivos", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v10_2", duracion: "16:45" },
-      { titulo: "Role-playing: Simulación de incidentes en el Service Desk", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v10_3", duracion: "18:20" },
-      { titulo: "Cómo presentar métricas de TI a la gerencia", url: "https://www.youtube.com/watch?v=esp004_3ro_t2_v10_4", duracion: "14:15" }
+      { titulo: "Cómo montar un Service Desk desde cero con herramientas gratuitas", url: "https://www.youtube.com/watch?v=7FTDT5MeToY", duracion: "--:--" },
+      { titulo: "Diseño de catálogos de servicio y SLAs efectivos", url: "https://www.youtube.com/watch?v=Yrdx2OoJcaY", duracion: "06:24" },
+      { titulo: "Role-playing: Simulación de incidentes en el Service Desk", url: "https://www.youtube.com/watch?v=qUvw0e-cZFo", duracion: "05:10" },
+      
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-2-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
