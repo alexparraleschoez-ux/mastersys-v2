@@ -51,10 +51,10 @@ export const temasEsp004_3ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Introducción a la Gestión de Proyectos de TI", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v1_1", duracion: "16:30" },
-      { titulo: "Diferencias entre metodologías Cascada y Ágil", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v1_2", duracion: "14:45" },
-      { titulo: "Cómo gestionar riesgos en proyectos de soporte", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v1_3", duracion: "12:20" },
-      { titulo: "El Triángulo de Hierro: Alcance, Tiempo y Costo", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v1_4", duracion: "11:15" }
+      { titulo: "Introducción a la Gestión de Proyectos de TI", url: "https://www.youtube.com/watch?v=6NHKeNsAd3I", duracion: "02:38" },
+      { titulo: "Diferencias entre metodologías Cascada y Ágil", url: "https://www.youtube.com/watch?v=tBTdhiQ356M", duracion: "07:02" },
+      { titulo: "Cómo gestionar riesgos en proyectos", url: "https://www.youtube.com/watch?v=ITmaE2nVT54", duracion: "06:00" },
+      { titulo: "El Triángulo de Hierro: Alcance, Tiempo y Costo", url: "https://www.youtube.com/watch?v=gaZkMEu7xcU", duracion: "09:56" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-3-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -104,10 +104,10 @@ export const temasEsp004_3ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Transición de Técnico a Líder en TI", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v2_1", duracion: "16:30" },
-      { titulo: "Técnicas de delegación efectiva para líderes de equipo", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v2_2", duracion: "14:45" },
-      { titulo: "Cómo dar retroalimentación constructiva (Modelo SBI)", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v2_3", duracion: "12:20" },
-      { titulo: "Gestión del estrés y prevención del burnout en equipos de soporte", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v2_4", duracion: "15:15" }
+      { titulo: "Transición de Técnico a Líder en TI", url: "https://www.youtube.com/watch?v=64c1kiyapcU", duracion: "09:27" },
+      { titulo: "Técnicas de delegación efectiva para líderes de equipo", url: "https://www.youtube.com/watch?v=fkqBW5gNQhk", duracion: "11:03" },
+      { titulo: "Cómo dar retroalimentación constructiva (Modelo SBI)", url: "https://www.youtube.com/watch?v=W8bmG44VAZs", duracion: "04:09" },
+      { titulo: "Gestión del estrés y prevención del burnout en equipos de soporte", url: "https://www.youtube.com/watch?v=ux9rGKn4GN8", duracion: "16:09" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-3-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -156,10 +156,10 @@ export const temasEsp004_3ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Diferencias entre BCP y DRP explicadas", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v3_1", duracion: "14:30" },
-      { titulo: "Entendiendo RTO y RPO con ejemplos prácticos", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v3_2", duracion: "12:45" },
-      { titulo: "La regla 3-2-1 de backups y la inmutabilidad", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v3_3", duracion: "16:20" },
-      { titulo: "Cómo participar en un simulacro de desastre TI", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v3_4", duracion: "11:15" }
+      { titulo: "Diferencias entre BCP y DRP explicadas", url: "https://www.youtube.com/watch?v=arokyngLbsI", duracion: "05:32" },
+      { titulo: "Entendiendo RTO y RPO con ejemplos prácticos", url: "https://www.youtube.com/watch?v=WIuewdnsR04", duracion: "39:16" },
+      { titulo: "La regla 3-2-1 de backups y la inmutabilidad", url: "https://www.youtube.com/watch?v=NijNgnsnjBo", duracion: "15:27" },
+      { titulo: "Cómo participar en un simulacro de desastre", url: "https://www.youtube.com/watch?v=8mfxtfDJkgk", duracion: "06:19" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-3-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -209,10 +209,9 @@ export const temasEsp004_3ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Introducción a la infraestructura híbrida y multinube", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v4_1", duracion: "18:30" },
-      { titulo: "Diagnóstico de problemas de sincronización de Azure AD Connect", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v4_2", duracion: "16:45" },
-      { titulo: "Monitoreo de recursos en la nube: Azure Monitor y CloudWatch", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v4_3", duracion: "14:20" },
-      { titulo: "Resolución de problemas de conectividad VPN Site-to-Site", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v4_4", duracion: "15:15" }
+      { titulo: "Introducción a la infraestructura híbrida y multinube", url: "https://www.youtube.com/watch?v=s1p_wl6sWVk", duracion: "06:36" },
+      { titulo: "Diagnóstico de problemas de sincronización de Azure AD Connect", url: "https://www.youtube.com/watch?v=6fZkuPds8Mg", duracion: "13:24" },
+      { titulo: "Resolución de problemas de conectividad VPN Site-to-Site", url: "https://www.youtube.com/watch?v=nLWJUq6h4DM", duracion: "36:25" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-3-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -263,10 +262,10 @@ export const temasEsp004_3ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Introducción a AIOps: El futuro del monitoreo de TI", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v5_1", duracion: "16:30" },
-      { titulo: "Cómo funcionan los chatbots de soporte técnico", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v5_2", duracion: "14:45" },
-      { titulo: "Automatización inteligente en la gestión de servicios de TI", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v5_3", duracion: "18:20" },
-      { titulo: "El nuevo rol del técnico de soporte en la era de la IA", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v5_4", duracion: "12:15" }
+      { titulo: "Introducción a AIOps: El futuro del monitoreo de TI", url: "https://www.youtube.com/watch?v=pUnP3W1Y82I", duracion: "15:57" },
+      { titulo: "Cómo funcionan los chatbots", url: "https://www.youtube.com/watch?v=e9iIsAxvSKo", duracion: "04:11" },
+      { titulo: "Automatización inteligente en la gestión de servicios de TI", url: "https://www.youtube.com/watch?v=2SQodCk1wkM", duracion: "54:29" },
+      { titulo: "El nuevo rol del técnico de soporte en la era de la IA", url: "https://www.youtube.com/watch?v=tO15ZEsRXlM", duracion: "14:53" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-3-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -315,10 +314,8 @@ export const temasEsp004_3ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Ingeniería social: Cómo los atacantes engañan al soporte técnico", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v6_1", duracion: "16:30" },
-      { titulo: "Implementación del Principio de Mínimo Privilegio en TI", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v6_2", duracion: "14:45" },
-      { titulo: "Protocolos de respuesta ante compromiso de cuentas", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v6_3", duracion: "18:20" },
-      { titulo: "Aseguramiento de estaciones de trabajo de administradores", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v6_4", duracion: "12:15" }
+      { titulo: "Ingeniería social: Cómo los atacantes engañan al soporte técnico", url: "https://www.youtube.com/watch?v=TQXFW6IriC0", duracion: "06:37" },
+      { titulo: "Implementación del Principio de Mínimo Privilegio en TI", url: "https://www.youtube.com/watch?v=oTh8CMFX800", duracion: "01:58" },
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-3-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -368,10 +365,10 @@ export const temasEsp004_3ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Finanzas para profesionales de TI: CAPEX, OPEX y TCO", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v7_1", duracion: "16:30" },
-      { titulo: "Cómo calcular el ROI de un proyecto de TI", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v7_2", duracion: "14:45" },
-      { titulo: "Estrategias de optimización de costos en el Service Desk", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v7_3", duracion: "12:20" },
-      { titulo: "Cómo presentar un business case para nueva tecnología", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v7_4", duracion: "15:15" }
+      { titulo: "Finanzas para profesionales de TI: CAPEX, OPEX y TCO", url: "https://www.youtube.com/watch?v=1tJHs1xSKdo", duracion: "43:30" },
+      { titulo: "Cómo calcular el ROI de un proyecto de TI", url: "https://www.youtube.com/watch?v=zRPNv10RyEs", duracion: "04:11" },
+      { titulo: "Estrategias de optimización de costos en el Service Desk", url: "https://www.youtube.com/watch?v=P4QALZeOg94", duracion: "04:50" },
+      { titulo: "Cómo presentar un business case para nueva tecnología", url: "https://www.youtube.com/watch?v=AoW-uXumfCc", duracion: "11:31" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-3-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -420,10 +417,10 @@ export const temasEsp004_3ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Ética profesional para ingenieros y técnicos de TI", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v8_1", duracion: "16:30" },
-      { titulo: "GDPR y protección de datos explicados para equipos de soporte", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v8_2", duracion: "14:45" },
-      { titulo: "Cómo manejar dilemas éticos en el trabajo diario", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v8_3", duracion: "12:20" },
-      { titulo: "Introducción a ISO 27001 para no auditores", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v8_4", duracion: "15:15" }
+      { titulo: "Ética profesional para ingenieros y técnicos de TI", url: "https://www.youtube.com/watch?v=tf7wOUb4sVg", duracion: "16:25" },
+      { titulo: "GDPR y protección de datos explicados para equipos de soporte", url: "https://www.youtube.com/watch?v=Og75pDGhIGM", duracion: "43:10" },
+      { titulo: "Cómo manejar dilemas éticos en el trabajo diario", url: "https://www.youtube.com/watch?v=_GdD1bGV-_Y", duracion: "08:14" },
+      { titulo: "Introducción a ISO 27001 para no auditores", url: "https://www.youtube.com/watch?v=FSYYOlm2zOA", duracion: "50:54" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-3-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -473,10 +470,10 @@ export const temasEsp004_3ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "El modelo de mejora continua de ITIL 4 paso a paso", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v9_1", duracion: "16:30" },
-      { titulo: "Aplicando los 5 Porqués y el Diagrama de Ishikawa en TI", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v9_2", duracion: "14:45" },
-      { titulo: "Design Thinking para resolver problemas de soporte técnico", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v9_3", duracion: "18:20" },
-      { titulo: "Cómo gestionar la resistencia al cambio en equipos de TI", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v9_4", duracion: "12:15" }
+      { titulo: "El modelo de mejora continua de ITIL 4 paso a paso", url: "https://www.youtube.com/watch?v=QJtDzAvGkEg", duracion: "04:42" },
+      { titulo: "Aplicando los 5 Porqués y el Diagrama de Ishikawa en TI", url: "https://www.youtube.com/watch?v=iSA4WRn55Pg&vl=es-419", duracion: "07:27" },
+      { titulo: "Design Thinking para resolver problemas de soporte técnico", url: "https://www.youtube.com/watch?v=MP0V5HaOWoY", duracion: "05:35" },
+      { titulo: "Cómo gestionar la resistencia al cambio en equipos de TI", url: "https://www.youtube.com/watch?v=WWwGncfYcKU", duracion: "19:35" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-3-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -526,10 +523,10 @@ export const temasEsp004_3ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Cómo estructurar un proyecto de grado en TI", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v10_1", duracion: "20:30" },
-      { titulo: "Diseño de un Service Desk moderno: Caso práctico", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v10_2", duracion: "24:45" },
-      { titulo: "Cómo calcular y presentar el ROI de tu proyecto", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v10_3", duracion: "16:20" },
-      { titulo: "Técnicas para una defensa de proyecto exitosa", url: "https://www.youtube.com/watch?v=esp004_3ro_t3_v10_4", duracion: "18:15" }
+      { titulo: "Cómo estructurar un proyecto de grado en TI", url: "https://www.youtube.com/watch?v=VmArOYCdBsA", duracion: "06:02" },
+      { titulo: "Diseño de un Service Desk moderno: Caso práctico", url: "https://www.youtube.com/watch?v=q-jlPz4TjwU", duracion: "15:24" },
+      { titulo: "Cómo calcular y presentar el ROI de tu proyecto", url: "https://www.youtube.com/watch?v=oeZV9DrKgZI", duracion: "05:54" },
+      { titulo: "Técnicas para una defensa de proyecto exitosa", url: "https://www.youtube.com/watch?v=SSQdFyUkyDc", duracion: "20:07" }
     ],
     evaluacion: { bancoPreguntasId: "esp-004-3ro-trimestre-3-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
