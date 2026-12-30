@@ -58,9 +58,9 @@ export const temasEsp005_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "¿Qué es un microcontrolador? Explicación completa", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v1_1", duracion: "16:30" },
-      { titulo: "Arquitectura interna de un microcontrolador", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v1_2", duracion: "14:45" },
-      { titulo: "Familias de microcontroladores: AVR, PIC, ARM, ESP", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v1_3", duracion: "18:20" }
+      { titulo: "¿Qué es un microcontrolador? Explicación completa", url: "https://www.youtube.com/watch?v=adI6sPu1LNw", duracion: "07:06" },
+      { titulo: "Arquitectura interna de un microcontrolador", url: "https://www.youtube.com/watch?v=LAQG9yfIDnc", duracion: "19:35" },
+      { titulo: "Familias de microcontroladores: AVR, PIC, ARM, ESP", url: "https://www.youtube.com/watch?v=DKBH-HMZKsg", duracion: "14:45" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-3-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -117,9 +117,9 @@ export const temasEsp005_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Introducción a Arduino para principiantes", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v2_1", duracion: "18:30" },
-      { titulo: "Anatomía del Arduino Uno: todos sus pines", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v2_2", duracion: "14:45" },
-      { titulo: "Instalación del Arduino IDE y primer programa Blink", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v2_3", duracion: "16:20" }
+      { titulo: "Introducción a Arduino para principiantes", url: "https://www.youtube.com/watch?v=kIFWfwQBe48", duracion: "05:58" },
+      { titulo: "Anatomía del Arduino Uno: todos sus pines", url: "https://www.youtube.com/watch?v=WNWGtXojmUs", duracion: "05:01" },
+      { titulo: "Instalación del Arduino IDE y primer programa Blink", url: "https://www.youtube.com/watch?v=K6nmD9lCA3U", duracion: "06:17" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-3-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -176,9 +176,9 @@ export const temasEsp005_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Programación en Arduino desde cero", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v3_1", duracion: "22:30" },
-      { titulo: "Variables, tipos de datos y estructuras de control", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v3_2", duracion: "18:45" },
-      { titulo: "Funciones en Arduino: cómo organizar tu código", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v3_3", duracion: "16:20" }
+      { titulo: "Programación en Arduino desde cero", url: "https://www.youtube.com/watch?v=nZEjQ5UwG28", duracion: "17:39" },
+      { titulo: "Variables, tipos de datos y estructuras de control", url: "https://www.youtube.com/watch?v=5cXT-g89K98", duracion: "05:58" },
+      { titulo: "Funciones en Arduino: cómo organizar tu código", url: "https://www.youtube.com/watch?v=lQNCwEGOUUE", duracion: "23:08" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-3-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -232,9 +232,9 @@ export const temasEsp005_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Entradas y salidas digitales en Arduino", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v4_1", duracion: "16:30" },
-      { titulo: "Cómo usar botones con debounce", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v4_2", duracion: "14:45" },
-      { titulo: "Controlando relés con Arduino de forma segura", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v4_3", duracion: "18:20" }
+      { titulo: "Entradas y salidas digitales en Arduino", url: "https://www.youtube.com/watch?v=x30r8nWJ7JM", duracion: "22:23" },
+      { titulo: "Cómo usar botones con debounce", url: "https://www.youtube.com/watch?v=i9cEgcEVsSI", duracion: "31:30" },
+      { titulo: "Controlando relés con Arduino de forma segura", url: "https://www.youtube.com/watch?v=HL9Lr3LVMhU", duracion: "14:03" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-3-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -290,9 +290,9 @@ export const temasEsp005_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Lectura de sensores analógicos con Arduino", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v5_1", duracion: "16:30" },
-      { titulo: "PWM explicado: control de brillo y velocidad", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v5_2", duracion: "14:45" },
-      { titulo: "Usando potenciómetros y LDRs con Arduino", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v5_3", duracion: "18:20" }
+      { titulo: "Lectura de sensores analógicos con Arduino", url: "https://www.youtube.com/watch?v=CDwKS2Qtshw", duracion: "14:06" },
+      { titulo: "PWM explicado: control de brillo y velocidad", url: "https://www.youtube.com/watch?v=HPJG3eq9yxk", duracion: "43:03" },
+      { titulo: "Usando potenciómetros y LDRs con Arduino", url: "https://www.youtube.com/watch?v=tXllNbju9i4", duracion: "11:12" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-3-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -349,9 +349,9 @@ export const temasEsp005_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Comunicación serial con Arduino explicada", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v6_1", duracion: "16:30" },
-      { titulo: "Usando el Monitor Serial para depurar", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v6_2", duracion: "14:45" },
-      { titulo: "Comunicación entre dos Arduinos por serial", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v6_3", duracion: "18:20" }
+      { titulo: "Comunicación serial con Arduino explicada", url: "https://www.youtube.com/watch?v=K4G6MPdjOaE", duracion: "08:02" },
+      { titulo: "Usando el Monitor Serial para depurar", url: "https://www.youtube.com/watch?v=L9p4bhkGxhY", duracion: "02:03" },
+      { titulo: "Comunicación entre dos Arduinos por serial", url: "https://www.youtube.com/watch?v=B8OPTLKNIJc", duracion: "05:00" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-3-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -409,9 +409,9 @@ export const temasEsp005_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Conectando LCD 16x2 a Arduino", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v7_1", duracion: "18:30" },
-      { titulo: "Usando LCD con módulo I2C (4 cables)", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v7_2", duracion: "14:45" },
-      { titulo: "Pantallas OLED SSD1306 con Arduino", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v7_3", duracion: "16:20" }
+      { titulo: "Conectando LCD 16x2 a Arduino", url: "https://www.youtube.com/watch?v=YTZxYgRMDaI", duracion: "31:25" },
+      { titulo: "Usando LCD con módulo I2C (4 cables)", url: "https://www.youtube.com/watch?v=T1m8R2Xvlts", duracion: "22:10" },
+      { titulo: "Pantallas OLED SSD1306 con Arduino", url: "https://www.youtube.com/watch?v=w9Q9dzmeNX0", duracion: "15:02" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-3-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -469,10 +469,10 @@ export const temasEsp005_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Usando el sensor DHT11 con Arduino", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v8_1", duracion: "16:30" },
-      { titulo: "Sensor ultrasónico HC-SR04: medición de distancia", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v8_2", duracion: "14:45" },
-      { titulo: "Control de servomotores con Arduino", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v8_3", duracion: "18:20" },
-      { titulo: "Motores DC con driver L298N", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v8_4", duracion: "16:15" }
+      { titulo: "Usando el sensor DHT11 con Arduino", url: "https://www.youtube.com/watch?v=9Ndak-JaSdg", duracion: "05:11" },
+      { titulo: "Sensor ultrasónico HC-SR04: medición de distancia", url: "https://www.youtube.com/watch?v=rR3FHO3rwRc", duracion: "12:23" },
+      { titulo: "Control de servomotores con Arduino", url: "https://www.youtube.com/watch?v=HQqwLuJ1pbo", duracion: "06:21" },
+      { titulo: "Motores DC con driver L298N", url: "https://www.youtube.com/watch?v=XGIgB1Jll6w", duracion: "06:14" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-3-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -533,10 +533,10 @@ export const temasEsp005_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Introducción al IoT con Arduino y ESP8266", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v9_1", duracion: "20:30" },
-      { titulo: "Conectando el ESP32 a WiFi", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v9_2", duracion: "16:45" },
-      { titulo: "Publicando datos en ThingSpeak", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v9_3", duracion: "18:20" },
-      { titulo: "Controlando dispositivos con Blynk", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v9_4", duracion: "16:15" }
+      { titulo: "Introducción al IoT con Arduino y ESP8266", url: "https://www.youtube.com/watch?v=FNYvxArghLw", duracion: "10:20" },
+      { titulo: "Conectando el ESP32 a WiFi", url: "https://www.youtube.com/watch?v=_-jECFqsImY", duracion: "04:03" },
+      { titulo: "Publicando datos en ThingSpeak", url: "https://www.youtube.com/watch?v=5CUCOR-aBSg", duracion: "07:56" },
+      { titulo: "Controlando dispositivos con Blynk", url: "https://www.youtube.com/watch?v=n2QekzspbmY", duracion: "25:01" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-3-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -594,10 +594,10 @@ export const temasEsp005_2do_T3 = [
       ]
     },
     videos: [
-      { titulo: "Cómo planificar un proyecto de electrónica", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v10_1", duracion: "16:30" },
-      { titulo: "Estación meteorológica con Arduino paso a paso", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v10_2", duracion: "28:45" },
-      { titulo: "Sistema de domótica básico con ESP32", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v10_3", duracion: "24:20" },
-      { titulo: "Cómo presentar y defender un proyecto técnico", url: "https://www.youtube.com/watch?v=esp005_2do_t3_v10_4", duracion: "14:15" }
+      { titulo: "Cómo planificar un proyecto de electrónica", url: "https://www.youtube.com/watch?v=I3EkPQphy7E", duracion: "07:43" },
+      { titulo: "Estación meteorológica con Arduino paso a paso", url: "https://www.youtube.com/watch?v=fqurH-xkNBc", duracion: "10:51" },
+      { titulo: "Sistema de domótica básico con ESP32", url: "https://www.youtube.com/watch?v=yvVmVtA2M74", duracion: "20:04" },
+      { titulo: "Cómo presentar y defender un proyecto técnico", url: "https://www.youtube.com/watch?v=wL7wYBEQG5A", duracion: "26:28" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-3-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
