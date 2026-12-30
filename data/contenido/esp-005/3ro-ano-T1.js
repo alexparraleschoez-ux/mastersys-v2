@@ -57,9 +57,9 @@ export const temasEsp005_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "MOSFET vs IGBT: diferencias y aplicaciones", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v1_1", duracion: "18:30" },
-      { titulo: "Cómo usar MOSFETs para controlar motores", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v1_2", duracion: "16:45" },
-      { titulo: "Diseño de disipadores térmicos", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v1_3", duracion: "14:20" }
+      { titulo: "MOSFET vs IGBT: diferencias y aplicaciones", url: "https://www.youtube.com/watch?v=qNnxzLeF-Q8", duracion: "08:26" },
+      { titulo: "Cómo usar MOSFETs para controlar motores", url: "https://www.youtube.com/watch?v=oclSpHALn9g", duracion: "27:08" },
+      { titulo: "Diseño de disipadores térmicos", url: "https://www.youtube.com/watch?v=PqaRjt1DEOk", duracion: "06:59" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-3ro-trimestre-1-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -115,9 +115,9 @@ export const temasEsp005_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Fuentes conmutadas explicadas desde cero", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v2_1", duracion: "22:30" },
-      { titulo: "Topología Buck: diseño y cálculo", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v2_2", duracion: "18:45" },
-      { titulo: "Reparación de fuentes conmutadas", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v2_3", duracion: "20:20" }
+      { titulo: "Fuentes conmutadas explicadas desde cero", url: "https://www.youtube.com/watch?v=Dglm6mOVOi4", duracion: "26:34" },
+      { titulo: "Topología Buck: diseño y cálculo", url: "https://www.youtube.com/watch?v=kOS19dG7Odo", duracion: "27:13" },
+      { titulo: "Reparación de fuentes conmutadas", url: "https://www.youtube.com/watch?v=KdZ8ACvgvLI", duracion: "19:22" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-3ro-trimestre-1-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -172,9 +172,9 @@ export const temasEsp005_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Inversores: tipos y aplicaciones", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v3_1", duracion: "20:30" },
-      { titulo: "Convertidores DC-DC Buck y Boost", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v3_2", duracion: "18:45" },
-      { titulo: "Sistemas solares completos: del panel al inversor", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v3_3", duracion: "22:20" }
+      { titulo: "Inversores: tipos y aplicaciones", url: "https://www.youtube.com/watch?v=5w7vNVDRKq4", duracion: "01:52" },
+      { titulo: "Convertidores DC-DC Buck y Boost", url: "https://www.youtube.com/watch?v=nU5V0qvYCjE", duracion: "23:57" },
+      { titulo: "Sistemas solares completos: del panel al inversor", url: "https://www.youtube.com/watch?v=0SRLH1GFF4o", duracion: "30:08" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-3ro-trimestre-1-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -230,9 +230,9 @@ export const temasEsp005_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Interrupciones en Arduino explicadas", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v4_1", duracion: "18:30" },
-      { titulo: "Timers y PWM avanzado", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v4_2", duracion: "20:45" },
-      { titulo: "Modos sleep para proyectos a batería", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v4_3", duracion: "16:20" }
+      { titulo: "Interrupciones en Arduino explicadas", url: "https://www.youtube.com/watch?v=rYR-nNhyco0", duracion: "07:20" },
+      { titulo: "Timers y PWM avanzado", url: "https://www.youtube.com/watch?v=lv3dC2FGbVI", duracion: "51:26" },
+      { titulo: "Modos sleep para proyectos a batería", url: "https://www.youtube.com/watch?v=_EQB81XTJDY", duracion: "15:11" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-3ro-trimestre-1-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -288,9 +288,9 @@ export const temasEsp005_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "I2C vs SPI: cuándo usar cada uno", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v5_1", duracion: "18:30" },
-      { titulo: "Protocolo CAN explicado para Arduino", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v5_2", duracion: "20:45" },
-      { titulo: "Modbus RTU con Arduino y RS-485", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v5_3", duracion: "22:20" }
+      { titulo: "I2C vs SPI: cuándo usar cada uno", url: "https://www.youtube.com/watch?v=PLLqIia5BWo", duracion: "05:45" },
+      { titulo: "Protocolo CAN explicado para Arduino", url: "https://www.youtube.com/watch?v=0u1vByNfHNY", duracion: "08:04" },
+      { titulo: "Modbus RTU con Arduino y RS-485", url: "https://www.youtube.com/watch?v=6tYRqIcY4O4", duracion: "02:14" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-3ro-trimestre-1-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -349,9 +349,9 @@ export const temasEsp005_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Introducción al ESP32 para usuarios de Arduino", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v6_1", duracion: "22:30" },
-      { titulo: "Multitarea con FreeRTOS en ESP32", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v6_2", duracion: "20:45" },
-      { titulo: "Servidor web con ESP32", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v6_3", duracion: "18:20" }
+      { titulo: "Introducción al ESP32 para usuarios de Arduino", url: "https://www.youtube.com/watch?v=GFSmj-4rOgM", duracion: "08:10" },
+      { titulo: "Multitarea con FreeRTOS en ESP32", url: "https://www.youtube.com/watch?v=kcsHsoWmbDI", duracion: "11:17" },
+      { titulo: "Servidor web con ESP32", url: "https://www.youtube.com/watch?v=HUPknEnEbdM", duracion: "13:40" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-3ro-trimestre-1-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -406,9 +406,9 @@ export const temasEsp005_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Control PID explicado de forma simple", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v7_1", duracion: "20:30" },
-      { titulo: "Implementación de PID en Arduino", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v7_2", duracion: "18:45" },
-      { titulo: "Sintonización de PID: métodos prácticos", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v7_3", duracion: "16:20" }
+      { titulo: "Control PID explicado de forma simple", url: "https://www.youtube.com/watch?v=9VkzWiKCtxk", duracion: "04:25" },
+      { titulo: "Implementación de PID en Arduino", url: "https://www.youtube.com/watch?v=RU7kTPWtG1M", duracion: "25:22" },
+      { titulo: "Sintonización de PID: métodos prácticos", url: "https://www.youtube.com/watch?v=JuUz1IwbED8", duracion: "24:26" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-3ro-trimestre-1-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -464,9 +464,9 @@ export const temasEsp005_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Control de motores DC con L298N", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v8_1", duracion: "18:30" },
-      { titulo: "Motores paso a paso con A4988", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v8_2", duracion: "20:45" },
-      { titulo: "Construcción de robot seguidor de línea", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v8_3", duracion: "24:20" }
+      { titulo: "Control de motores DC con L298N", url: "https://www.youtube.com/watch?v=JWecwoGtcdw", duracion: "12:08" },
+      { titulo: "Motores paso a paso con A4988", url: "https://www.youtube.com/watch?v=nnQb0AfEJ7I", duracion: "11:04" },
+      { titulo: "Construcción de robot seguidor de línea", url: "https://www.youtube.com/watch?v=NZt_MXZc_aQ", duracion: "08:05" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-3ro-trimestre-1-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -524,9 +524,9 @@ export const temasEsp005_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "KiCad desde cero: primer proyecto", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v9_1", duracion: "30:30" },
-      { titulo: "Diseño de PCB de 2 capas", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v9_2", duracion: "24:45" },
-      { titulo: "Cómo pedir PCBs a JLCPCB", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v9_3", duracion: "18:20" }
+      { titulo: "KiCad desde cero: primer proyecto", url: "https://www.youtube.com/watch?v=d3H3tfU4zBI", duracion: "06:00" },
+      { titulo: "Diseño de PCB de 2 capas", url: "https://www.youtube.com/watch?v=0gEwRMSV3AU", duracion: "05:05" },
+      { titulo: "Cómo pedir PCBs a JLCPCB", url: "https://www.youtube.com/watch?v=7KkEWiuxRvM", duracion: "23:47" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-3ro-trimestre-1-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -583,9 +583,9 @@ export const temasEsp005_3ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "De la idea al producto: flujo completo de diseño", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v10_1", duracion: "28:30" },
-      { titulo: "Ejemplo: controlador de temperatura con PID e IoT", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v10_2", duracion: "32:45" },
-      { titulo: "Cómo presentar un proyecto de ingeniería", url: "https://www.youtube.com/watch?v=esp005_3ro_t1_v10_3", duracion: "18:20" }
+      { titulo: "De la idea al producto: flujo completo de diseño", url: "https://www.youtube.com/watch?v=PJW2wi4NcvQ", duracion: "03:10" },
+      { titulo: "Ejemplo: controlador de temperatura con PID e IoT", url: "https://www.youtube.com/watch?v=pwphQLvlTAk", duracion: "14:51" },
+      { titulo: "Cómo presentar un proyecto de ingeniería", url: "https://www.youtube.com/watch?v=wL7wYBEQG5A", duracion: "26:28" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-3ro-trimestre-1-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
