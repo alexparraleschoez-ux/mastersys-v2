@@ -57,9 +57,9 @@ export const temasEsp005_1ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Magnetismo y electromagnetismo explicados", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v1_1", duracion: "15:30" },
-      { titulo: "Cómo construir un electroimán casero", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v1_2", duracion: "12:45" },
-      { titulo: "Ley de Faraday: inducción electromagnética", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v1_3", duracion: "14:20" }
+      { titulo: "Magnetismo y electromagnetismo explicados", url: "https://www.youtube.com/watch?v=EUXgQI6j_-E", duracion: "03:18" },
+      { titulo: "Cómo construir un electroimán casero", url: "https://www.youtube.com/watch?v=AtiZ4MvQdn4", duracion: "01:59" },
+      { titulo: "Ley de Faraday: inducción electromagnética", url: "https://www.youtube.com/watch?v=PT9bh_BrX9M", duracion: "05:29" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-3-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -114,9 +114,9 @@ export const temasEsp005_1ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Cómo funciona un transformador", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v2_1", duracion: "16:30" },
-      { titulo: "Cálculo de relación de transformación", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v2_2", duracion: "14:45" },
-      { titulo: "Tipos de transformadores y sus aplicaciones", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v2_3", duracion: "12:20" }
+      { titulo: "Cómo funciona un transformador", url: "https://www.youtube.com/watch?v=SIJkNSFLbws", duracion: "05:29" },
+      { titulo: "Cálculo de relación de transformación", url: "https://www.youtube.com/watch?v=nO7fv5r93z4", duracion: "18:03" },
+      { titulo: "Tipos de transformadores y sus aplicaciones", url: "https://www.youtube.com/watch?v=gp-2TqhIAwM", duracion: "07:43" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-3-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -173,9 +173,9 @@ export const temasEsp005_1ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "¿Qué son los semiconductores?", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v3_1", duracion: "14:30" },
-      { titulo: "Estructura atómica del silicio", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v3_2", duracion: "12:45" },
-      { titulo: "Dopaje: semiconductores tipo N y P", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v3_3", duracion: "16:20" }
+      { titulo: "¿Qué son los semiconductores?", url: "https://www.youtube.com/watch?v=PbbUmnpG0oc", duracion: "04:19" },
+      { titulo: "Estructura atómica del silicio", url: "https://www.youtube.com/watch?v=OzYm_jxXbEg", duracion: "00:39" },
+      { titulo: "Dopaje: semiconductores tipo N y P", url: "https://www.youtube.com/watch?v=WB0TB6e2bjA", duracion: "07:09" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-3-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -231,9 +231,9 @@ export const temasEsp005_1ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Cómo funciona un diodo semiconductor", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v4_1", duracion: "15:30" },
-      { titulo: "Polarización directa e inversa explicada", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v4_2", duracion: "12:45" },
-      { titulo: "Aplicaciones prácticas de los diodos", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v4_3", duracion: "14:20" }
+      { titulo: "Cómo funciona un diodo semiconductor", url: "https://www.youtube.com/watch?v=A1ZtFWYkR9w", duracion: "01:35" },
+      { titulo: "Polarización directa e inversa explicada", url: "https://www.youtube.com/watch?v=LxtPmvpiuh8", duracion: "05:12" },
+      { titulo: "Aplicaciones prácticas de los diodos", url: "https://www.youtube.com/watch?v=BbgiPj1kcwg", duracion: "20:51" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-3-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -289,9 +289,9 @@ export const temasEsp005_1ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Técnica de soldadura para principiantes", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v5_1", duracion: "18:30" },
-      { titulo: "Cómo identificar y corregir soldaduras frías", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v5_2", duracion: "12:45" },
-      { titulo: "Uso correcto del desoldador", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v5_3", duracion: "10:20" }
+      { titulo: "Técnica de soldadura para principiantes", url: "https://www.youtube.com/watch?v=XNd8p0AUdXM", duracion: "06:06" },
+      { titulo: "Cómo identificar y corregir soldaduras frías", url: "https://www.youtube.com/watch?v=Ig_bQeZkoI0", duracion: "06:45" },
+      { titulo: "Uso correcto del desoldador", url: "https://www.youtube.com/watch?v=cU92gSCnMdo", duracion: "11:04" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-3-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -347,9 +347,9 @@ export const temasEsp005_1ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Cómo usar una protoboard: guía completa", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v6_1", duracion: "16:30" },
-      { titulo: "Errores comunes al armar circuitos en protoboard", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v6_2", duracion: "12:45" },
-      { titulo: "Organización de cables para circuitos limpios", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v6_3", duracion: "10:20" }
+      { titulo: "Cómo usar una protoboard: guía completa", url: "https://www.youtube.com/watch?v=rIg83hqAqQM", duracion: "08:36" },
+      { titulo: "Errores comunes al armar circuitos en protoboard", url: "https://www.youtube.com/watch?v=GyeD-1WzAgU", duracion: "08:21" },
+      { titulo: "Organización de cables para circuitos limpios", url: "https://www.youtube.com/watch?v=mYWpWVUHR_g", duracion: "10:49" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-3-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -405,9 +405,9 @@ export const temasEsp005_1ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Cómo calcular la resistencia para un LED", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v7_1", duracion: "14:30" },
-      { titulo: "Displays de 7 segmentos: funcionamiento y control", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v7_2", duracion: "16:45" },
-      { titulo: "Control de brillo con PWM explicado", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v7_3", duracion: "12:20" }
+      { titulo: "Cómo calcular la resistencia para un LED", url: "https://www.youtube.com/watch?v=vMQhrbvWBPM", duracion: "05:23" },
+      { titulo: "Displays de 7 segmentos: funcionamiento y control", url: "https://www.youtube.com/watch?v=NAVeujmGvMc", duracion: "15:57" },
+      { titulo: "Control de brillo con PWM explicado", url: "https://www.youtube.com/watch?v=_HAzSm7aib0", duracion: "05:24" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-3-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -463,9 +463,9 @@ export const temasEsp005_1ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Sensores básicos en electrónica", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v8_1", duracion: "16:30" },
-      { titulo: "Cómo usar un LDR con Arduino", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v8_2", duracion: "14:45" },
-      { titulo: "Sensores de temperatura: NTC vs PTC", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v8_3", duracion: "12:20" }
+      { titulo: "Sensores básicos en electrónica", url: "https://www.youtube.com/watch?v=ET1L1CWrTdg", duracion: "16:22" },
+      { titulo: "Cómo usar un LDR con Arduino", url: "https://www.youtube.com/watch?v=h9wGZssIBOM", duracion: "07:04" },
+      { titulo: "Sensores de temperatura: NTC vs PTC", url: "https://www.youtube.com/watch?v=PtcDVJW6t5k", duracion: "25:37" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-3-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -521,9 +521,9 @@ export const temasEsp005_1ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "¿Qué es una PCB y cómo se fabrica?", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v9_1", duracion: "18:30" },
-      { titulo: "Introducción a KiCad para principiantes", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v9_2", duracion: "20:45" },
-      { titulo: "Cómo pedir PCBs fabricadas online", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v9_3", duracion: "14:20" }
+      { titulo: "¿Qué es una PCB y cómo se fabrica?", url: "https://www.youtube.com/watch?v=HC06HQbnHwo", duracion: "29:36" },
+      { titulo: "Introducción a KiCad para principiantes", url: "https://www.youtube.com/watch?v=vtUj1Ba_ELk", duracion: "09:47" },
+      { titulo: "Cómo pedir PCBs fabricadas online", url: "https://www.youtube.com/watch?v=7KkEWiuxRvM", duracion: "23:47" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-3-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -579,9 +579,9 @@ export const temasEsp005_1ro_T3 = [
       ]
     },
     videos: [
-      { titulo: "Construcción de fuente de poder paso a paso", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v10_1", duracion: "22:30" },
-      { titulo: "Cómo soldar componentes en PCB", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v10_2", duracion: "16:45" },
-      { titulo: "Pruebas y medición de fuentes de poder", url: "https://www.youtube.com/watch?v=esp005_1ro_t3_v10_3", duracion: "14:20" }
+      { titulo: "Construcción de fuente de poder paso a paso", url: "https://www.youtube.com/watch?v=_hWPrVQuhiA", duracion: "05:14" },
+      { titulo: "Cómo soldar componentes en PCB", url: "https://www.youtube.com/watch?v=s6SFW5yV8gE", duracion: "16:42" },
+      { titulo: "Pruebas y medición de fuentes de poder", url: "https://www.youtube.com/watch?v=2vosHKqPYNs", duracion: "06:18" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-3-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
