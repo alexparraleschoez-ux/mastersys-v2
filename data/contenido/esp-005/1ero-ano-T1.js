@@ -59,10 +59,11 @@ export const temasEsp005_1ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Estructura del átomo y electrones libres", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v1_1", duracion: "12:30" },
-      { titulo: "Conductores vs Aislantes: experimentos visuales", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v1_2", duracion: "10:45" },
-      { titulo: "Cómo se genera la electricidad", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v1_3", duracion: "14:20" },
-      { titulo: "Semiconductores: la base de la electrónica moderna", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v1_4", duracion: "11:15" }
+      { titulo: "Electrones libres", url: "https://www.youtube.com/watch?v=Xt5KhS0DHVk", duracion: "02:20" },
+      { titulo: "Estructura del átomo", url: "https://www.youtube.com/watch?v=8KM8ysFtEOU&t=39s", duracion: "03:29" },
+      { titulo: "Conductores vs Aislantes: experimentos visuales", url: "https://www.youtube.com/watch?v=a4mY3YMNLz8", duracion: "03:31" },
+      { titulo: "Cómo se genera la electricidad", url: "https://www.youtube.com/watch?v=JGvmReTBabc", duracion: "08:01" },
+      { titulo: "Semiconductores: la base de la electrónica moderna", url: "https://www.youtube.com/watch?v=h4x-UEg9mrA", duracion: "03:16" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-1-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -119,10 +120,10 @@ export const temasEsp005_1ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Voltaje, Corriente y Resistencia explicados con analogías", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v2_1", duracion: "14:30" },
-      { titulo: "Cómo usar el multímetro para medir V, I y R", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v2_2", duracion: "16:45" },
-      { titulo: "Unidades eléctricas: Voltios, Amperios y Ohmios", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v2_3", duracion: "12:20" },
-      { titulo: "La analogía hidráulica para entender la electricidad", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v2_4", duracion: "10:15" }
+      { titulo: "Voltaje, Corriente y Resistencia explicados con analogías", url: "https://www.youtube.com/watch?v=4VemysIlDAc&t=49s", duracion: "06:37" },
+      { titulo: "Cómo usar el multímetro para medir V, I y R", url: "https://www.youtube.com/watch?v=WzsQDgi9GlY", duracion: "07:37" },
+      { titulo: "Unidades eléctricas: Voltios, Amperios y Ohmios", url: "https://www.youtube.com/watch?v=KbJ-lwuGYdY", duracion: "09:21" },
+      { titulo: "La analogía hidráulica para entender la electricidad", url: "https://www.youtube.com/watch?v=weFj0444VIE", duracion: "03:11" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-1-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -178,10 +179,10 @@ export const temasEsp005_1ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "La Ley de Ohm explicada paso a paso", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v3_1", duracion: "16:30" },
-      { titulo: "El triángulo de la Ley de Ohm: cómo usarlo", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v3_2", duracion: "12:45" },
-      { titulo: "Ejercicios prácticos de la Ley de Ohm", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v3_3", duracion: "18:20" },
-      { titulo: "Aplicaciones reales de la Ley de Ohm", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v3_4", duracion: "14:15" }
+      { titulo: "La Ley de Ohm explicada paso a paso", url: "https://www.youtube.com/watch?v=Az9YgKQ_UH4&t=44s", duracion: "09:20" },
+      { titulo: "El triángulo de la Ley de Ohm: cómo usarlo", url: "https://www.youtube.com/watch?v=3WMCAXL-C_Q", duracion: "03:30" },
+      { titulo: "Ejercicios prácticos de la Ley de Ohm", url: "https://www.youtube.com/watch?v=izDKIyCPRWE", duracion: "05:10" },
+      { titulo: "Aplicaciones reales de la Ley de Ohm", url: "https://www.youtube.com/watch?v=1VW68btyqy8", duracion: "05:55" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-1-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -239,10 +240,10 @@ export const temasEsp005_1ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Seguridad eléctrica básica para técnicos", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v4_1", duracion: "16:30" },
-      { titulo: "Efectos de la corriente eléctrica en el cuerpo humano", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v4_2", duracion: "12:45" },
-      { titulo: "Uso correcto del EPP en trabajos eléctricos", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v4_3", duracion: "14:20" },
-      { titulo: "Primeros auxilios en accidentes eléctricos", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v4_4", duracion: "11:15" }
+      { titulo: "Seguridad eléctrica básica para técnicos", url: "https://www.youtube.com/watch?v=Y0YBjyQ2vqw", duracion: "09:38" },
+      { titulo: "Efectos de la corriente eléctrica en el cuerpo humano", url: "https://www.youtube.com/watch?v=XUz_XDuuDKc", duracion: "07:18" },
+      { titulo: "Uso correcto del EPP en trabajos eléctricos", url: "https://www.youtube.com/watch?v=f1x6Qa5DLBE", duracion: "05:17" },
+      { titulo: "Primeros auxilios en accidentes eléctricos", url: "https://www.youtube.com/watch?v=64N0FUvRLKs", duracion: "05:34" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-1-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -300,10 +301,10 @@ export const temasEsp005_1ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Cómo usar el multímetro digital: guía completa", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v5_1", duracion: "18:30" },
-      { titulo: "Técnicas básicas de soldadura con cautín", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v5_2", duracion: "16:45" },
-      { titulo: "Herramientas esenciales para tu taller de electrónica", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v5_3", duracion: "14:20" },
-      { titulo: "Cómo usar la protoboard para circuitos de prueba", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v5_4", duracion: "12:15" }
+      { titulo: "Cómo usar el multímetro digital: guía completa", url: "https://www.youtube.com/watch?v=KAfsW6gMH68", duracion: "25:35" },
+      { titulo: "Técnicas básicas de soldadura con cautín", url: "https://www.youtube.com/watch?v=NC2Vkf4pBKk", duracion: "11:49" },
+      { titulo: "Herramientas esenciales para tu taller de electrónica", url: "https://www.youtube.com/watch?v=EFs0ZyidGEY", duracion: "13:30" },
+      { titulo: "Cómo usar la protoboard para circuitos de prueba", url: "https://www.youtube.com/watch?v=rIg83hqAqQM", duracion: "08:36" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-1-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -359,10 +360,10 @@ export const temasEsp005_1ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Componentes básicos de un circuito eléctrico", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v6_1", duracion: "16:30" },
-      { titulo: "Cómo leer diagramas esquemáticos", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v6_2", duracion: "14:45" },
-      { titulo: "Circuito abierto vs cerrado vs cortocircuito", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v6_3", duracion: "12:20" },
-      { titulo: "Símbolos de componentes electrónicos", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v6_4", duracion: "11:15" }
+      { titulo: "Componentes básicos de un circuito eléctrico", url: "https://www.youtube.com/watch?v=YNBq0dSjlsM", duracion: "04:12" },
+      { titulo: "Cómo leer diagramas esquemáticos", url: "https://www.youtube.com/watch?v=K6Y53DMRIS8", duracion: "26:46" },
+      { titulo: "Circuito abierto vs cerrado vs cortocircuito", url: "https://www.youtube.com/watch?v=zZSdSFd61LM", duracion: "07:59" },
+      { titulo: "Símbolos de componentes electrónicos", url: "https://www.youtube.com/watch?v=h_lLU4w_InM", duracion: "02:44" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-1-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -419,10 +420,10 @@ export const temasEsp005_1ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Tutorial completo de multímetro digital", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v7_1", duracion: "20:30" },
-      { titulo: "Cómo medir voltaje correctamente", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v7_2", duracion: "12:45" },
-      { titulo: "Cómo medir corriente sin dañar el multímetro", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v7_3", duracion: "14:20" },
-      { titulo: "Prueba de continuidad y resistencia", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v7_4", duracion: "11:15" }
+      { titulo: "Tutorial completo de multímetro digital", url: "https://www.youtube.com/watch?v=ZP8TggP0wL4", duracion: "29:34" },
+      { titulo: "Cómo medir voltaje correctamente", url: "https://www.youtube.com/watch?v=pK7RmQ6NgUQ", duracion: "08:18" },
+      { titulo: "Cómo medir corriente sin dañar el multímetro", url: "https://www.youtube.com/watch?v=pSNGs-rJkGA", duracion: "05:48" },
+      { titulo: "Prueba de continuidad y resistencia", url: "https://www.youtube.com/watch?v=1uER4tYx2yQ", duracion: "22:14" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-1-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -487,10 +488,10 @@ export const temasEsp005_1ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Código de colores de resistencias explicado", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v8_1", duracion: "14:30" },
-      { titulo: "Cómo leer resistencias de 4, 5 y 6 bandas", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v8_2", duracion: "12:45" },
-      { titulo: "Trucos para memorizar el código de colores", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v8_3", duracion: "10:20" },
-      { titulo: "Calculadora de resistencias online", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v8_4", duracion: "8:15" }
+      { titulo: "Código de colores de resistencias explicado", url: "https://www.youtube.com/watch?v=elQNWozdRzY", duracion: "08:17" },
+      { titulo: "Cómo leer resistencias de 4, 5 y 6 bandas", url: "https://www.youtube.com/watch?v=v0XmNQTgrQI", duracion: "10:18" },
+      { titulo: "Trucos para memorizar el código de colores", url: "https://www.youtube.com/watch?v=R7n37R3KvNc", duracion: "05:32" },
+      { titulo: "Calculadora de resistencias online", url: "https://www.youtube.com/watch?v=WjOE2e9VmVk", duracion: "04:51" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-1-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -549,10 +550,10 @@ export const temasEsp005_1ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Tipos de baterías y sus aplicaciones", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v9_1", duracion: "16:30" },
-      { titulo: "Cómo calcular la duración de una batería", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v9_2", duracion: "12:45" },
-      { titulo: "Fuentes de poder: lineales vs conmutadas", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v9_3", duracion: "14:20" },
-      { titulo: "Energía solar para principiantes", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v9_4", duracion: "11:15" }
+      { titulo: "Tipos de baterías y sus aplicaciones", url: "https://www.youtube.com/watch?v=KuoXbxm2EdY", duracion: "04:21" },
+      { titulo: "Cómo calcular la duración de una batería", url: "https://www.youtube.com/watch?v=yyC84AdVqFY", duracion: "11:10" },
+      { titulo: "Fuentes de poder: lineales vs conmutadas", url: "https://www.youtube.com/watch?v=WXz75l3wsd4", duracion: "08:35" },
+      { titulo: "Energía solar para principiantes", url: "https://www.youtube.com/watch?v=_dwJLLstCMs", duracion: "12:59" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-1-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -609,10 +610,10 @@ export const temasEsp005_1ro_T1 = [
       ]
     },
     videos: [
-      { titulo: "Cómo armar tu primer circuito con LED", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v10_1", duracion: "18:30" },
-      { titulo: "Cálculo de resistencia para LED paso a paso", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v10_2", duracion: "14:45" },
-      { titulo: "Uso de protoboard para principiantes", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v10_3", duracion: "16:20" },
-      { titulo: "Mediciones en circuitos reales con multímetro", url: "https://www.youtube.com/watch?v=esp005_1ro_t1_v10_4", duracion: "12:15" }
+      { titulo: "Cómo armar tu primer circuito con LED", url: "https://www.youtube.com/watch?v=kj1Mr7K1YMU", duracion: "04:17" },
+      { titulo: "Cálculo de resistencia para LED paso a paso", url: "https://www.youtube.com/watch?v=vMQhrbvWBPM", duracion: "05:23" },
+      { titulo: "Uso de protoboard para principiantes", url: "https://www.youtube.com/watch?v=wOdlHIrvi80", duracion: "03:00" },
+      { titulo: "Mediciones en circuitos reales con multímetro", url: "https://www.youtube.com/watch?v=vAhKRTWh09o", duracion: "03:28" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-1-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
