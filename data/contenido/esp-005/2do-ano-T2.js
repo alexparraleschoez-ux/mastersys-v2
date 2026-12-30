@@ -59,9 +59,9 @@ export const temasEsp005_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Sistema binario explicado desde cero", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v1_1", duracion: "14:30" },
-      { titulo: "Conversión entre decimal, binario y hexadecimal", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v1_2", duracion: "16:45" },
-      { titulo: "Código BCD y su aplicación en displays", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v1_3", duracion: "12:20" }
+      { titulo: "Sistema binario explicado desde cero", url: "https://www.youtube.com/watch?v=8FdATRHY0YU", duracion: "03:28" },
+      { titulo: "Conversión entre decimal, binario y hexadecimal", url: "https://www.youtube.com/watch?v=xjLdRigbuQw", duracion: "21:42" },
+      { titulo: "Código BCD y su aplicación en displays", url: "https://www.youtube.com/watch?v=3pnF_0ZfWTA", duracion: "06:27" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-2-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -117,9 +117,9 @@ export const temasEsp005_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Álgebra de Boole desde cero", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v2_1", duracion: "18:30" },
-      { titulo: "Leyes de De Morgan explicadas con ejemplos", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v2_2", duracion: "14:45" },
-      { titulo: "Simplificación de expresiones booleanas", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v2_3", duracion: "16:20" }
+      { titulo: "Álgebra de Boole desde cero", url: "https://www.youtube.com/watch?v=p58C7OWe3Xk", duracion: "09:55" },
+      { titulo: "Leyes de De Morgan explicadas con ejemplos", url: "https://www.youtube.com/watch?v=BCL19AKlAsM", duracion: "05:35" },
+      { titulo: "Simplificación de expresiones booleanas", url: "https://www.youtube.com/watch?v=V-l_YcZvEqI", duracion: "12:34" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-2-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -177,9 +177,9 @@ export const temasEsp005_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Compuertas lógicas explicadas con animaciones", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v3_1", duracion: "16:30" },
-      { titulo: "Construyendo circuitos con compuertas 74xx", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v3_2", duracion: "14:45" },
-      { titulo: "Diferencias entre TTL y CMOS", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v3_3", duracion: "12:20" }
+      { titulo: "Compuertas lógicas explicadas con animaciones", url: "https://www.youtube.com/watch?v=shcAMLESVrE", duracion: "06:47" },
+      { titulo: "Construyendo circuitos con compuertas 74xx", url: "https://www.youtube.com/watch?v=blQHQRaYDUc", duracion: "28:20" },
+      { titulo: "Diferencias entre TTL y CMOS", url: "https://www.youtube.com/watch?v=nnsiLzjmIsU&vl=es", duracion: "06:40" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-2-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -236,9 +236,9 @@ export const temasEsp005_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Mapas de Karnaugh de 2 y 3 variables", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v4_1", duracion: "16:30" },
-      { titulo: "Mapas de Karnaugh de 4 variables con ejemplos", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v4_2", duracion: "18:45" },
-      { titulo: "Condiciones 'No Importa' en Karnaugh", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v4_3", duracion: "12:20" }
+      { titulo: "Mapas de Karnaugh de 2 y 3 variables", url: "https://www.youtube.com/watch?v=6PRitrviFFM", duracion: "08:39" },
+      { titulo: "Mapas de Karnaugh de 4 variables con ejemplos", url: "https://www.youtube.com/watch?v=65E94lx4Le4", duracion: "07:17" },
+      { titulo: "Condiciones 'No Importa' en Karnaugh", url: "https://www.youtube.com/watch?v=7-2nqB_R0ic", duracion: "12:24" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-2-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -294,9 +294,9 @@ export const temasEsp005_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Diseño de circuitos combinacionales paso a paso", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v5_1", duracion: "18:30" },
-      { titulo: "Multiplexores y Demultiplexores explicados", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v5_2", duracion: "16:45" },
-      { titulo: "Decodificador BCD a 7 segmentos", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v5_3", duracion: "14:20" }
+      { titulo: "Diseño de circuitos combinacionales paso a paso", url: "https://www.youtube.com/watch?v=xMuhqhGmrQI", duracion: "17:25" },
+      { titulo: "Multiplexores y Demultiplexores explicados", url: "https://www.youtube.com/watch?v=3t6Gn89bZbo", duracion: "08:47" },
+      { titulo: "Decodificador BCD a 7 segmentos", url: "https://www.youtube.com/watch?v=QaIwCO9W_-s", duracion: "15:57" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-2-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -352,9 +352,9 @@ export const temasEsp005_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Flip-Flops explicados desde cero", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v6_1", duracion: "18:30" },
-      { titulo: "Diferencias entre latch y flip-flop", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v6_2", duracion: "14:45" },
-      { titulo: "Flip-Flop JK: el universal", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v6_3", duracion: "16:20" }
+      { titulo: "Flip-Flops explicados desde cero", url: "https://www.youtube.com/watch?v=t5V-YyiVR58", duracion: "09:10" },
+      { titulo: "Diferencias entre latch y flip-flop", url: "https://www.youtube.com/watch?v=VfxWxLQ9amo", duracion: "07:08" },
+      { titulo: "Flip-Flop JK: el universal", url: "https://www.youtube.com/watch?v=fvp3SZTJs6Q", duracion: "09:44" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-2-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -410,9 +410,9 @@ export const temasEsp005_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Contadores digitales desde cero", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v7_1", duracion: "18:30" },
-      { titulo: "Diseño de contador módulo N", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v7_2", duracion: "16:45" },
-      { titulo: "Contadores síncronos vs asíncronos", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v7_3", duracion: "14:20" }
+      { titulo: "Contadores digitales desde cero", url: "https://www.youtube.com/watch?v=-7GGsK_6W-U", duracion: "08:09" },
+      { titulo: "Diseño de contador módulo N", url: "https://www.youtube.com/watch?v=MURV_GAVIwo", duracion: "10:35" },
+      { titulo: "Contadores síncronos vs asíncronos", url: "https://www.youtube.com/watch?v=fcvsKJxK3rs", duracion: "31:22" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-2-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -468,9 +468,9 @@ export const temasEsp005_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Registros de desplazamiento explicados", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v8_1", duracion: "16:30" },
-      { titulo: "Usando el 74HC595 con Arduino", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v8_2", duracion: "18:45" },
-      { titulo: "Comunicación SPI y registros", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v8_3", duracion: "14:20" }
+      { titulo: "Registros de desplazamiento explicados", url: "https://www.youtube.com/watch?v=gXMFuuFFeWA", duracion: "10:53" },
+      { titulo: "Usando el 74HC595 con Arduino", url: "https://www.youtube.com/watch?v=LFqIA3ZvZE8", duracion: "25:21" },
+      { titulo: "Comunicación SPI y registros", url: "https://www.youtube.com/watch?v=CeVmpxBEpXs", duracion: "13:47" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-2-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -527,9 +527,9 @@ export const temasEsp005_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Memorias digitales: ROM, RAM, EEPROM", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v9_1", duracion: "18:30" },
-      { titulo: "Cómo funciona la memoria RAM", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v9_2", duracion: "16:45" },
-      { titulo: "Jerarquía de memoria en computadoras", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v9_3", duracion: "14:20" }
+      { titulo: "Memorias digitales: ROM, RAM, EEPROM", url: "https://www.youtube.com/watch?v=4KpEY1pJcWo", duracion: "06:30" },
+      { titulo: "Cómo funciona la memoria RAM", url: "https://www.youtube.com/watch?v=9_C8Tb2IpMk", duracion: "19:48" },
+      { titulo: "Jerarquía de memoria en computadoras", url: "https://www.youtube.com/watch?v=3eg1ChDL2MU", duracion: "09:12" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-2-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -587,9 +587,9 @@ export const temasEsp005_2do_T2 = [
       ]
     },
     videos: [
-      { titulo: "Diseño de circuito de alarma paso a paso", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v10_1", duracion: "22:30" },
-      { titulo: "Implementación en protoboard con CIs 74xx", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v10_2", duracion: "18:45" },
-      { titulo: "Depuración de circuitos digitales", url: "https://www.youtube.com/watch?v=esp005_2do_t2_v10_3", duracion: "14:20" }
+      { titulo: "Diseño de circuito de alarma paso a paso", url: "https://www.youtube.com/watch?v=xd4Amoy-rKo", duracion: "09:47" },
+      { titulo: "Implementación en protoboard con CIs 74xx", url: "https://www.youtube.com/watch?v=blQHQRaYDUc", duracion: "28:20" },
+      { titulo: "Depuración de circuitos digitales", url: "https://www.youtube.com/watch?v=3PgRbo6RBNY", duracion: "12:02" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-2-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
