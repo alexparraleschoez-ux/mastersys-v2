@@ -56,9 +56,9 @@ export const temasEsp005_1ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Análisis de circuitos en serie paso a paso", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v1_1", duracion: "15:30" },
-      { titulo: "Regla del divisor de voltaje explicada", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v1_2", duracion: "12:45" },
-      { titulo: "Qué pasa si se abre un circuito en serie", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v1_3", duracion: "10:20" }
+      { titulo: "Análisis de circuitos en serie paso a paso", url: "https://www.youtube.com/watch?v=xGfa28dja10", duracion: "06:26" },
+      { titulo: "Regla del divisor de voltaje explicada", url: "https://www.youtube.com/watch?v=PyfvkEF2bJo", duracion: "11:01" },
+      { titulo: "Qué pasa si se abre un circuito en serie", url: "https://www.youtube.com/watch?v=_dqiypSdCsY", duracion: "13:22" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-2-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -113,9 +113,9 @@ export const temasEsp005_1ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Análisis de circuitos en paralelo paso a paso", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v2_1", duracion: "16:30" },
-      { titulo: "Regla del divisor de corriente explicada", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v2_2", duracion: "13:45" },
-      { titulo: "Cortocircuitos y circuitos abiertos en paralelo", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v2_3", duracion: "11:20" }
+      { titulo: "Análisis de circuitos en paralelo paso a paso", url: "https://www.youtube.com/watch?v=Aq_N_dosARc", duracion: "09:22" },
+      { titulo: "Regla del divisor de corriente explicada", url: "https://www.youtube.com/watch?v=mm3AIqckbE4", duracion: "05:50" },
+      { titulo: "Cortocircuitos y circuitos abiertos en paralelo", url: "https://www.youtube.com/watch?v=jzIyghvvArA", duracion: "07:53" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-2-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -169,9 +169,9 @@ export const temasEsp005_1ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Cómo resolver circuitos mixtos paso a paso", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v3_1", duracion: "18:30" },
-      { titulo: "Efecto de carga en divisores de voltaje", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v3_2", duracion: "14:45" },
-      { titulo: "Redibujado de circuitos para simplificación", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v3_3", duracion: "12:20" }
+      { titulo: "Cómo resolver circuitos mixtos paso a paso", url: "https://www.youtube.com/watch?v=ehxkIVbTXfU", duracion: "11:03" },
+      { titulo: "Efecto de carga en divisores de voltaje", url: "https://www.youtube.com/watch?v=qD5PsDP6o6o", duracion: "04:15" },
+      { titulo: "Redibujado de circuitos para simplificación", url: "https://www.youtube.com/watch?v=UnYgHzL2EcE", duracion: "11:02" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-2-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -225,9 +225,9 @@ export const temasEsp005_1ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Ley de Corrientes de Kirchhoff (LCK) explicada", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v4_1", duracion: "14:30" },
-      { titulo: "Ley de Voltajes de Kirchhoff (LTK) paso a paso", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v4_2", duracion: "16:45" },
-      { titulo: "Resolución de circuitos con análisis de mallas", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v4_3", duracion: "18:20" }
+      { titulo: "Ley de Corrientes de Kirchhoff (LCK) explicada", url: "https://www.youtube.com/watch?v=1NC9kGDn7Bg", duracion: "19:24" },
+      { titulo: "Ley de Voltajes de Kirchhoff (LTK) paso a paso", url: "https://www.youtube.com/watch?v=QyMxw30cxR8", duracion: "05:37" },
+      { titulo: "Resolución de circuitos con análisis de mallas", url: "https://www.youtube.com/watch?v=uaG_GPQxKhg", duracion: "05:06" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-2-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -282,9 +282,9 @@ export const temasEsp005_1ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Potencia eléctrica y las 3 fórmulas de la Ley de Watt", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v5_1", duracion: "15:30" },
-      { titulo: "Cómo calcular el consumo eléctrico y la factura", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v5_2", duracion: "12:45" },
-      { titulo: "Dimensionamiento de resistencias por potencia", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v5_3", duracion: "10:20" }
+      { titulo: "Potencia eléctrica y las 3 fórmulas de la Ley de Watt", url: "https://www.youtube.com/watch?v=nT1t_DbO3xU&t=254s", duracion: "09:27" },
+      { titulo: "Cómo calcular el consumo eléctrico y la factura", url: "https://www.youtube.com/watch?v=nca2Lt-BS3U", duracion: "02:25" },
+      { titulo: "Dimensionamiento de resistencias por potencia", url: "https://www.youtube.com/watch?v=gs9Mv71J7U8", duracion: "02:26" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-2-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -340,10 +340,10 @@ export const temasEsp005_1ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Regla del divisor de voltaje con ejemplos", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v6_1", duracion: "14:30" },
-      { titulo: "Cómo funciona un potenciómetro", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v6_2", duracion: "12:45" },
-      { titulo: "Regla del divisor de corriente explicada", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v6_3", duracion: "11:20" },
-      { titulo: "Efecto de carga en circuitos reales", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v6_4", duracion: "13:15" }
+      { titulo: "Regla del divisor de voltaje con ejemplos", url: "https://www.youtube.com/watch?v=wMYoyg4iRxo", duracion: "01:16" },
+      { titulo: "Cómo funciona un potenciómetro", url: "https://www.youtube.com/watch?v=LMqRCyDcmvs", duracion: "18:11" },
+      { titulo: "Regla del divisor de corriente explicada", url: "https://www.youtube.com/watch?v=8k8MRXvOstM&t=77s", duracion: "05:36" },
+      { titulo: "Efecto de carga en circuitos reales", url: "https://www.youtube.com/watch?v=AOydEYAlD3M", duracion: "05:49" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-2-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -399,10 +399,10 @@ export const temasEsp005_1ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "¿Cómo funciona un capacitor? Explicación visual", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v7_1", duracion: "15:30" },
-      { titulo: "Capacitores en serie y paralelo: fórmulas y trucos", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v7_2", duracion: "12:45" },
-      { titulo: "Carga y descarga de un capacitor (Constante RC)", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v7_3", duracion: "16:20" },
-      { titulo: "Tipos de capacitores y cómo identificarlos", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v7_4", duracion: "11:15" }
+      { titulo: "¿Cómo funciona un capacitor? Explicación visual", url: "https://www.youtube.com/watch?v=h_m6qFRNITU&t=54s", duracion: "08:41" },
+      { titulo: "Capacitores en serie y paralelo: fórmulas y trucos", url: "https://www.youtube.com/watch?v=R6dZU8wWYfs", duracion: "09:41" },
+      { titulo: "Carga y descarga de un capacitor (Constante RC)", url: "https://www.youtube.com/watch?v=2LAGNhVjx9k", duracion: "12:11" },
+      { titulo: "Tipos de capacitores y cómo identificarlos", url: "https://www.youtube.com/watch?v=8RxiB6t7Rh8", duracion: "11:44" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-2-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -458,10 +458,10 @@ export const temasEsp005_1ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "¿Cómo funciona un inductor? Explicación con animaciones", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v8_1", duracion: "16:30" },
-      { titulo: "Ley de Lenz y fuerza contraelectromotriz", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v8_2", duracion: "14:45" },
-      { titulo: "Inductores en serie y paralelo", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v8_3", duracion: "11:20" },
-      { titulo: "Por qué los inductores generan picos de voltaje", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v8_4", duracion: "13:15" }
+      { titulo: "¿Cómo funciona un inductor? Explicación con animaciones", url: "https://www.youtube.com/watch?v=MO4pXone5Eg", duracion: "10:15" },
+      { titulo: "Ley de Lenz y fuerza contraelectromotriz", url: "https://www.youtube.com/watch?v=BO8IdReQeDw", duracion: "07:38" },
+      { titulo: "Inductores en serie y paralelo", url: "https://www.youtube.com/watch?v=K37frS5hFlY", duracion: "08:43" },
+      { titulo: "Por qué los inductores generan picos de voltaje", url: "https://www.youtube.com/watch?v=jPPLhWb5g70", duracion: "08:40" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-2-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -517,10 +517,10 @@ export const temasEsp005_1ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Diferencia entre Corriente Alterna y Directa", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v9_1", duracion: "14:30" },
-      { titulo: "Frecuencia, Periodo y Amplitud explicados", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v9_2", duracion: "12:45" },
-      { titulo: "¿Qué es el valor RMS y por qué es importante?", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v9_3", duracion: "15:20" },
-      { titulo: "Formas de onda: senoidal, cuadrada y triangular", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v9_4", duracion: "11:15" }
+      { titulo: "Diferencia entre Corriente Alterna y Directa", url: "https://www.youtube.com/watch?v=boQ6hMpp7kI&t=80s", duracion: "04:27" },
+      { titulo: "Frecuencia, Periodo y Amplitud explicados", url: "https://www.youtube.com/watch?v=pcnKGYYqIMQ", duracion: "10:03" },
+      { titulo: "¿Qué es el valor RMS y por qué es importante?", url: "https://www.youtube.com/watch?v=5XEAboZyf-g", duracion: "02:10" },
+      { titulo: "Formas de onda: senoidal, cuadrada y triangular", url: "https://www.youtube.com/watch?v=iLcuZDW_6Ks", duracion: "06:19" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-2-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -575,10 +575,10 @@ export const temasEsp005_1ro_T2 = [
       ]
     },
     videos: [
-      { titulo: "Cómo analizar y medir un circuito mixto paso a paso", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v10_1", duracion: "18:30" },
-      { titulo: "Verificación experimental de las Leyes de Kirchhoff", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v10_2", duracion: "16:45" },
-      { titulo: "Cómo calcular el porcentaje de error en mediciones", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v10_3", duracion: "12:20" },
-      { titulo: "Elaboración de un informe técnico de electrónica", url: "https://www.youtube.com/watch?v=esp005_1ro_t2_v10_4", duracion: "14:15" }
+      { titulo: "Cómo analizar y medir un circuito mixto paso a paso", url: "https://www.youtube.com/watch?v=-4hGL4Fws50", duracion: "08:11" },
+      { titulo: "Verificación experimental de las Leyes de Kirchhoff", url: "https://www.youtube.com/watch?v=bLysmX_NMZk", duracion: "06:59" },
+      { titulo: "Cómo calcular el porcentaje de error en mediciones", url: "https://www.youtube.com/watch?v=zOwcpUOBIn8", duracion: "08:36" },
+      { titulo: "Elaboración de un informe técnico de electrónica", url: "https://www.youtube.com/watch?v=9UmDB75msPo&t=57s", duracion: "08:40" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-1ro-trimestre-2-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
