@@ -57,9 +57,9 @@ export const temasEsp005_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Funcionamiento del transistor BJT explicado", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v1_1", duracion: "16:30" },
-      { titulo: "Transistor como interruptor: cálculo y práctica", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v1_2", duracion: "14:45" },
-      { titulo: "Diferencias entre NPN y PNP", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v1_3", duracion: "12:20" }
+      { titulo: "Funcionamiento del transistor BJT explicado", url: "https://www.youtube.com/watch?v=ObkZE69gBYs", duracion: "07:39" },
+      { titulo: "Transistor como interruptor: cálculo y práctica", url: "https://www.youtube.com/watch?v=oLsILf0aMTk", duracion: "02:18" },
+      { titulo: "Diferencias entre NPN y PNP", url: "https://www.youtube.com/watch?v=fqD7PYmx6uY", duracion: "11:01" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-1-tema1", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -114,9 +114,9 @@ export const temasEsp005_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Transistor como amplificador: teoría y práctica", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v2_1", duracion: "18:30" },
-      { titulo: "Polarización por divisor de voltaje paso a paso", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v2_2", duracion: "16:45" },
-      { titulo: "Análisis DC y AC de un amplificador", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v2_3", duracion: "20:20" }
+      { titulo: "Transistor como amplificador: teoría y práctica", url: "https://www.youtube.com/watch?v=Iqq5_uPOpFg", duracion: "11:10" },
+      { titulo: "Polarización por divisor de voltaje paso a paso", url: "https://www.youtube.com/watch?v=i9a7hzZFLYo", duracion: "13:02" },
+      { titulo: "Análisis DC y AC de un amplificador", url: "https://www.youtube.com/watch?v=5q5Ek8mLnGg", duracion: "10:28" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-1-tema2", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -172,9 +172,9 @@ export const temasEsp005_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Diseño de fuente de poder con 7805", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v3_1", duracion: "16:30" },
-      { titulo: "Cómo usar el regulador variable LM317", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v3_2", duracion: "14:45" },
-      { titulo: "Cálculo y selección de disipadores de calor", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v3_3", duracion: "12:20" }
+      { titulo: "Diseño de fuente de poder con 7805", url: "https://www.youtube.com/watch?v=CTPzCL8Vfyk", duracion: "05:26" },
+      { titulo: "Cómo usar el regulador variable LM317", url: "https://www.youtube.com/watch?v=D21yDAo5b-k", duracion: "04:37" },
+      { titulo: "Cálculo y selección de disipadores de calor", url: "https://www.youtube.com/watch?v=JPgNWU7zSro", duracion: "17:11" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-1-tema3", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -230,9 +230,9 @@ export const temasEsp005_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Introducción al Amplificador Operacional", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v4_1", duracion: "18:30" },
-      { titulo: "Análisis del amplificador inversor y no inversor", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v4_2", duracion: "16:45" },
-      { titulo: "El seguidor de voltaje (Buffer)", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v4_3", duracion: "12:20" }
+      { titulo: "Introducción al Amplificador Operacional", url: "https://www.youtube.com/watch?v=yQ5Tff3priw", duracion: "03:00" },
+      { titulo: "Análisis del amplificador inversor y no inversor", url: "https://www.youtube.com/watch?v=4E1nLTI4_WE", duracion: "09:43" },
+      { titulo: "El seguidor de voltaje (Buffer)", url: "https://www.youtube.com/watch?v=XIv2q2ZXq0o", duracion: "02:02" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-1-tema4", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -288,9 +288,9 @@ export const temasEsp005_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "El comparador de voltaje y sus aplicaciones", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v5_1", duracion: "16:30" },
-      { titulo: "Disparador de Schmitt y histéresis explicados", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v5_2", duracion: "14:45" },
-      { titulo: "Circuito sumador y restador con Op-Amp", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v5_3", duracion: "18:20" }
+      { titulo: "El comparador de voltaje y sus aplicaciones", url: "https://www.youtube.com/watch?v=facams7pjKs", duracion: "16:05" },
+      { titulo: "Disparador de Schmitt y histéresis explicados", url: "https://www.youtube.com/watch?v=mI3IgIhuvI8", duracion: "04:27" },
+      { titulo: "Circuito sumador y restador con Op-Amp", url: "https://www.youtube.com/watch?v=PmcAIl5mNN0", duracion: "12:52" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-1-tema5", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -345,9 +345,9 @@ export const temasEsp005_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Principios de oscilación y Criterio de Barkhausen", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v6_1", duracion: "16:30" },
-      { titulo: "Oscilador de cristal de cuarzo explicado", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v6_2", duracion: "14:45" },
-      { titulo: "Diseño de osciladores RC", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v6_3", duracion: "18:20" }
+      { titulo: "Principios de oscilación y Criterio de Barkhausen", url: "https://www.youtube.com/watch?v=D7MssW8cjs4", duracion: "12:46" },
+      { titulo: "Oscilador de cristal de cuarzo explicado", url: "https://www.youtube.com/watch?v=I0D4dDdxE5k", duracion: "05:58" },
+      { titulo: "Diseño de osciladores RC", url: "https://www.youtube.com/watch?v=zudmsOCBoKE", duracion: "11:13" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-1-tema6", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -403,9 +403,9 @@ export const temasEsp005_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Funcionamiento interno del CI 555", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v7_1", duracion: "18:30" },
-      { titulo: "555 en modo Monoestable: diseño y cálculo", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v7_2", duracion: "14:45" },
-      { titulo: "555 en modo Astable: generador de onda cuadrada", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v7_3", duracion: "16:20" }
+      { titulo: "Funcionamiento interno del CI 555", url: "https://www.youtube.com/watch?v=tbQBUVXBTBM", duracion: "04:53" },
+      { titulo: "555 en modo Monoestable: diseño y cálculo", url: "https://www.youtube.com/watch?v=0DHkVLDyhMo", duracion: "16:02" },
+      { titulo: "555 en modo Astable: generador de onda cuadrada", url: "https://www.youtube.com/watch?v=QxSf2u0Bo_E", duracion: "11:47" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-1-tema7", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -461,9 +461,9 @@ export const temasEsp005_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Introducción a los filtros electrónicos", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v8_1", duracion: "16:30" },
-      { titulo: "Diseño de filtros activos con Op-Amp", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v8_2", duracion: "18:45" },
-      { titulo: "Filtros paso banda y rechazo de banda", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v8_3", duracion: "14:20" }
+      { titulo: "Introducción a los filtros electrónicos", url: "https://www.youtube.com/watch?v=NbRDZHs0Kj0", duracion: "02:56" },
+      { titulo: "Diseño de filtros activos con Op-Amp", url: "https://www.youtube.com/watch?v=v5ndSlyAans", duracion: "14:40" },
+      { titulo: "Filtros paso banda y rechazo de banda", url: "https://www.youtube.com/watch?v=7IuqBrEtFeA", duracion: "09:08" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-1-tema8", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -519,9 +519,9 @@ export const temasEsp005_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Funcionamiento del SCR y el TRIAC", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v9_1", duracion: "16:30" },
-      { titulo: "Diseño de un circuito Dimmer con TRIAC y DIAC", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v9_2", duracion: "18:45" },
-      { titulo: "Control de fase y ángulo de disparo", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v9_3", duracion: "14:20" }
+      { titulo: "Funcionamiento del SCR y el TRIAC", url: "https://www.youtube.com/watch?v=MNCLSV8BiE0", duracion: "07:53" },
+      { titulo: "Diseño de un circuito Dimmer con TRIAC y DIAC", url: "https://www.youtube.com/watch?v=G3U2xpzfb1A", duracion: "11:12" },
+      { titulo: "Control de fase y ángulo de disparo", url: "https://www.youtube.com/watch?v=Icssa5yOmyQ", duracion: "33:45" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-1-tema9", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   },
@@ -577,9 +577,9 @@ export const temasEsp005_2do_T1 = [
       ]
     },
     videos: [
-      { titulo: "Cómo depurar un circuito electrónico paso a paso", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v10_1", duracion: "20:30" },
-      { titulo: "Montaje y soldadura de un amplificador de audio", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v10_2", duracion: "18:45" },
-      { titulo: "Pruebas de una fuente de poder con LM317", url: "https://www.youtube.com/watch?v=esp005_2do_t1_v10_3", duracion: "16:20" }
+      { titulo: "Cómo depurar un circuito electrónico paso a paso", url: "https://www.youtube.com/watch?v=9l-ZL_yvRuU", duracion: "00:38" },
+      { titulo: "Montaje y soldadura de un amplificador de audio", url: "https://www.youtube.com/watch?v=jgUJi5foc-E", duracion: "22:57" },
+      { titulo: "Pruebas de una fuente de poder con LM317", url: "https://www.youtube.com/watch?v=MZisfg1-FE", duracion: "06:22" }
     ],
     evaluacion: { bancoPreguntasId: "esp-005-2do-trimestre-1-tema10", preguntasAMostrar: 5, tiempoPorPregunta: 110, puntajeTotal: 5 }
   }
